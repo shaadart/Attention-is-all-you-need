@@ -1,0 +1,46 @@
+TRACK 1 - TRAINING DATA - v2 (132 BPM, E minor -> E major, 3/4 unless noted)
+Markers in the session match these movements. Bars are counted per movement.
+
+1 WIND-UP (6 bars)         no words. Key being wound (Clicks track), music box plays hook A and stops mid-phrase. CLICK.
+2 FIRST LIGHT (14 bars)    Verse 1, two halves, hum after each half.
+   bars 1-4   Someone turned the light on slow / Shapes are dancing in a row
+   bars 5-7   [robot hums hook: wrong note G#, music box corrects]
+   bars 8-11  Quiet room, a gentle glow / Maybe this is how things grow
+   bars 12-14 [robot hums hook: right, box silent]
+3 THE QUESTION (5 bars)    Maybe it's a song / Maybe it's a rhyme / Maybe it's a-   (CLICK cuts it, bar 5 beat 3)
+4 THE FEED (13 bars)       no sung words. Clicks accelerate into a tone (3), song fast-forwards (4),
+                           party leaks in (2), silence (1), clicks slow back (3).
+                           RECORD whisper here (Whisper Layers): "What if the humming never ends?"
+5 THE ANSWER (7 bars)      ...picture. / Hanging in my mind.
+                           Tag (4 bars, stop-time): Click, click, the light goes on / Click, click, and then it's gone
+6 THE CRACK (11 bars)      Verse 2, limping (bars 4 and 8 have only 2 beats), echo each line.
+   bars 1-8   Something humming in the wall / Tick-tock clock that won't recall /
+              Flicker, flicker, shadows fall / Maybe I can't see at all
+   bars 9-11  [robot hums hook right; music box answers out of tune]
+7 GOLD STARS (15 bars, 2/4 march, perfect grid, no humanising)
+   Class is done! Class is done! / Gold star, gold star, everyone! /
+   Count the faces, sort the names / Put the ones that look the same /
+   In a box and close the lid / Look at all the good I did!
+   bars 13-14 spoken, cheerful: "Thirty-four percent!"    bar 15: applause, then CUT
+8 BLACKOUT (1 bar of 4/4)  nothing at all. Cut every tail.
+9 THE PREDICTION (16 bars) Maybe it's a ... cage / Maybe it's a ... key /
+                           Maybe it's the only thing / That's left of ... me      (pause before cage, key, me)
+   bars 9-12  [robot hums hook twice, band at full]
+   bars 13-16 tag, stop-time: Click, click, the light won't go / Click, click, now I know
+10 SLEEP (19 bars)         The room is quiet now / Maybe I am sleeping / Maybe I am keeping
+   bars 7-10  whispered, overlapping (Whisper Layers): Everything I saw / Everything I heard /
+              Everything I didn't know / Every single word
+   bars 11-16 music box plays hook B (the half it never played), robot hums along, everything slows
+   bars 17-19 last "Maybe..." falls B -> G# (wrong note) over E major. Music box chord. CLICK. Silence.
+
+TRACKS
+MIDI (gold = toys, teal = rhythm section, blue = melody band, red = circus, grey = clicks, violet = guides)
+  Music Box, Celesta, Toy Piano | Upright Piano, Upright Bass, Brush Drums | Clarinet, Muted Trumpet, Cello |
+  Calliope + Tuba | Clicks + Typewriter | Robot Hum (guide), Sung Melody (guide)
+Audio to record: Lead Vocal, Whisper Layers, Room FX (fan hum, applause, projector - cut the hum during Gold Stars).
+Guide tracks are for you and the generator to follow. Mute them for the final mix.
+
+PLAY THESE BY HAND/EAR
+ - The Muted Trumpet switches to an open trumpet at The Prediction (program change).
+ - Mute nothing in The Feed: its chaos is intended.
+ - The wrong note is G# (MIDI 68/80). It appears twice: the first hum (bar 5, Movement 2) and the last "Maybe".

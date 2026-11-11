@@ -1,0 +1,130 @@
+bar   3 | ON: sitar (high ovtave) | OFF: 
+bar   5 | ON: SurgeXT 1, dreamy, toy piano 1 | OFF: sitar (high ovtave)
+bar   6 | ON: toy piano | OFF: 
+bar   7 | ON: sitar (high ovtave) | OFF: 
+bar   8 | ON:  | OFF: toy piano
+bar   9 | ON: bass | OFF: 
+bar  10 | ON: toy piano | OFF: 
+bar  11 | ON:  | OFF: sitar (high ovtave)
+bar  12 | ON:  | OFF: toy piano
+bar  15 | ON: sitar (high ovtave) | OFF: 
+bar  20 | ON:  | OFF: sitar (high ovtave)
+bar  22 | ON:  | OFF: SurgeXT 1, dreamy, toy piano 1
+bar  23 | ON: SurgeXT 1, dreamy, recorder, recorder 2, sitar (high ovtave), toy piano 1 | OFF: 
+bar  24 | ON: recorder 1 | OFF: recorder, recorder 2
+bar  25 | ON: recorder, recorder 2 | OFF: recorder 1
+bar  26 | ON:  | OFF: SurgeXT 1, dreamy, recorder, recorder 2
+bar  27 | ON: SurgeXT 1, dreamy, recorder, recorder 2 | OFF: 
+bar  28 | ON:  | OFF: recorder, recorder 2
+bar  29 | ON: recorder, recorder 2 | OFF: 
+bar  30 | ON:  | OFF: SurgeXT 1, dreamy, recorder, recorder 2
+bar  31 | ON: SurgeXT 1, dreamy, recorder, recorder 2 | OFF: 
+bar  32 | ON:  | OFF: recorder, recorder 2
+bar  33 | ON: recorder, recorder 2 | OFF: 
+bar  34 | ON:  | OFF: SurgeXT 1, dreamy, recorder, recorder 2
+bar  35 | ON: SurgeXT 1, dreamy, recorder, recorder 2 | OFF: 
+bar  36 | ON: recorder 1 | OFF: recorder, recorder 2
+bar  37 | ON: recorder, recorder 2 | OFF: recorder 1
+bar  40 | ON:  | OFF: recorder, recorder 2
+bar  41 | ON: recorder, recorder 2 | OFF: 
+bar  42 | ON:  | OFF: recorder, recorder 2
+bar  43 | ON: recorder, recorder 2 | OFF: 
+bar  44 | ON: Toms, recorder 1 | OFF: 
+bar  45 | ON:  | OFF: SurgeXT 1, dreamy, recorder, recorder 2
+bar  46 | ON: recorder, recorder 2 | OFF: recorder 1
+bar  47 | ON: SurgeXT 1, dreamy | OFF: 
+bar  48 | ON:  | OFF: recorder, recorder 2
+bar  49 | ON: main electric guitar 1 1, recorder, recorder 2 | OFF: 
+bar  50 | ON:  | OFF: recorder, recorder 2
+bar  51 | ON: recorder, recorder 2, toy piano | OFF: 
+bar  52 | ON: +4, Synth, clarinet, main electric guitar, main electric guitar 1 | OFF: recorder, recorder 2
+bar  53 | ON: kick, main electric guitar 1 1 1, snare 1, snare 2 | OFF: dreamy, sitar (high ovtave), toy piano 1
+bar  54 | ON:  | OFF: SurgeXT 1, kick, snare 1
+bar  55 | ON: kick | OFF: 
+bar  56 | ON:  | OFF: main electric guitar 1 1 1, snare 2
+bar  58 | ON:  | OFF: Synth, main electric guitar 1, main electric guitar 1 1
+bar  59 | ON: main electric guitar 1, main electric guitar 1 1 | OFF: 
+bar  60 | ON:  | OFF: kick
+bar  61 | ON: -12 semitone guitar, kick | OFF: 
+bar  62 | ON: Synth, snare 1 | OFF: 
+bar  67 | ON: Toms 1, snare 2 | OFF: 
+bar  68 | ON: toy piano 1 | OFF: Synth
+bar  69 | ON: Glok, SurgeXT 1, riff, toy piano 1 riff | OFF: +4, clarinet, kick, main electric guitar 1, main electric guitar 1 1, toy piano, toy piano 1
+bar  70 | ON:  | OFF: snare 2
+bar  71 | ON: Glok Low, dreamy, kick, toy piano 1 | OFF: -12 semitone guitar, main electric guitar
+bar  72 | ON: Glok Highest, rhodes, toy piano | OFF: 
+bar  73 | ON:  | OFF: Toms
+bar  74 | ON: Toms | OFF: 
+bar  75 | ON: rhodes 1 | OFF: Toms 1
+bar  77 | ON: Toms 1, saxophone 1 | OFF: Toms, rhodes 1
+bar  78 | ON: Toms | OFF: 
+bar  79 | ON:  | OFF: Toms 1
+bar  80 | ON: Toms 1 | OFF: rhodes
+bar  81 | ON:  | OFF: saxophone 1
+bar  83 | ON:  | OFF: Toms 1
+bar  84 | ON: Surge XT 2 (chorus), Surge XT 2 (chorus) 2 1, Toms 1 | OFF: Glok, Glok Highest, Glok Low
+bar  86 | ON: String, fill | OFF: SurgeXT 1, snare 1
+bar  87 | ON:  | OFF: Surge XT 2 (chorus), Surge XT 2 (chorus) 2 1, Toms, Toms 1, kick, toy piano, toy piano 1 riff
+bar  88 | ON: String 1, semiopen hi hat 1 1, toy piano | OFF: dreamy, riff, toy piano 1
+bar  89 | ON: Surge XT 2 (chorus), Surge XT 2 (chorus) 2, Surge XT 2 (chorus) 2 1, fill 1, rhodes, riff | OFF: fill
+bar  90 | ON:  | OFF: fill 1, toy piano
+bar  91 | ON: fill 1 | OFF: 
+bar  94 | ON: fill | OFF: fill 1
+bar  95 | ON:  | OFF: Surge XT 2 (chorus), Surge XT 2 (chorus) 2, Surge XT 2 (chorus) 2 1
+bar  96 | ON:  | OFF: String, String 1, fill
+bar  97 | ON: String, String 1, Surge XT 2 (chorus), Surge XT 2 (chorus) 2, Surge XT 2 (chorus) 2 1 | OFF: 
+bar  98 | ON: fill | OFF: 
+bar 101 | ON:  | OFF: fill
+bar 104 | ON: toy piano | OFF: 
+bar 106 | ON:  | OFF: toy piano
+bar 110 | ON: fill | OFF: riff
+bar 111 | ON:  | OFF: Surge XT 2 (chorus), Surge XT 2 (chorus) 2, Surge XT 2 (chorus) 2 1
+bar 112 | ON:  | OFF: rhodes
+bar 113 | ON: rhodes | OFF: 
+bar 114 | ON: Surge XT 2 (chorus), Surge XT 2 (chorus) 2, Surge XT 2 (chorus) 2 1 | OFF: 
+bar 116 | ON: toy piano | OFF: 
+bar 117 | ON:  | OFF: fill
+bar 118 | ON:  | OFF: toy piano
+bar 120 | ON: fill 1, toy piano | OFF: String, String 1, Surge XT 2 (chorus), Surge XT 2 (chorus) 2, Surge XT 2 (chorus) 2 1
+bar 121 | ON:  | OFF: bass, fill 1, semiopen hi hat 1 1, toy piano
+
+FIRST NOTE per route:
+  sitar (high ovtave)          bar   3 beat 3
+  SurgeXT 1                    bar   5 beat 1
+  dreamy                       bar   5 beat 1
+  toy piano 1                  bar   5 beat 1
+  toy piano                    bar   6 beat 1
+  bass                         bar   9 beat 1
+  recorder                     bar  23 beat 1
+  sitar (low octave) 1         bar  23 beat 1
+  recorder 2                   bar  23 beat 2
+  recorder 1                   bar  24 beat 1
+  Toms                         bar  44 beat 4
+  main electric guitar 1 1     bar  49 beat 1
+  main electric guitar         bar  52 beat 4
+  Synth                        bar  52 beat 4
+  main electric guitar 1       bar  52 beat 4
+  clarinet                     bar  52 beat 4
+  +4                           bar  52 beat 4
+  snare 2                      bar  53 beat 1
+  snare 1                      bar  53 beat 1
+  kick                         bar  53 beat 1
+  main electric guitar 1 1 1   bar  53 beat 3
+  -12 semitone guitar          bar  61 beat 1
+  Toms 1                       bar  67 beat 1
+  toy piano 1 riff             bar  69 beat 1
+  Glok                         bar  69 beat 1
+  riff                         bar  69 beat 2
+  Glok Low                     bar  71 beat 1
+  rhodes                       bar  72 beat 1
+  Glok Highest                 bar  72 beat 1
+  rhodes 1                     bar  75 beat 1
+  saxophone 1                  bar  77 beat 3
+  Surge XT 2 (chorus)          bar  84 beat 4
+  Surge XT 2 (chorus) 2 1      bar  84 beat 4
+  String                       bar  86 beat 3
+  fill                         bar  86 beat 4
+  String 1                     bar  88 beat 1
+  semiopen hi hat 1 1          bar  88 beat 4
+  fill 1                       bar  89 beat 1
+  Surge XT 2 (chorus) 2        bar  89 beat 1

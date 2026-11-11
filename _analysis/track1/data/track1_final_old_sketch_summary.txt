@@ -1,0 +1,88 @@
+Old sketch 1/Track_1_Final: per-file summary
+01_Music_Box.mid             div 480 notes  174 range E4-E6 vel 16-73 (distinct 36) off-16th-grid 68% chans [0] progs [(0, 10)] cc [] first 8.4q last 307.9q
+     tempos [(0.0, 132.000132000132)] timesigs [(0.0, 3, 4)]
+02_Celesta.mid               div 480 notes  233 range Eb4-C7 vel 18-88 (distinct 52) off-16th-grid 75% chans [0] progs [(0, 8)] cc [] first 18.0q last 301.4q
+     tempos [(0.0, 132.000132000132)] timesigs [(0.0, 3, 4)]
+03_Toy_Piano.mid             div 480 notes   48 range E4-B5 vel 27-58 (distinct 21) off-16th-grid 93% chans [0] progs [(0, 108)] cc [] first 19.0q last 153.9q
+     tempos [(0.0, 132.000132000132)] timesigs [(0.0, 3, 4)]
+04_Upright_Piano.mid         div 480 notes  242 range Eb3-E4 vel 26-109 (distinct 57) off-16th-grid 94% chans [0] progs [(0, 0)] cc [] first 55.0q last 275.3q
+     tempos [(0.0, 132.000132000132)] timesigs [(0.0, 3, 4)]
+05_Upright_Bass.mid          div 480 notes   97 range A1-F#3 vel 24-116 (distinct 52) off-16th-grid 77% chans [0] progs [(0, 32)] cc [] first 18.0q last 275.5q
+     tempos [(0.0, 132.000132000132)] timesigs [(0.0, 3, 4)]
+06_Brush_Drums.mid           div 480 notes  341 range C2-Eb3 vel 8-113 (distinct 89) off-16th-grid 65% chans [9] progs [(9, 40)] cc [] first 18.0q last 275.4q
+     tempos [(0.0, 132.000132000132)] timesigs [(0.0, 3, 4)]
+07_Clarinet.mid              div 480 notes   18 range F#4-B5 vel 32-94 (distinct 14) off-16th-grid 66% chans [0] progs [(0, 71)] cc [] first 36.0q last 119.8q
+     tempos [(0.0, 132.000132000132)] timesigs [(0.0, 3, 4)]
+08_Muted_Trumpet.mid         div 480 notes   45 range E4-C6 vel 48-113 (distinct 27) off-16th-grid 100% chans [0] progs [(0, 56), (0, 59)] cc [] first 117.0q last 275.4q
+     tempos [(0.0, 132.000132000132)] timesigs [(0.0, 3, 4)]
+09_Cello.mid                 div 480 notes   85 range E1-B4 vel 22-101 (distinct 54) off-16th-grid 95% chans [0, 1] progs [(0, 42), (1, 45)] cc [11] first 72.0q last 307.8q
+     tempos [(0.0, 132.000132000132)] timesigs [(0.0, 3, 4)]
+10_Strings.mid               div 480 notes   81 range Eb4-E6 vel 30-118 (distinct 47) off-16th-grid 93% chans [0] progs [(0, 48)] cc [11] first 206.0q last 283.8q
+     tempos [(0.0, 132.000132000132)] timesigs [(0.0, 3, 4)]
+11_Calliope_Tuba.mid         div 480 notes  107 range G1-E6 vel 70-100 (distinct 5) off-16th-grid 0% chans [0, 1, 2, 3, 4] progs [(0, 82), (1, 58), (2, 78), (3, 82), (4, 58)] cc [6, 11, 38, 100, 101] first 160.0q last 193.3q
+     tempos [(0.0, 132.000132000132)] timesigs [(0.0, 3, 4)]
+12_Clicks_Typewriter.mid     div 480 notes  443 range C#2-F5 vel 20-122 (distinct 90) off-16th-grid 96% chans [9] progs [(9, 0)] cc [] first 0.0q last 308.2q
+     tempos [(0.0, 132.000132000132)] timesigs [(0.0, 3, 4)]
+13_Robot_Hum_guide.mid       div 480 notes   44 range E4-C5 vel 45-89 (distinct 28) off-16th-grid 97% chans [0] progs [(0, 53)] cc [] first 30.0q last 304.9q
+     tempos [(0.0, 132.000132000132)] timesigs [(0.0, 3, 4)]
+14_Sung_Melody_guide.mid     div 480 notes  223 range Eb4-E5 vel 36-104 (distinct 51) off-16th-grid 81% chans [0] progs [(0, 73)] cc [] first 18.0q last 304.9q
+     tempos [(0.0, 132.000132000132)] timesigs [(0.0, 3, 4)]
+15_Choir_Ooh_layers.mid      div 480 notes  121 range B3-B5 vel 27-84 (distinct 41) off-16th-grid 96% chans [0] progs [(0, 52)] cc [] first 206.0q last 284.0q
+     tempos [(0.0, 132.000132000132)] timesigs [(0.0, 3, 4)]
+
+Session structure
+Session 7003 Track_1_Final sr 48000
+ [Tempos] 1
+    Tempo {'npm': '132.00000009353741', 'enpm': '132.00000009353741', 'note-type': '4', 'locked-to-meter': '0', 'continuing': '0', 'active': '1', 'sclock': '0', 'quarters': '0:0', 'bbt': '1|1|0'}
+ [Meters] 8
+    Meter {'note-value': '4', 'divisions-per-bar': '3', 'sclock': '0', 'quarters': '0:0', 'bbt': '1|1|0'}
+    Meter {'note-value': '4', 'divisions-per-bar': '2', 'sclock': '18089018182', 'quarters': '141:0', 'bbt': '48|1|0'}
+    Meter {'note-value': '4', 'divisions-per-bar': '3', 'sclock': '18345600000', 'quarters': '143:0', 'bbt': '49|1|0'}
+    Meter {'note-value': '4', 'divisions-per-bar': '2', 'sclock': '19500218182', 'quarters': '152:0', 'bbt': '52|1|0'}
+    Meter {'note-value': '4', 'divisions-per-bar': '3', 'sclock': '19756800000', 'quarters': '154:0', 'bbt': '53|1|0'}
+    Meter {'note-value': '4', 'divisions-per-bar': '2', 'sclock': '20526545455', 'quarters': '160:0', 'bbt': '55|1|0'}
+    Meter {'note-value': '4', 'divisions-per-bar': '4', 'sclock': '24375272727', 'quarters': '190:0', 'bbt': '70|1|0'}
+    Meter {'note-value': '4', 'divisions-per-bar': '3', 'sclock': '24888436364', 'quarters': '194:0', 'bbt': '71|1|0'}
+ [MusicTimes] 0
+LOCATIONS
+   session b0 b597312 IsSessionRange
+   1 Wind-up b0 b0 IsMark
+   2 First light b34560 b34560 IsMark
+   3 The question b103680 b103680 IsMark
+   4 The Feed b132480 b132480 IsMark
+   5 The answer b213120 b213120 IsMark
+   6 The crack b253440 b253440 IsMark
+   7 Gold stars b307200 b307200 IsMark
+   8 Blackout b364800 b364800 IsMark
+   9 The prediction b372480 b372480 IsMark
+   10 Sleep b533760 b533760 IsMark
+   click: CUT b132480 b132480 IsMark
+   Feed: clicks keep going, no silence b184320 b184320 IsMark
+   Feed: clicks slow into The Answer b190080 b190080 IsMark
+   last Maybe: G# b579840 b579840 IsMark
+   layers open: choir + strings + trumpet mute off b395520 b395520 IsMark
+   build 1 (hook, all layers) b418560 b418560 IsMark
+   Prediction repeats, every layer on b441600 b441600 IsMark
+   build 2 (bigger) b487680 b487680 IsMark
+   tag: now I know b510720 b510720 IsMark
+   END b597312 b597312 IsMark
+ROUTES
+  Master                       audio  mute=0 gain=0.0 pan=['0.5'] out=[] | 
+  Music Box                    midi   mute=0 gain=0.0 pan=['0.5'] out=['Master'] | diskwriter:recorder:Music Box; diskreader:player:Music Box; triggerbox:TriggerBox; lv2:ACE Fluid Synth
+  Celesta                      midi   mute=0 gain=0.0 pan=['0.5'] out=['Master'] | diskwriter:recorder:Celesta; diskreader:player:Celesta; triggerbox:TriggerBox; lv2:ACE Fluid Synth
+  Toy Piano                    midi   mute=0 gain=0.0 pan=['0.5'] out=['Master'] | diskwriter:recorder:Toy Piano; diskreader:player:Toy Piano; triggerbox:TriggerBox; lv2:ACE Fluid Synth
+  Upright Piano                midi   mute=0 gain=0.0 pan=['0.5'] out=['Master'] | diskwriter:recorder:Upright Piano; diskreader:player:Upright Piano; triggerbox:TriggerBox; lv2:ACE Fluid Synth
+  Upright Bass                 midi   mute=0 gain=0.0 pan=['0.5'] out=['Master'] | diskwriter:recorder:Upright Bass; diskreader:player:Upright Bass; triggerbox:TriggerBox; lv2:ACE Fluid Synth
+  Brush Drums                  midi   mute=0 gain=0.0 pan=['0.5'] out=['Master'] | diskwriter:recorder:Brush Drums; diskreader:player:Brush Drums; triggerbox:TriggerBox; lv2:ACE Fluid Synth
+  Clarinet                     midi   mute=0 gain=0.0 pan=['0.5'] out=['Master'] | diskwriter:recorder:Clarinet; diskreader:player:Clarinet; triggerbox:TriggerBox; lv2:ACE Fluid Synth
+  Muted Trumpet                midi   mute=0 gain=0.0 pan=['0.5'] out=['Master'] | diskwriter:recorder:Muted Trumpet; diskreader:player:Muted Trumpet; triggerbox:TriggerBox; lv2:ACE Fluid Synth
+  Cello                        midi   mute=0 gain=0.0 pan=['0.5'] out=['Master'] | diskwriter:recorder:Cello; diskreader:player:Cello; triggerbox:TriggerBox; lv2:ACE Fluid Synth
+  Strings                      midi   mute=0 gain=0.0 pan=['0.5'] out=['Master'] | diskwriter:recorder:Strings; diskreader:player:Strings; triggerbox:TriggerBox; lv2:ACE Fluid Synth
+  Calliope + Tuba              midi   mute=0 gain=0.0 pan=['0.5'] out=['Master'] | diskwriter:recorder:Calliope + Tuba; diskreader:player:Calliope + Tuba; triggerbox:TriggerBox; lv2:ACE Fluid Synth
+  Clicks + Typewriter          midi   mute=0 gain=0.0 pan=['0.5'] out=['Master'] | diskwriter:recorder:Clicks + Typewriter; diskreader:player:Clicks + Typewriter; triggerbox:TriggerBox; lv2:ACE Fluid Synth
+  Robot Hum (guide)            midi   mute=0 gain=0.0 pan=['0.5'] out=['Master'] | diskwriter:recorder:Robot Hum (guide); diskreader:player:Robot Hum (guide); triggerbox:TriggerBox; lv2:ACE Fluid Synth
+  Sung Melody (guide)          midi   mute=1 gain=0.0 pan=['0.5'] out=['Master'] | diskwriter:recorder:Sung Melody (guide); diskreader:player:Sung Melody (guide); triggerbox:TriggerBox; lv2:ACE Fluid Synth
+  Choir Ooh (layers)           midi   mute=0 gain=0.0 pan=['0.5'] out=['Master'] | diskwriter:recorder:Choir Ooh (layers); diskreader:player:Choir Ooh (layers); triggerbox:TriggerBox; lv2:ACE Fluid Synth
+  Lead Vocal (record)          audio  mute=0 gain=0.0 pan=['0.5'] out=['Master'] | diskwriter:recorder:Lead Vocal (record); diskreader:player:Lead Vocal (record); triggerbox:TriggerBox
+  Whisper Layers (record)      audio  mute=0 gain=0.0 pan=['0.5'] out=['Master'] | diskwriter:recorder:Whisper Layers (record); diskreader:player:Whisper Layers (record); triggerbox:TriggerBox
+  Room FX (record)             audio  mute=0 gain=0.0 pan=['0.5'] out=['Master'] | diskwriter:recorder:Room FX (record); diskreader:player:Room FX (record); triggerbox:TriggerBox

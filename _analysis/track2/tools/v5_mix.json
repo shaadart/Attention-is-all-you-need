@@ -1,0 +1,109 @@
+{
+ "voice_patch": {
+  "osc_1_waveform": 1,
+  "osc_1_volume": 0.7,
+  "osc_2_waveform": 0,
+  "osc_2_transpose": 12,
+  "osc_2_volume": 0.45,
+  "sub_volume": 0,
+  "filter_on": 1,
+  "filter_style": 0,
+  "filter_blend": 0,
+  "cutoff": 92,
+  "keytrack": 0.5,
+  "resonance": 0.3,
+  "fil_env_depth": 12,
+  "fil_attack": 0.5,
+  "fil_sustain": 1,
+  "amp_attack": 0.42,
+  "amp_release": 0.63,
+  "amp_sustain": 1,
+  "legato": 1,
+  "portamento_type": 1,
+  "portamento": -5,
+  "polyphony": 1,
+  "velocity_track": 0.6,
+  "volume": 1.0
+ },
+ "fader_db": {
+  "Master": 0,
+  "03 Rhodes": -9,
+  "Guitar Bus": -3,
+  "04 Chip": -8,
+  "13 Toy": -8,
+  "12 Sitar": -9,
+  "14 Music Box": -14,
+  "15 Key": -16,
+  "09 Crowd": -14,
+  "Vocal Bus": 0,
+  "Drum Bus": -1.5,
+  "25 E6": -6
+ },
+ "pan": {
+  "03 Rhodes": 0.34,
+  "04 Chip": 0.62,
+  "11 Lead": 0.42,
+  "12 Sitar": 0.22,
+  "13 Toy": 0.8,
+  "15 Key": 0.5,
+  "09 Crowd": 0.42
+ },
+ "ports": [
+  [
+   "Vocal Bus",
+   "Dragonfly Hall",
+   "dry_level",
+   80
+  ],
+  [
+   "Vocal Bus",
+   "Dragonfly Hall",
+   "early_level",
+   12
+  ],
+  [
+   "Vocal Bus",
+   "Dragonfly Hall",
+   "late_level",
+   24
+  ],
+  [
+   "Vocal Bus",
+   "Dragonfly Hall",
+   "size",
+   28
+  ],
+  [
+   "Vocal Bus",
+   "Dragonfly Hall",
+   "decay",
+   2.4
+  ],
+  [
+   "Vocal Bus",
+   "Dragonfly Hall",
+   "low_cut",
+   150
+  ],
+  [
+   "Vocal Bus",
+   "ACE Delay",
+   "drywet",
+   16
+  ],
+  [
+   "Vocal Bus",
+   "ACE Delay",
+   "feedback",
+   22
+  ],
+  [
+   "Master",
+   "x42-dpl",
+   "gain",
+   7.0
+  ]
+ ],
+ "active": [],
+ "drum_tape": false
+}

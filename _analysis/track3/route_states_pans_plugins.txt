@@ -1,0 +1,109 @@
+== route states (name | mute | solo | active | amp | has gain automation | denormal) ==
+Master                         mute=0 solo=0 active=1 amp=0.6808 ampauto_state=- pts=0
+Helm                           mute=0 solo=0 active=1 amp=1 ampauto_state=- pts=0
+HEAVEN                         mute=1 solo=0 active=1 amp=0.9627 ampauto_state=- pts=0
+Helm 1 1                       mute=0 solo=0 active=1 amp=0.8915 ampauto_state=- pts=0
+Audio 1                        mute=1 solo=0 active=1 amp=2 ampauto_state=- pts=0
+Instruments                    mute=0 solo=0 active=1 amp=0.7503 ampauto_state=- pts=0
+SurgeXT 1                      mute=0 solo=0 active=1 amp=0.2275 ampauto_state=- pts=0
+semiopen hi hat                mute=1 solo=0 active=1 amp=0.2278 ampauto_state=- pts=0
+snare                          mute=0 solo=0 active=1 amp=0.9449 ampauto_state=- pts=0
+kick                           mute=0 solo=0 active=1 amp=0.6457 ampauto_state=- pts=0
+Drum Bus                       mute=0 solo=0 active=1 amp=0.0522 ampauto_state=- pts=0
+electric guitar                mute=1 solo=0 active=1 amp=0.2303 ampauto_state=- pts=0
+clarinet                       mute=0 solo=0 active=1 amp=0.0170 ampauto_state=- pts=0
+electric guitar 2              mute=1 solo=0 active=1 amp=0.2033 ampauto_state=- pts=0
+Toms                           mute=0 solo=0 active=1 amp=0.7919 ampauto_state=- pts=0
+Surge XT 2 (chorus)            mute=0 solo=0 active=1 amp=0.1148 ampauto_state=- pts=0
+Apr 25 at 17-31                mute=1 solo=0 active=1 amp=1 ampauto_state=- pts=0
+Apr 25 at 17-31 1              mute=1 solo=0 active=1 amp=1 ampauto_state=- pts=0
+MT-PowerDrumKit                mute=1 solo=0 active=1 amp=0.3826 ampauto_state=- pts=0
+bass                           mute=0 solo=0 active=1 amp=0.9920 ampauto_state=- pts=0
+string                         mute=1 solo=0 active=1 amp=1.9192 ampauto_state=- pts=0
+bass 1                         mute=1 solo=0 active=1 amp=0.9611 ampauto_state=- pts=0
+riff                           mute=0 solo=0 active=1 amp=0.2448 ampauto_state=- pts=0
+recorder                       mute=0 solo=0 active=1 amp=1.1130 ampauto_state=- pts=0
+semiclosed hi hat 1            mute=1 solo=0 active=1 amp=0.1176 ampauto_state=- pts=0
+saxophone                      mute=1 solo=0 active=1 amp=1.9398 ampauto_state=- pts=0
+sitar (low octave)             mute=0 solo=0 active=1 amp=0.6234 ampauto_state=- pts=0
+recorder 1                     mute=0 solo=0 active=1 amp=0.2458 ampauto_state=- pts=0
+guitar prometo middle 1        mute=0 solo=0 active=1 amp=0.0367 ampauto_state=- pts=0
+yiee                           mute=0 solo=0 active=1 amp=0.9555 ampauto_state=- pts=0
+string 1                       mute=1 solo=0 active=1 amp=1.9192 ampauto_state=- pts=0
+snare 1                        mute=0 solo=0 active=1 amp=1 ampauto_state=- pts=0
+snare 2                        mute=0 solo=0 active=1 amp=0.9616 ampauto_state=- pts=0
+main electric guitar           mute=0 solo=0 active=1 amp=1.9900 ampauto_state=- pts=0
++8 semitone guitar             mute=0 solo=0 active=1 amp=0.3567 ampauto_state=- pts=0
+-12 semitone guitar            mute=0 solo=0 active=1 amp=0.6457 ampauto_state=- pts=0
+Surge XT 2 (chorus) 1          mute=1 solo=0 active=1 amp=0.1091 ampauto_state=- pts=0
+creepy ups and downs piano     mute=0 solo=0 active=1 amp=1 ampauto_state=- pts=0
+dreamy                         mute=0 solo=0 active=1 amp=0.5594 ampauto_state=- pts=0
+toy piano                      mute=0 solo=0 active=1 amp=0.3901 ampauto_state=- pts=0
+Guitar Bus                     mute=0 solo=0 active=1 amp=0.3405 ampauto_state=- pts=0
+sitar (high ovtave)            mute=0 solo=0 active=1 amp=0.4798 ampauto_state=- pts=0
+sitar (low octave) 1           mute=0 solo=0 active=1 amp=0.0023 ampauto_state=- pts=0
+Domra (low)                    mute=1 solo=0 active=1 amp=0.1756 ampauto_state=- pts=0
+toy piano 1                    mute=0 solo=0 active=1 amp=0.2624 ampauto_state=- pts=0
+String                         mute=0 solo=0 active=1 amp=0.3826 ampauto_state=- pts=0
+String 1                       mute=0 solo=0 active=1 amp=0.4650 ampauto_state=- pts=0
+drum synth                     mute=1 solo=0 active=1 amp=0.7619 ampauto_state=- pts=0
+saxophone 1                    mute=0 solo=0 active=1 amp=0.3047 ampauto_state=- pts=0
+rhodes                         mute=0 solo=0 active=1 amp=0.0277 ampauto_state=- pts=0
++4                             mute=0 solo=0 active=1 amp=1.6000 ampauto_state=- pts=0
+rhodes 1                       mute=0 solo=0 active=1 amp=0.3159 ampauto_state=- pts=0
+main electric guitar 1         mute=0 solo=0 active=1 amp=0.0902 ampauto_state=- pts=0
+Surge XT 2 (chorus) 2          mute=0 solo=0 active=1 amp=0.9616 ampauto_state=- pts=0
+Main Output (Surge XT 2 (chorus) 2) mute=0 solo=0 active=1 amp=1 ampauto_state=- pts=0
+Aux Output 1 (Surge XT 2 (chorus) 2) mute=0 solo=0 active=1 amp=1 ampauto_state=- pts=0
+Aux Output 2 (Surge XT 2 (chorus) 2) mute=0 solo=0 active=1 amp=1 ampauto_state=- pts=0
+Surge XT 2 (chorus) 2 1        mute=0 solo=0 active=1 amp=1.1397 ampauto_state=- pts=0
+toy piano bus                  mute=0 solo=0 active=1 amp=0.4949 ampauto_state=- pts=0
+sitar (low octave) 2           mute=0 solo=0 active=1 amp=0.6234 ampauto_state=- pts=0
+recorder 2                     mute=0 solo=0 active=1 amp=1.0867 ampauto_state=- pts=0
+main electric guitar 1 1       mute=0 solo=0 active=1 amp=0.2199 ampauto_state=- pts=0
+main electric guitar 1 1 1     mute=0 solo=0 active=1 amp=0.2477 ampauto_state=- pts=0
+Guitar Chords Bus              mute=0 solo=0 active=1 amp=0.3896 ampauto_state=- pts=0
+Synth                          mute=0 solo=0 active=1 amp=0.0853 ampauto_state=- pts=0
+Toms 1                         mute=0 solo=0 active=1 amp=0.7416 ampauto_state=- pts=0
+semiopen hi hat 1              mute=1 solo=0 active=1 amp=0.9858 ampauto_state=- pts=0
+Distorted Drum Bus 1           mute=0 solo=0 active=1 amp=0.2580 ampauto_state=- pts=0
+fill                           mute=0 solo=0 active=1 amp=0.9145 ampauto_state=- pts=0
+Intruments 2                   mute=0 solo=0 active=1 amp=1.0004 ampauto_state=- pts=0
+fill 1                         mute=0 solo=0 active=1 amp=0.9145 ampauto_state=- pts=0
+semiopen hi hat 1 1            mute=0 solo=0 active=1 amp=0.9616 ampauto_state=- pts=0
+Bass Bus                       mute=0 solo=0 active=1 amp=0.0011 ampauto_state=- pts=0
+toy piano 1 riff               mute=0 solo=0 active=1 amp=0.1867 ampauto_state=- pts=0
+Glok                           mute=0 solo=0 active=1 amp=0.5354 ampauto_state=- pts=0
+Glok Low                       mute=0 solo=0 active=1 amp=0.4735 ampauto_state=- pts=0
+Glok Highest                   mute=0 solo=0 active=1 amp=0.1400 ampauto_state=- pts=0
+Glokenspeil Bus                mute=0 solo=0 active=1 amp=0.0884 ampauto_state=- pts=0
+Toms 1 1                       mute=0 solo=0 active=1 amp=0.7416 ampauto_state=- pts=0
+String Bus                     mute=0 solo=0 active=1 amp=0.0015 ampauto_state=- pts=0
+KEY CLICKS                     mute=0 solo=0 active=1 amp=0.1834 ampauto_state=- pts=0
+DRONE A                        mute=0 solo=0 active=1 amp=1 ampauto_state=- pts=0
+
+== pan ==
+HEAVEN pan-azimuth 0.53125
+Audio 1 pan-azimuth 0.5288461446762085
+SurgeXT 1 pan-azimuth 0.65245592594146729
+semiopen hi hat pan-azimuth 0.61916208267211914
+snare pan-azimuth 0.83030331134796143
+Drum Bus pan-azimuth 0.99145150184631348
+electric guitar pan-azimuth 0.125
+clarinet pan-azimuth 0.24375000596046448
+electric guitar 2 pan-azimuth 0.125
+Toms pan-azimuth 0.83333331346511841
+Apr 25 at 17-31 pan-azimuth 0.88099998235702515
+Apr 25 at 17-31 1 pan-azimuth 0.88099998235702515
+riff pan-azimuth 0.68053847551345825
+recorder pan-azimuth 0
+semiclosed hi hat 1 pan-azimuth 0.69437199831008911
+sitar (low octave) pan-azimuth 0.2877500057220459
+recorder 1 pan-azimuth 0.4752500057220459
+guitar prometo middle 1 pan-azimuth 0.98100000619888306
+yiee pan-azimuth 0.4440000057220459
+snare 1 pan-azimuth 0.54161566495895386
+snare 2 pan-azimuth 0.11559351533651352
+main electric guitar pan-azimuth 0.53100001811981201
++8 semitone guitar pan-azimuth 0.15625
+-12 semitone guitar pan-azimuth 0.84350001811981201

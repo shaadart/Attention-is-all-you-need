@@ -1,0 +1,8 @@
+0-3.7s (pre-chord) | voiced 70% | [('A2', 243)]
+3.75-12s guide sings C#4..F#3 | voiced 73% | [('A2', 557), ('A♯2', 7)]
+60-68s guide sings A3 Ab3 E3 | voiced 74% | [('A2', 504), ('E4', 26), ('A♯2', 23)]
+96-106s guide silent | voiced 30% | [('A2', 256), ('D3', 24), ('C3', 1)]
+121-136s guide sings C#4 | voiced 31% | [('A2', 348), ('A♯2', 26), ('A4', 23), ('A♯4', 18), ('D4', 18)]
+184-190s guide A3 F3 | voiced 41% | [('F3', 166), ('A♯2', 32), ('A2', 31)]
+first 3.6 s spectrum: 55.0Hz A1 0dB | 220.0Hz A3 -7dB | 137.5Hz C♯3 -8dB | 327.5Hz E4 -9dB | 275.3Hz C♯4 -11dB | 82.5Hz E2 -13dB | 655.3Hz E5 -15dB | 550.3Hz C♯5 -16dB | 440.0Hz A4 -18dB | 109.7Hz A2 -18dB
+first 3.6 s rms dBFS -19.7

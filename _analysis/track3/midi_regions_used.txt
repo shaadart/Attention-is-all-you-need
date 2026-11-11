@@ -1,0 +1,67 @@
+    1|1 (   0.00 bars) +121.00 bars | +4                           | AI_p4_m6.1                           | amp=1.600 mute=0 | notes=192 range=C#2-C#5 pcs={'C#': 47, 'F': 35, 'Bb': 31, 'F#': 26, 'Ab': 23, 'C': 15}
+    1|1 (   0.00 bars) +121.00 bars | +8 semitone guitar           | AI_p8_semitone_guitar_m6.1           | amp=0.356 mute=0 | notes=0 range=C-1-C-1 pcs={}
+    1|1 (   0.00 bars) +121.00 bars | -12 semitone guitar          | AI_m12_semitone_guitar_m6.1          | amp=0.645 mute=0 | notes=83 range=Ab4-E6 pcs={'A': 19, 'E': 11, 'Ab': 11, 'B': 10, 'C#': 10, 'D': 9}
+    1|1 (   0.00 bars) +121.00 bars | Glok Highest                 | AI_Glok_Highest_m6.1                 | amp=0.140 mute=0 | notes=39 range=C#6-E7 pcs={'Ab': 7, 'C#': 7, 'A': 6, 'B': 6, 'F#': 4, 'D': 4}
+    1|1 (   0.00 bars) +121.00 bars | Glok Low                     | AI_Glok_Low_m6.1                     | amp=0.473 mute=0 | notes=35 range=C#4-B4 pcs={'F#': 11, 'Ab': 8, 'E': 7, 'D': 3, 'A': 3, 'C#': 2}
+    1|1 (   0.00 bars) + 54.12 bars | SurgeXT 1                    | Take21_Surge XT-1.1                  | amp=0.227 mute=0 | notes=41 range=F#3-B4 pcs={'A': 7, 'F#': 7, 'B': 6, 'C#': 5, 'E': 5, 'Bb': 5}
+    1|1 (   0.00 bars) +121.00 bars | Synth                        | AI_Synth_m6.1                        | amp=0.085 mute=0 | notes=11 range=C#3-E4 pcs={'E': 3, 'C#': 2, 'A': 1, 'D': 1, 'F#': 1, 'F': 1}
+    1|1 (   0.00 bars) +121.00 bars | Toms                         | AI_Toms_m6.1                         | amp=0.791 mute=0 | notes=292 range=C2-C#4 pcs={'F#': 103, 'C': 59, 'Eb': 33, 'D': 28, 'F': 20, 'C#': 15}
+    1|1 (   0.00 bars) +121.00 bars | Toms 1                       | AI_Toms_1_m6.1                       | amp=0.741 mute=0 | notes=113 range=C2-E3 pcs={'F#': 34, 'D': 33, 'C': 24, 'Bb': 8, 'Eb': 7, 'C#': 2}
+    1|1 (   0.00 bars) +121.00 bars | bass                         | AI_bass_v1.1                         | amp=0.992 mute=0 | notes=181 range=Eb1-F2 pcs={'A': 30, 'Bb': 23, 'E': 21, 'D': 17, 'B': 15, 'F#': 14}
+    1|1 (   0.00 bars) +121.00 bars | dreamy                       | AI_dreamy_m6.1                       | amp=0.559 mute=0 | notes=72 range=C#4-Eb7 pcs={'F#': 11, 'C#': 10, 'E': 10, 'B': 9, 'A': 8, 'Bb': 8}
+    1|1 (   0.00 bars) + 59.25 bars | drum synth                   | Take21_Surge XT-14.1                 | amp=0.761 mute=1 | notes=101 range=F#1-B2 pcs={'E': 21, 'C#': 20, 'F#': 16, 'A': 13, 'Bb': 12, 'B': 8}
+    1|1 (   0.00 bars) +121.00 bars | fill                         | AI_fill_m6.1                         | amp=0.914 mute=0 | notes=75 range=C2-A3 pcs={'A': 25, 'D': 23, 'C': 21, 'F#': 5, 'Bb': 1}
+    1|1 (   0.00 bars) +121.00 bars | fill 1                       | AI_fill_1_m6.1                       | amp=0.914 mute=0 | notes=34 range=C2-E3 pcs={'D': 8, 'F': 8, 'C': 5, 'F#': 3, 'Bb': 2, 'A': 2}
+    1|1 (   0.00 bars) +121.00 bars | guitar prometo middle 1      | AI_guitar_prometo_middle_1_m6.1      | amp=0.036 mute=0 | notes=0 range=C-1-C-1 pcs={}
+    1|1 (   0.00 bars) +121.00 bars | kick                         | AI_kick_m6.1                         | amp=0.645 mute=0 | notes=42 range=C2-C2 pcs={'C': 42}
+    1|1 (   0.00 bars) +121.00 bars | main electric guitar         | AI_main_electric_guitar_m6.1         | amp=1.990 mute=0 | notes=137 range=Ab4-E6 pcs={'A': 27, 'E': 19, 'B': 17, 'C#': 17, 'F#': 16, 'Ab': 16}
+    1|1 (   0.00 bars) +121.00 bars | main electric guitar 1       | AI_main_electric_guitar_1_m6.1       | amp=0.090 mute=0 | notes=26 range=C#4-E5 pcs={'A': 6, 'C#': 5, 'F#': 5, 'E': 3, 'D': 3, 'Ab': 2}
+    1|1 (   0.00 bars) +121.00 bars | main electric guitar 1 1     | AI_main_electric_guitar_1_1_m6.1     | amp=0.219 mute=0 | notes=32 range=C#3-E4 pcs={'A': 8, 'C#': 7, 'E': 5, 'F#': 5, 'D': 3, 'Ab': 2}
+    1|1 (   0.00 bars) +121.00 bars | recorder                     | AI_recorder_m6.1                     | amp=1.113 mute=0 | notes=28 range=E4-E5 pcs={'C#': 7, 'E': 6, 'D': 5, 'A': 3, 'Ab': 2, 'B': 2}
+    1|1 (   0.00 bars) +121.00 bars | recorder 2                   | AI_recorder_2_m6.1                   | amp=1.086 mute=0 | notes=27 range=E4-E5 pcs={'C#': 11, 'E': 5, 'D': 4, 'Ab': 3, 'F#': 2, 'A': 1}
+    1|1 (   0.00 bars) +121.00 bars | semiopen hi hat 1 1          | AI_semiopen_hi_hat_1_1_m6.1          | amp=0.961 mute=0 | notes=159 range=C2-A3 pcs={'C': 63, 'C#': 36, 'D': 33, 'Eb': 17, 'A': 7, 'E': 1}
+    1|1 (   0.00 bars) +121.00 bars | sitar (high ovtave)          | AI_sitar_high_ovtave_m6.1            | amp=0.479 mute=0 | notes=100 range=E6-G7 pcs={'C#': 19, 'D': 17, 'A': 17, 'B': 13, 'Ab': 13, 'E': 9}
+    1|1 (   0.00 bars) +121.00 bars | sitar (low octave) 1         | AI_sitar_low_octave_1_m6.1           | amp=0.002 mute=0 | notes=141 range=D4-F#5 pcs={'C#': 27, 'E': 24, 'F#': 24, 'A': 21, 'D': 19, 'B': 14}
+    1|1 (   0.00 bars) +121.00 bars | snare 1                      | AI_snare_1_m6.1                      | amp=1 mute=0 | notes=59 range=C2-B2 pcs={'E': 22, 'D': 21, 'G': 5, 'A': 5, 'F#': 3, 'C': 2}
+    1|1 (   0.00 bars) +121.00 bars | snare 2                      | AI_snare_2_m6.1                      | amp=0.961 mute=0 | notes=31 range=C2-C3 pcs={'D': 14, 'C': 4, 'Ab': 4, 'Bb': 3, 'F#': 2, 'A': 2}
+    1|1 (   0.00 bars) +121.00 bars | toy piano                    | AI_toy_piano_m6.1                    | amp=0.390 mute=0 | notes=116 range=E5-E7 pcs={'A': 25, 'F#': 18, 'D': 17, 'E': 15, 'C#': 14, 'F': 8}
+    1|1 (   0.00 bars) +121.00 bars | toy piano 1                  | AI_toy_piano_1_m6.1                  | amp=0.262 mute=0 | notes=98 range=F#3-Bb6 pcs={'A': 15, 'E': 14, 'F#': 14, 'C#': 13, 'B': 12, 'Bb': 10}
+    3|2 (   2.38 bars) +  6.38 bars | Domra (low)                  | Take468_DecentSampler-1.2            | amp=0.175 mute=1 | notes=5 range=C#3-E3 pcs={'C#': 2, 'Eb': 1, 'E': 1, 'D': 1}
+    7|4 (   6.76 bars) + 43.20 bars | HEAVEN                       | Take17_HEAVEN-1.1                    | amp=0.962 mute=1 | notes=35 range=F#5-A6 pcs={'A': 9, 'F#': 7, 'E': 5, 'D': 5, 'Bb': 3, 'B': 3}
+   15|3 (  14.50 bars) +  2.50 bars | Domra (low)                  | Take468_DecentSampler-1.5            | amp=0.175 mute=1 | notes=6 range=E3-A3 pcs={'F#': 2, 'Ab': 2, 'A': 1, 'E': 1}
+   23|3 (  22.60 bars) +  1.61 bars | recorder 1                   | Take239_recorder 1-1.1               | amp=0.245 mute=0 | notes=5 range=A5-E6 pcs={'E': 1, 'D': 1, 'C#': 1, 'B': 1, 'A': 1}
+   35|3 (  34.50 bars) + 19.75 bars | Domra (low)                  | Take469_DecentSampler-1.1            | amp=0.175 mute=1 | notes=67 range=Ab3-E4 pcs={'C#': 25, 'D': 19, 'B': 11, 'E': 6, 'A': 4, 'C': 1}
+   35|3 (  34.65 bars) +  1.51 bars | recorder 1                   | Take249_recorder 1-1.1               | amp=0.245 mute=0 | notes=5 range=C#6-Ab6 pcs={'Ab': 1, 'F#': 1, 'E': 1, 'D': 1, 'C#': 1}
+   44|2 (  43.44 bars) +  1.67 bars | recorder 1                   | Take252_recorder 1-1.1               | amp=0.245 mute=0 | notes=5 range=Bb5-E6 pcs={'E': 1, 'D': 1, 'C#': 1, 'B': 1, 'Bb': 1}
+   48|1 (  47.00 bars) + 21.30 bars | main electric guitar 1 1 1   | Take566_main electric guitar 1-6.1   | amp=0.247 mute=0 | notes=3 range=A3-E4 pcs={'E': 1, 'C#': 1, 'A': 1}
+   49|3 (  48.57 bars) +  8.11 bars | electric guitar              | Take28_Surge XT 1-1.1                | amp=0.230 mute=1 | notes=7 range=E3-C#4 pcs={'C#': 2, 'E': 1, 'F#': 1, 'Ab': 1, 'A': 1, 'B': 1}
+   49|3 (  48.68 bars) + 12.29 bars | string                       | Take297_string-1.1                   | amp=1.919 mute=1 | notes=10 range=C#5-A5 pcs={'F#': 3, 'Ab': 2, 'E': 2, 'A': 1, 'D': 1, 'C#': 1}
+   50|2 (  49.38 bars) + 36.50 bars | semiopen hi hat              | Take507_semiopen hi hat-1.1          | amp=0.227 mute=1 | notes=123 range=Bb2-Eb3 pcs={'Eb': 86, 'Bb': 37}
+   51|2 (  50.25 bars) + 19.25 bars | semiclosed hi hat 1          | Take573_semiclosed hi hat 1-1.2      | amp=0.117 mute=1 | notes=10 range=C#3-B3 pcs={'C#': 7, 'B': 3}
+   51|4 (  50.90 bars) + 17.73 bars | Surge XT 2 (chorus) 1        | Take422_Surge XT 2 (chorus)-3.1      | amp=0.109 mute=1 | notes=20 range=E4-F#5 pcs={'F#': 4, 'E': 3, 'D': 3, 'C#': 3, 'Ab': 3, 'B': 2}
+   52|2 (  51.31 bars) + 18.93 bars | clarinet                     | Take386_guitar prometo middle-1.1    | amp=0.017 mute=0 | notes=24 range=F#4-A5 pcs={'F#': 4, 'Ab': 4, 'A': 4, 'C#': 4, 'D': 3, 'B': 3}
+   52|4 (  51.97 bars) + 15.25 bars | bass 1                       | Take65_guitar prometo-4.1            | amp=0.961 mute=1 | notes=32 range=G1-G2 pcs={'C': 8, 'C#': 6, 'Bb': 4, 'B': 4, 'Eb': 3, 'G': 3}
+   53|4 (  52.83 bars) +  7.33 bars | electric guitar 2            | Take31_Surge XT 1 1-1.1              | amp=0.203 mute=1 | notes=7 range=B2-C#4 pcs={'C#': 2, 'E': 2, 'F#': 1, 'D': 1, 'B': 1}
+   59|3 (  58.73 bars) +  5.44 bars | electric guitar              | Take33_Surge XT 1-1.1                | amp=0.230 mute=1 | notes=5 range=Ab2-D3 pcs={'D': 1, 'C#': 1, 'B': 1, 'A': 1, 'Ab': 1}
+   60|1 (  59.19 bars) +  6.13 bars | string 1                     | Take299_string 1-1.1                 | amp=1.919 mute=1 | notes=8 range=F4-D5 pcs={'B': 2, 'D': 1, 'C#': 1, 'A': 1, 'Ab': 1, 'F#': 1}
+   60|2 (  59.25 bars) + 24.64 bars | SurgeXT 1                    | Take56_Surge XT-1.1                  | amp=0.227 mute=0 | notes=30 range=Eb4-Eb5 pcs={'E': 6, 'C#': 5, 'F#': 4, 'Ab': 3, 'Bb': 3, 'B': 3}
+   66|3 (  65.67 bars) + 20.33 bars | riff                         | Take123_riff-1.2                     | amp=0.244 mute=0 | notes=72 range=C#3-A4 pcs={'E': 13, 'Ab': 13, 'C#': 9, 'B': 9, 'A': 7, 'D': 5}
+   68|2 (  67.38 bars) + 16.75 bars | toy piano 1 riff             | Take599_toy piano 1 riff-1.2         | amp=0.186 mute=0 | notes=43 range=C#5-A5 pcs={'F#': 12, 'Ab': 10, 'E': 8, 'A': 6, 'D': 4, 'C#': 3}
+   68|4 (  67.88 bars) + 15.47 bars | Glok                         | Take610_String 2-1.1                 | amp=0.535 mute=0 | notes=49 range=C#5-C#6 pcs={'Ab': 13, 'A': 9, 'F#': 8, 'E': 5, 'C': 5, 'B': 4}
+   70|3 (  69.50 bars) + 18.03 bars | semiclosed hi hat 1          | Take586_semiclosed hi hat 1-1.1      | amp=0.117 mute=1 | notes=29 range=C#3-C4 pcs={'C#': 16, 'B': 12, 'C': 1}
+   71|3 (  70.50 bars) +  7.75 bars | rhodes                       | Take524_rhodes-1.1                   | amp=0.027 mute=0 | notes=19 range=A5-C#7 pcs={'D': 8, 'C#': 7, 'E': 2, 'B': 1, 'A': 1}
+   75|1 (  74.00 bars) +  1.88 bars | rhodes 1                     | Take552_rhodes 1-1.5                 | amp=0.315 mute=0 | notes=10 range=C#4-D5 pcs={'C#': 8, 'D': 2}
+   76|4 (  75.87 bars) +  3.63 bars | saxophone 1                  | Take513_saxophone 1-3.1              | amp=0.304 mute=0 | notes=9 range=Ab4-D5 pcs={'C#': 3, 'B': 2, 'D': 2, 'A': 1, 'Ab': 1}
+   84|3 (  83.71 bars) +  2.28 bars | Surge XT 2 (chorus)          | Take66_Surge XT-3.1                  | amp=0.114 mute=0 | notes=4 range=F4-Eb5 pcs={'C': 1, 'Eb': 1, 'A': 1, 'F': 1}
+   84|4 (  83.75 bars) +  2.28 bars | Surge XT 2 (chorus) 2 1      | Take66_Surge XT-8.1                  | amp=1.139 mute=0 | notes=4 range=F4-Eb5 pcs={'C': 1, 'Eb': 1, 'A': 1, 'F': 1}
+   84|4 (  83.97 bars) + 33.71 bars | MT-PowerDrumKit              | Take291_MT-PowerDrumKit-1.1          | amp=0.382 mute=1 | notes=24 range=C4-C4 pcs={'C': 24}
+   86|1 (  85.02 bars) + 34.66 bars | String                       | Take503_String-1.1                   | amp=0.382 mute=0 | notes=40 range=F4-Eb5 pcs={'D': 10, 'C': 10, 'Eb': 6, 'Bb': 4, 'G': 3, 'F': 2}
+   86|1 (  85.02 bars) + 34.66 bars | String 1                     | Take503_String-3.1                   | amp=0.465 mute=0 | notes=40 range=F4-Eb5 pcs={'D': 10, 'C': 10, 'Eb': 6, 'Bb': 4, 'G': 3, 'F': 2}
+   87|4 (  86.90 bars) + 33.00 bars | rhodes                       | Take589_rhodes-1.1                   | amp=0.027 mute=0 | notes=41 range=F6-Bb7 pcs={'F': 7, 'D': 7, 'Eb': 6, 'C#': 4, 'Bb': 4, 'C': 3}
+   89|1 (  88.00 bars) + 31.90 bars | Surge XT 2 (chorus)          | Take62_Surge XT 2-1.1                | amp=0.114 mute=0 | notes=21 range=D4-Eb5 pcs={'F': 4, 'D': 3, 'Bb': 3, 'G': 3, 'Eb': 3, 'C': 2}
+   89|1 (  88.00 bars) + 20.23 bars | riff                         | Take123_riff-1.3                     | amp=0.244 mute=0 | notes=161 range=D3-C5 pcs={'A': 29, 'G': 28, 'Ab': 20, 'Bb': 20, 'B': 16, 'F#': 13}
+   89|1 (  88.00 bars) +  3.50 bars | semiopen hi hat 1            | mtpdk-143.2                          | amp=0.985 mute=1 | notes=14 range=C2-C#3 pcs={'C': 7, 'C#': 4, 'D': 3}
+   89|1 (  88.00 bars) + 31.89 bars | Surge XT 2 (chorus) 2        | Take62_Surge XT 2-5.1                | amp=0.961 mute=0 | notes=21 range=D4-Eb5 pcs={'F': 4, 'D': 3, 'Bb': 3, 'G': 3, 'Eb': 3, 'C': 2}
+   89|1 (  88.02 bars) + 31.75 bars | Surge XT 2 (chorus) 2 1      | Take62_Surge XT 2-7.1                | amp=1.139 mute=0 | notes=21 range=D3-Eb4 pcs={'F': 4, 'D': 3, 'Bb': 3, 'G': 3, 'Eb': 3, 'C': 2}
+   93|3 (  92.62 bars) + 11.38 bars | semiopen hi hat 1            | mtpdk-143.5                          | amp=0.985 mute=1 | notes=49 range=C2-D3 pcs={'C': 23, 'D': 13, 'C#': 13}
+  105|1 ( 104.00 bars) + 15.62 bars | semiopen hi hat 1            | mtpdk-152.1                          | amp=0.985 mute=1 | notes=67 range=C2-A3 pcs={'C': 31, 'D': 18, 'C#': 12, 'A': 5, 'Bb': 1}

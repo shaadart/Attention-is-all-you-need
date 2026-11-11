@@ -1,0 +1,43 @@
+# Added by code-review-graph
+.code-review-graph/
+
+# Local AI instructions and configuration (all directory depths)
+.agents*
+.claude*
+.codex*
+.ai/
+.cursor/
+.windsurf/
+.aider*
+[Aa][Gg][Ee][Nn][Tt][Ss].[Mm][Dd]*
+[Aa][Gg][Ee][Nn][Tt].[Mm][Dd]*
+[Cc][Ll][Aa][Uu][Dd][Ee].[Mm][Dd]*
+[Cc][Oo][Dd][Ee][Xx].[Mm][Dd]*
+[Aa][Ii].[Mm][Dd]*
+[Gg][Ee][Mm][Ii][Nn][Ii].[Mm][Dd]*
+[Cc][Aa][Vv][Ee][Mm][Aa][Nn].[Mm][Dd]*
+[Pp][Oo][Nn][Yy][Tt][Aa][Ii][Ll].[Mm][Dd]*
+[Rr][Tt][Kk].[Mm][Dd]*
+.mcp.json*
+.cursorrules
+.windsurfrules
+.github/copilot-instructions.md
+.github/instructions/
+.github/prompts/
+.github/agents/
+
+# Local graph data, caches, and tool configuration
+.graphify/
+.graphify*
+graphify-out/
+.code-review-graph*
+.rtk/
+.rtk*
+.caveman*
+.ponytail/
+
+# Local credentials
+.aws/
+.env
+.env.*
+!.env.example

@@ -1,0 +1,387 @@
+event.tempo {"bpm": 112, "at": 0}
+event.tempo {"bpm": 116, "at": 7001588}
+event.tempo {"bpm": 112, "at": 8589303}
+event.tempo {"bpm": 118, "at": 10819997}
+track.new {"kind": "audio", "format": "stereo", "name": "Kick"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Kick.wav", "track": "Kick", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Snare"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Snare.wav", "track": "Snare", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Hats"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Hats.wav", "track": "Hats", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Tabla"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Tabla.wav", "track": "Tabla", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Dhol"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Dhol.wav", "track": "Dhol", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Claps"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Claps.wav", "track": "Claps", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Bass"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Bass.wav", "track": "Bass", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Rhodes"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Rhodes.wav", "track": "Rhodes", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Piano"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Piano.wav", "track": "Piano", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Guitar"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Guitar.wav", "track": "Guitar", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Strings"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Strings.wav", "track": "Strings", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Trumpet"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Trumpet.wav", "track": "Trumpet", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Tenor"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Tenor.wav", "track": "Tenor", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Trombone"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Trombone.wav", "track": "Trombone", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Sarangi"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Sarangi.wav", "track": "Sarangi", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "LeadVox"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/LeadVox.wav", "track": "LeadVox", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Close"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Close.wav", "track": "Close", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "GangVox"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/GangVox.wav", "track": "GangVox", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Choir"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Choir.wav", "track": "Choir", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Crowd"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Crowd.wav", "track": "Crowd", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Applause"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Applause.wav", "track": "Applause", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Hum"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Hum.wav", "track": "Hum", "at": 0}
+track.new {"kind": "audio", "format": "stereo", "name": "Tone"}
+file.import_audio {"path": "/home/shaad/Music/attention-track-2/stems/Tone.wav", "track": "Tone", "at": 0}
+mix.new_bus {"name": "Room"}
+mix.new_bus {"name": "Plate"}
+mix.new_bus {"name": "Echo"}
+mix.new_bus {"name": "Drums"}
+mix.new_bus {"name": "Horns"}
+mix.new_bus {"name": "Ride"}
+track.new {"rows": [{"kind": "aux", "format": "stereo", "name": "Drum Bus"}, {"kind": "aux", "format": "stereo", "name": "Horn Bus"}, {"kind": "aux", "format": "stereo", "name": "Ride Bus"}, {"kind": "aux", "format": "stereo", "name": "Room Return"}, {"kind": "aux", "format": "stereo", "name": "Plate Return"}, {"kind": "aux", "format": "stereo", "name": "Echo Return"}]}
+track.input {"tracks": ["Drum Bus"], "input": "Drums"}
+track.input {"tracks": ["Horn Bus"], "input": "Horns"}
+track.input {"tracks": ["Ride Bus"], "input": "Ride"}
+track.input {"tracks": ["Room Return"], "input": "Room"}
+track.input {"tracks": ["Plate Return"], "input": "Plate"}
+track.input {"tracks": ["Echo Return"], "input": "Echo"}
+track.output {"tracks": ["Kick", "Snare", "Hats", "Tabla", "Dhol"], "output": "Drums"}
+track.output {"tracks": ["Trumpet", "Tenor", "Trombone"], "output": "Horns"}
+track.output {"tracks": ["Drum Bus", "Horn Bus", "Claps", "Bass", "Rhodes", "Piano", "Guitar", "Strings", "Sarangi", "GangVox", "Choir", "Crowd", "Applause"], "output": "Ride"}
+mix.insert {"track": "Kick", "slot": "a", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 32, "low_mid_freq": 340, "low_mid_gain": -5, "low_shelf_freq": 75, "low_shelf_gain": 3, "high_mid_freq": 3200, "high_mid_gain": 2}}
+mix.insert {"track": "Kick", "slot": "b", "plugin": "compressor", "params": {"threshold": -16, "ratio": 3, "attack": 12, "release": 90}}
+mix.insert {"track": "Snare", "slot": "a", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 110, "low_mid_freq": 210, "low_mid_gain": 2.5, "high_shelf_freq": 6000, "high_shelf_gain": 3}}
+mix.insert {"track": "Snare", "slot": "b", "plugin": "compressor", "params": {"threshold": -18, "ratio": 3, "attack": 8, "release": 110}}
+mix.insert {"track": "Hats", "slot": "a", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 380, "high_shelf_freq": 9000, "high_shelf_gain": 2}}
+mix.insert {"track": "Tabla", "slot": "a", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 70, "mid_freq": 1100, "mid_gain": -2, "high_mid_freq": 3400, "high_mid_gain": 2}}
+mix.insert {"track": "Dhol", "slot": "a", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 45, "low_mid_freq": 400, "low_mid_gain": -3, "high_mid_freq": 2600, "high_mid_gain": 2}}
+mix.insert {"track": "Dhol", "slot": "b", "plugin": "compressor", "params": {"threshold": -16, "ratio": 3, "attack": 6, "release": 90}}
+mix.insert {"track": "Claps", "slot": "a", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 450, "lpf_on": 1, "lpf_freq": 8000}}
+mix.insert {"track": "Bass", "slot": "a", "plugin": "compressor", "params": {"threshold": -20, "ratio": 3.5, "attack": 9, "release": 110, "makeup": 2}}
+mix.insert {"track": "Bass", "slot": "b", "plugin": "saturator", "params": {"drive": 6, "tone": 4200, "mix": 45}}
+mix.insert {"track": "Bass", "slot": "c", "plugin": "eq_7band", "params": {"low_mid_freq": 260, "low_mid_gain": -1.5, "lpf_on": 1, "lpf_freq": 3800}}
+mix.insert {"track": "Rhodes", "slot": "a", "plugin": "chorus", "params": {"rate": 0.5, "depth": 30, "mix": 22}}
+mix.insert {"track": "Rhodes", "slot": "b", "plugin": "auto_pan", "params": {"width": 26, "rate": 96}}
+mix.insert {"track": "Rhodes", "slot": "c", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 130, "low_mid_freq": 320, "low_mid_gain": -2}}
+mix.insert {"track": "Piano", "slot": "a", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 140, "high_mid_freq": 2600, "high_mid_gain": 1.5}}
+mix.insert {"track": "Guitar", "slot": "a", "plugin": "compressor", "params": {"threshold": -18, "ratio": 3, "attack": 4, "release": 80}}
+mix.insert {"track": "Guitar", "slot": "b", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 240, "mid_freq": 1700, "mid_gain": 3, "lpf_on": 1, "lpf_freq": 7500}}
+mix.insert {"track": "Strings", "slot": "a", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 170, "high_shelf_freq": 7000, "high_shelf_gain": -2}}
+mix.insert {"track": "Trumpet", "slot": "a", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 260, "high_mid_freq": 2600, "high_mid_gain": 2}}
+mix.insert {"track": "Tenor", "slot": "a", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 160, "mid_freq": 1200, "mid_gain": 2}}
+mix.insert {"track": "Trombone", "slot": "a", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 90}}
+mix.insert {"track": "Horn Bus", "slot": "a", "plugin": "compressor", "params": {"threshold": -16, "ratio": 2.5, "attack": 10, "release": 120}}
+mix.insert {"track": "Sarangi", "slot": "a", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 280, "mid_freq": 1700, "mid_gain": 6, "mid_q": 1.4, "lpf_on": 1, "lpf_freq": 6500, "high_mid_freq": 3600, "high_mid_gain": 2}}
+mix.insert {"track": "Sarangi", "slot": "b", "plugin": "saturator", "params": {"drive": 5, "tone": 7000, "mix": 35}}
+mix.insert {"track": "LeadVox", "slot": "a", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 75, "low_shelf_freq": 170, "low_shelf_gain": 3.5, "low_mid_freq": 420, "low_mid_gain": -2, "high_mid_freq": 3000, "high_mid_gain": 4, "high_shelf_freq": 7000, "high_shelf_gain": 5}}
+mix.insert {"track": "LeadVox", "slot": "b", "plugin": "de_esser", "params": {}}
+mix.insert {"track": "LeadVox", "slot": "c", "plugin": "compressor", "params": {"threshold": -24, "ratio": 3.5, "attack": 7, "release": 120, "makeup": 4}}
+mix.insert {"track": "LeadVox", "slot": "d", "plugin": "saturator", "params": {"drive": 4, "tone": 9000, "mix": 30}}
+mix.insert {"track": "GangVox", "slot": "a", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 170, "low_mid_freq": 450, "low_mid_gain": -3, "high_mid_freq": 2700, "high_mid_gain": 3}}
+mix.insert {"track": "GangVox", "slot": "b", "plugin": "compressor", "params": {"threshold": -20, "ratio": 3, "attack": 8, "release": 130}}
+mix.insert {"track": "Choir", "slot": "a", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 240, "high_shelf_freq": 6000, "high_shelf_gain": 2}}
+mix.insert {"track": "Crowd", "slot": "a", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 220, "lpf_on": 1, "lpf_freq": 6000, "mid_freq": 1400, "mid_gain": -2}}
+mix.insert {"track": "Applause", "slot": "a", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 320}}
+mix.insert {"track": "Hum", "slot": "a", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 38, "lpf_on": 1, "lpf_freq": 5000}}
+mix.insert {"track": "Drum Bus", "slot": "a", "plugin": "compressor", "params": {"threshold": -14, "ratio": 2.5, "attack": 18, "release": 140, "mix": 70}}
+mix.insert {"track": "Drum Bus", "slot": "b", "plugin": "saturator", "params": {"drive": 4, "tone": 11000, "mix": 30}}
+mix.insert {"track": "Room Return", "slot": "a", "plugin": "room_reverb", "params": {"mix": 100, "pre_delay": 6, "decay": 0.75, "size": 42, "damping": 6500, "low_cut": 170}}
+mix.insert {"track": "Plate Return", "slot": "a", "plugin": "plate_reverb", "params": {"mix": 100, "pre_delay": 24, "decay": 2.1, "damping": 7500, "low_cut": 220}}
+mix.insert {"track": "Echo Return", "slot": "a", "plugin": "mod_delay", "params": {"time": 402, "feedback": 28, "mix": 100, "lpf": 3600, "mod_rate": 0.3, "mod_depth": 4}}
+mix.insert {"track": "Echo Return", "slot": "b", "plugin": "eq_7band", "params": {"hpf_on": 1, "hpf_freq": 260}}
+mix.send {"track": "Snare", "bus": "Room", "level_db": -12}
+mix.send {"track": "Kick", "bus": "Room", "level_db": -20}
+mix.send {"track": "Hats", "bus": "Room", "level_db": -22}
+mix.send {"track": "Tabla", "bus": "Room", "level_db": -9}
+mix.send {"track": "Dhol", "bus": "Room", "level_db": -10}
+mix.send {"track": "Claps", "bus": "Room", "level_db": -6}
+mix.send {"track": "Crowd", "bus": "Room", "level_db": -6}
+mix.send {"track": "Rhodes", "bus": "Plate", "level_db": -16}
+mix.send {"track": "Piano", "bus": "Plate", "level_db": -14}
+mix.send {"track": "Guitar", "bus": "Room", "level_db": -18}
+mix.send {"track": "Strings", "bus": "Plate", "level_db": -6}
+mix.send {"track": "Trumpet", "bus": "Plate", "level_db": -12}
+mix.send {"track": "Tenor", "bus": "Plate", "level_db": -12}
+mix.send {"track": "Trombone", "bus": "Plate", "level_db": -12}
+mix.send {"track": "Sarangi", "bus": "Plate", "level_db": -6}
+mix.send {"track": "Sarangi", "bus": "Echo", "level_db": -14}
+mix.send {"track": "LeadVox", "bus": "Plate", "level_db": -18}
+mix.send {"track": "LeadVox", "bus": "Echo", "level_db": -20}
+mix.send {"track": "GangVox", "bus": "Plate", "level_db": -8}
+mix.send {"track": "Choir", "bus": "Plate", "level_db": -8}
+mix.send {"track": "Tone", "bus": "Plate", "level_db": -4}
+mix.send {"track": "Applause", "bus": "Plate", "level_db": -14}
+mix.volume {"tracks": ["Kick"], "db": -5}
+mix.volume {"tracks": ["Snare"], "db": -5}
+mix.volume {"tracks": ["Hats"], "db": -5}
+mix.volume {"tracks": ["Tabla"], "db": -6}
+mix.volume {"tracks": ["Dhol"], "db": -5}
+mix.volume {"tracks": ["Claps"], "db": -2}
+mix.volume {"tracks": ["Bass"], "db": -9}
+mix.volume {"tracks": ["Rhodes"], "db": -6}
+mix.volume {"tracks": ["Piano"], "db": -9}
+mix.volume {"tracks": ["Guitar"], "db": -9}
+mix.volume {"tracks": ["Strings"], "db": -5}
+mix.volume {"tracks": ["Trumpet"], "db": -7}
+mix.volume {"tracks": ["Tenor"], "db": -7}
+mix.volume {"tracks": ["Trombone"], "db": -7}
+mix.volume {"tracks": ["Sarangi"], "db": -7}
+mix.volume {"tracks": ["LeadVox"], "db": -6}
+mix.volume {"tracks": ["Close"], "db": -7}
+mix.volume {"tracks": ["GangVox"], "db": 0}
+mix.volume {"tracks": ["Choir"], "db": -9}
+mix.volume {"tracks": ["Crowd"], "db": -6}
+mix.volume {"tracks": ["Applause"], "db": -6}
+mix.volume {"tracks": ["Hum"], "db": -24}
+mix.volume {"tracks": ["Tone"], "db": -27}
+mix.volume {"tracks": ["Drum Bus"], "db": 0}
+mix.volume {"tracks": ["Horn Bus"], "db": 0}
+mix.volume {"tracks": ["Ride Bus"], "db": 0}
+mix.volume {"tracks": ["Room Return"], "db": -6}
+mix.volume {"tracks": ["Plate Return"], "db": -5}
+mix.volume {"tracks": ["Echo Return"], "db": -8}
+mix.pan {"tracks": ["Kick"], "pan": -0.04, "index": 0}
+mix.pan {"tracks": ["Kick"], "pan": 0.04, "index": 1}
+mix.pan {"tracks": ["Snare"], "pan": -0.06, "index": 0}
+mix.pan {"tracks": ["Snare"], "pan": 0.06, "index": 1}
+mix.pan {"tracks": ["Hats"], "pan": 0.1, "index": 0}
+mix.pan {"tracks": ["Hats"], "pan": 0.4, "index": 1}
+mix.pan {"tracks": ["Tabla"], "pan": -0.45, "index": 0}
+mix.pan {"tracks": ["Tabla"], "pan": -0.15, "index": 1}
+mix.pan {"tracks": ["Dhol"], "pan": 0.05, "index": 0}
+mix.pan {"tracks": ["Dhol"], "pan": 0.4, "index": 1}
+mix.pan {"tracks": ["Bass"], "pan": -0.03, "index": 0}
+mix.pan {"tracks": ["Bass"], "pan": 0.03, "index": 1}
+mix.pan {"tracks": ["Rhodes"], "pan": -0.45, "index": 0}
+mix.pan {"tracks": ["Rhodes"], "pan": 0.35, "index": 1}
+mix.pan {"tracks": ["Piano"], "pan": -0.35, "index": 0}
+mix.pan {"tracks": ["Piano"], "pan": 0.55, "index": 1}
+mix.pan {"tracks": ["Guitar"], "pan": -0.8, "index": 0}
+mix.pan {"tracks": ["Guitar"], "pan": -0.3, "index": 1}
+mix.pan {"tracks": ["Strings"], "pan": -1, "index": 0}
+mix.pan {"tracks": ["Strings"], "pan": 1, "index": 1}
+mix.pan {"tracks": ["Trumpet"], "pan": 0, "index": 0}
+mix.pan {"tracks": ["Trumpet"], "pan": 0.35, "index": 1}
+mix.pan {"tracks": ["Tenor"], "pan": -0.45, "index": 0}
+mix.pan {"tracks": ["Tenor"], "pan": -0.1, "index": 1}
+mix.pan {"tracks": ["Trombone"], "pan": 0.15, "index": 0}
+mix.pan {"tracks": ["Trombone"], "pan": 0.55, "index": 1}
+mix.pan {"tracks": ["Sarangi"], "pan": 0.1, "index": 0}
+mix.pan {"tracks": ["Sarangi"], "pan": 0.4, "index": 1}
+mix.pan {"tracks": ["LeadVox"], "pan": 0, "index": 0}
+mix.pan {"tracks": ["LeadVox"], "pan": 0, "index": 1}
+mix.pan {"tracks": ["Hum"], "pan": -0.1, "index": 0}
+mix.pan {"tracks": ["Hum"], "pan": 0.1, "index": 1}
+mix.pan {"tracks": ["Tone"], "pan": 0, "index": 0}
+mix.pan {"tracks": ["Tone"], "pan": 0, "index": 1}
+mix.pan {"tracks": ["Choir"], "pan": -0.9, "index": 0}
+mix.pan {"tracks": ["Choir"], "pan": 0.9, "index": 1}
+mix.pan {"tracks": ["Crowd"], "pan": -1, "index": 0}
+mix.pan {"tracks": ["Crowd"], "pan": 1, "index": 1}
+mix.pan {"tracks": ["Applause"], "pan": -1, "index": 0}
+mix.pan {"tracks": ["Applause"], "pan": 1, "index": 1}
+track.new {"kind": "master", "format": "stereo", "name": "Master 1"}
+mix.insert {"track": "Master 1", "slot": "a", "plugin": "saturator", "params": {"drive": 2.5, "tone": 15000, "mix": 35}}
+mix.insert {"track": "Master 1", "slot": "b", "plugin": "maximizer", "params": {"threshold": -3, "ceiling": -1.8, "release": 160}}
+markers.add {"name": "Intro", "at": 0}
+markers.add {"name": "Verse 1", "at": 823010}
+markers.add {"name": "Pre-Chorus", "at": 2471759}
+markers.add {"name": "Chorus 1", "at": 3290205}
+markers.add {"name": "Verse 2", "at": 4937226}
+markers.add {"name": "Crack", "at": 6589634}
+markers.add {"name": "Chorus 2", "at": 7001588}
+markers.add {"name": "Bridge", "at": 8589303}
+markers.add {"name": "Build", "at": 9209824}
+markers.add {"name": "Final Chorus", "at": 10819997}
+markers.add {"name": "Outro", "at": 13163329}
+markers.add {"name": "Stop", "at": 2420293}
+markers.add {"name": "Hard Cut", "at": 13102413}
+markers.add {"name": "System Tone", "at": 13455404}
+automation.set_point {"track": "Ride Bus", "param": "volume", "at": 0, "value": -7.0}
+automation.set_point {"track": "Ride Bus", "param": "volume", "at": 823010, "value": -7.0}
+automation.set_point {"track": "Ride Bus", "param": "volume", "at": 2471759, "value": -7.0}
+automation.set_point {"track": "Ride Bus", "param": "volume", "at": 3289193, "value": -2.5}
+automation.set_point {"track": "Ride Bus", "param": "volume", "at": 3290205, "value": -2.0}
+automation.set_point {"track": "Ride Bus", "param": "volume", "at": 4936197, "value": -2.0}
+automation.set_point {"track": "Ride Bus", "param": "volume", "at": 4937226, "value": -5.5}
+automation.set_point {"track": "Ride Bus", "param": "volume", "at": 6589634, "value": -5.5}
+automation.set_point {"track": "Ride Bus", "param": "volume", "at": 7000558, "value": -5.5}
+automation.set_point {"track": "Ride Bus", "param": "volume", "at": 7001588, "value": 0.0}
+automation.set_point {"track": "Ride Bus", "param": "volume", "at": 8588309, "value": 0.0}
+automation.set_point {"track": "Ride Bus", "param": "volume", "at": 8589303, "value": -3.0}
+automation.set_point {"track": "Ride Bus", "param": "volume", "at": 9209824, "value": -11.0}
+automation.set_point {"track": "Ride Bus", "param": "volume", "at": 10027941, "value": -7.0}
+automation.set_point {"track": "Ride Bus", "param": "volume", "at": 10819026, "value": -1.0}
+automation.set_point {"track": "Ride Bus", "param": "volume", "at": 10819997, "value": 1.5}
+automation.set_point {"track": "Ride Bus", "param": "volume", "at": 13163329, "value": 1.5}
+automation.set_point {"track": "LeadVox", "param": "volume", "at": 0, "value": -9}
+automation.set_point {"track": "LeadVox", "param": "volume", "at": 821980, "value": -9}
+automation.set_point {"track": "LeadVox", "param": "volume", "at": 823010, "value": -6}
+automation.set_point {"track": "LeadVox", "param": "volume", "at": 2471759, "value": -6}
+automation.set_point {"track": "LeadVox", "param": "volume", "at": 3289193, "value": -5}
+automation.set_point {"track": "LeadVox", "param": "volume", "at": 3290205, "value": -6}
+automation.set_point {"track": "LeadVox", "param": "volume", "at": 4936197, "value": -6}
+automation.set_point {"track": "LeadVox", "param": "volume", "at": 4937226, "value": -7}
+automation.set_point {"track": "LeadVox", "param": "volume", "at": 7000558, "value": -7}
+automation.set_point {"track": "LeadVox", "param": "volume", "at": 7001588, "value": -6}
+automation.set_point {"track": "LeadVox", "param": "volume", "at": 8588309, "value": -6}
+automation.set_point {"track": "LeadVox", "param": "volume", "at": 8589303, "value": -10}
+automation.set_point {"track": "LeadVox", "param": "volume", "at": 9208789, "value": -10}
+automation.set_point {"track": "LeadVox", "param": "volume", "at": 9209824, "value": -7}
+automation.set_point {"track": "LeadVox", "param": "volume", "at": 10819026, "value": -5}
+automation.set_point {"track": "LeadVox", "param": "volume", "at": 10819997, "value": -4.5}
+automation.set_point {"track": "LeadVox", "param": "volume", "at": 13163329, "value": -4.5}
+automation.set_point {"track": "Hum", "param": "volume", "at": 0, "value": -24}
+automation.set_point {"track": "Hum", "param": "volume", "at": 617308, "value": -24}
+automation.set_point {"track": "Hum", "param": "volume", "at": 823010, "value": -37}
+automation.set_point {"track": "Hum", "param": "volume", "at": 3289193, "value": -41}
+automation.set_point {"track": "Hum", "param": "volume", "at": 3290205, "value": -48}
+automation.set_point {"track": "Hum", "param": "volume", "at": 4936197, "value": -48}
+automation.set_point {"track": "Hum", "param": "volume", "at": 4937226, "value": -38}
+automation.set_point {"track": "Hum", "param": "volume", "at": 6743983, "value": -33}
+automation.set_point {"track": "Hum", "param": "volume", "at": 7000558, "value": -33}
+automation.set_point {"track": "Hum", "param": "volume", "at": 7001588, "value": -46}
+automation.set_point {"track": "Hum", "param": "volume", "at": 8588309, "value": -46}
+automation.set_point {"track": "Hum", "param": "volume", "at": 8589303, "value": -28}
+automation.set_point {"track": "Hum", "param": "volume", "at": 9209824, "value": -28}
+automation.set_point {"track": "Hum", "param": "volume", "at": 10027941, "value": -38}
+automation.set_point {"track": "Hum", "param": "volume", "at": 10819026, "value": -44}
+automation.set_point {"track": "Hum", "param": "volume", "at": 10819997, "value": -50}
+automation.set_point {"track": "Hum", "param": "volume", "at": 13163329, "value": -50}
+automation.set_point {"track": "Sarangi", "param": "volume", "at": 0, "value": -7}
+automation.set_point {"track": "Sarangi", "param": "volume", "at": 8588309, "value": -7}
+automation.set_point {"track": "Sarangi", "param": "volume", "at": 8589303, "value": -13}
+automation.set_point {"track": "Sarangi", "param": "volume", "at": 9208789, "value": -13}
+automation.set_point {"track": "Sarangi", "param": "volume", "at": 9209824, "value": -7}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 2420197, "value": -6}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 2420293, "value": -144}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 2471759, "value": -144}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 2471855, "value": -6}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 2420197, "value": -5}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 2420293, "value": -144}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 2471759, "value": -144}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 2471855, "value": -5}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 2420197, "value": -8}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 2420293, "value": -144}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 2471759, "value": -144}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 2471855, "value": -8}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 2420197, "value": 0}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 2420293, "value": -144}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 2471759, "value": -144}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 2471855, "value": 0}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 3264796, "value": -6}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 3264892, "value": -144}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 3290205, "value": -144}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 3290301, "value": -6}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 3264796, "value": -5}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 3264892, "value": -144}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 3290205, "value": -144}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 3290301, "value": -5}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 3264796, "value": -8}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 3264892, "value": -144}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 3290205, "value": -144}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 3290301, "value": -8}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 4088355, "value": -6}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 4088451, "value": -144}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 4114170, "value": -144}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 4114266, "value": -6}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 4088355, "value": -5}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 4088451, "value": -144}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 4114170, "value": -144}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 4114266, "value": -5}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 4088355, "value": -8}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 4088451, "value": -144}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 4114170, "value": -144}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 4114266, "value": -8}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 4088355, "value": 0}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 4088451, "value": -144}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 4114170, "value": -144}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 4114266, "value": 0}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 6743887, "value": -6}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 6743983, "value": -144}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 6975837, "value": -144}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 6975933, "value": -6}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 6743887, "value": -5}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 6743983, "value": -144}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 6975837, "value": -144}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 6975933, "value": -5}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 6743887, "value": -8}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 6743983, "value": -144}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 6975837, "value": -144}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 6975933, "value": -8}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 7745930, "value": -6}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 7746026, "value": -144}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 7795603, "value": -144}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 7795699, "value": -6}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 7745930, "value": -5}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 7746026, "value": -144}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 7795603, "value": -144}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 7795699, "value": -5}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 7745930, "value": -8}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 7746026, "value": -144}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 7795603, "value": -144}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 7795699, "value": -8}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 7745930, "value": 0}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 7746026, "value": -144}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 7795603, "value": -144}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 7795699, "value": 0}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 8589207, "value": -6}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 8589303, "value": -144}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 8692458, "value": -144}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 8692554, "value": -6}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 8589207, "value": -5}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 8589303, "value": -144}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 8692458, "value": -144}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 8692554, "value": -5}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 8589207, "value": -8}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 8589303, "value": -144}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 8692458, "value": -144}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 8692554, "value": -8}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 8589207, "value": 0}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 8589303, "value": -144}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 8692458, "value": -144}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 8692554, "value": 0}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 10795622, "value": -6}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 10795718, "value": -144}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 10819997, "value": -144}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 10820093, "value": -6}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 10795622, "value": -5}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 10795718, "value": -144}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 10819997, "value": -144}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 10820093, "value": -5}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 10795622, "value": -8}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 10795718, "value": -144}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 10819997, "value": -144}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 10820093, "value": -8}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 13102317, "value": -6}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 13102413, "value": -144}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 13450604, "value": -144}
+automation.set_point {"track": "Room Return", "param": "volume", "at": 13450700, "value": -6}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 13102317, "value": -5}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 13102413, "value": -144}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 13450604, "value": -144}
+automation.set_point {"track": "Plate Return", "param": "volume", "at": 13450700, "value": -5}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 13102317, "value": -8}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 13102413, "value": -144}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 13450604, "value": -144}
+automation.set_point {"track": "Echo Return", "param": "volume", "at": 13450700, "value": -8}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 13102365, "value": 0}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 13102461, "value": -144}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 13454924, "value": -144}
+automation.set_point {"track": "Master 1", "param": "volume", "at": 13455020, "value": 0}

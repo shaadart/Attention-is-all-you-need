@@ -1,0 +1,134 @@
+Track 3 (master-2.ardour): which library each DecentSampler / sfizz track really loads, and its settings.
+Decoded from the plugin state stored in the session. Track names are the session's own labels.
+
+== track "Domra low"
+   library: Domra.dsbundle | preset: Domra
+   fx: type="lowpass_1pl" frequency="2000"
+   fx: type="lowpass_1pl" frequency="2000"
+   fx: type="lowpass_1pl" frequency="2000"
+   fx: type="lowpass_1pl" frequency="2000"
+   fx: type="delay" enabled="1" wetLevel="0.45" delayTimeFormat="musical_time" delayTime="10.0" feedback="0.09" stereoOffset="0.14"
+   fx: type="reverb" wetLevel="0.29" enabled="0"
+   envelope/volume: ampVelTrack="0.3" seqMode="random" attack="0.0" decay="1.0" sustain="1.0" release="0.19"
+== track "Glok Highest"
+   library: Glockenspiel V1.dsbundle | preset: Resonator Glockenspiel V1
+   fx: type="reverb"
+   controls: Reverb=3.60
+   envelope/volume: volume="1.46" release="15" seqMode="random"
+== track "Glok Low"
+   library: Glockenspiel V1.dsbundle | preset: Resonator Glockenspiel V1
+   fx: type="reverb"
+   controls: Reverb=3.60
+   envelope/volume: volume="1.46" release="15" seqMode="random"
+== track "Glok"
+   library: Glockenspiel V1.dsbundle | preset: Resonator Glockenspiel V1
+   fx: type="reverb"
+   controls: Reverb=3.60
+   envelope/volume: volume="1.46" release="15" seqMode="random"
+== track "String 1"
+   library: Folk Art Violin.dsbundle | preset: Folk Art Violin
+   controls: Attack=0.50, Release=0.50, Reverb=0.50
+   envelope/volume: volume="0dB" ampVelTrack="0.5" attackCurve="-20" attack="0.5" release="0.50"
+== track "String"
+   library: MT Violin Experiments.dsbundle | preset: Violin Experiments
+   fx: type="lowpass" resonance="0.7" frequency="22000"
+   fx: type="convolution" mix="0.24" irFile="IRs/Close For Comfort 2.wav"
+   fx: type="reverb" wetLevel="0.07"
+   envelope/volume: attack="0.0" decay="3.12" sustain="5.0" release="0.65" volume="1.92"
+== track "Surge XT 2 chorus 2 1"
+   library: Folk Art Violin.dsbundle | preset: Folk Art Violin
+   controls: Attack=0.50, Release=0.50, Reverb=0.50
+   envelope/volume: volume="0dB" ampVelTrack="0.5" attackCurve="-20" attack="0.5" release="0.50"
+== track "Surge XT 2 chorus 2"
+   library: Folk Art Violin.dsbundle | preset: Folk Art Violin
+   controls: Attack=0.50, Release=0.50, Reverb=0.50
+   envelope/volume: volume="0dB" ampVelTrack="0.5" attackCurve="-20" attack="0.5" release="0.50"
+== track "recorder 1"
+   library: Panasonic Do-Re-Mi.dsbundle | preset: Do-Re-Mi - Main
+   fx: type="lowpass" frequency="7550.0" resonance="0.5"
+   fx: type="chorus" mix="0.56" modDepth="0.2" modRate="0.2"
+   fx: type="reverb" wetLevel="0.24"
+   controls: Attack=0.00, Decay=5.00, Sustain=0.00, Release=1.88, Tone=0.80, Tone=0.50, Chorus=0.57, Reverb=0.25
+   envelope/volume: attack="0.0" decay="5.0" sustain="0.0" release="1.87"
+== track "recorder 2"
+   library: Panasonic Do-Re-Mi.dsbundle | preset: Do-Re-Mi - Main
+   fx: type="lowpass" frequency="7550.0" resonance="0.5"
+   fx: type="chorus" mix="0.56" modDepth="0.2" modRate="0.2"
+   fx: type="reverb" wetLevel="0.24"
+   controls: Attack=0.00, Decay=5.00, Sustain=0.00, Release=1.88, Tone=0.80, Tone=0.50, Chorus=0.57, Reverb=0.25
+   envelope/volume: attack="0.0" decay="5.0" sustain="0.0" release="1.87"
+== track "recorder"
+   library: Panasonic Do-Re-Mi.dsbundle | preset: Do-Re-Mi - Main
+   fx: type="lowpass" frequency="7550.0" resonance="0.5"
+   fx: type="chorus" mix="0.56" modDepth="0.2" modRate="0.2"
+   fx: type="reverb" wetLevel="0.24"
+   controls: Attack=0.00, Decay=5.00, Sustain=0.00, Release=1.88, Tone=0.80, Tone=0.50, Chorus=0.57, Reverb=0.25
+   envelope/volume: attack="0.0" decay="5.0" sustain="0.0" release="1.87"
+== track "saxophone"
+   library: Tenor Saxophone.dsbundle | preset: Tenor Saxophone
+   fx: type="lowpass" frequency="21989.00"
+   fx: type="reverb" wetLevel="0.49"
+   controls: Tone=1.00, Reverb=0.50, Close Mic=1.00, Mid-Room Mic=1.00, Far-Room Mic=1.00, Plungers=1.00
+   envelope/volume: 
+== track "sitar high ovtave"
+   library: Panasonic Do-Re-Mi.dsbundle | preset: Do-Re-Mi - Main
+   fx: type="lowpass" frequency="904.99" resonance="1.90"
+   fx: type="chorus" mix="0.02" modDepth="0.2" modRate="0.2"
+   fx: type="reverb" wetLevel="0.0"
+   controls: Attack=0.00, Decay=1.69, Sustain=0.04, Release=0.19, Tone=0.47, Tone=1.91, Chorus=0.03, Reverb=0.00
+   envelope/volume: attack="0.0" decay="1.69" sustain="0.03" release="0.18"
+== track "sitar low octave 1"
+   library: Glockenspiel V1(2).dsbundle | preset: Resonator Glockenspiel V1
+   fx: type="reverb"
+   controls: Reverb=50.00
+   envelope/volume: volume="9dB" release="15" seqMode="random"
+== track "sitar low octave 2"
+   library: Tenor Saxophone.dsbundle | preset: Tenor Saxophone
+   fx: type="lowpass" frequency="21989.00"
+   fx: type="reverb" wetLevel="0.10"
+   controls: Tone=1.00, Reverb=0.11, Close Mic=1.00, Mid-Room Mic=1.00, Far-Room Mic=1.00, Plungers=1.00
+   envelope/volume: 
+== track "sitar low octave"
+   library: FF Frame Drum (Free Edition).dsbundle | preset: Frame Drum ASL - Free Version
+   fx: type="lowpass" frequency="21989.00"
+   fx: type="reverb" wetLevel="0.08"
+   controls: TONE=1.00, REVERB=8.64
+   envelope/volume: 
+== track "snare 1"
+   library: FlixDrums (free).dsbundle | preset: FlixDrums (free)
+   fx: type="lowpass_4pl" resonance="0.7" frequency="21989.00" enabled="0"
+   fx: type="highpass" resonance="0.7" frequency="33.0" enabled="0"
+   fx: type="peak" q="0.3" frequency="3000" gain="2.0"
+   fx: type="peak" q="1.8" frequency="60" gain="3.0"
+   fx: type="peak" q="1.8" frequency="60" gain="3.0"
+   fx: type="lowpass" resonance="0.7" frequency="11000"
+   envelope/volume: seqLength="3" ampEnvEnabled="false" globalTuning="0.0" volume="1.60"
+== track "snare 2"
+   library: FlixDrums (free).dsbundle | preset: FlixDrums (free)
+   fx: type="lowpass_4pl" resonance="0.7" frequency="21989.00" enabled="0"
+   fx: type="highpass" resonance="0.7" frequency="33.0" enabled="0"
+   fx: type="peak" q="0.3" frequency="3000" gain="2.0"
+   fx: type="peak" q="1.8" frequency="60" gain="3.0"
+   fx: type="peak" q="1.8" frequency="60" gain="3.0"
+   fx: type="lowpass" resonance="0.7" frequency="11000"
+   envelope/volume: seqLength="3" ampEnvEnabled="false" globalTuning="0.0" volume="3.98"
+== track "toy piano 1"
+   library: Panasonic Do-Re-Mi.dsbundle | preset: Do-Re-Mi - Unfixed
+   fx: type="lowpass" frequency="21989.00" resonance="0.69"
+   fx: type="chorus" mix="0.0" modDepth="0.2" modRate="0.2"
+   fx: type="reverb" wetLevel="0.0"
+   controls: Attack=0.00, Decay=0.00, Sustain=1.00, Release=0.01, Tone=1.00, Tone=0.70, Chorus=0.00, Reverb=0.00
+   envelope/volume: attack="0.0" decay="0.0" sustain="0.99" release="0.00" volume="1.0"
+== track "toy piano 1 riff"
+   library: Panasonic Do-Re-Mi.dsbundle | preset: Do-Re-Mi - Main
+   fx: type="lowpass" frequency="14296.70" resonance="1.70"
+   fx: type="chorus" mix="0.0" modDepth="0.2" modRate="0.2"
+   fx: type="reverb" wetLevel="0.0"
+   controls: Attack=0.00, Decay=2.67, Sustain=0.20, Release=0.42, Tone=0.93, Tone=1.71, Chorus=0.00, Reverb=0.00
+   envelope/volume: attack="0.0" decay="2.66" sustain="0.19" release="0.41"
+
+== sfizz tracks
+   "saxophone 1": /home/shaad/Audio/SFZ/Harmonica/Monsoons Hohner C Harmonica/000_Hohner C Harmonica.sfz
+   "main electric guitar 1", "1 1", "1 1 1": /home/shaad/Audio/SFZ/SalamanderGrandPiano-SFZ+FLAC-V3+20200602/SalamanderGrandPiano-V3+20200602.sfz (through Guitarix)
+
+== Dexed "toy piano" (the hook): currentProgram index 12 of the cartridge stored in the session, engineType 1, cutoff 1.0, reso 0.0. Patch name not decoded.

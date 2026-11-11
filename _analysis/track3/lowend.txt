@@ -1,0 +1,7 @@
+0-10s 55.0Hz A1 0dB | 220.0Hz A3 -3dB | 327.6Hz E4 -4dB | 82.4Hz E2 -8dB | 109.7Hz A2 -10dB | 137.5Hz C♯3 -12dB | 165.1Hz E3 -13dB
+12-22s (bass in) 327.6Hz E4 0dB | 220.0Hz A3 -9dB | 58.3Hz A♯1 -9dB | 87.4Hz F2 -10dB | 275.2Hz C♯4 -11dB | 232.5Hz A♯3 -12dB | 46.2Hz F♯1 -13dB
+90-100s 54.8Hz A1 0dB | 333.5Hz E4 -2dB | 278.0Hz C♯4 -4dB | 220.0Hz A3 -5dB | 110.3Hz A2 -7dB | 82.6Hz E2 -8dB | 59.9Hz A♯1 -9dB
+165-175s (Bb) 77.6Hz D♯2 0dB | 220.0Hz A3 -5dB | 38.9Hz D♯1 -6dB | 132.2Hz C3 -8dB | 116.7Hz A♯2 -8dB | 44.8Hz F1 -8dB | 155.5Hz D♯3 -9dB
+214-224s (end) 77.8Hz D♯2 0dB | 220.0Hz A3 -9dB | 330.0Hz E4 -10dB | 155.3Hz D♯3 -13dB | 38.6Hz D♯1 -13dB | 48.9Hz G1 -14dB | 116.4Hz A♯2 -17dB
+last ringing (t-3.2..t-1.6): 78.1Hz D♯2 0dB | 553.8Hz C♯5 -3dB | 220.0Hz A3 -4dB | 330.0Hz E4 -6dB | 587.5Hz D5 -8dB | 884.4Hz A5 -8dB | 875.6Hz A5 -8dB | 931.9Hz A♯5 -10dB | 115.0Hz A♯2 -11dB | 786.2Hz G5 -12dB
+tail 0.25s RMS dBFS: -26 -27 -27 -24 -25 -26 -25 -24

@@ -1,0 +1,2355 @@
+SESSION 7003 test sr 48000
+ROUTES
+Master                                       audio act=1 mute=0 solo=0 gain=  -3.3 pan=['0.5'] w=['0'] out=[]
+      [lv2] ACE EQ active=1
+           freql=45
+           gl=-2
+           freq1=280
+           g1=-1.5
+           bw1=1.2000000476837158
+           freq2=1000
+           g2=0
+           bw2=1
+           freq3=3000
+           g3=1
+           bw3=1
+           freq4=6000
+           g4=0
+           bw4=1
+           freqh=10000
+           gh=2
+           master=0
+           filtogl=1
+           filtog1=1
+           filtog2=1
+           filtog3=1
+           filtog4=1
+           filtogh=1
+           enable=1
+      [lv2] ACE Compressor (stereo) active=1
+           att=30
+           rel=200
+           kn=6
+           rat=2
+           thr=-16
+           mak=2
+           sidech=0
+           enable=1
+      [lv2] x42-dpl - Digital Peak Limiter Stereo active=1
+           enable=1
+           gain=3
+           threshold=-1
+           release=0.0099999997764825821
+           truepeak=1
+Helm                                         midi  act=1 mute=0 solo=0 gain=   0.0 pan=['0.5'] w=['0'] out=['Master']
+      [diskwriter] recorder:Helm active=1
+      [diskreader] player:Helm active=1
+      [lv2] Helm active=1
+           lv2_freewheel=0
+           amp_attack=0
+           amp_decay=0.69117599725723267
+           amp_release=0.33823499083518982
+           amp_sustain=0
+           arp_frequency=0.60000002384185791
+           arp_gate=0.8399999737739563
+           arp_octaves=0
+           arp_on=0
+           arp_pattern=0
+           arp_sync=0.33333298563957214
+           arp_tempo=0.72727298736572266
+           beats_per_minute=0.35714301466941833
+           cross_modulation=0
+           cutoff=0.60924398899078369
+           delay_dry_wet=0.5
+           delay_feedback=0.69999998807907104
+           delay_frequency=0.57142901420593262
+           delay_on=0
+           delay_sync=0.33333298563957214
+           delay_tempo=0.63636398315429688
+           distortion_drive=0.42339101433753967
+           distortion_mix=1
+           distortion_on=0
+           distortion_type=0
+           fil_attack=0
+           fil_decay=0.1336899995803833
+           fil_env_depth=0.61979299783706665
+           fil_release=0.48529401421546936
+           fil_sustain=0.33823499083518982
+           filter_blend=0
+           filter_drive=0
+           filter_on=1
+           filter_shelf=0
+           filter_style=0
+           formant_on=0
+           formant_x=0.47142899036407471
+           formant_y=0.52252298593521118
+           keytrack=0.5
+           legato=0
+           mod_attack=0
+           mod_decay=0
+           mod_release=0
+           mod_sustain=0
+           mono_lfo_1_amplitude=0.92957699298858643
+           mono_lfo_1_frequency=0.69138497114181519
+           mono_lfo_1_retrigger=0
+           mono_lfo_1_sync=0
+           mono_lfo_1_tempo=0.54545497894287109
+           mono_lfo_1_waveform=0.083333000540733337
+           mono_lfo_2_amplitude=1
+           mono_lfo_2_frequency=0.61538499593734741
+           mono_lfo_2_retrigger=0
+           mono_lfo_2_sync=1
+           mono_lfo_2_tempo=0.72727298736572266
+           mono_lfo_2_waveform=0.16666699945926666
+           noise_volume=0
+           num_steps=0.22580599784851074
+           osc_1_transpose=0.5
+           osc_1_tune=0.5
+           osc_1_unison_detune=0
+           osc_1_unison_voices=0
+           osc_1_volume=0.84089601039886475
+           osc_1_waveform=0.20000000298023224
+           osc_2_transpose=0.5
+           osc_2_tune=0.51599997282028198
+           osc_2_unison_detune=0.059999998658895493
+           osc_2_unison_voices=0
+           osc_2_volume=0.84089601039886475
+           osc_2_waveform=0.30000001192092896
+           osc_feedback_amount=0.5
+           osc_feedback_transpose=0.5
+           osc_feedback_tune=0.5
+           pitch_bend_range=0.083333000540733337
+           poly_lfo_amplitude=1
+           poly_lfo_frequency=0.61538499593734741
+           poly_lfo_sync=0.33333298563957214
+           poly_lfo_tempo=0.54545497894287109
+           poly_lfo_waveform=0
+           polyphony=0.35483899712562561
+           portamento=0
+           portamento_type=0
+           resonance=0.40140798687934875
+           reverb_damping=0.5
+           reverb_dry_wet=0.5
+           reverb_feedback=0.5
+           reverb_on=1
+           step_frequency=0.63636398315429688
+           step_seq_00=0.44954800605773926
+           step_seq_01=0.50602400302886963
+           step_seq_02=0.56099402904510498
+           step_seq_03=0.57831299304962158
+           step_seq_04=0.55572301149368286
+           step_seq_05=0.4578309953212738
+           step_seq_06=0.42168700695037842
+           step_seq_07=0.44578298926353455
+           step_seq_08=0.5
+           step_seq_09=0.5
+           step_seq_10=0.5
+           step_seq_11=0.5
+           step_seq_12=0.5
+           step_seq_13=0.5
+           step_seq_14=0.5
+           step_seq_15=0.5
+           step_seq_16=0.5
+           step_seq_17=0.5
+           step_seq_18=0.5
+           step_seq_19=0.5
+           step_seq_20=0.5
+           step_seq_21=0.5
+           step_seq_22=0.5
+           step_seq_23=0.5
+           step_seq_24=0.5
+           step_seq_25=0.5
+           step_seq_26=0.5
+           step_seq_27=0.5
+           step_seq_28=0.5
+           step_seq_29=0.5
+           step_seq_30=0.5
+           step_seq_31=0.5
+           step_sequencer_retrigger=0
+           step_sequencer_sync=0.33333298563957214
+           step_sequencer_tempo=0.72727298736572266
+           step_smoothing=0
+           stutter_frequency=0.26285699009895325
+           stutter_on=0
+           stutter_resample_frequency=0
+           stutter_resample_sync=0.33333298563957214
+           stutter_resample_tempo=0.54545497894287109
+           stutter_softness=0.56800001859664917
+           stutter_sync=0.33333298563957214
+           stutter_tempo=0.40000000596046448
+           sub_octave=0
+           sub_shuffle=0
+           sub_volume=0
+           sub_waveform=0.10000000149011612
+           unison_1_harmonize=0
+           unison_2_harmonize=0
+           velocity_track=0.56800001859664917
+           volume=0.66834002733230591
+HEAVEN                                       midi  act=1 mute=1 solo=0 gain=  -0.3 pan=['0.53125'] w=['0'] out=['Master']
+      [diskwriter] recorder:HEAVEN active=1
+      [diskreader] player:HEAVEN active=1
+      [lv2] MIDI Chromatic Transpose active=1
+           channelf=0
+           transpose=-12
+           inversion=0
+      [lv2] Helm active=1
+           lv2_freewheel=0
+           amp_attack=0.31194296479225159
+           amp_decay=0.65359479188919067
+           amp_release=0.36764699220657349
+           amp_sustain=1
+           arp_frequency=0.60000002384185791
+           arp_gate=0.5
+           arp_octaves=0
+           arp_on=0
+           arp_pattern=0
+           arp_sync=0.33333298563957214
+           arp_tempo=0.81818199157714844
+           beats_per_minute=0.35714301466941833
+           cross_modulation=0
+           cutoff=0.5625
+           delay_dry_wet=0.89806902408599854
+           delay_feedback=0.69999998807907104
+           delay_frequency=1
+           delay_on=1
+           delay_sync=0
+           delay_tempo=0.81818199157714844
+           distortion_drive=0.69999998807907104
+           distortion_mix=1
+           distortion_on=0
+           distortion_type=0
+           fil_attack=0.02500000037252903
+           fil_decay=0.375
+           fil_env_depth=0.5
+           fil_release=0.375
+           fil_sustain=0.5
+           filter_blend=0
+           filter_drive=0
+           filter_on=1
+           filter_shelf=1
+           filter_style=1
+           formant_on=0
+           formant_x=0.50714302062988281
+           formant_y=0.48648598790168762
+           keytrack=0.5
+           legato=1
+           mod_attack=0
+           mod_decay=0.375
+           mod_release=0.375
+           mod_sustain=0.5
+           mono_lfo_1_amplitude=1
+           mono_lfo_1_frequency=0.61538499593734741
+           mono_lfo_1_retrigger=0
+           mono_lfo_1_sync=0
+           mono_lfo_1_tempo=0.54545497894287109
+           mono_lfo_1_waveform=0
+           mono_lfo_2_amplitude=1
+           mono_lfo_2_frequency=0.98338502645492554
+           mono_lfo_2_retrigger=0
+           mono_lfo_2_sync=0
+           mono_lfo_2_tempo=0.63636398315429688
+           mono_lfo_2_waveform=0
+           noise_volume=0.1080000028014183
+           num_steps=0.22580599784851074
+           osc_1_transpose=0.25
+           osc_1_tune=0.5
+           osc_1_unison_detune=0
+           osc_1_unison_voices=0.14285700023174286
+           osc_1_volume=0.5
+           osc_1_waveform=0
+           osc_2_transpose=0.5
+           osc_2_tune=0.5
+           osc_2_unison_detune=0
+           osc_2_unison_voices=0.57142901420593262
+           osc_2_volume=0.39763501286506653
+           osc_2_waveform=0
+           osc_feedback_amount=0.5
+           osc_feedback_transpose=0.5
+           osc_feedback_tune=0.5
+           pitch_bend_range=0.083333000540733337
+           poly_lfo_amplitude=1
+           poly_lfo_frequency=0.61538499593734741
+           poly_lfo_sync=0.33333298563957214
+           poly_lfo_tempo=0.63636398315429688
+           poly_lfo_waveform=0
+           polyphony=0.29032298922538757
+           portamento=0.088000021874904633
+           portamento_type=1
+           resonance=0.35416701436042786
+           reverb_damping=0.5
+           reverb_dry_wet=0.46006399393081665
+           reverb_feedback=0.5
+           reverb_on=0
+           step_frequency=0.63636398315429688
+           step_seq_00=0.5
+           step_seq_01=0.5
+           step_seq_02=0.5
+           step_seq_03=0.5
+           step_seq_04=0.5
+           step_seq_05=0.5
+           step_seq_06=0.5
+           step_seq_07=0.5
+           step_seq_08=0.5
+           step_seq_09=0.5
+           step_seq_10=0.5
+           step_seq_11=0.5
+           step_seq_12=0.5
+           step_seq_13=0.5
+           step_seq_14=0.5
+           step_seq_15=0.5
+           step_seq_16=0.5
+           step_seq_17=0.5
+           step_seq_18=0.5
+           step_seq_19=0.5
+           step_seq_20=0.5
+           step_seq_21=0.5
+           step_seq_22=0.5
+           step_seq_23=0.5
+           step_seq_24=0.5
+           step_seq_25=0.5
+           step_seq_26=0.5
+           step_seq_27=0.5
+           step_seq_28=0.5
+           step_seq_29=0.5
+           step_seq_30=0.5
+           step_seq_31=0.5
+           step_sequencer_retrigger=0
+           step_sequencer_sync=0.33333298563957214
+           step_sequencer_tempo=0.63636398315429688
+           step_smoothing=0
+           stutter_frequency=0
+           stutter_on=0
+           stutter_resample_frequency=0.72727298736572266
+           stutter_resample_sync=0.33333298563957214
+           stutter_resample_tempo=0.54545497894287109
+           stutter_softness=0
+           stutter_sync=0.33333298563957214
+           stutter_tempo=0.40000000596046448
+           sub_octave=1
+           sub_shuffle=0.32400000095367432
+           sub_volume=0.22344599664211273
+           sub_waveform=1
+           unison_1_harmonize=1
+           unison_2_harmonize=1
+           velocity_track=0.40799999237060547
+           volume=0.59597599506378174
+Helm 1 1                                     midi  act=1 mute=0 solo=0 gain=  -1.0 pan=['0.5'] w=['0'] out=['Master']
+      [diskwriter] recorder:Helm active=1
+      [diskreader] player:Helm active=1
+      [vst3] Surge XT active=1
+Audio 1                                      audio act=1 mute=1 solo=0 gain=   6.0 pan=['0.5288461446762085'] w=['0'] out=['Master']
+      [diskwriter] recorder:Audio 1 active=1
+      [diskreader] player:Audio 1 active=1
+Instruments                                  audio act=1 mute=0 solo=0 gain=  -0.7 pan=['0.5'] w=['0'] out=['Master']
+      [lv2] ZynAlienWah active=1
+           lfofreq=92
+           lforand=108
+           lfotype=0
+           lfostereo=58
+           depth=89
+           fb=120
+           delay=86
+           lrcross=67
+           phase=48
+      [lv2] Dragonfly Hall Reverb active=0
+           dry_level=80
+           early_level=10
+           late_level=20
+           size=12
+           width=90
+           delay=8
+           diffuse=75
+           low_cut=4
+           low_xo=450
+           low_mult=1.5
+           high_cut=7600
+           high_xo=4900
+           high_mult=0.80000001192092896
+           spin=2.5
+           wander=7
+           decay=0.80000001192092896
+           early_send=20
+           modulation=20
+      AUTOMATION gain state=Play points=38
+SurgeXT 1                                    midi  act=1 mute=0 solo=0 gain= -22.2 pan=['0.65245592594146729'] w=['1'] out=['Instruments']
+      [diskwriter] recorder:SurgeXT 1 active=1
+      [diskreader] player:SurgeXT 1 active=1
+      [lv2] Surge XT active=1
+           freeWheeling=0
+           enabled=1
+      [lv2] Gxswitched_tremolo active=1
+           DEPTH=0.43999999761581421
+           FREQ0=1.2000000476837158
+           FREQ1=10.199999809265137
+           FREQ2=0.60000002384185791
+           FREQ3=2.6000001430511475
+           STEPS=1
+           SWITCHFREQ=0.5
+           WET_DRY=55
+      AUTOMATION gain state=Play points=922
+semiopen hi hat                              midi  act=1 mute=1 solo=0 gain= -12.8 pan=['0.61916208267211914'] w=['1'] out=['Drum Bus']
+      [diskwriter] recorder:semiopen hi hat active=1
+      [diskreader] player:semiopen hi hat active=1
+      [luaproc] AVL Drumkit MIDI Map active=1
+      [lv2] Blonde Bop Drumkit active=1
+snare                                        midi  act=1 mute=0 solo=0 gain=  -0.5 pan=['0.83030331134796143'] w=['1'] out=['Drum Bus']
+      [diskwriter] recorder:snare active=1
+      [diskreader] player:snare active=1
+      [luaproc] AVL Drumkit MIDI Map active=1
+      [lv2] Blonde Bop Drumkit active=1
+kick                                         midi  act=1 mute=0 solo=0 gain=  -3.8 pan=['0.50234723091125488'] w=['1'] out=['Drum Bus']
+      [diskwriter] recorder:kick active=1
+      [diskreader] player:kick active=1
+      [luaproc] AVL Drumkit MIDI Map active=1
+      [lv2] Blonde Bop Drumkit active=1
+Drum Bus                                     audio act=1 mute=0 solo=0 gain= -25.6 pan=['0.99145150184631348'] w=['0'] out=['Master']
+      [lv2] Dragonfly Hall Reverb active=1
+           dry_level=66.666671752929688
+           early_level=20.040904998779297
+           late_level=8.1799564361572266
+           size=15.555539131164551
+           width=108.88883209228516
+           delay=19.555576324462891
+           diffuse=79.333297729492188
+           low_cut=58.222286224365234
+           low_xo=391.11184692382812
+           low_mult=1.75
+           high_cut=13333.3359375
+           high_xo=12533.3330078125
+           high_mult=0.52999979257583618
+           spin=5.0111117362976074
+           wander=23.53333854675293
+           decay=0.40800005197525024
+           early_send=35.173828125
+           modulation=45.555553436279297
+      [lv2] ZynDistortion active=1
+           lrcross=38
+           drive=81
+           level=83
+           type=8
+           negate=0
+           lpf=101
+           hpf=9
+           stereo=0
+           pf=0
+      [vst3] CHOWTapeModel active=1
+electric guitar                              midi  act=1 mute=1 solo=0 gain= -12.8 pan=['0.125'] w=['1'] out=['Master']
+      [diskwriter] recorder:electric guitar active=1
+      [diskreader] player:electric guitar active=1
+      [lv2] ZynAddSubFX active=1
+           slot1=0
+           slot2=0
+           slot3=0
+           slot4=0
+           slot5=0
+           slot6=0
+           slot7=0
+           slot8=0
+           slot9=0
+           slot10=0
+           slot11=0
+           slot12=0
+           slot13=0
+           slot14=0
+           slot15=0
+           slot16=0
+clarinet                                     midi  act=1 mute=0 solo=0 gain= -35.4 pan=['0.24375000596046448'] w=['0'] out=['Guitar Bus']
+      [diskwriter] recorder:clarinet active=1
+      [diskreader] player:clarinet active=1
+      [lv2] ZynAddSubFX active=1
+           slot1=0
+           slot2=0
+           slot3=0
+           slot4=0
+           slot5=0
+           slot6=0
+           slot7=0
+           slot8=0
+           slot9=0
+           slot10=0
+           slot11=0
+           slot12=0
+           slot13=0
+           slot14=0
+           slot15=0
+           slot16=0
+      [ladspa] AM pitchshifter active=1
+      AUTOMATION parameter-0 state=Play points=23
+electric guitar 2                            midi  act=1 mute=1 solo=0 gain= -13.8 pan=['0.125'] w=['1'] out=['Master']
+      [diskwriter] recorder:electric guitar 2 active=1
+      [diskreader] player:electric guitar 2 active=1
+      [lv2] ZynAddSubFX active=1
+           slot1=0
+           slot2=0
+           slot3=0
+           slot4=0
+           slot5=0
+           slot6=0
+           slot7=0
+           slot8=0
+           slot9=0
+           slot10=0
+           slot11=0
+           slot12=0
+           slot13=0
+           slot14=0
+           slot15=0
+           slot16=0
+      [ladspa] guitarix active=0
+      [ladspa] guitarix_distortion active=1
+Toms                                         midi  act=1 mute=0 solo=0 gain=  -2.0 pan=['0.83333331346511841'] w=['1'] out=['Drum Bus']
+      [diskwriter] recorder:Toms active=1
+      [diskreader] player:Toms active=1
+      [luaproc] AVL Drumkit MIDI Map active=1
+      [lv2] Black Pearl Drumkit Multi active=1
+Surge XT 2 (chorus)                          midi  act=1 mute=0 solo=0 gain= -18.8 pan=['0.5'] w=['1'] out=['Instruments']
+      [diskwriter] recorder:Surge XT 2 (chorus) active=1
+      [diskreader] player:Surge XT 2 (chorus) active=1
+      [lv2] Surge XT active=1
+           freeWheeling=0
+           enabled=1
+      [lv2] Gxswitched_tremolo active=1
+           DEPTH=0.4699999988079071
+           FREQ0=1.2000000476837158
+           FREQ1=10.199999809265137
+           FREQ2=8.6000003814697266
+           FREQ3=7.4000000953674316
+           STEPS=4
+           SWITCHFREQ=0.25
+           WET_DRY=38
+      AUTOMATION pan-width state=Play points=2
+Apr 25 at 17-31                              audio act=1 mute=1 solo=0 gain=   0.0 pan=['0.88099998235702515'] w=['0'] out=['Master']
+      [diskwriter] recorder:Apr 25 at 17-31 active=1
+      [diskreader] player:Apr 25 at 17-31 active=1
+Apr 25 at 17-31 1                            audio act=1 mute=1 solo=0 gain=   0.0 pan=['0.88099998235702515'] w=['0'] out=['Master']
+      [diskwriter] recorder:Apr 25 at 17-31 active=1
+      [diskreader] player:Apr 25 at 17-31 active=1
+MT-PowerDrumKit                              midi  act=1 mute=1 solo=0 gain=  -8.3 pan=['0.5'] w=['1'] out=['Master']
+      [diskwriter] recorder:MT-PowerDrumKit active=1
+      [diskreader] player:MT-PowerDrumKit active=1
+      [vst3] MT-PowerDrumKit active=1
+bass                                         midi  act=1 mute=0 solo=0 gain=  -0.1 pan=['0.51923078298568726'] w=['0'] out=['Bass Bus']
+      [diskwriter] recorder:bass active=1
+      [diskreader] player:bass active=1
+      [lv2] ZynAddSubFX active=1
+           slot1=0
+           slot2=0
+           slot3=0
+           slot4=0
+           slot5=0
+           slot6=0
+           slot7=0
+           slot8=0
+           slot9=0
+           slot10=0
+           slot11=0
+           slot12=0
+           slot13=0
+           slot14=0
+           slot15=0
+           slot16=0
+string                                       midi  act=1 mute=1 solo=0 gain=   5.7 pan=['0.51923078298568726'] w=['0'] out=['Master']
+      [diskwriter] recorder:string active=1
+      [diskreader] player:string active=1
+      [vst3] Surge XT active=1
+bass 1                                       midi  act=1 mute=1 solo=0 gain=  -0.3 pan=['0.5'] w=['0'] out=['Bass Bus']
+      [diskwriter] recorder:bass active=1
+      [diskreader] player:bass active=1
+      [lv2] ZynAddSubFX active=1
+           slot1=0
+           slot2=0
+           slot3=0
+           slot4=0
+           slot5=0
+           slot6=0
+           slot7=0
+           slot8=0
+           slot9=0
+           slot10=0
+           slot11=0
+           slot12=0
+           slot13=0
+           slot14=0
+           slot15=0
+           slot16=0
+riff                                         midi  act=1 mute=0 solo=0 gain= -12.2 pan=['0.68053847551345825'] w=['0'] out=['Master']
+      [diskwriter] recorder:riff active=1
+      [diskreader] player:riff active=1
+      [vst3] Surge XT active=1
+recorder                                     midi  act=1 mute=0 solo=0 gain=   0.9 pan=['0'] w=['0'] out=['Master']
+      [diskwriter] recorder:recorder active=1
+      [diskreader] player:recorder active=1
+      [vst3] DecentSampler active=1
+semiclosed hi hat 1                          midi  act=1 mute=1 solo=0 gain= -18.6 pan=['0.69437199831008911'] w=['1'] out=['Drum Bus']
+      [diskwriter] recorder:semiclosed hi hat 1 active=1
+      [diskreader] player:semiclosed hi hat 1 active=1
+      [luaproc] AVL Drumkit MIDI Map active=1
+      [lv2] Blonde Bop Drumkit active=1
+saxophone                                    midi  act=1 mute=1 solo=0 gain=   5.8 pan=['0.5'] w=['0'] out=['Instruments']
+      [diskwriter] recorder:saxophone active=1
+      [diskreader] player:saxophone active=1
+      [vst3] DecentSampler active=1
+sitar (low octave)                           midi  act=1 mute=0 solo=0 gain=  -4.1 pan=['0.2877500057220459'] w=['0'] out=['Master']
+      [diskwriter] recorder:sitar (low octave) active=1
+      [diskreader] player:sitar (low octave) active=1
+      [vst3] DecentSampler active=1
+recorder 1                                   midi  act=1 mute=0 solo=0 gain= -12.2 pan=['0.4752500057220459'] w=['0'] out=['Master']
+      [diskwriter] recorder:recorder active=1
+      [diskreader] player:recorder active=1
+      [vst3] DecentSampler active=1
+guitar prometo middle 1                      midi  act=1 mute=0 solo=0 gain= -28.7 pan=['0.98100000619888306'] w=['0'] out=['Guitar Bus']
+      [diskwriter] recorder:guitar prometo middle active=1
+      [diskreader] player:guitar prometo middle active=1
+      [vst3] Surge XT active=1
+yiee                                         midi  act=1 mute=0 solo=0 gain=  -0.4 pan=['0.4440000057220459'] w=['0'] out=['Master']
+      [diskwriter] recorder:yiee active=1
+      [diskreader] player:yiee active=1
+      [vst3] Surge XT active=1
+string 1                                     midi  act=1 mute=1 solo=0 gain=   5.7 pan=['0.51923078298568726'] w=['0'] out=['Master']
+      [diskwriter] recorder:string active=1
+      [diskreader] player:string active=1
+      [vst3] Surge XT active=1
+snare 1                                      midi  act=1 mute=0 solo=0 gain=   0.0 pan=['0.54161566495895386'] w=['1'] out=['Drum Bus']
+      [diskwriter] recorder:snare active=1
+      [diskreader] player:snare active=1
+      [luaproc] AVL Drumkit MIDI Map active=1
+      [vst3] DecentSampler active=1
+      AUTOMATION gain state=Play points=135
+snare 2                                      midi  act=1 mute=0 solo=0 gain=  -0.3 pan=['0.11559351533651352'] w=['1'] out=['Drum Bus']
+      [diskwriter] recorder:snare active=1
+      [diskreader] player:snare active=1
+      [luaproc] AVL Drumkit MIDI Map active=1
+      [vst3] DecentSampler active=1
+main electric guitar                         midi  act=1 mute=0 solo=0 gain=   6.0 pan=['0.53100001811981201'] w=['0'] out=['Guitar Bus']
+      [diskwriter] recorder:main electric guitar active=1
+      [diskreader] player:main electric guitar active=1
+      [lv2] ZynAddSubFX active=1
+           slot1=0
+           slot2=0
+           slot3=0
+           slot4=0
+           slot5=0
+           slot6=0
+           slot7=0
+           slot8=0
+           slot9=0
+           slot10=0
+           slot11=0
+           slot12=0
+           slot13=0
+           slot14=0
+           slot15=0
+           slot16=0
+      [lv2] GxAmplifier-X active=1
+           MasterGain=-9
+           PreGain=3
+           Distortion=35
+           Drive=0.5
+           Middle=0.62000000476837158
+           Bass=0.41999998688697815
+           Treble=0.41999998688697815
+           Cabinet=10
+           Presence=4
+           model=0
+           t_model=1
+           c_model=0
+           BYPASS=1
+           HIGHGAIN=0
++8 semitone guitar                           midi  act=1 mute=0 solo=0 gain=  -9.0 pan=['0.15625'] w=['0'] out=['Guitar Bus']
+      [diskwriter] recorder:+8 semitone guitar active=1
+      [diskreader] player:+8 semitone guitar active=1
+      [lv2] MIDI Chromatic Transpose active=1
+           channelf=0
+           transpose=8
+           inversion=0
+      [lv2] ZynAddSubFX active=1
+           slot1=0
+           slot2=0
+           slot3=0
+           slot4=0
+           slot5=0
+           slot6=0
+           slot7=0
+           slot8=0
+           slot9=0
+           slot10=0
+           slot11=0
+           slot12=0
+           slot13=0
+           slot14=0
+           slot15=0
+           slot16=0
+-12 semitone guitar                          midi  act=1 mute=0 solo=0 gain=  -3.8 pan=['0.84350001811981201'] w=['0'] out=['Guitar Bus']
+      [diskwriter] recorder:-12 semitone guitar active=1
+      [diskreader] player:-12 semitone guitar active=1
+      [lv2] MIDI Chromatic Transpose active=1
+           channelf=0
+           transpose=-12
+           inversion=0
+      [lv2] ZynAddSubFX active=1
+           slot1=0
+           slot2=0
+           slot3=0
+           slot4=0
+           slot5=0
+           slot6=0
+           slot7=0
+           slot8=0
+           slot9=0
+           slot10=0
+           slot11=0
+           slot12=0
+           slot13=0
+           slot14=0
+           slot15=0
+           slot16=0
+      [lv2] GxAmplifier-X active=1
+           MasterGain=-9
+           PreGain=3
+           Distortion=35
+           Drive=0.5
+           Middle=0.62000000476837158
+           Bass=0.41999998688697815
+           Treble=0.41999998688697815
+           Cabinet=10
+           Presence=4
+           model=0
+           t_model=1
+           c_model=0
+           BYPASS=1
+           HIGHGAIN=0
+Surge XT 2 (chorus) 1                        midi  act=1 mute=1 solo=0 gain= -19.2 pan=['0.95104914903640747'] w=['1'] out=['Instruments']
+      [diskwriter] recorder:Surge XT 2 (chorus) active=1
+      [diskreader] player:Surge XT 2 (chorus) active=1
+      [lv2] Surge XT active=1
+           freeWheeling=0
+           enabled=1
+      [lv2] Gxswitched_tremolo active=1
+           DEPTH=0.4699999988079071
+           FREQ0=1.2000000476837158
+           FREQ1=10.199999809265137
+           FREQ2=8.6000003814697266
+           FREQ3=7.4000000953674316
+           STEPS=4
+           SWITCHFREQ=0.25
+           WET_DRY=38
+creepy ups and downs piano                   midi  act=1 mute=0 solo=0 gain=   0.0 pan=['0.5'] w=['0'] out=['Master']
+      [diskwriter] recorder:creepy ups and downs piano active=1
+      [diskreader] player:creepy ups and downs piano active=1
+      [lxvst] TyrellN6 active=1
+dreamy                                       midi  act=1 mute=0 solo=0 gain=   0.0 pan=['0.31481480598449707'] w=['0'] out=['Intruments 2']
+      [diskwriter] recorder:dreamy active=1
+      [diskreader] player:dreamy active=1
+      [lv2] MIDI Strum active=1
+           bpmsrc=1
+           bpm=128
+           mode=3
+           collect=117.06186676025391
+           duration=1.0185567140579224
+           adjspeed=0.061855792999267578
+           adjvelocity=107.38143920898438
+           randspeed=0.68556702136993408
+           randvelocity=0.48969072103500366
+      [lxvst] TyrellN6 active=1
+      AUTOMATION pan-azimuth state=Play points=60
+      AUTOMATION pan-elevation state=Play points=2
+      AUTOMATION pan-width state=Play points=2
+      AUTOMATION pan-frontback state=Play points=2
+      AUTOMATION pan-lfe state=Play points=2
+      AUTOMATION parameter-9 state=Touch points=7
+      AUTOMATION gain state=Play points=347
+toy piano                                    midi  act=1 mute=0 solo=0 gain=  -8.2 pan=['0.24074071645736694'] w=['0'] out=['Intruments 2']
+      [diskwriter] recorder:toy piano active=1
+      [diskreader] player:toy piano active=1
+      [vst3] Dexed active=1
+      AUTOMATION pan-azimuth state=Play points=10
+Guitar Bus                                   audio act=1 mute=0 solo=0 gain= -10.3 pan=['0.54399996995925903'] w=['0'] out=['Master']
+      [lv2] GxReverb-Stereo active=1
+           dry_wet=20.5
+           lfo=5
+           roomsize=0.71000003814697266
+           damp=0.97500002384185791
+           mode=0
+      [vst3] CHOWTapeModel active=1
+sitar (high ovtave)                          midi  act=1 mute=0 solo=0 gain=  -6.4 pan=['1'] w=['0'] out=['Master']
+      [diskwriter] recorder:sitar (high ovtave) active=1
+      [diskreader] player:sitar (high ovtave) active=1
+      [vst3] DecentSampler active=1
+sitar (low octave) 1                         midi  act=1 mute=0 solo=0 gain= -52.6 pan=['0.069000005722045898'] w=['0'] out=['Master']
+      [diskwriter] recorder:sitar (low octave) active=1
+      [diskreader] player:sitar (low octave) active=1
+      [lv2] MIDI Chromatic Transpose active=1
+           channelf=0
+           transpose=24
+           inversion=0
+      [vst3] DecentSampler active=1
+Domra (low)                                  midi  act=1 mute=1 solo=0 gain= -15.1 pan=['0.5'] w=['1'] out=['Master']
+      [diskwriter] recorder:Domra (low) active=1
+      [diskreader] player:Domra (low) active=1
+      [vst3] DecentSampler active=1
+toy piano 1                                  midi  act=1 mute=0 solo=0 gain=  -5.4 pan=['0.48765432834625244'] w=['0'] out=['toy piano bus']
+      [diskwriter] recorder:toy piano active=1
+      [diskreader] player:toy piano active=1
+      [lv2] MIDI Strum active=1
+           bpmsrc=1
+           bpm=150
+           mode=0
+           collect=57.216499328613281
+           duration=1.9819587469100952
+           adjspeed=0
+           adjvelocity=54.268035888671875
+           randspeed=0.38144329190254211
+           randvelocity=0.31958761811256409
+      [vst3] DecentSampler active=1
+      AUTOMATION pan-azimuth state=Play points=10
+      AUTOMATION gain state=Play points=555
+String                                       midi  act=1 mute=0 solo=0 gain=  -8.3 pan=['0.97500002384185791'] w=['0'] out=['String Bus']
+      [diskwriter] recorder:String active=1
+      [diskreader] player:String active=1
+      [lv2] MIDI Strum active=0
+           bpmsrc=1
+           bpm=150
+           mode=0
+           collect=57.216499328613281
+           duration=1.9819587469100952
+           adjspeed=0
+           adjvelocity=54.268035888671875
+           randspeed=0.38144329190254211
+           randvelocity=0.31958761811256409
+      [vst3] DecentSampler active=1
+String 1                                     midi  act=1 mute=0 solo=0 gain=  -6.6 pan=['0.062749996781349182'] w=['0'] out=['String Bus']
+      [diskwriter] recorder:String active=1
+      [diskreader] player:String active=1
+      [lv2] MIDI Strum active=0
+           bpmsrc=1
+           bpm=150
+           mode=0
+           collect=57.216499328613281
+           duration=1.9819587469100952
+           adjspeed=0
+           adjvelocity=54.268035888671875
+           randspeed=0.38144329190254211
+           randvelocity=0.31958761811256409
+      [vst3] DecentSampler active=1
+drum synth                                   midi  act=1 mute=1 solo=0 gain=  -2.4 pan=['0.07962210476398468'] w=['1'] out=['Instruments']
+      [diskwriter] recorder:drum synth active=1
+      [diskreader] player:drum synth active=1
+      [lxvst] TyrellN6 active=1
+saxophone 1                                  midi  act=1 mute=0 solo=0 gain= -10.3 pan=['0.5'] w=['0'] out=['Instruments']
+      [diskwriter] recorder:saxophone active=1
+      [diskreader] player:saxophone active=1
+      [vst3] sfizz active=1
+      AUTOMATION pan-azimuth state=Touch points=7
+      AUTOMATION pan-elevation state=Touch points=2
+      AUTOMATION pan-width state=Touch points=2
+      AUTOMATION pan-frontback state=Touch points=2
+      AUTOMATION pan-lfe state=Touch points=2
+rhodes                                       midi  act=1 mute=0 solo=0 gain= -31.1 pan=['0.5'] w=['0'] out=['Master']
+      [diskwriter] recorder:rhodes active=1
+      [diskreader] player:rhodes active=1
+      [vst3] Surge XT active=1
+      [ladspa] Dyson compressor active=0
++4                                           midi  act=1 mute=0 solo=0 gain=   4.1 pan=['0.875'] w=['0'] out=['Guitar Bus']
+      [diskwriter] recorder:+4 active=1
+      [diskreader] player:+4 active=1
+      [lv2] MIDI Chromatic Transpose active=1
+           channelf=0
+           transpose=8
+           inversion=0
+      [lv2] ZynAddSubFX active=1
+           slot1=0
+           slot2=0
+           slot3=0
+           slot4=0
+           slot5=0
+           slot6=0
+           slot7=0
+           slot8=0
+           slot9=0
+           slot10=0
+           slot11=0
+           slot12=0
+           slot13=0
+           slot14=0
+           slot15=0
+           slot16=0
+      [lv2] GxAmplifier-X active=1
+           MasterGain=-3
+           PreGain=0
+           Distortion=8
+           Drive=0.11999999731779099
+           Middle=0.55000001192092896
+           Bass=0.44999998807907104
+           Treble=0.55000001192092896
+           Cabinet=10
+           Presence=5
+           model=0
+           t_model=1
+           c_model=0
+           BYPASS=1
+           HIGHGAIN=0
+rhodes 1                                     midi  act=1 mute=0 solo=0 gain= -10.0 pan=['0.95679014921188354'] w=['0'] out=['Master']
+      [diskwriter] recorder:rhodes active=1
+      [diskreader] player:rhodes active=1
+      [vst3] Surge XT active=1
+      [ladspa] Dyson compressor active=1
+      AUTOMATION pan-azimuth state=Latch points=5
+      AUTOMATION pan-elevation state=Latch points=2
+      AUTOMATION pan-width state=Latch points=2
+      AUTOMATION pan-frontback state=Latch points=2
+      AUTOMATION pan-lfe state=Latch points=2
+main electric guitar 1                       midi  act=1 mute=0 solo=0 gain= -20.9 pan=['1'] w=['0'] out=['Guitar Chords Bus']
+      [diskwriter] recorder:main electric guitar active=1
+      [diskreader] player:main electric guitar active=1
+      [lv2] MIDI Strum active=1
+           bpmsrc=1
+           bpm=120
+           mode=2
+           collect=15
+           duration=0.60051548480987549
+           adjspeed=0
+           adjvelocity=0
+           randspeed=0
+           randvelocity=0
+      [vst3] sfizz active=1
+      [vst3] Guitarix active=1
+Surge XT 2 (chorus) 2                        midi  act=1 mute=0 solo=0 gain=  -0.3 pan=['0.87381231784820557'] w=['1'] out=['Aux Output 1 (Surge XT 2 (chorus) 2)', 'Aux Output 2 (Surge XT 2 (chorus) 2)', 'Main Output (Surge XT 2 (chorus) 2)']
+      [diskwriter] recorder:Surge XT 2 (chorus) active=1
+      [diskreader] player:Surge XT 2 (chorus) active=1
+      [lv2] MIDI Strum active=1
+           bpmsrc=1
+           bpm=120
+           mode=1
+           collect=15
+           duration=0.45618566870689392
+           adjspeed=0
+           adjvelocity=0
+           randspeed=0
+           randvelocity=0
+      [vst3] DecentSampler active=1
+      [lv2] Gxswitched_tremolo active=0
+           DEPTH=0.4699999988079071
+           FREQ0=1.2000000476837158
+           FREQ1=10.199999809265137
+           FREQ2=8.6000003814697266
+           FREQ3=7.4000000953674316
+           STEPS=4
+           SWITCHFREQ=0.25
+           WET_DRY=38
+Main Output (Surge XT 2 (chorus) 2)          audio act=1 mute=0 solo=0 gain=   0.0 pan=['0.5'] w=['0'] out=['Master']
+      [diskwriter] recorder:Main Output (Surge XT 2 (chorus) 2) active=1
+      [diskreader] player:Main Output (Surge XT 2 (chorus) 2) active=1
+Aux Output 1 (Surge XT 2 (chorus) 2)         audio act=1 mute=0 solo=0 gain=   0.0 pan=['0.5'] w=['0'] out=['Master']
+      [diskwriter] recorder:Aux Output 1 (Surge XT 2 (chorus) 2) active=1
+      [diskreader] player:Aux Output 1 (Surge XT 2 (chorus) 2) active=1
+Aux Output 2 (Surge XT 2 (chorus) 2)         audio act=1 mute=0 solo=0 gain=   0.0 pan=['0.5'] w=['0'] out=['Master']
+      [diskwriter] recorder:Aux Output 2 (Surge XT 2 (chorus) 2) active=1
+      [diskreader] player:Aux Output 2 (Surge XT 2 (chorus) 2) active=1
+Surge XT 2 (chorus) 2 1                      midi  act=1 mute=0 solo=0 gain=   1.1 pan=['0.4964320957660675'] w=['1'] out=['Aux Output 1 (Surge XT 2 (chorus) 2)', 'Aux Output 2 (Surge XT 2 (chorus) 2)', 'Main Output (Surge XT 2 (chorus) 2)']
+      [diskwriter] recorder:Surge XT 2 (chorus) active=1
+      [diskreader] player:Surge XT 2 (chorus) active=1
+      [vst3] DecentSampler active=1
+      [lv2] Gxswitched_tremolo active=1
+           DEPTH=0.4699999988079071
+           FREQ0=1.2000000476837158
+           FREQ1=10.199999809265137
+           FREQ2=8.6000003814697266
+           FREQ3=7.4000000953674316
+           STEPS=4
+           SWITCHFREQ=0.25
+           WET_DRY=38
+toy piano bus                                audio act=1 mute=0 solo=0 gain=  -6.1 pan=['0'] w=['0'] out=['Intruments 2']
+      [vst3] CHOWTapeModel active=1
+      AUTOMATION pan-azimuth state=Touch points=154
+      AUTOMATION pan-elevation state=Touch points=2
+      AUTOMATION pan-width state=Touch points=2
+      AUTOMATION pan-frontback state=Touch points=2
+      AUTOMATION pan-lfe state=Touch points=2
+sitar (low octave) 2                         midi  act=1 mute=0 solo=0 gain=  -4.1 pan=['0.2877500057220459'] w=['0'] out=['Master']
+      [diskwriter] recorder:sitar (low octave) active=1
+      [diskreader] player:sitar (low octave) active=1
+      [vst3] DecentSampler active=1
+recorder 2                                   midi  act=1 mute=0 solo=0 gain=   0.7 pan=['1'] w=['0'] out=['Master']
+      [diskwriter] recorder:recorder active=1
+      [diskreader] player:recorder active=1
+      [vst3] DecentSampler active=1
+main electric guitar 1 1                     midi  act=1 mute=0 solo=0 gain= -13.2 pan=['0.55000001192092896'] w=['0'] out=['Guitar Chords Bus']
+      [diskwriter] recorder:main electric guitar active=1
+      [diskreader] player:main electric guitar active=1
+      [lv2] MIDI Strum active=1
+           bpmsrc=1
+           bpm=128
+           mode=2
+           collect=15
+           duration=0.53865975141525269
+           adjspeed=0
+           adjvelocity=81.979377746582031
+           randspeed=0
+           randvelocity=0
+      [vst3] sfizz active=1
+      [vst3] Guitarix active=1
+main electric guitar 1 1 1                   midi  act=1 mute=0 solo=0 gain= -12.1 pan=['0.49375000596046448'] w=['0'] out=['Guitar Chords Bus']
+      [diskwriter] recorder:main electric guitar active=1
+      [diskreader] player:main electric guitar active=1
+      [lv2] MIDI Strum active=1
+           bpmsrc=1
+           bpm=128
+           mode=0
+           collect=15
+           duration=0.53865975141525269
+           adjspeed=0
+           adjvelocity=81.979377746582031
+           randspeed=0
+           randvelocity=0
+      [vst3] sfizz active=1
+      [vst3] Guitarix active=1
+Guitar Chords Bus                            audio act=1 mute=0 solo=0 gain=  -8.2 pan=['0.5'] w=['0'] out=['Master']
+      [lv2] ACE Delay active=1
+           inv=0
+           sync=1
+           time=12.955790519714355
+           div=2
+           drywet=32.474224090576172
+           feedback=75.773200988769531
+           lpf=11313.7685546875
+           gain=2.6666688919067383
+           enable=1
+           dot=1
+      AUTOMATION gain state=Play points=7
+Synth                                        midi  act=1 mute=0 solo=0 gain= -21.4 pan=['0.5'] w=['0'] out=['Guitar Chords Bus']
+      [diskwriter] recorder:Synth active=1
+      [diskreader] player:Synth active=1
+      [lv2] Helm active=1
+           lv2_freewheel=0
+           amp_attack=0
+           amp_decay=0.11764699965715408
+           amp_release=0
+           amp_sustain=0
+           arp_frequency=0.60000002384185791
+           arp_gate=0.5
+           arp_octaves=0
+           arp_on=0
+           arp_pattern=0
+           arp_sync=0.33333298563957214
+           arp_tempo=0.81818199157714844
+           beats_per_minute=0.42857098579406738
+           cross_modulation=1
+           cutoff=0.19327700138092041
+           delay_dry_wet=0.043630998581647873
+           delay_feedback=0.60799998044967651
+           delay_frequency=0.57142901420593262
+           delay_on=1
+           delay_sync=0.66666698455810547
+           delay_tempo=0.72727298736572266
+           distortion_drive=1
+           distortion_mix=1
+           distortion_on=1
+           distortion_type=0
+           fil_attack=0.02500000037252903
+           fil_decay=0.375
+           fil_env_depth=0.5
+           fil_release=0.375
+           fil_sustain=0.5
+           filter_blend=1
+           filter_drive=0
+           filter_on=0
+           filter_shelf=0
+           filter_style=0
+           formant_on=0
+           formant_x=0.5
+           formant_y=0.5
+           keytrack=0.5
+           legato=0
+           mod_attack=0.02500000037252903
+           mod_decay=0.375
+           mod_release=0.375
+           mod_sustain=0.5
+           mono_lfo_1_amplitude=1
+           mono_lfo_1_frequency=0.61538499593734741
+           mono_lfo_1_retrigger=0.5
+           mono_lfo_1_sync=0.33333298563957214
+           mono_lfo_1_tempo=0.54545497894287109
+           mono_lfo_1_waveform=0.25
+           mono_lfo_2_amplitude=1
+           mono_lfo_2_frequency=0.61538499593734741
+           mono_lfo_2_retrigger=0
+           mono_lfo_2_sync=0.33333298563957214
+           mono_lfo_2_tempo=0.63636398315429688
+           mono_lfo_2_waveform=0
+           noise_volume=0
+           num_steps=0.22580599784851074
+           osc_1_transpose=0.5
+           osc_1_tune=0.5
+           osc_1_unison_detune=0.19200000166893005
+           osc_1_unison_voices=0.28571400046348572
+           osc_1_volume=0.22672200202941895
+           osc_1_waveform=0.40000000596046448
+           osc_2_transpose=0.625
+           osc_2_tune=0.5
+           osc_2_unison_detune=0.25600001215934753
+           osc_2_unison_voices=0.42857098579406738
+           osc_2_volume=0.26853099465370178
+           osc_2_waveform=0.20000000298023224
+           osc_feedback_amount=0.5
+           osc_feedback_transpose=0.5
+           osc_feedback_tune=0.5
+           pitch_bend_range=0.083333000540733337
+           poly_lfo_amplitude=1
+           poly_lfo_frequency=0.61538499593734741
+           poly_lfo_sync=0.33333298563957214
+           poly_lfo_tempo=0.63636398315429688
+           poly_lfo_waveform=0
+           polyphony=0.096773996949195862
+           portamento=0
+           portamento_type=0
+           resonance=0
+           reverb_damping=0.14399999380111694
+           reverb_dry_wet=0.18680599331855774
+           reverb_feedback=0.5
+           reverb_on=1
+           step_frequency=0.63636398315429688
+           step_seq_00=0.5
+           step_seq_01=0.5
+           step_seq_02=0.5
+           step_seq_03=0.5
+           step_seq_04=0.5
+           step_seq_05=0.5
+           step_seq_06=0.5
+           step_seq_07=0.5
+           step_seq_08=0.5
+           step_seq_09=0.5
+           step_seq_10=0.5
+           step_seq_11=0.5
+           step_seq_12=0.5
+           step_seq_13=0.5
+           step_seq_14=0.5
+           step_seq_15=0.5
+           step_seq_16=0.5
+           step_seq_17=0.5
+           step_seq_18=0.5
+           step_seq_19=0.5
+           step_seq_20=0.5
+           step_seq_21=0.5
+           step_seq_22=0.5
+           step_seq_23=0.5
+           step_seq_24=0.5
+           step_seq_25=0.5
+           step_seq_26=0.5
+           step_seq_27=0.5
+           step_seq_28=0.5
+           step_seq_29=0.5
+           step_seq_30=0.5
+           step_seq_31=0.5
+           step_sequencer_retrigger=0
+           step_sequencer_sync=0.33333298563957214
+           step_sequencer_tempo=0.63636398315429688
+           step_smoothing=0
+           stutter_frequency=0
+           stutter_on=0
+           stutter_resample_frequency=0
+           stutter_resample_sync=0.33333298563957214
+           stutter_resample_tempo=0.54545497894287109
+           stutter_softness=0
+           stutter_sync=0.33333298563957214
+           stutter_tempo=0.40000000596046448
+           sub_octave=0
+           sub_shuffle=1
+           sub_volume=0.079834997653961182
+           sub_waveform=0.40000000596046448
+           unison_1_harmonize=0
+           unison_2_harmonize=0
+           velocity_track=0.5
+           volume=0.49261000752449036
+Toms 1                                       midi  act=1 mute=0 solo=0 gain=  -2.6 pan=['0.093302823603153229'] w=['1'] out=['Drum Bus']
+      [diskwriter] recorder:Toms active=1
+      [diskreader] player:Toms active=1
+      [luaproc] AVL Drumkit MIDI Map active=1
+      [lv2] Black Pearl Drumkit Multi active=1
+semiopen hi hat 1                            midi  act=1 mute=1 solo=0 gain=  -0.1 pan=['0.61916208267211914'] w=['1'] out=['Distorted Drum Bus 1']
+      [diskwriter] recorder:semiopen hi hat active=1
+      [diskreader] player:semiopen hi hat active=1
+      [luaproc] AVL Drumkit MIDI Map active=1
+      [lv2] Black Pearl Drumkit Multi active=1
+Distorted Drum Bus 1                         audio act=1 mute=0 solo=0 gain= -11.8 pan=['0.5'] w=['0'] out=['Master']
+      [vst3] Guitarix active=1
+      [vst3] CHOWTapeModel active=1
+      [lv2] ZynDistortion active=1
+           lrcross=76
+           drive=124
+           level=105
+           type=9
+           negate=0
+           lpf=77
+           hpf=93
+           stereo=0
+           pf=0
+fill                                         midi  act=1 mute=0 solo=0 gain=  -0.8 pan=['0.021003967151045799'] w=['1'] out=['Distorted Drum Bus 1']
+      [diskwriter] recorder:fill active=1
+      [diskreader] player:fill active=1
+      [luaproc] AVL Drumkit MIDI Map active=1
+      [lv2] Blonde Bop Drumkit active=1
+Intruments 2                                 audio act=1 mute=0 solo=0 gain=   0.0 pan=['0.5'] w=['0'] out=['Master']
+      [lv2] ACE EQ active=1
+           freql=160
+           gl=0
+           freq1=300
+           g1=0
+           bw1=1
+           freq2=1000
+           g2=0
+           bw2=1
+           freq3=2500
+           g3=0
+           bw3=1
+           freq4=6000
+           g4=0
+           bw4=1
+           freqh=6000
+           gh=4
+           master=0
+           filtogl=1
+           filtog1=1
+           filtog2=1
+           filtog3=1
+           filtog4=1
+           filtogh=1
+           enable=1
+      AUTOMATION gain state=Touch points=21
+fill 1                                       midi  act=1 mute=0 solo=0 gain=  -0.8 pan=['0.26572078466415405'] w=['1'] out=['Distorted Drum Bus 1', 'Master']
+      [diskwriter] recorder:fill active=1
+      [diskreader] player:fill active=1
+      [luaproc] AVL Drumkit MIDI Map active=1
+      [lv2] Black Pearl Drumkit Multi active=1
+semiopen hi hat 1 1                          midi  act=1 mute=0 solo=0 gain=  -0.3 pan=['0.61916208267211914'] w=['1'] out=['Distorted Drum Bus 1']
+      [diskwriter] recorder:semiopen hi hat active=1
+      [diskreader] player:semiopen hi hat active=1
+      [luaproc] AVL Drumkit MIDI Map active=1
+      [lv2] Black Pearl Drumkit Multi active=1
+Bass Bus                                     audio act=1 mute=0 solo=0 gain= -59.1 pan=['0.5'] w=['0'] out=['Master']
+      [lv2] ZynDistortion active=1
+           lrcross=127
+           drive=127
+           level=127
+           type=13
+           negate=0
+           lpf=50
+           hpf=21
+           stereo=0
+           pf=0
+toy piano 1 riff                             midi  act=1 mute=0 solo=0 gain= -14.6 pan=['0.05000000074505806'] w=['0'] out=['Master']
+      [diskwriter] recorder:toy piano 1 riff active=1
+      [diskreader] player:toy piano 1 riff active=1
+      [lv2] MIDI Strum active=0
+           bpmsrc=1
+           bpm=150
+           mode=0
+           collect=57.216499328613281
+           duration=1.9819587469100952
+           adjspeed=0
+           adjvelocity=54.268035888671875
+           randspeed=0.38144329190254211
+           randvelocity=0.31958761811256409
+      [vst3] DecentSampler active=1
+      AUTOMATION pan-azimuth state=Off points=8
+      AUTOMATION gain state=Off points=146
+Glok                                         midi  act=1 mute=0 solo=0 gain=  -5.4 pan=['0.46274998784065247'] w=['0'] out=['Glokenspeil Bus']
+      [diskwriter] recorder:Glok active=1
+      [diskreader] player:Glok active=1
+      [lv2] MIDI Chromatic Transpose active=1
+           channelf=0
+           transpose=12
+           inversion=0
+      [lv2] MIDI Strum active=0
+           bpmsrc=1
+           bpm=150
+           mode=0
+           collect=57.216499328613281
+           duration=1.9819587469100952
+           adjspeed=0
+           adjvelocity=54.268035888671875
+           randspeed=0.38144329190254211
+           randvelocity=0.31958761811256409
+      [vst3] DecentSampler active=1
+Glok Low                                     midi  act=1 mute=0 solo=0 gain=  -6.5 pan=['0.21275000274181366'] w=['0'] out=['Glokenspeil Bus']
+      [diskwriter] recorder:Glok Low active=1
+      [diskreader] player:Glok Low active=1
+      [lv2] MIDI Chromatic Transpose active=1
+           channelf=0
+           transpose=12
+           inversion=0
+      [lv2] MIDI Strum active=0
+           bpmsrc=1
+           bpm=150
+           mode=0
+           collect=57.216499328613281
+           duration=1.9819587469100952
+           adjspeed=0
+           adjvelocity=54.268035888671875
+           randspeed=0.38144329190254211
+           randvelocity=0.31958761811256409
+      [vst3] DecentSampler active=1
+Glok Highest                                 midi  act=1 mute=0 solo=0 gain= -17.1 pan=['0.75599998235702515'] w=['0'] out=['Glokenspeil Bus']
+      [diskwriter] recorder:Glok Highest active=1
+      [diskreader] player:Glok Highest active=1
+      [lv2] MIDI Chromatic Transpose active=1
+           channelf=0
+           transpose=12
+           inversion=0
+      [lv2] MIDI Strum active=0
+           bpmsrc=1
+           bpm=150
+           mode=0
+           collect=57.216499328613281
+           duration=1.9819587469100952
+           adjspeed=0
+           adjvelocity=54.268035888671875
+           randspeed=0.38144329190254211
+           randvelocity=0.31958761811256409
+      [vst3] DecentSampler active=1
+Glokenspeil Bus                              audio act=1 mute=0 solo=0 gain= -21.1 pan=['0.81225001811981201'] w=['0'] out=['Master']
+      [lxvst] ZynDistortion active=1
+Toms 1 1                                     midi  act=1 mute=0 solo=0 gain=  -2.6 pan=['0.093302823603153229'] w=['1'] out=['Drum Bus']
+      [diskwriter] recorder:Toms active=1
+      [diskreader] player:Toms active=1
+      [luaproc] AVL Drumkit MIDI Map active=1
+      [vst3] MT-PowerDrumKit active=1
+String Bus                                   audio act=1 mute=0 solo=0 gain=  -4.8 pan=['0.5'] w=['0'] out=['Master']
+      AUTOMATION gain state=Touch points=11
+KEY CLICKS                                   audio act=1 mute=0 solo=0 gain= -14.7 pan=['0.5'] w=['0'] out=['Master']
+      [diskwriter] recorder:KEY CLICKS active=1
+      [diskreader] player:KEY CLICKS active=1
+DRONE A                                      audio act=1 mute=0 solo=0 gain=   0.0 pan=['0.5'] w=['0'] out=['Master']
+      [diskwriter] recorder:DRONE A active=1
+      [diskreader] player:DRONE A active=1
+Audio 2                                      audio act=1 mute=0 solo=0 gain=   0.0 pan=['1'] w=['0'] out=['Master']
+      [diskwriter] recorder:Audio 2 active=1
+      [diskreader] player:Audio 2 active=1
+TEMPO
+   Tempo 128 128 1|1|0 None None
+   Tempo 127.00000026998299 127.00000026998299 87|1|0 None None
+   Tempo 125 125 87|2|0 None None
+   Tempo 122.9999998038903 122.9999998038903 87|3|0 None None
+   Tempo 121.00000000714522 121.00000000714522 87|4|0 None None
+   Tempo 119.00000029513889 119.00000029513889 88|1|0 None None
+   Tempo 116.99999962691327 116.99999962691327 88|2|0 None None
+   Tempo 115.00000013581821 115.00000013581821 88|3|0 None None
+   Tempo 112.99999992659912 112.99999992659912 88|4|0 None None
+   Tempo 128 128 89|1|0 None None
+   Tempo 128 128 118|1|0 None None
+   Tempo 127.39999992627315 127.39999992627315 118|2|0 None None
+   Tempo 126.19999976897913 126.19999976897913 118|3|0 None None
+   Tempo 124.50000009925064 124.50000009925064 118|4|0 None None
+   Tempo 122.40000015612245 122.40000015612245 119|1|0 None None
+   Tempo 120.09999993049769 120.09999993049769 119|2|0 None None
+   Tempo 117.40000013172005 117.40000013172005 119|3|0 None None
+   Tempo 114.40000002161753 114.40000002161753 119|4|0 None None
+   Tempo 111.19999984240363 111.19999984240363 120|1|0 None None
+   Tempo 107.6999998645355 107.6999998645355 120|2|0 None None
+   Tempo 104.00000014739229 104.00000014739229 120|3|0 None None
+   Tempo 100 100 120|4|0 None None
+   Tempo 95.800000121062453 95.800000121062453 121|1|0 None None
+   Tempo 91.400000169475149 91.400000169475149 121|2|0 None None
+   Tempo 86.800000086111112 86.800000086111112 121|3|0 None None
+   Tempo 82.000000067791007 82.000000067791007 121|4|0 None None
+   Tempo 80 80 122|1|0 None None
+   Meter None None 1|1|0 4 None
+LOCATIONS
+   session b15360 b929280 IsSessionRange
+   end guitar b523749 b523749 IsMark
+   mark2 b398586 b398586 IsMark
+   mark3 b899295 b899295 IsMark
+PLAYLISTS
+  PL Helm.1 (orig 83398) regions=0
+  PL HEAVEN (orig 83910) regions=1
+      Take17_HEAVEN-1.1 pos=None len=b331758@b51933 start=b22922 muted=0 src=95455
+  PL Helm 1 1 (orig 84684) regions=0
+  PL Audio 1.1 (orig 85380) regions=1
+      Take4_Audio 1-1.1 pos=None len=a15811367040@a2776506600 start=a0 muted=0 src=85493
+  PL Surge XT.2 (orig 89160) regions=2
+      Take21_Surge XT-1.1 pos=None len=b415680@b0 start=b0 muted=0 src=104872
+      Take56_Surge XT-1.1 pos=None len=b189216@b455040 start=b378 muted=0 src=145235
+  PL Blonde Bop Drumkit Multi.1 (orig 105134) regions=1
+      Take507_semiopen hi hat-1.1 pos=None len=b280320@b379200 start=b229440 muted=0 src=956279
+  PL snare (orig 110121) regions=0
+  PL kick (orig 110558) regions=1
+      AI_kick_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400001
+  PL Surge XT 1.1 (orig 110957) regions=2
+      Take28_Surge XT 1-1.1 pos=None len=b62303@b372985 start=b0 muted=0 src=143159
+      Take33_Surge XT 1-1.1 pos=None len=b41782@b451027 start=b22793 muted=0 src=143854
+  PL guitar prometo.1 (orig 142648) regions=1
+      Take386_guitar prometo middle-1.1 pos=None len=b145350@b394046 start=b12512 muted=0 src=548612
+  PL Surge XT 1 1 (orig 143321) regions=1
+      Take31_Surge XT 1 1-1.1 pos=None len=b56274@b405764 start=b0 muted=0 src=143779
+  PL Toms (orig 144146) regions=1
+      AI_Toms_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400010
+  PL Surge XT 2 (orig 145480) regions=2
+      Take66_Surge XT-3.1 pos=None len=b17516@b642867 start=b14269 muted=0 src=160252
+      Take62_Surge XT 2-1.1 pos=None len=b244983@b675840 start=b139060 muted=0 src=148163
+  PL Apr 25 at 17-31 (orig 160700) regions=4
+      Apr 25 at 17-31.3 pos=None len=a29282664600@a1521652125 start=a1197723844 muted=0 src=160687
+      Apr 25 at 17-31.4 pos=None len=a4740967560@a30804379200 start=a30480450919 muted=0 src=160687
+      Apr 25 at 17-31.7 pos=None len=a10291181880@a35425530000 start=a52742413159 muted=0 src=160687
+      Apr 25 at 17-31.20 pos=None len=a4215230880@a57676736250 start=a79016361874 muted=0 src=160687
+  PL Apr 25 at 17-31 1 (orig 161099) regions=1
+      Apr 25 at 17-31.18 pos=None len=a13175180760@a44496073125 start=a65841177439 muted=0 src=160687
+  PL MT-PowerDrumKit.1 (orig 161720) regions=1
+      Take291_MT-PowerDrumKit-1.1 pos=None len=b258911@b644905 start=b0 muted=0 src=392447
+  PL bass.1 (orig 181587) regions=1
+      AI_bass_v1.1 pos=None len=b929280@b0 start=b0 muted=0 src=7210001
+  PL string (orig 186543) regions=1
+      Take297_string-1.1 pos=None len=b94362@b373846 start=b0 muted=0 src=425333
+  PL bass 1 (orig 189026) regions=1
+      Take65_guitar prometo-4.1 pos=None len=b117146@b399158 start=b151694 muted=0 src=189340
+  PL riff (orig 191248) regions=2
+      Take123_riff-1.2 pos=None len=b156160@b504320 start=b0 muted=0 src=195594
+      Take123_riff-1.3 pos=None len=b155341@b675840 start=b156160 muted=0 src=195594
+  PL trumpet (orig 198179) regions=1
+      AI_recorder_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400040
+  PL semiclosed hi hat 1 (orig 205407) regions=2
+      Take573_semiclosed hi hat 1-1.2 pos=None len=b147840@b385920 start=b23999 muted=0 src=2465151
+      Take586_semiclosed hi hat 1-1.1 pos=None len=b138499@b533760 start=b0 muted=0 src=2467272
+  PL saxophone (orig 206692) regions=0
+  PL piano (orig 256160) regions=0
+  PL recorder 1 (orig 259492) regions=3
+      Take239_recorder 1-1.1 pos=None len=b12393@b173596 start=b18627 muted=0 src=290643
+      Take249_recorder 1-1.1 pos=None len=b11564@b266135 start=b14301 muted=0 src=291302
+      Take252_recorder 1-1.1 pos=None len=b12827@b333600 start=b49086 muted=0 src=291497
+  PL guitar prometo middle 1 (orig 323602) regions=1
+      AI_guitar_prometo_middle_1_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400064
+  PL yiee (orig 383226) regions=0
+  PL string 1 (orig 425533) regions=1
+      Take299_string 1-1.1 pos=None len=b47042@b454572 start=b40951 muted=0 src=428752
+  PL snare 1 (orig 430848) regions=1
+      AI_snare_1_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400004
+  PL snare 2 (orig 432921) regions=1
+      AI_snare_2_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400007
+  PL guitar prometo middle 2 (orig 548917) regions=1
+      AI_main_electric_guitar_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400067
+  PL guitar prometo middle 2 1 (orig 550671) regions=1
+      AI_p8_semitone_guitar_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400025
+  PL guitar prometo middle 2 2.1 (orig 551172) regions=1
+      AI_m12_semitone_guitar_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400070
+  PL Surge XT 2 (chorus) 1 (orig 554193) regions=1
+      Take422_Surge XT 2 (chorus)-3.1 pos=None len=b136141@b390913 start=b0 muted=0 src=556922
+  PL creepy ups and downs piano (orig 851246) regions=0
+  PL dreamy (orig 851786) regions=1
+      AI_dreamy_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400052
+  PL toy piano (orig 852426) regions=1
+      AI_toy_piano_m6.1 pos=None len=b842880@b86400 start=b86400 muted=0 src=7400061
+  PL sitar (low octave) 1 (orig 856273) regions=1
+      AI_sitar_high_ovtave_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400073
+  PL sitar (low octave) 1 (orig 857625) regions=1
+      AI_sitar_low_octave_1_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400046
+  PL DecentSampler.1 (orig 902783) regions=3
+      Take468_DecentSampler-1.2 pos=None len=b48960@b18240 start=b18240 muted=0 src=903527
+      Take468_DecentSampler-1.5 pos=None len=b19200@b111360 start=b111360 muted=0 src=903527
+      Take469_DecentSampler-1.1 pos=None len=b151680@b264960 start=b136119 muted=0 src=903624
+  PL toy piano 1 (orig 906885) regions=1
+      AI_toy_piano_1_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400049
+  PL String (orig 953366) regions=1
+      Take503_String-1.1 pos=None len=b266164@b652983 start=b0 muted=0 src=954964
+  PL String 1 (orig 955427) regions=1
+      Take503_String-3.1 pos=None len=b266164@b652983 start=b0 muted=0 src=956025
+  PL SurgeXT 1 1 (orig 1095402) regions=1
+      Take21_Surge XT-14.1 pos=None len=b455040@b0 start=b0 muted=0 src=1098221
+  PL saxophone 1 (orig 1144641) regions=1
+      Take513_saxophone 1-3.1 pos=None len=b27893@b582667 start=b0 muted=0 src=1178747
+  PL rhodes (orig 1194933) regions=2
+      Take524_rhodes-1.1 pos=None len=b59520@b541440 start=b176640 muted=0 src=1200833
+      Take589_rhodes-1.1 pos=None len=b253440@b667383 start=b11520 muted=0 src=3830968
+  PL +8 semitone guitar 1.1 (orig 1202373) regions=1
+      AI_p4_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400028
+  PL rhodes 1 (orig 1305103) regions=1
+      Take552_rhodes 1-1.5 pos=None len=b14400@b568320 start=b199680 muted=0 src=1309095
+  PL main electric guitar 1 (orig 1309360) regions=1
+      AI_main_electric_guitar_1_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400031
+  PL Surge XT 2 (chorus) 2 (orig 1313380) regions=1
+      Take62_Surge XT 2-5.1 pos=None len=b244950@b675873 start=b139060 muted=0 src=1316228
+  PL Main Output (Surge XT 2 (chorus) 2).1 (orig 1316343) regions=0
+  PL Aux Output 1 (Surge XT 2 (chorus) 2).1 (orig 1316418) regions=0
+  PL Aux Output 2 (Surge XT 2 (chorus) 2).1 (orig 1316493) regions=0
+  PL Surge XT 2 (chorus) 2 1 (orig 1316653) regions=2
+      Take66_Surge XT-8.1 pos=None len=b17516@b643200 start=b14269 muted=0 src=1317474
+      Take62_Surge XT 2-7.1 pos=None len=b243840@b676023 start=b139060 muted=0 src=1317320
+  PL sitar (low octave) 2 (orig 1399159) regions=0
+  PL recorder 2.1 (orig 1402003) regions=1
+      AI_recorder_2_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400043
+  PL main electric guitar 1 1 (orig 1595889) regions=1
+      AI_main_electric_guitar_1_1_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400034
+  PL main electric guitar 1 1 1 (orig 1603590) regions=1
+      Take566_main electric guitar 1-6.1 pos=None len=b163578@b360960 start=b0 muted=0 src=7210010
+  PL main electric guitar 1 2.1 (orig 1611251) regions=1
+      AI_Synth_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400037
+  PL Toms 1 (orig 1825042) regions=1
+      AI_Toms_1_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400013
+  PL semiopen hi hat 1 (orig 2468649) regions=3
+      mtpdk-143.2 pos=None len=b26880@b675840 start=b0 muted=0 src=3829730
+      mtpdk-143.5 pos=None len=b87360@b711360 start=b35520 muted=0 src=3829730
+      mtpdk-152.1 pos=None len=b120000@b798720 start=b0 muted=0 src=3829916
+  PL semiopen hi hat 1 1.1 (orig 2694690) regions=1
+      AI_fill_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400016
+  PL fill 1 (orig 4509033) regions=1
+      AI_fill_1_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400019
+  PL semiopen hi hat 1 1.1 (orig 4512183) regions=1
+      AI_semiopen_hi_hat_1_1_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400022
+  PL toy piano 1 riff (orig 4741513) regions=1
+      Take599_toy piano 1 riff-1.2 pos=None len=b128640@b517440 start=b25920 muted=0 src=4746035
+  PL String 2 (orig 4746370) regions=1
+      Take610_String 2-1.1 pos=None len=b118822@b521280 start=b22080 muted=0 src=4753841
+  PL String 2 1 (orig 4750144) regions=1
+      AI_Glok_Low_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400055
+  PL String 2 2 (orig 4754082) regions=1
+      AI_Glok_Highest_m6.1 pos=None len=b929280@b0 start=b0 muted=0 src=7400058
+  PL Toms 1 1 (orig 4757978) regions=0
+  PL KEY CLICKS.1 (orig 7348449) regions=1
+      AI_keyclicks6.1 pos=None len=a64642144560@a0 start=a0 muted=0 src=7400076
+  PL DRONE A.1 (orig 7348519) regions=1
+      AI_drone_A.1 pos=None len=a64642144560@a0 start=a0 muted=0 src=7400080
+  PL Audio 2.2 (orig 8147978) regions=1
+      Audio 2-2.1 pos=None len=a55537517280@a8864100000 start=a8460684960 muted=0 src=8148043
+SOURCES
+   83483 Helm-2.mid midi
+   83810 Take2_Helm-1.mid midi
+   85445 Audio 1-1.wav audio
+   85493 Take4_Audio 1-1.wav audio
+   91677 Take6_Surge XT-1.mid midi
+   94767 Take7_Surge XT-9.mid midi
+   94770 Take6_Surge XT-2.mid midi
+   94781 Take6_Surge XT-3.mid midi
+   94792 Take6_Surge XT-4.mid midi
+   94803 Take6_Surge XT-5.mid midi
+   94814 Take6_Surge XT-6.mid midi
+   94825 Take6_Surge XT-7.mid midi
+   94927 Audio 2-1%L.wav audio
+   94929 Audio 2-1%R.wav audio
+   94992 Take9_Audio 2-1%L.wav audio
+   94994 Take9_Audio 2-1%R.wav audio
+   95051 Take10_Audio 2-1%L.wav audio
+   95053 Take10_Audio 2-1%R.wav audio
+   95110 Take11_Audio 2-1%L.wav audio
+   95112 Take11_Audio 2-1%R.wav audio
+   95167 Take12_Audio 2-1%L.wav audio
+   95169 Take12_Audio 2-1%R.wav audio
+   95227 Take13_Audio 2-1%L.wav audio
+   95229 Take13_Audio 2-1%R.wav audio
+   95294 Take14_Audio 2-1%L.wav audio
+   95296 Take14_Audio 2-1%R.wav audio
+   95350 Take15_Audio 2-1%L.wav audio
+   95352 Take15_Audio 2-1%R.wav audio
+   95406 Take16_Audio 2-1%L.wav audio
+   95408 Take16_Audio 2-1%R.wav audio
+   95455 Take17_HEAVEN-1.mid midi
+   104236 Take18_Surge XT-6.mid midi
+   104843 Take20_Surge XT-1.mid midi
+   104872 Take21_Surge XT-1.mid midi
+   109183 Take22_Blonde Bop Drumkit Multi-2.mid midi
+   109919 Take23_Blonde Bop Drumkit Multi-1.mid midi
+   110410 Take24_snare-1.mid midi
+   110441 Take25_snare-1.mid midi
+   110852 Take26_kick-1.mid midi
+   142733 guitar prometo-2.mid midi
+   143159 Take28_Surge XT 1-1.mid midi
+   143618 Take30_Surge XT 1 1-1.mid midi
+   143779 Take31_Surge XT 1 1-1.mid midi
+   143854 Take33_Surge XT 1-1.mid midi
+   143973 Take36_Surge XT 1 1-1.mid midi
+   144515 Take38_Toms-1.mid midi
+   144556 Take39_Toms-1.mid midi
+   144597 Take40_Toms-1.mid midi
+   144672 Take42_Toms-1.mid midi
+   144801 Take46_semiopen hi hat-1.mid midi
+   144856 Take47_snare-1.mid midi
+   144968 Take50_snare-1.mid midi
+   145045 Take52_snare-1.mid midi
+   145153 Take54_Surge XT-1.mid midi
+   145194 Take55_Surge XT-1.mid midi
+   145235 Take56_Surge XT-1.mid midi
+   147943 Take60_Surge XT 2-1.mid midi
+   148120 Take61_Surge XT 2-1.mid midi
+   148163 Take62_Surge XT 2-1.mid midi
+   157928 Take63_guitar prometo-3.mid midi
+   159884 Take62_Surge XT 2-3.mid midi
+   159982 Take64_guitar prometo-2.mid midi
+   160069 Take65_guitar prometo-2.mid midi
+   160105 Take66_Surge XT-1.mid midi
+   160205 Take67_snare-1.mid midi
+   160252 Take66_Surge XT-3.mid midi
+   160687 Apr 25 at 17-31%L.wav audio
+   160688 Apr 25 at 17-31%R.wav audio
+   161453 Take68_snare-1.mid midi
+   161500 Take69_snare-1.mid midi
+   161553 Take70_snare-1.mid midi
+   161600 Take71_snare-1.mid midi
+   161647 Take72_snare-1.mid midi
+   166544 mtpdk-1.mid midi
+   166578 mtpdk-2.mid midi
+   166595 mtpdk-3.mid midi
+   166608 mtpdk-4.mid midi
+   166621 mtpdk-5.mid midi
+   166634 mtpdk-6.mid midi
+   181672 bass-2.mid midi
+   182194 Take74_bass-1.mid midi
+   182248 Take75_bass-1.mid midi
+   182251 Take21_Surge XT-3.mid midi
+   182273 Take21_Surge XT-4.mid midi
+   182284 Take21_Surge XT-5.mid midi
+   182295 Take21_Surge XT-6.mid midi
+   183384 Take76_bass-1.mid midi
+   183479 Take78_bass-1.mid midi
+   183618 Take81_bass-1.mid midi
+   183669 Take82_bass-1.mid midi
+   183720 Take83_bass-1.mid midi
+   183771 Take84_bass-1.mid midi
+   183822 Take85_bass-1.mid midi
+   183944 Take87_bass-1.mid midi
+   183995 Take88_bass-1.mid midi
+   184046 Take89_bass-1.mid midi
+   184102 Take90_bass-1.mid midi
+   186850 Take91_string-1.mid midi
+   188491 Take92_string-1.mid midi
+   188542 Take93_string-1.mid midi
+   188593 Take94_string-1.mid midi
+   188644 Take95_string-1.mid midi
+   188695 Take96_string-1.mid midi
+   188746 Take97_string-1.mid midi
+   188841 Take99_string-1.mid midi
+   188932 Take65_guitar prometo-3.mid midi
+   189340 Take65_guitar prometo-4.mid midi
+   189678 mtpdk-7.mid midi
+   189686 mtpdk-8.mid midi
+   189694 mtpdk-9.mid midi
+   189702 mtpdk-10.mid midi
+   189710 mtpdk-11.mid midi
+   189799 mtpdk-12.mid midi
+   189807 mtpdk-13.mid midi
+   189815 mtpdk-14.mid midi
+   189823 mtpdk-15.mid midi
+   189831 mtpdk-16.mid midi
+   189839 mtpdk-17.mid midi
+   189847 mtpdk-18.mid midi
+   189855 mtpdk-19.mid midi
+   189863 mtpdk-20.mid midi
+   189871 mtpdk-21.mid midi
+   189902 mtpdk-22.mid midi
+   189910 mtpdk-23.mid midi
+   189918 mtpdk-24.mid midi
+   189926 mtpdk-25.mid midi
+   189934 mtpdk-26.mid midi
+   189942 mtpdk-27.mid midi
+   189950 mtpdk-28.mid midi
+   189958 mtpdk-29.mid midi
+   189966 mtpdk-30.mid midi
+   189974 mtpdk-31.mid midi
+   190052 Take100_bass 1-1.mid midi
+   194393 Take101_riff-1.mid midi
+   194448 Take102_riff-1.mid midi
+   194506 Take103_riff-1.mid midi
+   194561 Take104_riff-1.mid midi
+   194616 Take105_riff-1.mid midi
+   194671 Take106_riff-1.mid midi
+   194726 Take107_riff-1.mid midi
+   194781 Take108_riff-1.mid midi
+   194836 Take109_riff-1.mid midi
+   195093 Take114_riff-1.mid midi
+   195148 Take115_riff-1.mid midi
+   195203 Take116_riff-1.mid midi
+   195258 Take117_riff-1.mid midi
+   195326 Take118_riff-1.mid midi
+   195381 Take119_riff-1.mid midi
+   195484 Take121_riff-1.mid midi
+   195539 Take122_riff-1.mid midi
+   195594 Take123_riff-1.mid midi
+   195649 Take124_riff-1.mid midi
+   195729 Take125_riff-1.mid midi
+   195832 Take127_riff-1.mid midi
+   195999 Take130_riff-1.mid midi
+   196838 Take132_riff-1.mid midi
+   196898 Take133_riff-1.mid midi
+   196953 Take134_riff-1.mid midi
+   197008 Take135_riff-1.mid midi
+   197068 Take136_riff-1.mid midi
+   197123 Take137_riff-1.mid midi
+   197178 Take138_riff-1.mid midi
+   197238 Take139_riff-1.mid midi
+   197293 Take140_riff-1.mid midi
+   197348 Take141_riff-1.mid midi
+   197403 Take142_riff-1.mid midi
+   197458 Take143_riff-1.mid midi
+   197569 Take145_riff-1.mid midi
+   197624 Take146_riff-1.mid midi
+   197679 Take147_riff-1.mid midi
+   197734 Take148_riff-1.mid midi
+   197789 Take149_riff-1.mid midi
+   197892 Take151_riff-1.mid midi
+   197947 Take152_riff-1.mid midi
+   202887 Take154_trumpet-1.mid midi
+   202944 Take155_trumpet-1.mid midi
+   203001 Take156_trumpet-1.mid midi
+   203058 Take157_trumpet-1.mid midi
+   203115 Take158_trumpet-1.mid midi
+   203576 Take159_trumpet-1.mid midi
+   203633 Take160_trumpet-1.mid midi
+   203690 Take161_trumpet-1.mid midi
+   203747 Take162_trumpet-1.mid midi
+   203804 Take163_trumpet-1.mid midi
+   203861 Take164_trumpet-1.mid midi
+   203918 Take165_trumpet-1.mid midi
+   203975 Take166_trumpet-1.mid midi
+   204032 Take167_trumpet-1.mid midi
+   204089 Take168_trumpet-1.mid midi
+   204146 Take169_trumpet-1.mid midi
+   204203 Take170_trumpet-1.mid midi
+   204260 Take171_trumpet-1.mid midi
+   204367 Take173_trumpet-1.mid midi
+   205232 Take176_snare-1.mid midi
+   205837 Take178_semiclosed hi hat 1-1.mid midi
+   205896 Take179_semiclosed hi hat 1-1.mid midi
+   205955 Take180_semiclosed hi hat 1-1.mid midi
+   205982 Take181_snare-1.mid midi
+   206050 Take182_snare-1.mid midi
+   206171 Take184_kick-1.mid midi
+   206242 Take185_kick-1.mid midi
+   206301 Take186_kick-1.mid midi
+   206360 Take187_kick-1.mid midi
+   209852 Take189_msuc box-1.mid midi
+   209915 Take190_msuc box-1.mid midi
+   209976 Take191_msuc box-1.mid midi
+   210145 Take194_msuc box-1.mid midi
+   210299 Take196_msuc box-1.mid midi
+   256503 Take197_piano-1.mid midi
+   257623 Take198_piano-1.mid midi
+   257688 Take199_piano-1.mid midi
+   257753 Take200_piano-1.mid midi
+   257816 Take201_piano-1.mid midi
+   257879 Take202_piano-1.mid midi
+   257942 Take203_piano-1.mid midi
+   258066 Take205_piano-1.mid midi
+   258129 Take206_piano-1.mid midi
+   258192 Take207_piano-1.mid midi
+   258255 Take208_piano-1.mid midi
+   258318 Take209_piano-1.mid midi
+   258437 Take211_piano-1.mid midi
+   258500 Take212_piano-1.mid midi
+   258565 Take213_piano-1.mid midi
+   258686 Take215_piano-1.mid midi
+   258807 Take217_piano-1.mid midi
+   262418 Take218_recorder 1-1.mid midi
+   262734 Take220_recorder 1-1.mid midi
+   262799 Take221_recorder 1-1.mid midi
+   262864 Take222_recorder 1-1.mid midi
+   262929 Take223_recorder 1-1.mid midi
+   263052 Take225_recorder 1-1.mid midi
+   263117 Take226_recorder 1-1.mid midi
+   263182 Take227_recorder 1-1.mid midi
+   263247 Take228_recorder 1-1.mid midi
+   263312 Take229_recorder 1-1.mid midi
+   263377 Take230_recorder 1-1.mid midi
+   263442 Take231_recorder 1-1.mid midi
+   263507 Take232_recorder 1-1.mid midi
+   285867 Take233_recorder 1-4.mid midi
+   290318 Take234_recorder 1-1.mid midi
+   290383 Take235_recorder 1-1.mid midi
+   290448 Take236_recorder 1-1.mid midi
+   290513 Take237_recorder 1-1.mid midi
+   290578 Take238_recorder 1-1.mid midi
+   290643 Take239_recorder 1-1.mid midi
+   290708 Take240_recorder 1-1.mid midi
+   290773 Take241_recorder 1-1.mid midi
+   290841 Take242_recorder 1-1.mid midi
+   290906 Take243_recorder 1-1.mid midi
+   290971 Take244_recorder 1-1.mid midi
+   291039 Take245_recorder 1-1.mid midi
+   291107 Take246_recorder 1-1.mid midi
+   291172 Take247_recorder 1-1.mid midi
+   291237 Take248_recorder 1-1.mid midi
+   291302 Take249_recorder 1-1.mid midi
+   291367 Take250_recorder 1-1.mid midi
+   291432 Take251_recorder 1-1.mid midi
+   291497 Take252_recorder 1-1.mid midi
+   291552 Take253_riff-1.mid midi
+   291746 Take254_riff-1.mid midi
+   291811 Take255_riff-1.mid midi
+   291876 Take256_riff-1.mid midi
+   291999 Take258_riff-1.mid midi
+   292122 Take260_riff-1.mid midi
+   292193 Take261_msuc box-1.mid midi
+   292345 Take262_msuc box-1.mid midi
+   293978 Take263_msuc box-3.mid midi
+   294041 Take264_msuc box-1.mid midi
+   294106 Take265_msuc box-1.mid midi
+   348530 Take266_string-12.mid midi
+   353811 Take267_string-1.mid midi
+   386361 Take268_yiee-1.mid midi
+   390352 Take269_kick 1-1.mid midi
+   390706 Take270_kick 1-1.mid midi
+   390721 Take271_semiopen hi hat-1.mid midi
+   391177 Take273_semiopen hi hat-1.mid midi
+   391248 Take274_semiopen hi hat-1.mid midi
+   391319 Take275_semiopen hi hat-1.mid midi
+   391454 Take277_semiopen hi hat-1.mid midi
+   391589 Take279_semiopen hi hat-1.mid midi
+   391724 Take281_semiopen hi hat-1.mid midi
+   391993 Take285_semiopen hi hat-1.mid midi
+   392174 Take287_MT-PowerDrumKit-1.mid midi
+   392312 Take289_MT-PowerDrumKit-1.mid midi
+   392447 Take291_MT-PowerDrumKit-1.mid midi
+   392494 Take292_snare-1.mid midi
+   419083 Take293_string-2.mid midi
+   425191 Take295_string-1.mid midi
+   425262 Take296_string-1.mid midi
+   425333 Take297_string-1.mid midi
+   428459 Take298_string 1-1.mid midi
+   428752 Take299_string 1-1.mid midi
+   428790 Take300_string-1.mid midi
+   428874 Take301_string-1.mid midi
+   428958 Take302_string-1.mid midi
+   429105 Take304_string-1.mid midi
+   429173 Take17_HEAVEN-2.mid midi
+   429215 Take21_Surge XT-7.mid midi
+   429222 Take56_Surge XT-3.mid midi
+   429241 Take23_Blonde Bop Drumkit Multi-2.mid midi
+   429260 Take176_snare-2.mid midi
+   429279 Take26_kick-2.mid midi
+   429299 Take28_Surge XT 1-3.mid midi
+   429312 Take33_Surge XT 1-3.mid midi
+   429341 Take65_guitar prometo-5.mid midi
+   429358 Take31_Surge XT 1 1-3.mid midi
+   429562 Take21_Surge XT-8.mid midi
+   429579 Take297_string-3.mid midi
+   429593 Take65_guitar prometo-6.mid midi
+   429620 Take173_trumpet-2.mid midi
+   429650 Take217_piano-3.mid midi
+   429682 Take270_kick 1-2.mid midi
+   429698 Take299_string 1-3.mid midi
+   430065 Take306_semiopen hi hat-1.mid midi
+   430142 Take307_snare-1.mid midi
+   430213 Take306_semiopen hi hat-3.mid midi
+   430246 Take308_kick-1.mid midi
+   430322 Take309_kick-1.mid midi
+   430397 Take310_snare-1.mid midi
+   430473 Take311_snare-1.mid midi
+   430631 Take312_snare-1.mid midi
+   431045 Take313_snare 1-1.mid midi
+   431348 Take314_snare 1-1.mid midi
+   431423 Take315_snare 1-1.mid midi
+   431501 Take316_snare 1-1.mid midi
+   431644 Take318_snare 1-1.mid midi
+   431857 Take321_snare 1-1.mid midi
+   431935 Take322_snare 1-1.mid midi
+   432010 Take323_snare 1-1.mid midi
+   432085 Take324_snare 1-1.mid midi
+   432160 Take325_snare 1-1.mid midi
+   432251 Take327_kick-1.mid midi
+   432326 Take328_kick-1.mid midi
+   432401 Take329_kick-1.mid midi
+   432545 Take297_string-4.mid midi
+   432555 Take299_string 1-4.mid midi
+   432692 Take330_snare-1.mid midi
+   433423 Take332_snare 2-1.mid midi
+   433575 Take334_snare 2-1.mid midi
+   433722 Take336_snare 2-1.mid midi
+   433799 Take337_snare 2-1.mid midi
+   433876 Take338_snare 2-1.mid midi
+   434028 Take340_snare 2-1.mid midi
+   434105 Take341_snare 2-1.mid midi
+   434185 Take342_snare 2-1.mid midi
+   434262 Take343_snare 2-1.mid midi
+   434345 Take344_snare 2-1.mid midi
+   434422 Take345_snare 2-1.mid midi
+   545435 Take348_guitar prometo middle 1-1.mid midi
+   545582 Take350_guitar prometo middle 1-1.mid midi
+   545659 Take351_guitar prometo middle 1-1.mid midi
+   545739 Take352_guitar prometo middle 1-1.mid midi
+   545816 Take353_guitar prometo middle 1-1.mid midi
+   545896 Take354_guitar prometo middle 1-1.mid midi
+   545973 Take355_guitar prometo middle 1-1.mid midi
+   546050 Take356_guitar prometo middle 1-1.mid midi
+   546133 Take357_guitar prometo middle 1-1.mid midi
+   546210 Take358_guitar prometo middle 1-1.mid midi
+   546287 Take359_guitar prometo middle 1-1.mid midi
+   546364 Take360_guitar prometo middle 1-1.mid midi
+   546524 Take361_guitar prometo middle 1-1.mid midi
+   546601 Take362_guitar prometo middle 1-1.mid midi
+   546678 Take363_guitar prometo middle 1-1.mid midi
+   546825 Take365_guitar prometo middle 1-1.mid midi
+   546872 Take366_guitar prometo middle-1.mid midi
+   546952 Take367_guitar prometo middle-1.mid midi
+   547029 Take368_guitar prometo middle-1.mid midi
+   547106 Take369_guitar prometo middle-1.mid midi
+   547183 Take370_guitar prometo middle-1.mid midi
+   547330 Take372_guitar prometo middle-1.mid midi
+   547407 Take373_guitar prometo middle-1.mid midi
+   547484 Take374_guitar prometo middle-1.mid midi
+   547561 Take375_guitar prometo middle-1.mid midi
+   547638 Take376_guitar prometo middle-1.mid midi
+   547715 Take377_guitar prometo middle-1.mid midi
+   547844 Take378_guitar prometo middle-2.mid midi
+   548069 Take379_guitar prometo middle-1.mid midi
+   548146 Take380_guitar prometo middle-1.mid midi
+   548223 Take381_guitar prometo middle-1.mid midi
+   548300 Take382_guitar prometo middle-1.mid midi
+   548377 Take383_guitar prometo middle-1.mid midi
+   548456 Take384_guitar prometo middle-1.mid midi
+   548535 Take385_guitar prometo middle-1.mid midi
+   548612 Take386_guitar prometo middle-1.mid midi
+   549118 Take387_guitar prometo middle 2-1.mid midi
+   549616 Take390_guitar prometo middle 2-1.mid midi
+   549697 Take391_guitar prometo middle 2-1.mid midi
+   549923 Take394_guitar prometo middle 2-1.mid midi
+   550074 Take396_guitar prometo middle 2-1.mid midi
+   550226 Take398_guitar prometo middle 2-1.mid midi
+   551084 Take398_guitar prometo middle 2-3.mid midi
+   551591 Take400_guitar prometo middle 2 1-1.mid midi
+   551657 Take400_guitar prometo middle 2-1.mid midi
+   551763 Take402_guitar prometo middle 2 1-1.mid midi
+   551829 Take402_guitar prometo middle 2-1.mid midi
+   551856 Take403_guitar prometo middle 2 1-1.mid midi
+   551922 Take403_guitar prometo middle 2-1.mid midi
+   551949 Take404_guitar prometo middle 2 1-1.mid midi
+   552015 Take404_guitar prometo middle 2-1.mid midi
+   552121 Take406_guitar prometo middle 2 1-1.mid midi
+   552187 Take406_guitar prometo middle 2-1.mid midi
+   552218 Take407_guitar prometo middle 2 1-1.mid midi
+   552284 Take407_guitar prometo middle 2-1.mid midi
+   552390 Take409_guitar prometo middle 2 1-1.mid midi
+   552456 Take409_guitar prometo middle 2-1.mid midi
+   552483 Take410_guitar prometo middle 2 1-1.mid midi
+   552549 Take410_guitar prometo middle 2-1.mid midi
+   552665 Take412_guitar prometo middle 2 1-1.mid midi
+   552731 Take412_guitar prometo middle 2-1.mid midi
+   552885 Take414_Surge XT 2 (chorus)-1.mid midi
+   553044 Take416_Surge XT 2 (chorus)-1.mid midi
+   553203 Take418_Surge XT 2 (chorus)-1.mid midi
+   553362 Take420_Surge XT 2 (chorus)-1.mid midi
+   553521 Take422_Surge XT 2 (chorus)-1.mid midi
+   556922 Take422_Surge XT 2 (chorus)-3.mid midi
+   851871 TyrellN6 1-2.mid midi
+   852400 Take424_piano-1.mid midi
+   855412 Take425_piano-1.mid midi
+   855509 Take426_piano-1.mid midi
+   855600 Take427_piano-1.mid midi
+   855691 Take428_piano-1.mid midi
+   855782 Take429_piano-1.mid midi
+   855873 Take430_piano-1.mid midi
+   855964 Take431_piano-1.mid midi
+   856055 Take432_piano-1.mid midi
+   856501 Take433_sitar (low octave) 1-1.mid midi
+   856859 Take434_sitar (low octave) 1-1.mid midi
+   856958 Take435_sitar (low octave) 1-1.mid midi
+   857051 Take436_sitar (low octave) 1-1.mid midi
+   857144 Take437_sitar (low octave) 1-1.mid midi
+   857237 Take438_sitar (low octave) 1-1.mid midi
+   857330 Take439_sitar (low octave) 1-1.mid midi
+   858217 Take442_sitar (low octave) 1-1.mid midi
+   858312 Take443_sitar (low octave) 1-1.mid midi
+   858407 Take444_sitar (low octave) 1-1.mid midi
+   858502 Take445_sitar (low octave) 1-1.mid midi
+   858597 Take446_sitar (low octave) 1-1.mid midi
+   858692 Take447_sitar (low octave) 1-1.mid midi
+   858818 Take448_sitar (low octave) 1-1.mid midi
+   859007 Take450_sitar (low octave) 1-1.mid midi
+   859190 Take452_sitar (low octave) 1-1.mid midi
+   859373 Take454_sitar (low octave) 1-1.mid midi
+   859556 Take456_sitar (low octave) 1-1.mid midi
+   859651 Take457_sitar (low octave) 1-1.mid midi
+   890939 Take460_sitar (low octave) 1-3.mid midi
+   902249 Take461_sitar (low octave) 1-1.mid midi
+   902344 Take462_sitar (low octave) 1-1.mid midi
+   902446 Take463_sitar (low octave) 1-1.mid midi
+   902541 Take464_sitar (low octave) 1-1.mid midi
+   902868 DecentSampler-2.mid midi
+   903430 Take467_DecentSampler-1.mid midi
+   903527 Take468_DecentSampler-1.mid midi
+   903624 Take469_DecentSampler-1.mid midi
+   903752 Take470_sitar (low octave) 1-1.mid midi
+   904102 Take471_sitar (low octave) 1-1.mid midi
+   904199 Take472_sitar (low octave) 1-1.mid midi
+   904296 Take473_sitar (low octave) 1-1.mid midi
+   904486 Take475_sitar (low octave) 1-1.mid midi
+   904583 Take476_sitar (low octave) 1-1.mid midi
+   904680 Take477_sitar (low octave) 1-1.mid midi
+   905036 Take478_sitar (low octave) 1-1.mid midi
+   905133 Take479_sitar (low octave) 1-1.mid midi
+   905230 Take480_sitar (low octave) 1-1.mid midi
+   905327 Take481_sitar (low octave) 1-1.mid midi
+   905420 Take482_toy piano-1.mid midi
+   905459 Take21_Surge XT-9.mid midi
+   905468 Take56_Surge XT-4.mid midi
+   905479 Take21_Surge XT-10.mid midi
+   905486 Take56_Surge XT-5.mid midi
+   905743 Take483_toy piano-1.mid midi
+   905930 Take485_toy piano-1.mid midi
+   906117 Take487_toy piano-1.mid midi
+   906214 Take488_toy piano-1.mid midi
+   906314 Take489_toy piano-1.mid midi
+   906411 Take490_toy piano-1.mid midi
+   906508 Take491_toy piano-1.mid midi
+   906527 Take492_semiopen hi hat-1.mid midi
+   906689 Take66_Surge XT-4.mid midi
+   906700 Take66_Surge XT-5.mid midi
+   907916 Take21_Surge XT-11.mid midi
+   907925 Take56_Surge XT-6.mid midi
+   907934 Take66_Surge XT-6.mid midi
+   907945 Take21_Surge XT-12.mid midi
+   907952 Take56_Surge XT-7.mid midi
+   907959 Take66_Surge XT-7.mid midi
+   953954 Take493_String-1.mid midi
+   954055 Take494_String-1.mid midi
+   954156 Take495_String-1.mid midi
+   954257 Take496_String-1.mid midi
+   954358 Take497_String-1.mid midi
+   954459 Take498_String-1.mid midi
+   954560 Take499_String-1.mid midi
+   954661 Take500_String-1.mid midi
+   954762 Take501_String-1.mid midi
+   954863 Take502_String-1.mid midi
+   954964 Take503_String-1.mid midi
+   954977 Take504_semiopen hi hat-1.mid midi
+   956025 Take503_String-3.mid midi
+   956073 Take505_semiopen hi hat-1.mid midi
+   956176 Take506_semiopen hi hat-1.mid midi
+   956279 Take507_semiopen hi hat-1.mid midi
+   956456 Take508_snare 2-1.mid midi
+   1048470 Take510_snare 2-1.mid midi
+   1048573 Take511_snare 2-1.mid midi
+   1048682 Take512_snare 2-1.mid midi
+   1098210 Take21_Surge XT-13.mid midi
+   1098221 Take21_Surge XT-14.mid midi
+   1178747 Take513_saxophone 1-3.mid midi
+   1194617 Take514_saxophone 1-1.mid midi
+   1194727 Take515_saxophone 1-1.mid midi
+   1197455 Take516_rhodes-1.mid midi
+   1198500 Take517_rhodes-7.mid midi
+   1198619 Take518_rhodes-1.mid midi
+   1198728 Take519_rhodes-1.mid midi
+   1200395 Take520_rhodes-2.mid midi
+   1200506 Take521_rhodes-1.mid midi
+   1200615 Take522_rhodes-1.mid midi
+   1200724 Take523_rhodes-1.mid midi
+   1200833 Take524_rhodes-1.mid midi
+   1200953 Take525_rhodes-1.mid midi
+   1201073 Take526_rhodes-1.mid midi
+   1201284 Take528_rhodes-1.mid midi
+   1201393 Take529_rhodes-1.mid midi
+   1201502 Take530_rhodes-1.mid midi
+   1201713 Take532_rhodes-1.mid midi
+   1201999 Take535_snare 2-1.mid midi
+   1202029 Take535_rhodes-1.mid midi
+   1202118 Take536_snare 2-1.mid midi
+   1202148 Take536_rhodes-1.mid midi
+   1202285 Take412_guitar prometo middle 2 1-2.mid midi
+   1253609 Take538_rhodes-1.mid midi
+   1253720 Take539_rhodes-1.mid midi
+   1253831 Take540_rhodes-1.mid midi
+   1253942 Take541_rhodes-1.mid midi
+   1254157 Take543_rhodes-1.mid midi
+   1254320 Take544_rhodes-1.mid midi
+   1254431 Take545_rhodes-1.mid midi
+   1308050 Take546_rhodes 1-1.mid midi
+   1308518 Take547_rhodes 1-1.mid midi
+   1308631 Take548_rhodes 1-1.mid midi
+   1308744 Take549_rhodes 1-1.mid midi
+   1308857 Take550_rhodes 1-1.mid midi
+   1308982 Take551_rhodes 1-1.mid midi
+   1309095 Take552_rhodes 1-1.mid midi
+   1309512 Take553_main electric guitar 1-1.mid midi
+   1311041 Take554_main electric guitar 1-1.mid midi
+   1311159 Take555_main electric guitar 1-1.mid midi
+   1311274 Take556_main electric guitar 1-1.mid midi
+   1312829 Take557_main electric guitar 1-1.mid midi
+   1312944 Take558_main electric guitar 1-1.mid midi
+   1313059 Take559_main electric guitar 1-1.mid midi
+   1313177 Take560_main electric guitar 1-1.mid midi
+   1316217 Take62_Surge XT 2-4.mid midi
+   1316228 Take62_Surge XT 2-5.mid midi
+   1316238 Take62_Surge XT 2-6.mid midi
+   1317320 Take62_Surge XT 2-7.mid midi
+   1317474 Take66_Surge XT-8.mid midi
+   1357948 Take561_main electric guitar 1-3.mid midi
+   1401915 Take173_trumpet-3.mid midi
+   1405091 Take562_main electric guitar 1-1.mid midi
+   1405229 Take563_main electric guitar 1-1.mid midi
+   1405364 Take564_main electric guitar 1-1.mid midi
+   1405499 Take565_main electric guitar 1-1.mid midi
+   1405634 Take566_main electric guitar 1-1.mid midi
+   1603323 Take566_main electric guitar 1-3.mid midi
+   1603334 Take566_main electric guitar 1-4.mid midi
+   1611035 Take566_main electric guitar 1-5.mid midi
+   1611046 Take566_main electric guitar 1-6.mid midi
+   1611163 Take566_main electric guitar 1-7.mid midi
+   1619385 Take568_snare 1-2.mid midi
+   1619466 Take569_snare 1-1.mid midi
+   1668521 Take570_Toms-3.mid midi
+   2247318 mtpdk-32.mid midi
+   2300379 Take571_semiclosed hi hat 1-7.mid midi
+   2459586 mtpdk-34.mid midi
+   2464216 mtpdk-35.mid midi
+   2464245 mtpdk-36.mid midi
+   2464266 mtpdk-37.mid midi
+   2464279 mtpdk-38.mid midi
+   2464307 mtpdk-39.mid midi
+   2464320 mtpdk-40.mid midi
+   2464341 mtpdk-41.mid midi
+   2464361 mtpdk-42.mid midi
+   2464481 mtpdk-43.mid midi
+   2464502 mtpdk-44.mid midi
+   2464528 mtpdk-45.mid midi
+   2464603 mtpdk-46.mid midi
+   2464616 mtpdk-47.mid midi
+   2464643 mtpdk-48.mid midi
+   2464652 mtpdk-49.mid midi
+   2464665 mtpdk-50.mid midi
+   2464672 mtpdk-51.mid midi
+   2464699 mtpdk-52.mid midi
+   2464724 mtpdk-53.mid midi
+   2464737 mtpdk-54.mid midi
+   2464750 mtpdk-55.mid midi
+   2464817 mtpdk-56.mid midi
+   2464832 mtpdk-57.mid midi
+   2464846 mtpdk-58.mid midi
+   2464860 mtpdk-59.mid midi
+   2464907 mtpdk-60.mid midi
+   2464920 mtpdk-61.mid midi
+   2464933 mtpdk-62.mid midi
+   2465008 Take572_semiclosed hi hat 1-1.mid midi
+   2465151 Take573_semiclosed hi hat 1-1.mid midi
+   2465251 Take574_kick-1.mid midi
+   2465443 Take575_kick-1.mid midi
+   2465648 Take576_snare 1-1.mid midi
+   2465840 Take577_snare 1-1.mid midi
+   2465983 Take578_snare 1-1.mid midi
+   2466064 Take579_kick-1.mid midi
+   2466265 Take580_semiclosed hi hat 1-1.mid midi
+   2466554 Take581_semiclosed hi hat 1-1.mid midi
+   2466697 Take582_semiclosed hi hat 1-1.mid midi
+   2466840 Take583_semiclosed hi hat 1-1.mid midi
+   2466983 Take584_semiclosed hi hat 1-1.mid midi
+   2467126 Take585_semiclosed hi hat 1-1.mid midi
+   2467272 Take586_semiclosed hi hat 1-1.mid midi
+   2467415 Take587_semiclosed hi hat 1-1.mid midi
+   2467669 mtpdk-63.mid midi
+   2467752 mtpdk-64.mid midi
+   2467767 mtpdk-65.mid midi
+   2467780 mtpdk-66.mid midi
+   2467794 mtpdk-67.mid midi
+   2467820 mtpdk-68.mid midi
+   2467830 mtpdk-69.mid midi
+   2467840 mtpdk-70.mid midi
+   2467850 mtpdk-71.mid midi
+   2467860 mtpdk-72.mid midi
+   2467870 mtpdk-73.mid midi
+   2467880 mtpdk-74.mid midi
+   2467904 mtpdk-75.mid midi
+   2467912 mtpdk-76.mid midi
+   2467929 mtpdk-77.mid midi
+   2467942 mtpdk-78.mid midi
+   2467961 mtpdk-79.mid midi
+   2467971 mtpdk-80.mid midi
+   2467985 mtpdk-81.mid midi
+   2467998 mtpdk-82.mid midi
+   2468008 mtpdk-83.mid midi
+   2468018 mtpdk-84.mid midi
+   2468033 mtpdk-85.mid midi
+   2468043 mtpdk-86.mid midi
+   2468053 mtpdk-87.mid midi
+   2468069 mtpdk-88.mid midi
+   2468079 mtpdk-89.mid midi
+   2468089 mtpdk-90.mid midi
+   2468109 mtpdk-91.mid midi
+   2468160 mtpdk-92.mid midi
+   2468170 mtpdk-93.mid midi
+   2468181 mtpdk-94.mid midi
+   2468194 mtpdk-95.mid midi
+   2468205 mtpdk-96.mid midi
+   2468216 mtpdk-97.mid midi
+   2468236 mtpdk-98.mid midi
+   2468339 mtpdk-99.mid midi
+   2468356 mtpdk-100.mid midi
+   2468370 mtpdk-101.mid midi
+   2468384 mtpdk-102.mid midi
+   2468398 mtpdk-103.mid midi
+   2468416 mtpdk-104.mid midi
+   2468429 mtpdk-105.mid midi
+   2468444 mtpdk-106.mid midi
+   2468461 mtpdk-107.mid midi
+   2468479 mtpdk-108.mid midi
+   2471423 mtpdk-109.mid midi
+   2471433 mtpdk-110.mid midi
+   2694593 mtpdk-111.mid midi
+   2694602 mtpdk-112.mid midi
+   2697481 mtpdk-113.mid midi
+   2697495 mtpdk-114.mid midi
+   3602908 mtpdk-115.mid midi
+   3602921 mtpdk-116.mid midi
+   3602938 mtpdk-117.mid midi
+   3602947 mtpdk-118.mid midi
+   3602971 mtpdk-119.mid midi
+   3602988 mtpdk-120.mid midi
+   3603005 mtpdk-121.mid midi
+   3603014 mtpdk-122.mid midi
+   3603029 mtpdk-123.mid midi
+   3603047 mtpdk-124.mid midi
+   3603061 mtpdk-125.mid midi
+   3603102 mtpdk-126.mid midi
+   3603121 mtpdk-127.mid midi
+   3603137 mtpdk-128.mid midi
+   3603158 mtpdk-129.mid midi
+   3603173 mtpdk-130.mid midi
+   3603192 mtpdk-131.mid midi
+   3603210 mtpdk-132.mid midi
+   3663942 Take588_rhodes-19.mid midi
+   3829572 mtpdk-133.mid midi
+   3829585 mtpdk-134.mid midi
+   3829618 mtpdk-135.mid midi
+   3829624 mtpdk-136.mid midi
+   3829642 mtpdk-137.mid midi
+   3829651 mtpdk-138.mid midi
+   3829662 mtpdk-139.mid midi
+   3829677 mtpdk-140.mid midi
+   3829691 mtpdk-141.mid midi
+   3829705 mtpdk-142.mid midi
+   3829730 mtpdk-143.mid midi
+   3829751 mtpdk-144.mid midi
+   3829764 mtpdk-145.mid midi
+   3829784 mtpdk-146.mid midi
+   3829798 mtpdk-147.mid midi
+   3829812 mtpdk-148.mid midi
+   3829830 mtpdk-149.mid midi
+   3829845 mtpdk-150.mid midi
+   3829891 mtpdk-151.mid midi
+   3829916 mtpdk-152.mid midi
+   3829924 mtpdk-153.mid midi
+   3829932 mtpdk-154.mid midi
+   3829958 mtpdk-155.mid midi
+   3829971 mtpdk-156.mid midi
+   3829990 mtpdk-157.mid midi
+   3830014 mtpdk-158.mid midi
+   3830968 Take589_rhodes-1.mid midi
+   3831602 mtpdk-159.mid midi
+   3831618 mtpdk-160.mid midi
+   3831635 mtpdk-161.mid midi
+   3831656 mtpdk-162.mid midi
+   3831721 mtpdk-163.mid midi
+   3831765 mtpdk-164.mid midi
+   3831781 mtpdk-165.mid midi
+   3831797 mtpdk-166.mid midi
+   3831813 mtpdk-167.mid midi
+   3839333 mtpdk-168.mid midi
+   3839350 mtpdk-169.mid midi
+   3839363 mtpdk-170.mid midi
+   3839384 mtpdk-171.mid midi
+   3839425 mtpdk-172.mid midi
+   3839438 mtpdk-173.mid midi
+   3839447 mtpdk-174.mid midi
+   3839465 mtpdk-175.mid midi
+   3839478 mtpdk-176.mid midi
+   3839493 mtpdk-177.mid midi
+   3839501 mtpdk-178.mid midi
+   3839514 mtpdk-179.mid midi
+   3839539 mtpdk-180.mid midi
+   3840279 mtpdk-181.mid midi
+   3840290 mtpdk-182.mid midi
+   4071722 mtpdk-183.mid midi
+   4511841 mtpdk-184.mid midi
+   4511852 mtpdk-185.mid midi
+   4511863 mtpdk-186.mid midi
+   4511877 mtpdk-187.mid midi
+   4511887 mtpdk-188.mid midi
+   4511898 mtpdk-189.mid midi
+   4511912 mtpdk-190.mid midi
+   4511922 mtpdk-191.mid midi
+   4511933 mtpdk-192.mid midi
+   4511947 mtpdk-193.mid midi
+   4511957 mtpdk-194.mid midi
+   4511968 mtpdk-195.mid midi
+   4511982 mtpdk-196.mid midi
+   4511992 mtpdk-197.mid midi
+   4512003 mtpdk-198.mid midi
+   4512017 mtpdk-199.mid midi
+   4512027 mtpdk-200.mid midi
+   4512038 mtpdk-201.mid midi
+   4512086 mtpdk-202.mid midi
+   4512095 mtpdk-203.mid midi
+   4739811 mtpdk-204.mid midi
+   4744538 Take591_toy piano 1 riff-1.mid midi
+   4744699 Take592_toy piano 1 riff-1.mid midi
+   4744856 Take593_toy piano 1 riff-1.mid midi
+   4745273 Take594_toy piano 1 riff-1.mid midi
+   4745424 Take595_toy piano 1 riff-1.mid midi
+   4745575 Take596_toy piano 1 riff-1.mid midi
+   4745726 Take597_toy piano 1 riff-1.mid midi
+   4745877 Take598_toy piano 1 riff-1.mid midi
+   4746035 Take599_toy piano 1 riff-1.mid midi
+   4746638 Take600_String 2-1.mid midi
+   4749419 Take601_String 2-1.mid midi
+   4749591 Take602_String 2-1.mid midi
+   4749744 Take603_String 2-1.mid midi
+   4749897 Take604_String 2-1.mid midi
+   4750412 Take605_String 2 1-1.mid midi
+   4753188 Take606_String 2 1-1.mid midi
+   4753343 Take607_String 2 1-1.mid midi
+   4753498 Take608_String 2 1-1.mid midi
+   4753841 Take610_String 2-1.mid midi
+   4754350 Take611_String 2 2-1.mid midi
+   4757136 Take612_String 2 2-1.mid midi
+   4757293 Take613_String 2 2-1.mid midi
+   4757446 Take614_String 2 1-1.mid midi
+   4757606 Take615_String 2 1-1.mid midi
+   5008593 mtpdk-205.mid midi
+   5008610 mtpdk-206.mid midi
+   5008628 mtpdk-207.mid midi
+   5008643 mtpdk-208.mid midi
+   5008656 mtpdk-209.mid midi
+   5008678 mtpdk-210.mid midi
+   5008691 mtpdk-211.mid midi
+   5008709 mtpdk-212.mid midi
+   5008728 mtpdk-213.mid midi
+   5008741 mtpdk-214.mid midi
+   5008752 mtpdk-215.mid midi
+   5008789 mtpdk-216.mid midi
+   5008804 mtpdk-217.mid midi
+   5008816 mtpdk-218.mid midi
+   5008826 mtpdk-219.mid midi
+   5008848 mtpdk-220.mid midi
+   5008870 mtpdk-221.mid midi
+   5008991 mtpdk-222.mid midi
+   5009004 mtpdk-223.mid midi
+   5009019 mtpdk-224.mid midi
+   7210001 AI_bass_v1.mid midi
+   7210004 Take173_trumpet-3_vel.mid midi
+   7210006 Take566_main electric guitar 1-1_vel.mid midi
+   7210008 Take566_main electric guitar 1-4_vel.mid midi
+   7210010 Take566_main electric guitar 1-6_vel.mid midi
+   7210012 Take566_main electric guitar 1-7_vel.mid midi
+   7400001 AI_kick_m6.mid midi
+   7400004 AI_snare_1_m6.mid midi
+   7400007 AI_snare_2_m6.mid midi
+   7400010 AI_Toms_m6.mid midi
+   7400013 AI_Toms_1_m6.mid midi
+   7400016 AI_fill_m6.mid midi
+   7400019 AI_fill_1_m6.mid midi
+   7400022 AI_semiopen_hi_hat_1_1_m6.mid midi
+   7400025 AI_p8_semitone_guitar_m6.mid midi
+   7400028 AI_p4_m6.mid midi
+   7400031 AI_main_electric_guitar_1_m6.mid midi
+   7400034 AI_main_electric_guitar_1_1_m6.mid midi
+   7400037 AI_Synth_m6.mid midi
+   7400040 AI_recorder_m6.mid midi
+   7400043 AI_recorder_2_m6.mid midi
+   7400046 AI_sitar_low_octave_1_m6.mid midi
+   7400049 AI_toy_piano_1_m6.mid midi
+   7400052 AI_dreamy_m6.mid midi
+   7400055 AI_Glok_Low_m6.mid midi
+   7400058 AI_Glok_Highest_m6.mid midi
+   7400061 AI_toy_piano_m6.mid midi
+   7400064 AI_guitar_prometo_middle_1_m6.mid midi
+   7400067 AI_main_electric_guitar_m6.mid midi
+   7400070 AI_m12_semitone_guitar_m6.mid midi
+   7400073 AI_sitar_high_ovtave_m6.mid midi
+   7400076 AI_keyclicks6%L.wav audio
+   7400077 AI_keyclicks6%R.wav audio
+   7400080 AI_drone_A%L.wav audio
+   7400081 AI_drone_A%R.wav audio
+   8148043 Audio 2-2%L.wav audio
+   8148045 Audio 2-2%R.wav audio
+CLICK None

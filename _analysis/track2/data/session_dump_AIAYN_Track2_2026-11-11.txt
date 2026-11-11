@@ -1,0 +1,866 @@
+SESSION 7003 AIAYN_Track2 sr 48000
+ROUTES
+Master                                       audio act=1 mute=0 solo=0 gain=  -3.3 pan=['0.5'] w=['0'] out=[]
+      [lv2] ACE EQ active=1
+           freql=45
+           gl=-2
+           freq1=280
+           g1=-1.5
+           bw1=1.2000000476837158
+           freq2=1000
+           g2=0
+           bw2=1
+           freq3=3000
+           g3=1
+           bw3=1
+           freq4=6000
+           g4=0
+           bw4=1
+           freqh=10000
+           gh=2
+           master=0
+           filtogl=1
+           filtog1=1
+           filtog2=1
+           filtog3=1
+           filtog4=1
+           filtogh=1
+           enable=1
+      [lv2] ACE Compressor (stereo) active=1
+           att=30
+           rel=200
+           kn=6
+           rat=2
+           thr=-16
+           mak=2
+           sidech=0
+           enable=1
+      [lv2] x42-dpl - Digital Peak Limiter Stereo active=1
+           enable=1
+           gain=3
+           threshold=-1
+           release=0.0099999997764825821
+           truepeak=1
+Drum Bus                                     audio act=1 mute=0 solo=0 gain=   0.0 pan=['0.40000000596046448'] w=['0'] out=['Master']
+      [lv2] Dragonfly Hall Reverb active=1
+           dry_level=66.669998168945312
+           early_level=20.040000915527344
+           late_level=8.1800003051757812
+           size=15.560000419616699
+           width=108.90000152587891
+           delay=19.559999465942383
+           diffuse=79.300003051757812
+           low_cut=58.200000762939453
+           low_xo=391.10000610351562
+           low_mult=1.75
+           high_cut=13333
+           high_xo=12533
+           high_mult=0.52999997138977051
+           spin=5
+           wander=23.5
+           decay=0.40799999237060547
+           early_send=35.200000762939453
+           modulation=45.599998474121094
+      [lv2] ACE Compressor (stereo) active=1
+           att=10
+           rel=80
+           kn=3
+           rat=4
+           thr=-18
+           mak=3
+           sidech=0
+           enable=1
+Distorted Drum Bus                           audio act=1 mute=0 solo=0 gain= -18.0 pan=['0.5'] w=['0'] out=['Master']
+      [lv2] GxAmplifier-X active=1
+           MasterGain=0
+           PreGain=0
+           Distortion=20
+           Drive=0.25
+           Middle=0.5
+           Bass=0.5
+           Treble=0.5
+           Cabinet=10
+           Presence=5
+           model=0
+           t_model=1
+           c_model=0
+           BYPASS=1
+           HIGHGAIN=0
+      [lv2] CHOWTapeModel active=1
+           lv2_freewheel=0
+           input_gain=0.83333301544189453
+           output_gain=0.5
+           dry_wet=1
+           input_filters_on_off=0
+           input_low_cut=0
+           input_high_cut=1
+           input_cut_makeup=0
+           tone_on_off=1
+           tone_bass=0.5
+           tone_treble=0.5
+           tone_transition_frequency=0.5
+           compression_on_off=0
+           compression_amount=0
+           compression_attack=0.36989599466323853
+           compression_release=0.62054699659347534
+           tape_on_off=1
+           tape_drive=0.5
+           tape_saturation=0.5
+           tape_bias=0.5
+           tape_mode=0.40000000596046448
+           oversampling_factor=0.25
+           oversampling_mode=0
+           oversampling_factor__render_=0.25
+           oversampling_mode__render_=0
+           oversampling__render_like_real_time_=1
+           loss_on_off=1
+           tape_speed=0.5
+           tape_spacing=0
+           tape_thickness=0
+           playhead_gap=0
+           azimuth=0.5
+           wow_flutter_on_off=1
+           flutter_rate=0.30000001192092896
+           flutter_depth=0
+           wow_rate=0.25
+           wow_depth=0
+           wow_variance=0
+           wow_drift=0
+           degrade_point1x=0
+           degrade_on_off=0
+           degrade_depth=0
+           degrade_amount=0
+           degrade_variance=0
+           degrade_envelope=0
+           chew_on_off=0
+           chew_depth=0
+           chew_freq=0
+           chew_variance=0
+           mid_side_mode=0
+           stereo_balance=0.5
+           stereo_makeup=1
+           mix_group=0
+      [lv2] ZynDistortion active=1
+           lrcross=76
+           drive=124
+           level=105
+           type=9
+           negate=0
+           lpf=77
+           hpf=93
+           stereo=0
+           pf=0
+Bass Bus                                     audio act=1 mute=0 solo=0 gain=  -6.0 pan=['0.5'] w=['0'] out=['Master']
+      [lv2] ZynDistortion active=1
+           lrcross=127
+           drive=40
+           level=100
+           type=13
+           negate=0
+           lpf=50
+           hpf=21
+           stereo=0
+           pf=0
+      [lv2] ACE EQ active=1
+           freql=60
+           gl=2
+           freq1=300
+           g1=0
+           bw1=1
+           freq2=800
+           g2=-3
+           bw2=1
+           freq3=2500
+           g3=0
+           bw3=1
+           freq4=6000
+           g4=0
+           bw4=1
+           freqh=9000
+           gh=0
+           master=0
+           filtogl=1
+           filtog1=1
+           filtog2=1
+           filtog3=1
+           filtog4=1
+           filtogh=1
+           enable=1
+Instruments                                  audio act=1 mute=0 solo=0 gain=  -2.5 pan=['0.5'] w=['0'] out=['Master']
+      [lv2] ZynAlienWah active=0
+           lfofreq=92
+           lforand=108
+           lfotype=0
+           lfostereo=58
+           depth=89
+           fb=120
+           delay=86
+           lrcross=67
+           phase=48
+Guitar Bus                                   audio act=1 mute=0 solo=0 gain=  -9.4 pan=['0.69999998807907104'] w=['0'] out=['Master']
+      [lv2] GxAmplifier-X active=1
+           MasterGain=0
+           PreGain=0
+           Distortion=20
+           Drive=0.25
+           Middle=0.5
+           Bass=0.5
+           Treble=0.5
+           Cabinet=10
+           Presence=5
+           model=0
+           t_model=1
+           c_model=0
+           BYPASS=1
+           HIGHGAIN=0
+      [lv2] GxReverb-Stereo active=1
+           dry_wet=33.5
+           lfo=5
+           roomsize=0.86000001430511475
+           damp=0.50499999523162842
+           mode=0
+      [lv2] CHOWTapeModel active=1
+           lv2_freewheel=0
+           input_gain=0.83333301544189453
+           output_gain=0.5
+           dry_wet=1
+           input_filters_on_off=0
+           input_low_cut=0
+           input_high_cut=1
+           input_cut_makeup=0
+           tone_on_off=1
+           tone_bass=0.5
+           tone_treble=0.5
+           tone_transition_frequency=0.5
+           compression_on_off=0
+           compression_amount=0
+           compression_attack=0.36989599466323853
+           compression_release=0.62054699659347534
+           tape_on_off=1
+           tape_drive=0.5
+           tape_saturation=0.5
+           tape_bias=0.5
+           tape_mode=0.40000000596046448
+           oversampling_factor=0.25
+           oversampling_mode=0
+           oversampling_factor__render_=0.25
+           oversampling_mode__render_=0
+           oversampling__render_like_real_time_=1
+           loss_on_off=1
+           tape_speed=0.5
+           tape_spacing=0
+           tape_thickness=0
+           playhead_gap=0
+           azimuth=0.5
+           wow_flutter_on_off=1
+           flutter_rate=0.30000001192092896
+           flutter_depth=0
+           wow_rate=0.25
+           wow_depth=0
+           wow_variance=0
+           wow_drift=0
+           degrade_point1x=0
+           degrade_on_off=0
+           degrade_depth=0
+           degrade_amount=0
+           degrade_variance=0
+           degrade_envelope=0
+           chew_on_off=0
+           chew_depth=0
+           chew_freq=0
+           chew_variance=0
+           mid_side_mode=0
+           stereo_balance=0.5
+           stereo_makeup=1
+           mix_group=0
+Vocal Bus                                    audio act=1 mute=1 solo=0 gain=   0.0 pan=['0.5'] w=['0'] out=['Master']
+      [lv2] ACE Compressor (stereo) active=1
+           att=5
+           rel=120
+           kn=0
+           rat=3
+           thr=-14
+           mak=2
+           sidech=0
+           enable=1
+      [lv2] ACE EQ active=1
+           freql=90
+           gl=-12
+           freq1=300
+           g1=0
+           bw1=1
+           freq2=1000
+           g2=0
+           bw2=1
+           freq3=3000
+           g3=2
+           bw3=1
+           freq4=6000
+           g4=0
+           bw4=1
+           freqh=9000
+           gh=0
+           master=0
+           filtogl=1
+           filtog1=1
+           filtog2=1
+           filtog3=1
+           filtog4=1
+           filtogh=1
+           enable=1
+Crowd Bus                                    audio act=1 mute=0 solo=0 gain=  -8.0 pan=['0.5'] w=['0'] out=['Master']
+      [lv2] ACE EQ active=1
+           freql=300
+           gl=-12
+           freq1=300
+           g1=0
+           bw1=1
+           freq2=1000
+           g2=0
+           bw2=1
+           freq3=2500
+           g3=0
+           bw3=1
+           freq4=6000
+           g4=0
+           bw4=1
+           freqh=8000
+           gh=-12
+           master=0
+           filtogl=1
+           filtog1=1
+           filtog2=1
+           filtog3=1
+           filtog4=1
+           filtogh=1
+           enable=1
+      [lv2] Dragonfly Hall Reverb active=1
+           dry_level=60
+           early_level=20
+           late_level=40
+           size=40
+           width=120
+           delay=4
+           diffuse=90
+           low_cut=4
+           low_xo=500
+           low_mult=1.2999999523162842
+           high_cut=7600
+           high_xo=5500
+           high_mult=0.5
+           spin=3.2999999523162842
+           wander=15
+           decay=3
+           early_send=20
+           modulation=15
+01 Drums A (Blonde Bop)                      midi  act=1 mute=0 solo=0 gain=  -9.7 pan=['0.5'] w=['0'] out=['Drum Bus']
+      [diskwriter] recorder:01 Drums A (Blonde Bop) active=1
+      [diskreader] player:01 Drums A (Blonde Bop) active=1
+      [lv2] Blonde Bop Drumkit active=1
+01b Drums B (Black Pearl, from bar 29)       midi  act=1 mute=0 solo=0 gain=   0.0 pan=['0.5'] w=['0'] out=['Distorted Drum Bus']
+      [diskwriter] recorder:01b Drums B (Black Pearl, from bar 29) active=1
+      [diskreader] player:01b Drums B (Black Pearl, from bar 29) active=1
+      [lv2] Black Pearl Drumkit Multi active=1
+02 Bass (Zyn)                                midi  act=1 mute=0 solo=0 gain=   0.0 pan=['0.5'] w=['0'] out=['Bass Bus']
+      [diskwriter] recorder:02 Bass (Zyn) active=1
+      [diskreader] player:02 Bass (Zyn) active=1
+      [lv2] ZynAddSubFX active=1
+           slot1=0.5
+           slot2=0.5
+           slot3=0.5
+           slot4=0.5
+           slot5=0.5
+           slot6=0.5
+           slot7=0.5
+           slot8=0.5
+           slot9=0.5
+           slot10=0.5
+           slot11=0.5
+           slot12=0.5
+           slot13=0.5
+           slot14=0.5
+           slot15=0.5
+           slot16=0.5
+03 Rhodes (Surge)                            midi  act=1 mute=0 solo=0 gain=  -4.0 pan=['0.60000002384185791'] w=['0'] out=['Instruments']
+      [diskwriter] recorder:03 Rhodes (Surge) active=1
+      [diskreader] player:03 Rhodes (Surge) active=1
+      [lv2] Surge XT active=1
+           freeWheeling=0
+           enabled=1
+04 Chip Arp (Surge square)                   midi  act=1 mute=0 solo=0 gain= -10.0 pan=['0.5'] w=['0'] out=['Instruments']
+      [diskwriter] recorder:04 Chip Arp (Surge square) active=1
+      [diskreader] player:04 Chip Arp (Surge square) active=1
+      [lv2] Surge XT active=1
+           freeWheeling=0
+           enabled=1
+      [lv2] ZynDistortion active=1
+           lrcross=35
+           drive=30
+           level=90
+           type=9
+           negate=0
+           lpf=90
+           hpf=0
+           stereo=0
+           pf=0
+05 Pad (Surge saw)                           midi  act=1 mute=0 solo=0 gain=  -8.0 pan=['0.5'] w=['0'] out=['Instruments', 'Master']
+      [diskwriter] recorder:05 Pad (Surge saw) active=1
+      [diskreader] player:05 Pad (Surge saw) active=1
+      [lv2] Surge XT active=1
+           freeWheeling=0
+           enabled=1
+06 Muted Guitar (Zyn pluck; swap to sfizz)   midi  act=1 mute=0 solo=0 gain=  -2.0 pan=['0.5'] w=['0'] out=['Guitar Bus']
+      [diskwriter] recorder:06 Muted Guitar (Zyn pluck; swap to sfizz) active=1
+      [diskreader] player:06 Muted Guitar (Zyn pluck; swap to sfizz) active=1
+      [lv2] ZynAddSubFX active=1
+           slot1=0.5
+           slot2=0.5
+           slot3=0.5
+           slot4=0.5
+           slot5=0.5
+           slot6=0.5
+           slot7=0.5
+           slot8=0.5
+           slot9=0.5
+           slot10=0.5
+           slot11=0.5
+           slot12=0.5
+           slot13=0.5
+           slot14=0.5
+           slot15=0.5
+           slot16=0.5
+      [lv2] ACE Delay active=1
+           inv=0
+           sync=1
+           time=160
+           div=2
+           drywet=32.5
+           feedback=20
+           lpf=11313
+           gain=0
+           enable=1
+           dot=1
+07 Vocal Melody GUIDE                        midi  act=1 mute=1 solo=0 gain=  -6.0 pan=['0.5'] w=['0'] out=['Vocal Bus']
+      [diskwriter] recorder:07 Vocal Melody GUIDE active=1
+      [diskreader] player:07 Vocal Melody GUIDE active=1
+      [lv2] ACE Reasonable Synth active=1
+07b Vocal Melody ALT GUIDE                   midi  act=1 mute=1 solo=0 gain=  -6.0 pan=['0.5'] w=['0'] out=['Vocal Bus']
+      [diskwriter] recorder:07b Vocal Melody ALT GUIDE active=1
+      [diskreader] player:07b Vocal Melody ALT GUIDE active=1
+      [lv2] ACE Reasonable Synth active=1
+08 Robot Choir (Surge -_ vocoder)            midi  act=1 mute=0 solo=0 gain=  -8.0 pan=['0.5'] w=['0'] out=['Instruments', 'Master']
+      [diskwriter] recorder:08 Robot Choir (Surge -_ vocoder) active=1
+      [diskreader] player:08 Robot Choir (Surge -_ vocoder) active=1
+      [lv2] Surge XT active=1
+           freeWheeling=0
+           enabled=1
+09 Crowd trigger (replace with sampler)      midi  act=1 mute=0 solo=0 gain= -12.0 pan=['0.5'] w=['0'] out=['Crowd Bus', 'Master']
+      [diskwriter] recorder:09 Crowd trigger (replace with sampler) active=1
+      [diskreader] player:09 Crowd trigger (replace with sampler) active=1
+      [lv2] ACE Reasonable Synth active=1
+10 Game FX (Surge 8-bit)                     midi  act=1 mute=0 solo=0 gain= -10.0 pan=['0.5'] w=['0'] out=['Master']
+      [diskwriter] recorder:10 Game FX (Surge 8-bit) active=1
+      [diskreader] player:10 Game FX (Surge 8-bit) active=1
+      [lv2] Surge XT active=1
+           freeWheeling=0
+           enabled=1
+11 Lead Synth (Helm)                         midi  act=1 mute=0 solo=0 gain= -29.4 pan=['0.75'] w=['0'] out=['Instruments', 'Master']
+      [diskwriter] recorder:11 Lead Synth (Helm) active=1
+      [diskreader] player:11 Lead Synth (Helm) active=1
+      [lv2] Helm active=1
+           lv2_freewheel=0
+           amp_attack=0.027386000379920006
+           amp_decay=0.375
+           amp_release=0.075000002980232239
+           amp_sustain=1
+           arp_frequency=0.60000002384185791
+           arp_gate=0.5
+           arp_octaves=0
+           arp_on=0
+           arp_pattern=0
+           arp_sync=0.33333298563957214
+           arp_tempo=0.81818199157714844
+           beats_per_minute=0.35714301466941833
+           cross_modulation=0
+           cutoff=0.52525299787521362
+           delay_dry_wet=0.5
+           delay_feedback=0.69999998807907104
+           delay_frequency=0.57142901420593262
+           delay_on=0
+           delay_sync=0.33333298563957214
+           delay_tempo=0.81818199157714844
+           distortion_drive=0.5
+           distortion_mix=1
+           distortion_on=0
+           distortion_type=0
+           fil_attack=0
+           fil_decay=0.375
+           fil_env_depth=0.5
+           fil_release=0.375
+           fil_sustain=0.5
+           filter_blend=0
+           filter_drive=0.375
+           filter_on=0
+           filter_shelf=0
+           filter_style=0
+           formant_on=0
+           formant_x=0.5
+           formant_y=0.5
+           keytrack=0.5
+           legato=0
+           mod_attack=0
+           mod_decay=0.375
+           mod_release=0.375
+           mod_sustain=0.5
+           mono_lfo_1_amplitude=1
+           mono_lfo_1_frequency=0.61538499593734741
+           mono_lfo_1_retrigger=1
+           mono_lfo_1_sync=0.33333298563957214
+           mono_lfo_1_tempo=0.54545497894287109
+           mono_lfo_1_waveform=0
+           mono_lfo_2_amplitude=1
+           mono_lfo_2_frequency=0.61538499593734741
+           mono_lfo_2_retrigger=1
+           mono_lfo_2_sync=0.33333298563957214
+           mono_lfo_2_tempo=0.63636398315429688
+           mono_lfo_2_waveform=0
+           noise_volume=0
+           num_steps=0.22580599784851074
+           osc_1_transpose=0.5
+           osc_1_tune=0.5
+           osc_1_unison_detune=0.10000000149011612
+           osc_1_unison_voices=0
+           osc_1_volume=0.54772299528121948
+           osc_1_waveform=0.40000000596046448
+           osc_2_transpose=0.5
+           osc_2_tune=0.5
+           osc_2_unison_detune=0.10000000149011612
+           osc_2_unison_voices=0
+           osc_2_volume=0.54772299528121948
+           osc_2_waveform=0.40000000596046448
+           osc_feedback_amount=0.5
+           osc_feedback_transpose=0.5
+           osc_feedback_tune=0.5
+           pitch_bend_range=0.083333000540733337
+           poly_lfo_amplitude=1
+           poly_lfo_frequency=0.61538499593734741
+           poly_lfo_sync=0.33333298563957214
+           poly_lfo_tempo=0.63636398315429688
+           poly_lfo_waveform=0
+           polyphony=0.096773996949195862
+           portamento=0.25
+           portamento_type=0
+           resonance=0.5
+           reverb_damping=0.5
+           reverb_dry_wet=0.5
+           reverb_feedback=0.5
+           reverb_on=0
+           step_frequency=0.63636398315429688
+           step_seq_00=0.5
+           step_seq_01=0.5
+           step_seq_02=0.5
+           step_seq_03=0.5
+           step_seq_04=0.5
+           step_seq_05=0.5
+           step_seq_06=0.5
+           step_seq_07=0.5
+           step_seq_08=0.5
+           step_seq_09=0.5
+           step_seq_10=0.5
+           step_seq_11=0.5
+           step_seq_12=0.5
+           step_seq_13=0.5
+           step_seq_14=0.5
+           step_seq_15=0.5
+           step_seq_16=0.5
+           step_seq_17=0.5
+           step_seq_18=0.5
+           step_seq_19=0.5
+           step_seq_20=0.5
+           step_seq_21=0.5
+           step_seq_22=0.5
+           step_seq_23=0.5
+           step_seq_24=0.5
+           step_seq_25=0.5
+           step_seq_26=0.5
+           step_seq_27=0.5
+           step_seq_28=0.5
+           step_seq_29=0.5
+           step_seq_30=0.5
+           step_seq_31=0.5
+           step_sequencer_retrigger=1
+           step_sequencer_sync=0.33333298563957214
+           step_sequencer_tempo=0.63636398315429688
+           step_smoothing=0
+           stutter_frequency=0.42857098579406738
+           stutter_on=0
+           stutter_resample_frequency=0.72727298736572266
+           stutter_resample_sync=0.33333298563957214
+           stutter_resample_tempo=0.54545497894287109
+           stutter_softness=0.20000000298023224
+           stutter_sync=0.33333298563957214
+           stutter_tempo=0.40000000596046448
+           sub_octave=0
+           sub_shuffle=0
+           sub_volume=0
+           sub_waveform=0.20000000298023224
+           unison_1_harmonize=0
+           unison_2_harmonize=0
+           velocity_track=0.5
+           volume=0.4999690055847168
+      [lv2] ACE Delay active=1
+           inv=0
+           sync=1
+           time=160
+           div=2
+           drywet=25
+           feedback=30
+           lpf=6000
+           gain=0
+           enable=1
+           dot=1
+12 Sitar (DecentSampler)                     midi  act=1 mute=0 solo=0 gain=  -8.0 pan=['0.89999997615814209'] w=['0'] out=['Master']
+      [diskwriter] recorder:12 Sitar (DecentSampler) active=1
+      [diskreader] player:12 Sitar (DecentSampler) active=1
+      [vst3] DecentSampler active=1
+13 Toy Piano (Dexed)                         midi  act=1 mute=0 solo=0 gain= -18.0 pan=['0.94999998807907104'] w=['0'] out=['Master']
+      [diskwriter] recorder:13 Toy Piano (Dexed) active=1
+      [diskreader] player:13 Toy Piano (Dexed) active=1
+      [vst3] Dexed active=1
+      [lv2] CHOWTapeModel active=1
+           lv2_freewheel=0
+           input_gain=0.83333301544189453
+           output_gain=0.5
+           dry_wet=1
+           input_filters_on_off=0
+           input_low_cut=0
+           input_high_cut=1
+           input_cut_makeup=0
+           tone_on_off=1
+           tone_bass=0.5
+           tone_treble=0.5
+           tone_transition_frequency=0.5
+           compression_on_off=0
+           compression_amount=0
+           compression_attack=0.36989599466323853
+           compression_release=0.62054699659347534
+           tape_on_off=1
+           tape_drive=0.5
+           tape_saturation=0.5
+           tape_bias=0.5
+           tape_mode=0.40000000596046448
+           oversampling_factor=0.25
+           oversampling_mode=0
+           oversampling_factor__render_=0.25
+           oversampling_mode__render_=0
+           oversampling__render_like_real_time_=1
+           loss_on_off=1
+           tape_speed=0.5
+           tape_spacing=0
+           tape_thickness=0
+           playhead_gap=0
+           azimuth=0.5
+           wow_flutter_on_off=1
+           flutter_rate=0.30000001192092896
+           flutter_depth=0
+           wow_rate=0.25
+           wow_depth=0
+           wow_variance=0
+           wow_drift=0
+           degrade_point1x=0
+           degrade_on_off=0
+           degrade_depth=0
+           degrade_amount=0
+           degrade_variance=0
+           degrade_envelope=0
+           chew_on_off=0
+           chew_depth=0
+           chew_freq=0
+           chew_variance=0
+           mid_side_mode=0
+           stereo_balance=0.5
+           stereo_makeup=1
+           mix_group=0
+14 Music Box (DecentSampler glock)           midi  act=1 mute=0 solo=0 gain= -20.0 pan=['0.5'] w=['0'] out=['Master']
+      [diskwriter] recorder:14 Music Box (DecentSampler glock) active=1
+      [diskreader] player:14 Music Box (DecentSampler glock) active=1
+      [vst3] DecentSampler active=1
+15 Key Clicks trigger (sampler)              midi  act=1 mute=0 solo=0 gain= -14.0 pan=['0.10000000149011612'] w=['0'] out=['Master']
+      [diskwriter] recorder:15 Key Clicks trigger (sampler) active=1
+      [diskreader] player:15 Key Clicks trigger (sampler) active=1
+      [lv2] ACE Reasonable Synth active=1
+20 DRONE A (Track 3 sample)                  audio act=1 mute=0 solo=0 gain=   0.0 pan=['0.5'] w=['0'] out=['Master']
+      [diskwriter] recorder:20 DRONE A (Track 3 sample) active=1
+      [diskreader] player:20 DRONE A (Track 3 sample) active=1
+      [lv2] ACE EQ active=1
+           freql=55
+           gl=3
+           freq1=300
+           g1=0
+           bw1=1
+           freq2=1000
+           g2=0
+           bw2=1
+           freq3=2500
+           g3=0
+           bw3=1
+           freq4=6000
+           g4=0
+           bw4=1
+           freqh=2000
+           gh=-12
+           master=0
+           filtogl=1
+           filtog1=1
+           filtog2=1
+           filtog3=1
+           filtog4=1
+           filtogh=1
+           enable=1
+21 KEY CLICKS (Track 3 sample)               audio act=1 mute=0 solo=0 gain= -14.7 pan=['0'] w=['0'] out=['Master']
+      [diskwriter] recorder:21 KEY CLICKS (Track 3 sample) active=1
+      [diskreader] player:21 KEY CLICKS (Track 3 sample) active=1
+22 LEAD VOCAL (record)                       audio act=1 mute=0 solo=0 gain=   0.0 pan=['0.5'] w=['0'] out=['Vocal Bus']
+      [diskwriter] recorder:22 LEAD VOCAL (record) active=1
+      [diskreader] player:22 LEAD VOCAL (record) active=1
+23 VOCAL CHOP +12 (pitch-shift the hook)     audio act=1 mute=0 solo=0 gain=  -8.0 pan=['0.5'] w=['0'] out=['Vocal Bus']
+      [diskwriter] recorder:23 VOCAL CHOP +12 (pitch-shift the hook) active=1
+      [diskreader] player:23 VOCAL CHOP +12 (pitch-shift the hook) active=1
+24 CROWD (record friends)                    audio act=1 mute=0 solo=0 gain=   0.0 pan=['0.5'] w=['0'] out=['Crowd Bus']
+      [diskwriter] recorder:24 CROWD (record friends) active=1
+      [diskreader] player:24 CROWD (record friends) active=1
+25 E6 RING + SILENCE                         audio act=1 mute=0 solo=0 gain=  -6.0 pan=['0.5'] w=['0'] out=['Master']
+      [diskwriter] recorder:25 E6 RING + SILENCE active=1
+      [diskreader] player:25 E6 RING + SILENCE active=1
+TEMPO
+   Tempo 128 128 1|1|0 None None
+   Tempo 127.00000026998299 127.00000026998299 57|1|0 None None
+   Tempo 125 125 57|2|0 None None
+   Tempo 122.9999998038903 122.9999998038903 57|3|0 None None
+   Tempo 121.00000000714522 121.00000000714522 57|4|0 None None
+   Tempo 119.00000029513889 119.00000029513889 58|1|0 None None
+   Tempo 116.99999962691327 116.99999962691327 58|2|0 None None
+   Tempo 115.00000013581821 115.00000013581821 58|3|0 None None
+   Tempo 112.99999992659912 112.99999992659912 58|4|0 None None
+   Tempo 128 128 59|1|0 None None
+   Tempo 127.00000026998299 127.00000026998299 69|1|0 None None
+   Tempo 125.16999996540795 125.16999996540795 69|2|0 None None
+   Tempo 122.80000011602419 122.80000011602419 69|3|0 None None
+   Tempo 120 120 69|4|0 None None
+   Tempo 116.82000016018048 116.82000016018048 70|1|0 None None
+   Tempo 113.29999985213944 113.29999985213944 70|2|0 None None
+   Tempo 109.47999993302315 109.47999993302315 70|3|0 None None
+   Tempo 105.36999975036349 105.36999975036349 70|4|0 None None
+   Tempo 100.99999983896684 100.99999983896684 71|1|0 None None
+   Tempo 96.380000004894583 96.380000004894583 71|2|0 None None
+   Tempo 91.520000017294024 91.520000017294024 71|3|0 None None
+   Tempo 86.430000029397959 86.430000029397959 71|4|0 None None
+   Tempo 81.130000088870077 81.130000088870077 72|1|0 None None
+   Tempo 75.620000139679803 75.620000139679803 72|2|0 None None
+   Tempo 69.910000122197189 69.910000122197189 72|3|0 None None
+   Tempo 64 64 72|4|0 None None
+   Tempo 64 64 73|1|0 None None
+   Meter None None 1|1|0 4 None
+LOCATIONS
+   session b0 b576000 IsSessionRange
+   INTRO: drone = building hums (Enter key) b0 b0 IsMark
+   clicks -> hats: floor tiles b15360 b15360 IsMark
+   chip arp + Rhodes: chandelier b30720 b30720 IsMark
+   robot choir: her silhouette b46080 b46080 IsMark
+   drums + bass: crowd arrives b53760 b53760 IsMark
+   VERSE 1: words shatter into tiles b61440 b61440 IsMark
+   PRE: her rhythm (counting) b122880 b122880 IsMark
+   CHORUS 1: the floor lights up b153600 b153600 IsMark
+   softmax: spotlight narrows b199680 b199680 IsMark
+   VERSE 2: the furnace b215040 b215040 IsMark
+   layer norm: one bar of calm b238080 b238080 IsMark
+   CHORUS 2: only her, crowd cheers b276480 b276480 IsMark
+   LIFT floor 1 (E) b337920 b337920 IsMark
+   floor 6 (A) b376320 b376320 IsMark
+   floor 7 (Bb): the drawing b384000 b384000 IsMark
+   floor 9: jukebox lights b399360 b399360 IsMark
+   TOP: 13th floor (Fmaj7), 3/4 ghost b430080 b430080 IsMark
+   sag 128->113 b437760 b437760 IsMark
+   FINAL: jukebox, word by word b445440 b445440 IsMark
+   TARGET b491520 b491520 IsMark
+   CONFIRMED b499200 b499200 IsMark
+   EXECUTING 3-2-1 b506880 b506880 IsMark
+   YES b514560 b514560 IsMark
+   SLIDE 128->64: roof, 4:3 b522240 b522240 IsMark
+   chandelier returns b529920 b529920 IsMark
+   E7sus4: first D natural; satellite b537600 b537600 IsMark
+   HELD 64: classroom; projector click b552960 b552960 IsMark
+   CUT -> E6 ring 3 s -> silence 2 s -> TRACK 3 b560640 b560640 IsMark
+   TRACK 3 STARTS HERE (after 3 s ring + 2 s silence) b570240 b570240 IsMark
+PLAYLISTS
+  PL 01 Drums A (Blonde Bop).1 (orig 1091) regions=1
+      01_Drums_A.1 pos=None len=b529920@b0 start=b0 muted=0 src=11836
+  PL 01b Drums B (Black Pearl, from bar 29).1 (orig 1181) regions=1
+      01b_Drums_B_from_bar29.1 pos=None len=b314880@b215040 start=b0 muted=0 src=11838
+  PL 02 Bass (Zyn).1 (orig 1271) regions=1
+      02_Bass.1 pos=None len=b560640@b0 start=b0 muted=0 src=11840
+  PL 03 Rhodes (Surge).1 (orig 1393) regions=1
+      03_Rhodes.1 pos=None len=b560640@b0 start=b0 muted=0 src=11842
+  PL 04 Chip Arp (Surge square).1 (orig 3037) regions=1
+      04_Chip_Arp.1 pos=None len=b537600@b0 start=b0 muted=0 src=11844
+  PL 05 Pad (Surge saw).1 (orig 4681) regions=1
+      05_Pad.1 pos=None len=b560640@b0 start=b0 muted=0 src=11846
+  PL 06 Muted Guitar (Zyn pluck; swap to sfizz).1 (orig 6325) regions=1
+      06_Muted_Guitar.1 pos=None len=b529920@b0 start=b0 muted=0 src=11848
+  PL 07 Vocal Melody GUIDE.1 (orig 6447) regions=1
+      07_Vocal_Melody_GUIDE.1 pos=None len=b552960@b0 start=b0 muted=0 src=11850
+  PL 07b Vocal Melody ALT GUIDE.1 (orig 6537) regions=1
+      07b_Vocal_Melody_ALT_GUIDE.1 pos=None len=b552960@b0 start=b0 muted=0 src=11852
+  PL 08 Robot Choir (Surge -_ vocoder) (orig 6627) regions=1
+      08_Robot_Choir.1 pos=None len=b560640@b0 start=b0 muted=0 src=11854
+  PL 09 Crowd trigger (replace with sampler).1 (orig 8273) regions=1
+      09_Crowd_trigger.1 pos=None len=b545280@b0 start=b0 muted=0 src=11856
+  PL 10 Game FX (Surge 8-bit).1 (orig 8363) regions=1
+      10_Game_FX.1 pos=None len=b545280@b0 start=b0 muted=0 src=11858
+  PL 11 Lead Synth (Helm).1 (orig 10007) regions=1
+      11_Lead_Synth.1 pos=None len=b491520@b0 start=b0 muted=0 src=11860
+  PL 12 Sitar (DecentSampler).1 (orig 10377) regions=1
+      12_Sitar.1 pos=None len=b430080@b0 start=b0 muted=0 src=11862
+  PL 13 Toy Piano (Dexed).1 (orig 10537) regions=1
+      13_Toy_Piano.1 pos=None len=b522240@b0 start=b0 muted=0 src=11864
+  PL 14 Music Box (DecentSampler glock).1 (orig 10941) regions=1
+      14_Music_Box.1 pos=None len=b453120@b0 start=b0 muted=0 src=11866
+  PL 15 Key Clicks trigger (sampler).1 (orig 11101) regions=1
+      15_Key_Clicks_trigger.1 pos=None len=b560640@b0 start=b0 muted=0 src=11868
+  PL 20 DRONE A (Track 3 sample).1 (orig 11365) regions=2
+      DRONE intro (bars 1-12) pos=None len=a6350400000@a0 start=a5644800000 muted=0 src=11870
+      DRONE outro (bar 69 to cut) pos=None len=a3879718080@a36057810643 start=a16934400000 muted=0 src=11873
+  PL 21 KEY CLICKS (Track 3 sample).1 (orig 11486) regions=2
+      CLICKS intro (bars 3-8, slice to grid) pos=None len=a3175200000@a1058400000 start=a3386880000 muted=0 src=11876
+      CLICKS final+slide (bars 65-71) pos=None len=a3998611680@a33941010643 start=a36691200000 muted=0 src=11879
+  PL 22 LEAD VOCAL (record).1 (orig 11556) regions=0
+  PL 23 VOCAL CHOP +12 (pitch-shift the hook).1 (orig 11626) regions=0
+  PL 24 CROWD (record friends).1 (orig 11696) regions=0
+  PL 25 E6 RING + SILENCE.1 (orig 11766) regions=0
+SOURCES
+   11836 01_Drums_A.mid midi
+   11838 01b_Drums_B_from_bar29.mid midi
+   11840 02_Bass.mid midi
+   11842 03_Rhodes.mid midi
+   11844 04_Chip_Arp.mid midi
+   11846 05_Pad.mid midi
+   11848 06_Muted_Guitar.mid midi
+   11850 07_Vocal_Melody_GUIDE.mid midi
+   11852 07b_Vocal_Melody_ALT_GUIDE.mid midi
+   11854 08_Robot_Choir.mid midi
+   11856 09_Crowd_trigger.mid midi
+   11858 10_Game_FX.mid midi
+   11860 11_Lead_Synth.mid midi
+   11862 12_Sitar.mid midi
+   11864 13_Toy_Piano.mid midi
+   11866 14_Music_Box.mid midi
+   11868 15_Key_Clicks_trigger.mid midi
+   11870 AI_drone_A%L.wav audio
+   11871 AI_drone_A%R.wav audio
+   11873 AI_drone_A%L.wav audio
+   11874 AI_drone_A%R.wav audio
+   11876 AI_keyclicks6%L.wav audio
+   11877 AI_keyclicks6%R.wav audio
+   11879 AI_keyclicks6%L.wav audio
+   11880 AI_keyclicks6%R.wav audio
+CLICK None
