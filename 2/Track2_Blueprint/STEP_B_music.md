@@ -1,7 +1,7 @@
 # Track 2 "Attention Is All You Need" — Step B (v2, short): the music, no lyrics yet
 
 E major · 128 BPM · 4/4 · 73 bars · slide to 64 · **2:21.5 to the cut, 2:36.5 with pre-roll, ring, silence and Track 3's downbeat.**
-Singer range used: E2–E4 (hook top note B3). The v1 long version is archived in `v1_long_discarded/`.
+Singer range used: E2–E4 (hook top note B3). The discarded v1 long version was deleted in the 2026-11-12 cleanup (it remains in git history).
 
 Files:
 - `midi/` — one file per part, each with the full tempo map and section markers named after the video beats. `00_ALL_PARTS.mid` has everything.
