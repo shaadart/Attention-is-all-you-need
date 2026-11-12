@@ -1,0 +1,604 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UndoHistory>
+  <UndoTransaction timestamp="2026-11-12T14:51:05.856489+05:30" name="change velocities">
+    <NoteDiffCommand midi-source="8270445">
+      <ChangedNotes>
+        <Change property="Velocity" old="17" new="16" id="79965408"/>
+      </ChangedNotes>
+      <AddedNotes/>
+      <RemovedNotes/>
+    </NoteDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T14:51:05.870574+05:30" name="change velocities">
+    <NoteDiffCommand midi-source="8270445">
+      <ChangedNotes>
+        <Change property="Velocity" old="16" new="15" id="79965408"/>
+      </ChangedNotes>
+      <AddedNotes/>
+      <RemovedNotes/>
+    </NoteDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T14:51:05.880875+05:30" name="change velocities">
+    <NoteDiffCommand midi-source="8270445">
+      <ChangedNotes>
+        <Change property="Velocity" old="15" new="14" id="79965408"/>
+      </ChangedNotes>
+      <AddedNotes/>
+      <RemovedNotes/>
+    </NoteDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T14:51:05.890369+05:30" name="change velocities">
+    <NoteDiffCommand midi-source="8270445">
+      <ChangedNotes>
+        <Change property="Velocity" old="14" new="13" id="79965408"/>
+      </ChangedNotes>
+      <AddedNotes/>
+      <RemovedNotes/>
+    </NoteDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T14:51:05.892282+05:30" name="change velocities">
+    <NoteDiffCommand midi-source="8270445">
+      <ChangedNotes>
+        <Change property="Velocity" old="13" new="12" id="79965408"/>
+      </ChangedNotes>
+      <AddedNotes/>
+      <RemovedNotes/>
+    </NoteDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T14:51:06.116650+05:30" name="change velocities">
+    <NoteDiffCommand midi-source="8270445">
+      <ChangedNotes>
+        <Change property="Velocity" old="12" new="11" id="79965408"/>
+      </ChangedNotes>
+      <AddedNotes/>
+      <RemovedNotes/>
+    </NoteDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T14:51:06.127338+05:30" name="change velocities">
+    <NoteDiffCommand midi-source="8270445">
+      <ChangedNotes>
+        <Change property="Velocity" old="11" new="10" id="79965408"/>
+      </ChangedNotes>
+      <AddedNotes/>
+      <RemovedNotes/>
+    </NoteDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T14:51:06.139031+05:30" name="change velocities">
+    <NoteDiffCommand midi-source="8270445">
+      <ChangedNotes>
+        <Change property="Velocity" old="10" new="9" id="79965408"/>
+      </ChangedNotes>
+      <AddedNotes/>
+      <RemovedNotes/>
+    </NoteDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T14:51:06.148330+05:30" name="change velocities">
+    <NoteDiffCommand midi-source="8270445">
+      <ChangedNotes>
+        <Change property="Velocity" old="9" new="8" id="79965408"/>
+      </ChangedNotes>
+      <AddedNotes/>
+      <RemovedNotes/>
+    </NoteDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T14:51:06.150438+05:30" name="change velocities">
+    <NoteDiffCommand midi-source="8270445">
+      <ChangedNotes>
+        <Change property="Velocity" old="8" new="7" id="79965408"/>
+      </ChangedNotes>
+      <AddedNotes/>
+      <RemovedNotes/>
+    </NoteDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T14:51:06.372843+05:30" name="change velocities">
+    <NoteDiffCommand midi-source="8270445">
+      <ChangedNotes>
+        <Change property="Velocity" old="7" new="6" id="79965408"/>
+      </ChangedNotes>
+      <AddedNotes/>
+      <RemovedNotes/>
+    </NoteDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T14:51:06.389998+05:30" name="change velocities">
+    <NoteDiffCommand midi-source="8270445">
+      <ChangedNotes>
+        <Change property="Velocity" old="6" new="5" id="79965408"/>
+      </ChangedNotes>
+      <AddedNotes/>
+      <RemovedNotes/>
+    </NoteDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T14:51:06.393037+05:30" name="change velocities">
+    <NoteDiffCommand midi-source="8270445">
+      <ChangedNotes>
+        <Change property="Velocity" old="5" new="4" id="79965408"/>
+      </ChangedNotes>
+      <AddedNotes/>
+      <RemovedNotes/>
+    </NoteDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T14:51:06.395579+05:30" name="change velocities">
+    <NoteDiffCommand midi-source="8270445">
+      <ChangedNotes>
+        <Change property="Velocity" old="4" new="3" id="79965408"/>
+      </ChangedNotes>
+      <AddedNotes/>
+      <RemovedNotes/>
+    </NoteDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T14:51:06.732575+05:30" name="change velocities">
+    <NoteDiffCommand midi-source="8270445">
+      <ChangedNotes>
+        <Change property="Velocity" old="3" new="2" id="79965408"/>
+      </ChangedNotes>
+      <AddedNotes/>
+      <RemovedNotes/>
+    </NoteDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T14:51:06.757025+05:30" name="change velocities">
+    <NoteDiffCommand midi-source="8270445">
+      <ChangedNotes>
+        <Change property="Velocity" old="2" new="1" id="79965408"/>
+      </ChangedNotes>
+      <AddedNotes/>
+      <RemovedNotes/>
+    </NoteDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="2737833" y-origin="4398">
+        <Selection>
+          <Regions>
+            <Region id="8274084"/>
+          </Regions>
+          <MIDINotes region-id="8274084">
+            <note note-id="79965408"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T14:53:12.879520+05:30" name="add automation event">
+    <MementoCommand obj-id="8267373" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="gain" id="8267373" interpolation-style="Exponential" time-domain="AudioTime" state="Off"/>
+      <AutomationList automation-id="gain" id="8267373" interpolation-style="Exponential" time-domain="AudioTime" state="Play">
+        <events>a0 0.24829107522964478
+a22383154920 0.24829107522964478
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="3712818" y-origin="4314">
+        <Selection>
+          <AutomationView id="8266743" parameter="gain" ctrl_id="8267374"/>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="3712818" y-origin="4314">
+        <Selection/>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T14:53:17.157889+05:30" name="add automation event">
+    <MementoCommand obj-id="8267373" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="gain" id="8267373" interpolation-style="Exponential" time-domain="AudioTime" state="Play">
+        <events>a0 0.24829107522964478
+a22383154920 0.24829107522964478
+</events>
+      </AutomationList>
+      <AutomationList automation-id="gain" id="8267373" interpolation-style="Exponential" time-domain="AudioTime" state="Play">
+        <events>a0 0.24829107522964478
+a22383154920 0.24829107522964478
+a23834597640 0.042330197989940643
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="3712818" y-origin="4314">
+        <Selection>
+          <AutomationView id="8266743" parameter="gain" ctrl_id="8267374"/>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="3712818" y-origin="4314">
+        <Selection/>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T14:53:20.067880+05:30" name="automation event move">
+    <MementoUndoCommand obj-id="8267373" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="gain" id="8267373" interpolation-style="Exponential" time-domain="AudioTime" state="Play">
+        <events>a0 0.24829107522964478
+a22383154920 0.24829107522964478
+a23834597640 0.042330197989940643
+</events>
+      </AutomationList>
+    </MementoUndoCommand>
+    <MementoRedoCommand obj-id="8267373" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="gain" id="8267373" interpolation-style="Exponential" time-domain="AudioTime" state="Play">
+        <events>a0 0.24829107522964478
+a22383154920 0.24829107522964478
+a23846586960 0.067801572382450104
+</events>
+      </AutomationList>
+    </MementoRedoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="3712818" y-origin="4314">
+        <Selection>
+          <ControlPoint type="track" route-id="8266743" automation-list-id="8267373" parameter="gain" view-index="2"/>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="3712818" y-origin="4314">
+        <Selection>
+          <ControlPoint type="track" route-id="8266743" automation-list-id="8267373" parameter="gain" view-index="2"/>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T14:53:33.835535+05:30" name="automation event move">
+    <MementoUndoCommand obj-id="8267373" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="gain" id="8267373" interpolation-style="Exponential" time-domain="AudioTime" state="Play">
+        <events>a0 0.24829107522964478
+a22383154920 0.24829107522964478
+a23846586960 0.067801572382450104
+</events>
+      </AutomationList>
+    </MementoUndoCommand>
+    <MementoRedoCommand obj-id="8267373" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="gain" id="8267373" interpolation-style="Exponential" time-domain="AudioTime" state="Play">
+        <events>a0 0.24829107522964478
+a22383154920 0.24829107522964478
+a23828605920 0.032312292605638504
+</events>
+      </AutomationList>
+    </MementoRedoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="3712818" y-origin="4314">
+        <Selection>
+          <ControlPoint type="track" route-id="8266743" automation-list-id="8267373" parameter="gain" view-index="2"/>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1020" left-frame="3712818" y-origin="4314">
+        <Selection>
+          <ControlPoint type="track" route-id="8266743" automation-list-id="8267373" parameter="gain" view-index="2"/>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+</UndoHistory>
