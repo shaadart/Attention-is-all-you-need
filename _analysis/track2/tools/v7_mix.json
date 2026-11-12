@@ -1,0 +1,64 @@
+{
+ "instruments_eq": {
+  "gl": 0,
+  "g1": 0,
+  "g2": 0,
+  "g3": 0,
+  "g4": 0,
+  "gh": 0,
+  "freql": 80,
+  "freqh": 1800,
+  "master": 0
+ },
+ "instruments_hall": {
+  "dry_level": 100,
+  "early_level": 0,
+  "late_level": 0,
+  "size": 45,
+  "decay": 5.0,
+  "diffuse": 90,
+  "delay": 30,
+  "low_cut": 200,
+  "high_cut": 6000,
+  "width": 120
+ },
+ "dark_shelf_db": -14,
+ "dark_hall_late": 34,
+ "yes_room_late": 14,
+ "ports": [],
+ "clone": [
+  [
+   "Crowd Bus",
+   "ACE EQ",
+   "Drum Bus",
+   {
+    "after_type": "amp"
+   },
+   {
+    "gl": 0,
+    "freql": 60,
+    "g1": -2.5,
+    "freq1": 380,
+    "bw1": 1.0,
+    "g2": 2.0,
+    "freq2": 1600,
+    "bw2": 1.2,
+    "g3": 0,
+    "g4": 0,
+    "gh": 0,
+    "freqh": 9000,
+    "master": 0
+   }
+  ]
+ ],
+ "fader_db": {},
+ "comments": {
+  "Drum Bus": "v7 chain, in this order. 1 CHOW Tape, before the fader: saturation and a little wow, the microphone-and-machine character. 2 ACE EQ (new): -2.5 dB at 380 Hz, +2 dB at 1.6 kHz (measured: a box at 250-500 Hz and a hole at 1-2 kHz, where the stick lives). 3 Dragonfly Hall set as a small room (0.4 s); its 'late level' is automated: 3 normally, 16 at Lights Out, 1 for the machine's count at TARGET, 14 on YES. 4 ACE Compressor 4:1: glue; it also compresses the room. No drum is played after bar 66; the last crash rings out on its own.",
+  "Distorted Drum Bus": "Parallel crushed kit, kick and snare only, from bar 29: Gx amp > tape > Zyn distortion. The fader keeps it 14 dB under the clean kit.",
+  "01 Drums A": "The drummer (v7_music.py). Blonde Bop note map: 36 kick, 37 side stick, 38 snare, 40 snare edge, 41/43 floor tom centre/edge, 45 tom, 42 hat, 46 semi-open, 48 open, 44 pedal, 49 crash, 51 ride, 53 bell. Notes 50, 52 and 58 are CHOKED cymbals, not toms. The five sample layers change at velocity 26, 52, 77 and 102.",
+  "01b Drums B": "Copy of the loud kicks and snares of 01 Drums A, sent to the Distorted Drum Bus. Its region starts at bar 29.",
+  "Instruments": "v7: the ACE EQ and the Dragonfly Hall do nothing except in bars 51-53 (Lights Out): high shelf -14 dB from 1.8 kHz and a 5 s hall, both automated, both back to nothing after bar 54. Bypass either one to compare.",
+  "04 Chip": "Bars 51-53: twelve lights go out, one note each, all twelve pitch classes, each a tone of the chord under it; pitch bend makes each one sag as it dies. The pan automation throws them left and right.",
+  "17 Violin": "v7 adds the 13th rising note (B5) across the silence into bar 51, then A5, the sharp 11th of E flat."
+ }
+}

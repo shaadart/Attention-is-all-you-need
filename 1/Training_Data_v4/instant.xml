@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <instant>
-  <LastUsedSnapshot name="Training_Data_v4"/>
+  <LastUsedSnapshot name="Training_Data_v4_phase5"/>
   <Main x="0" y="0" w="1920" h="1012" current-tab="editor"/>
-  <Editor id="48" edit-vertical-pane-size="41" mixer-width="Wide" zoom-focus="ZoomFocusLeft" edit-point="EditAtMouse" visible-track-count="-1" marker-click-behavior="MarkerClickSelectOnly" zoom="2048" grid-type="GridTypeNone" snap-mode="SnapOff" internal-grid-type="GridTypeBeat" internal-snap-mode="SnapOff" pre-internal-grid-type="GridTypeNone" pre-internal-snap-mode="SnapOff" left-frame="3527286" draw-velocity="-1" draw-channel="-1" playhead="4924972" y-origin="430" maximised="0" follow-playhead="0" stationary-playhead="0" mouse-mode="MouseObject" join-object-range="0" show-editor-mixer="1" show-editor-list="0" show-editor-props="0" editor-list-page="-1" editor-list-btn1="0" editor-list-btn2="4" show-marker-lines="0" show-touched-automation="0" nudge-clock-value="a1411200000@a0">
+  <Editor id="48" edit-vertical-pane-size="41" mixer-width="Wide" zoom-focus="ZoomFocusLeft" edit-point="EditAtMouse" visible-track-count="-1" marker-click-behavior="MarkerClickSelectOnly" zoom="4096" grid-type="GridTypeNone" snap-mode="SnapOff" internal-grid-type="GridTypeBeat" internal-snap-mode="SnapOff" pre-internal-grid-type="GridTypeNone" pre-internal-snap-mode="SnapOff" left-frame="0" draw-velocity="-1" draw-channel="-1" playhead="12525592" y-origin="4482" maximised="0" follow-playhead="0" stationary-playhead="0" mouse-mode="MouseObject" join-object-range="0" show-editor-mixer="1" show-editor-list="0" show-editor-props="0" editor-list-page="8" editor-list-btn1="0" editor-list-btn2="4" show-marker-lines="0" show-touched-automation="0" nudge-clock-value="a1411200000@a0">
     <Window name="Editor" visible="0" x-off="-1" y-off="-1" x-size="-1" y-size="-1" tabbed="1" editor-rightpane-pos="0.85000002384185791"/>
     <Buttons>
       <Press/>
       <Release/>
     </Buttons>
-    <Selection/>
+    <Selection>
+      <StripableView id="856273"/>
+    </Selection>
     <EditorLocations clock-mode="BBT"/>
   </Editor>
   <Mixer mixer-sidebar-page="1" mixer-sidebar-btn1="0" mixer-sidebar-btn2="4" mixer-plugin-list="0" mixer-inner-pane-pos="0.80000001192092896" narrow-strips="0" show-mixer="0" maximised="0" show-mixer-list="1" monitor-section-visible="1" foldback-strip-visible="1" show-vca-pane="1">

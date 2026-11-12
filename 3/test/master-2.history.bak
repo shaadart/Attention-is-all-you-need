@@ -1,36 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <UndoHistory>
-  <UndoTransaction timestamp="2026-11-10T13:22:37.729557+05:30" name="change velocities">
-    <NoteDiffCommand midi-source="7400010">
-      <ChangedNotes>
-        <Change property="Velocity" old="119" new="120" id="78892431"/>
-      </ChangedNotes>
-      <AddedNotes/>
-      <RemovedNotes/>
-    </NoteDiffCommand>
-    <MementoCommand obj-id="49" type-name="SelectionMemento">
-      <SelectionMemento mouse-mode="MouseContent" zoom="527" left-frame="4487622" y-origin="13146">
-        <Selection>
-          <Regions>
-            <Region id="7400012"/>
-          </Regions>
-          <MIDINotes region-id="7400012">
-            <note note-id="78892431"/>
-          </MIDINotes>
-        </Selection>
-      </SelectionMemento>
-      <SelectionMemento mouse-mode="MouseContent" zoom="527" left-frame="4487622" y-origin="13146">
-        <Selection>
-          <Regions>
-            <Region id="7400012"/>
-          </Regions>
-          <MIDINotes region-id="7400012">
-            <note note-id="78892431"/>
-          </MIDINotes>
-        </Selection>
-      </SelectionMemento>
-    </MementoCommand>
-  </UndoTransaction>
   <UndoTransaction timestamp="2026-11-10T13:22:37.983060+05:30" name="change velocities">
     <NoteDiffCommand midi-source="7400010">
       <ChangedNotes>
@@ -694,22 +663,6 @@ a46199953800 1
       <Changes>
         <start from="a0" to="a8460684960"/>
         <length from="a63998202240@a403415040" to="a55537517280@a8864100000"/>
-        <Envelope>
-          <from>
-            <AutomationList automation-id="envelope" id="8148261" interpolation-style="Exponential" time-domain="AudioTime" state="Off">
-              <events>a0 1
-a63998196360 1
-</events>
-            </AutomationList>
-          </from>
-          <to>
-            <AutomationList automation-id="envelope" id="8148260" interpolation-style="Exponential" time-domain="AudioTime" state="Off">
-              <events>a0 1.0000001000000001
-a55537511400 1
-</events>
-            </AutomationList>
-          </to>
-        </Envelope>
       </Changes>
     </StatefulDiffCommand>
     <MementoCommand obj-id="49" type-name="SelectionMemento">
@@ -724,6 +677,58 @@ a55537511400 1
         <Selection>
           <Regions>
             <Region id="8148069"/>
+          </Regions>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-10T22:43:07.555210+05:30" name="Region start trim">
+    <StatefulDiffCommand obj-id="7400063" type-name="ARDOUR::MidiRegion">
+      <Changes>
+        <start from="b0" to="b86400"/>
+        <length from="b929280@b0" to="b842880@b86400"/>
+      </Changes>
+    </StatefulDiffCommand>
+    <MementoCommand obj-id="852479" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="pan-azimuth" id="852479" interpolation-style="Linear" time-domain="AudioTime" state="Play">
+        <events>a0 0.59521603584289551
+a44320500000 0.64459872245788574
+a44386650000 1
+a44585100000 0.055555582046508789
+a44717400000 0.95679014921188354
+a44982000000 0
+a45246600000 0.95679014921188354
+a45643500000 0.030864179134368896
+a46040400000 1
+a46569600000 0.24074071645736694
+</events>
+      </AutomationList>
+      <AutomationList automation-id="pan-azimuth" id="852479" interpolation-style="Linear" time-domain="AudioTime" state="Play">
+        <events>a0 0.59521603584289551
+a44254350000 0.64459872245788574
+a44320500000 1
+a44518950000 0.055555582046508789
+a44651250000 0.95679014921188354
+a44915850000 0
+a45180450000 0.95679014921188354
+a45576829134 0.030864179134368896
+a45970396303 1
+a46494680554 0.24074071645736694
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseObject" zoom="2112" left-frame="0" y-origin="1682">
+        <Selection>
+          <Regions>
+            <Region id="7400063"/>
+          </Regions>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseObject" zoom="2112" left-frame="0" y-origin="1682">
+        <Selection>
+          <Regions>
+            <Region id="7400063"/>
           </Regions>
         </Selection>
       </SelectionMemento>
