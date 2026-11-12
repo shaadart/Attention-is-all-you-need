@@ -248,7 +248,8 @@ sd = os.path.join(SESS, 'plugins', zp.get('id'), 'state1')
 # a re-run makes the same ids from the same input; anything a different earlier run left is listed and removed
 MAN = os.path.join(HERE, '..', 'data', 'phase5_plugin_dirs.json')
 for old in (json.load(open(MAN)) if os.path.exists(MAN) else []):
-    if old != zp.get('id'): shutil.rmtree(os.path.join(SESS, 'plugins', old), ignore_errors=True)
+    if isinstance(old, str) and old.isdecimal() and old != zp.get('id'):
+        shutil.rmtree(os.path.join(SESS, 'plugins', old), ignore_errors=True)
 os.makedirs(sd, exist_ok=True)
 for f in os.listdir(ZYN_STATE): shutil.copy(os.path.join(ZYN_STATE, f), sd)
 json.dump([zp.get('id')], open(MAN, 'w'))
