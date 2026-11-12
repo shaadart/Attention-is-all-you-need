@@ -132,7 +132,7 @@ Vocal-free instrumental stretch (per the muted guide vocal): bars 53–68 (1:33�
 
 ## 3. Harmony as it really is
 
-Derived from the MIDI notes of every audible track, weighted toward the bass. Full half-bar chart: `chords_per_half_bar.txt`.
+Derived from the MIDI notes of every audible track, weighted toward the bass. Full half-bar chart: `data/chords_per_half_bar.txt`.
 
 **Key centre 1: A major (bars 5–74).** The signature move is **A → F#7**: tonic to the dominant of ii, with A# (written Bb in the session) in the bass half the time. It is the chord that makes the toy-piano hook's last note (Bb) make sense. Other chords: Bm (ii), E (V, often E/G#), D (IV), F#m (vi), C#m/G#, one D augmented, one C# major (bars 63–64, the brightest wrong-note chord in the song).
 
@@ -169,7 +169,7 @@ Pulse: without a kick, the half-bar strum (every 0.94 s) is the only rhythmic gr
 
 ## 4. Melody
 
-**Important:** the export has no sung vocal. The only vocal in the session is a phone recording (`Apr 25 at 17-31`, 4:57 long) placed across the song in five regions, muted. I pitch-tracked it as a guide. Its contour is reliable, individual notes less so (phone recording, baritone range, a lot of slides). Full 8th-note grid: `guide_vocal_pitch_grid_8ths.txt`.
+**Important:** the export has no sung vocal. The only vocal in the session is a phone recording (`Apr 25 at 17-31`, 4:57 long) placed across the song in five regions, muted. I pitch-tracked it as a guide. Its contour is reliable, individual notes less so (phone recording, baritone range, a lot of slides). Full 8th-note grid: `data/guide_vocal_pitch_grid_8ths.txt`.
 
 ### The cells that make the song recognisable
 
@@ -320,16 +320,16 @@ The Bible is right about: the key pair A/Bb, the semitone lift, the drone, the t
 
 ---
 
-## 12. Files in this folder
+## 12. Files in `data/`
 
-- `chords_per_half_bar.txt` — chord label and sounding pitch classes for every half bar, with timestamps.
-- `midi_regions_used.txt` — every MIDI region on the timeline: position, length, track, fader, mute, note count, range, pitch-class histogram.
-- `notes_detail_opening_ending_motifs.txt` — note-by-note listing of bars 3–9, bars 113–122, the toy-piano hook, recorders, bass, drums, riff.
-- `guide_vocal_pitch_grid_8ths.txt` — the muted guide vocal pitch-tracked onto an 8th-note grid per bar.
-- `instrument_entries_exits.txt` — bar-by-bar list of which tracks start and stop.
-- `route_states_pans_plugins.txt` — mute/solo/fader for every route, non-centre pans, plugin list per route.
-- `session_dump_master-2.txt` — the full parsed session: tempo map, markers, routes, every plugin parameter, every region.
-- `audio_measurements_mastered.txt`, `lowend.txt`, `drone.txt`, `head_check.txt`, `vocal_presence.txt` — raw measurements behind sections 3, 5 and 6.
+- `data/chords_per_half_bar.txt` — chord label and sounding pitch classes for every half bar, with timestamps.
+- `data/midi_regions_used.txt` — every MIDI region on the timeline: position, length, track, fader, mute, note count, range, pitch-class histogram.
+- `data/notes_detail_opening_ending_motifs.txt` — note-by-note listing of bars 3–9, bars 113–122, the toy-piano hook, recorders, bass, drums, riff.
+- `data/guide_vocal_pitch_grid_8ths.txt` — the muted guide vocal pitch-tracked onto an 8th-note grid per bar.
+- `data/instrument_entries_exits.txt` — bar-by-bar list of which tracks start and stop.
+- `data/route_states_pans_plugins.txt` — mute/solo/fader for every route, non-centre pans, plugin list per route.
+- `data/session_dump_master-2.txt` — the full parsed session: tempo map, markers, routes, every plugin parameter, every region.
+- `data/audio_measurements_mastered.txt`, `data/lowend.txt`, `data/drone.txt`, `data/head_check.txt`, `data/vocal_presence.txt` — raw measurements behind sections 3, 5 and 6.
 
 ---
 
