@@ -1,0 +1,728 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UndoHistory>
+  <UndoTransaction timestamp="2026-11-11T19:37:12.462797+05:30" name="Region end trim">
+    <StatefulDiffCommand obj-id="11847" type-name="ARDOUR::MidiRegion">
+      <Changes>
+        <length from="b552960@b0" to="b545643@b0"/>
+      </Changes>
+    </StatefulDiffCommand>
+    <MementoCommand obj-id="4719" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="gain" id="4719" interpolation-style="Exponential" time-domain="AudioTime" state="Play">
+        <events>a0 0.39810699999999999
+a13759200000 0.39810699999999999
+a14288400000 0.19905300000000001
+a14817600000 0.39810699999999999
+a23284800000 0.27867500000000001
+a26407080000 0.49763400000000002
+a26460000000 0.19905300000000001
+a28112353259 0.19905300000000001
+a29690089649 0.358296
+a29750034428 0.39810699999999999
+a35015574428 0.39810699999999999
+a35042034428 0.23886399999999999
+</events>
+      </AutomationList>
+      <AutomationList automation-id="gain" id="4719" interpolation-style="Exponential" time-domain="AudioTime" state="Play">
+        <events>a0 0.39810699999999999
+a13759200000 0.39810699999999999
+a14288400000 0.19905300000000001
+a14817600000 0.39810699999999999
+a23284800000 0.27867500000000001
+a26407080000 0.49763400000000002
+a26460000000 0.19905300000000001
+a28112353259 0.19905300000000001
+a29690089649 0.358296
+a29750034428 0.39810699999999999
+a35015574428 0.39810699999999999
+a35042034428 0.23886399999999999
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseObject" zoom="849" left-frame="5750453" y-origin="840">
+        <Selection>
+          <Regions>
+            <Region id="11847"/>
+          </Regions>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseObject" zoom="849" left-frame="5750453" y-origin="840">
+        <Selection>
+          <Regions>
+            <Region id="11847"/>
+          </Regions>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-11T19:37:35.253846+05:30" name="Region end trim">
+    <StatefulDiffCommand obj-id="11869" type-name="ARDOUR::MidiRegion">
+      <Changes>
+        <length from="b552960@b0" to="b545208@b0"/>
+      </Changes>
+    </StatefulDiffCommand>
+    <MementoCommand obj-id="11139" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="gain" id="11139" interpolation-style="Exponential" time-domain="AudioTime" state="Play">
+        <events>a26195400000 0.103018
+a26460000000 0.103018
+a27705927659 0.15848899999999999
+a29690089649 0.17433799999999999
+a29750034428 0.221885
+a32909358428 0.221885
+a32935818428 0
+a34989114428 0
+a35042034428 0.253583
+a36923849006 0.237734
+a38815912867 0.14263999999999999
+a38921752867 0
+</events>
+      </AutomationList>
+      <AutomationList automation-id="gain" id="11139" interpolation-style="Exponential" time-domain="AudioTime" state="Play">
+        <events>a26195400000 0.103018
+a26460000000 0.103018
+a27705927659 0.15848899999999999
+a29690089649 0.17433799999999999
+a29750034428 0.221885
+a32909385991 0.221885
+a32935845991 0
+a34989114428 0
+a35042034428 0.253583
+a36923849006 0.237734
+a38815912867 0.14263999999999999
+a38921752867 0
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseObject" zoom="849" left-frame="5750453" y-origin="1932">
+        <Selection>
+          <Regions>
+            <Region id="11869"/>
+          </Regions>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseObject" zoom="849" left-frame="5750453" y-origin="1932">
+        <Selection>
+          <Regions>
+            <Region id="11869"/>
+          </Regions>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-11T19:37:54.190483+05:30" name="add automation event">
+    <MementoCommand obj-id="11145" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="mute" id="11145" interpolation-style="Discrete" time-domain="BeatTime" state="Off"/>
+      <AutomationList automation-id="mute" id="11145" interpolation-style="Discrete" time-domain="BeatTime" state="Play">
+        <events>b0 0
+b544504 0
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseObject" zoom="849" left-frame="5750453" y-origin="1932">
+        <Selection>
+          <AutomationView id="11101" parameter="mute" ctrl_id="11144"/>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseObject" zoom="849" left-frame="5750453" y-origin="1932">
+        <Selection>
+          <ControlPoint type="track" route-id="11101" automation-list-id="11145" parameter="mute" view-index="1"/>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-11T19:37:58.719358+05:30" name="add automation event">
+    <MementoCommand obj-id="11145" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="mute" id="11145" interpolation-style="Discrete" time-domain="BeatTime" state="Play">
+        <events>b0 0
+b544504 0
+</events>
+      </AutomationList>
+      <AutomationList automation-id="mute" id="11145" interpolation-style="Discrete" time-domain="BeatTime" state="Play">
+        <events>b0 0
+b544504 0
+b545156 1
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseObject" zoom="849" left-frame="5750453" y-origin="1932">
+        <Selection>
+          <AutomationView id="11101" parameter="mute" ctrl_id="11144"/>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseObject" zoom="849" left-frame="5750453" y-origin="1932">
+        <Selection>
+          <ControlPoint type="track" route-id="11101" automation-list-id="11145" parameter="mute" view-index="2"/>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-11T19:38:02.019966+05:30" name="automation event move">
+    <MementoUndoCommand obj-id="11145" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="mute" id="11145" interpolation-style="Discrete" time-domain="BeatTime" state="Play">
+        <events>b0 0
+b544504 0
+b545156 1
+</events>
+      </AutomationList>
+    </MementoUndoCommand>
+    <MementoRedoCommand obj-id="11145" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="mute" id="11145" interpolation-style="Discrete" time-domain="BeatTime" state="Play">
+        <events>b0 0
+b544504 0
+b545736 1
+</events>
+      </AutomationList>
+    </MementoRedoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseObject" zoom="849" left-frame="5750453" y-origin="1932">
+        <Selection>
+          <ControlPoint type="track" route-id="11101" automation-list-id="11145" parameter="mute" view-index="2"/>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseObject" zoom="849" left-frame="5750453" y-origin="1932">
+        <Selection>
+          <ControlPoint type="track" route-id="11101" automation-list-id="11145" parameter="mute" view-index="2"/>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-11T19:38:38.259954+05:30" name="automation event move">
+    <MementoUndoCommand obj-id="11145" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="mute" id="11145" interpolation-style="Discrete" time-domain="BeatTime" state="Play">
+        <events>b0 0
+b544504 0
+b545736 1
+</events>
+      </AutomationList>
+    </MementoUndoCommand>
+    <MementoRedoCommand obj-id="11145" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="mute" id="11145" interpolation-style="Discrete" time-domain="BeatTime" state="Play">
+        <events>b0 0
+b544504 0
+b545175 1
+</events>
+      </AutomationList>
+    </MementoRedoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseObject" zoom="212" left-frame="6490993" y-origin="1932">
+        <Selection>
+          <ControlPoint type="track" route-id="11101" automation-list-id="11145" parameter="mute" view-index="2"/>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseObject" zoom="212" left-frame="6490993" y-origin="1932">
+        <Selection>
+          <ControlPoint type="track" route-id="11101" automation-list-id="11145" parameter="mute" view-index="2"/>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-11T19:39:15.742802+05:30" name="add automation event">
+    <MementoCommand obj-id="77423" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="parameter-143" id="77423" interpolation-style="Linear" time-domain="BeatTime" state="Off"/>
+      <AutomationList automation-id="parameter-143" id="77423" interpolation-style="Linear" time-domain="BeatTime" state="Play">
+        <events>b0 0.4999690055847168
+b537524 0.4999690055847168
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseObject" zoom="1696" left-frame="5547169" y-origin="1932">
+        <Selection>
+          <AutomationView id="11101" parameter="parameter-143" ctrl_id="77563"/>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseObject" zoom="1696" left-frame="5547169" y-origin="1932">
+        <Selection>
+          <ControlPoint type="track" route-id="11101" automation-list-id="77423" parameter="parameter-143" view-index="1"/>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-11T19:39:18.295124+05:30" name="add automation event">
+    <MementoCommand obj-id="77423" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="parameter-143" id="77423" interpolation-style="Linear" time-domain="BeatTime" state="Play">
+        <events>b0 0.4999690055847168
+b537524 0.4999690055847168
+</events>
+      </AutomationList>
+      <AutomationList automation-id="parameter-143" id="77423" interpolation-style="Linear" time-domain="BeatTime" state="Play">
+        <events>b0 0.4999690055847168
+b537524 0.4999690055847168
+b545774 0.1666666716337204
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseObject" zoom="1696" left-frame="5547169" y-origin="1932">
+        <Selection>
+          <AutomationView id="11101" parameter="parameter-143" ctrl_id="77563"/>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseObject" zoom="1696" left-frame="5547169" y-origin="1932">
+        <Selection>
+          <ControlPoint type="track" route-id="11101" automation-list-id="77423" parameter="parameter-143" view-index="2"/>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-11T19:39:19.908703+05:30" name="automation event move">
+    <MementoUndoCommand obj-id="77423" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="parameter-143" id="77423" interpolation-style="Linear" time-domain="BeatTime" state="Play">
+        <events>b0 0.4999690055847168
+b537524 0.4999690055847168
+b545774 0.1666666716337204
+</events>
+      </AutomationList>
+    </MementoUndoCommand>
+    <MementoRedoCommand obj-id="77423" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="parameter-143" id="77423" interpolation-style="Linear" time-domain="BeatTime" state="Play">
+        <events>b0 0.4999690055847168
+b537524 0.4999690055847168
+b548379 0
+</events>
+      </AutomationList>
+    </MementoRedoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseObject" zoom="1696" left-frame="5547169" y-origin="1932">
+        <Selection>
+          <ControlPoint type="track" route-id="11101" automation-list-id="77423" parameter="parameter-143" view-index="2"/>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseObject" zoom="1696" left-frame="5547169" y-origin="1932">
+        <Selection>
+          <ControlPoint type="track" route-id="11101" automation-list-id="77423" parameter="parameter-143" view-index="2"/>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-11T19:39:25.398300+05:30" name="add automation event">
+    <MementoCommand obj-id="77423" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="parameter-143" id="77423" interpolation-style="Linear" time-domain="BeatTime" state="Play">
+        <events>b0 0.4999690055847168
+b537524 0.4999690055847168
+b548379 0
+</events>
+      </AutomationList>
+      <AutomationList automation-id="parameter-143" id="77423" interpolation-style="Linear" time-domain="BeatTime" state="Play">
+        <events>b0 0.4999690055847168
+b537524 0.4999690055847168
+b544688 0.45061728358268738
+b548379 0
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseObject" zoom="1696" left-frame="5547169" y-origin="1932">
+        <Selection>
+          <AutomationView id="11101" parameter="parameter-143" ctrl_id="77563"/>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseObject" zoom="1696" left-frame="5547169" y-origin="1932">
+        <Selection>
+          <ControlPoint type="track" route-id="11101" automation-list-id="77423" parameter="parameter-143" view-index="2"/>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-11T19:42:57.631235+05:30" name="Region end trim">
+    <StatefulDiffCommand obj-id="11869" type-name="ARDOUR::MidiRegion">
+      <Changes>
+        <length from="b545208@b0" to="b536944@b0"/>
+      </Changes>
+    </StatefulDiffCommand>
+    <MementoCommand obj-id="11145" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="mute" id="11145" interpolation-style="Discrete" time-domain="BeatTime" state="Play">
+        <events>b0 0
+b544504 0
+b545175 1
+</events>
+      </AutomationList>
+      <AutomationList automation-id="mute" id="11145" interpolation-style="Discrete" time-domain="BeatTime" state="Play">
+        <events>b0 0
+b544504 0
+b545175 1
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="77423" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="parameter-143" id="77423" interpolation-style="Linear" time-domain="BeatTime" state="Play">
+        <events>b0 0.4999690055847168
+b537524 0.4999690055847168
+b544688 0.45061728358268738
+b548379 0
+</events>
+      </AutomationList>
+      <AutomationList automation-id="parameter-143" id="77423" interpolation-style="Linear" time-domain="BeatTime" state="Play">
+        <events>b0 0.4999690055847168
+b537524 0.4999690055847168
+b544688 0.45061728358268738
+b548379 0
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="11139" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="gain" id="11139" interpolation-style="Exponential" time-domain="AudioTime" state="Play">
+        <events>a26195400000 0.103018
+a26460000000 0.103018
+a27705927659 0.15848899999999999
+a29690089649 0.17433799999999999
+a29750034428 0.221885
+a32909385991 0.221885
+a32935845991 0
+a34989114428 0
+a35042034428 0.253583
+a36923849006 0.237734
+a38815912867 0.14263999999999999
+a38921752867 0
+</events>
+      </AutomationList>
+      <AutomationList automation-id="gain" id="11139" interpolation-style="Exponential" time-domain="AudioTime" state="Play">
+        <events>a26195400000 0.103018
+a26460000000 0.103018
+a27705927659 0.15848899999999999
+a29690089649 0.17433799999999999
+a29750034428 0.221885
+a32909385991 0.221885
+a32935845991 0
+a34989114428 0
+a35042034428 0.253583
+a36923849006 0.237734
+a38815912867 0.14263999999999999
+a38921752867 0
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseObject" zoom="1714" left-frame="4899439" y-origin="1932">
+        <Selection>
+          <Regions>
+            <Region id="11869"/>
+          </Regions>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseObject" zoom="1714" left-frame="4899439" y-origin="1932">
+        <Selection>
+          <Regions>
+            <Region id="11869"/>
+          </Regions>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-11T19:43:06.543474+05:30" name="Region end trim">
+    <StatefulDiffCommand obj-id="11869" type-name="ARDOUR::MidiRegion">
+      <Changes>
+        <length from="b536944@b0" to="b540528@b0"/>
+      </Changes>
+    </StatefulDiffCommand>
+    <MementoCommand obj-id="11145" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="mute" id="11145" interpolation-style="Discrete" time-domain="BeatTime" state="Play">
+        <events>b0 0
+b544504 0
+b545175 1
+</events>
+      </AutomationList>
+      <AutomationList automation-id="mute" id="11145" interpolation-style="Discrete" time-domain="BeatTime" state="Play">
+        <events>b0 0
+b544504 0
+b545175 1
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="77423" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="parameter-143" id="77423" interpolation-style="Linear" time-domain="BeatTime" state="Play">
+        <events>b0 0.4999690055847168
+b537524 0.4999690055847168
+b544688 0.45061728358268738
+b548379 0
+</events>
+      </AutomationList>
+      <AutomationList automation-id="parameter-143" id="77423" interpolation-style="Linear" time-domain="BeatTime" state="Play">
+        <events>b0 0.4999690055847168
+b537524 0.4999690055847168
+b544688 0.45061728358268738
+b548379 0
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="11139" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="gain" id="11139" interpolation-style="Exponential" time-domain="AudioTime" state="Play">
+        <events>a26195400000 0.103018
+a26460000000 0.103018
+a27705927659 0.15848899999999999
+a29690089649 0.17433799999999999
+a29750034428 0.221885
+a32909385991 0.221885
+a32935845991 0
+a34989114428 0
+a35042034428 0.253583
+a36923849006 0.237734
+a38815912867 0.14263999999999999
+a38921752867 0
+</events>
+      </AutomationList>
+      <AutomationList automation-id="gain" id="11139" interpolation-style="Exponential" time-domain="AudioTime" state="Play">
+        <events>a26195400000 0.103018
+a26460000000 0.103018
+a27705927659 0.15848899999999999
+a29690089649 0.17433799999999999
+a29750034428 0.221885
+a32909385991 0.221885
+a32935845991 0
+a34989114428 0
+a35042034428 0.253583
+a36923849006 0.237734
+a38815912867 0.14263999999999999
+a38921752867 0
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseObject" zoom="1714" left-frame="4899439" y-origin="1932">
+        <Selection>
+          <Regions>
+            <Region id="11869"/>
+          </Regions>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseObject" zoom="1714" left-frame="4899439" y-origin="1932">
+        <Selection>
+          <Regions>
+            <Region id="11869"/>
+          </Regions>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-11T19:43:09.791853+05:30" name="Region end trim">
+    <StatefulDiffCommand obj-id="11869" type-name="ARDOUR::MidiRegion">
+      <Changes>
+        <length from="b540528@b0" to="b533702@b0"/>
+      </Changes>
+    </StatefulDiffCommand>
+    <MementoCommand obj-id="11145" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="mute" id="11145" interpolation-style="Discrete" time-domain="BeatTime" state="Play">
+        <events>b0 0
+b544504 0
+b545175 1
+</events>
+      </AutomationList>
+      <AutomationList automation-id="mute" id="11145" interpolation-style="Discrete" time-domain="BeatTime" state="Play">
+        <events>b0 0
+b544504 0
+b545175 1
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="77423" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="parameter-143" id="77423" interpolation-style="Linear" time-domain="BeatTime" state="Play">
+        <events>b0 0.4999690055847168
+b537524 0.4999690055847168
+b544688 0.45061728358268738
+b548379 0
+</events>
+      </AutomationList>
+      <AutomationList automation-id="parameter-143" id="77423" interpolation-style="Linear" time-domain="BeatTime" state="Play">
+        <events>b0 0.4999690055847168
+b537524 0.4999690055847168
+b544688 0.45061728358268738
+b548379 0
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="11139" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="gain" id="11139" interpolation-style="Exponential" time-domain="AudioTime" state="Play">
+        <events>a26195400000 0.103018
+a26460000000 0.103018
+a27705927659 0.15848899999999999
+a29690089649 0.17433799999999999
+a29750034428 0.221885
+a32909385991 0.221885
+a32935845991 0
+a34989114428 0
+a35042034428 0.253583
+a36923849006 0.237734
+a38815912867 0.14263999999999999
+a38921752867 0
+</events>
+      </AutomationList>
+      <AutomationList automation-id="gain" id="11139" interpolation-style="Exponential" time-domain="AudioTime" state="Play">
+        <events>a26195400000 0.103018
+a26460000000 0.103018
+a27705927659 0.15848899999999999
+a29690089649 0.17433799999999999
+a29750034428 0.221885
+a32909385991 0.221885
+a32935845991 0
+a34989114428 0
+a35042034428 0.253583
+a36923849006 0.237734
+a38815912867 0.14263999999999999
+a38921752867 0
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseObject" zoom="1714" left-frame="4899439" y-origin="1932">
+        <Selection>
+          <Regions>
+            <Region id="11869"/>
+          </Regions>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseObject" zoom="1714" left-frame="4899439" y-origin="1932">
+        <Selection>
+          <Regions>
+            <Region id="11869"/>
+          </Regions>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-11T19:43:13.655813+05:30" name="Region end trim">
+    <StatefulDiffCommand obj-id="11869" type-name="ARDOUR::MidiRegion">
+      <Changes>
+        <length from="b533702@b0" to="b537603@b0"/>
+      </Changes>
+    </StatefulDiffCommand>
+    <MementoCommand obj-id="11145" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="mute" id="11145" interpolation-style="Discrete" time-domain="BeatTime" state="Play">
+        <events>b0 0
+b544504 0
+b545175 1
+</events>
+      </AutomationList>
+      <AutomationList automation-id="mute" id="11145" interpolation-style="Discrete" time-domain="BeatTime" state="Play">
+        <events>b0 0
+b544504 0
+b545175 1
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="77423" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="parameter-143" id="77423" interpolation-style="Linear" time-domain="BeatTime" state="Play">
+        <events>b0 0.4999690055847168
+b537524 0.4999690055847168
+b544688 0.45061728358268738
+b548379 0
+</events>
+      </AutomationList>
+      <AutomationList automation-id="parameter-143" id="77423" interpolation-style="Linear" time-domain="BeatTime" state="Play">
+        <events>b0 0.4999690055847168
+b537524 0.4999690055847168
+b544688 0.45061728358268738
+b548379 0
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="11139" type-name="ARDOUR::AutomationList">
+      <AutomationList automation-id="gain" id="11139" interpolation-style="Exponential" time-domain="AudioTime" state="Play">
+        <events>a26195400000 0.103018
+a26460000000 0.103018
+a27705927659 0.15848899999999999
+a29690089649 0.17433799999999999
+a29750034428 0.221885
+a32909385991 0.221885
+a32935845991 0
+a34989114428 0
+a35042034428 0.253583
+a36923849006 0.237734
+a38815912867 0.14263999999999999
+a38921752867 0
+</events>
+      </AutomationList>
+      <AutomationList automation-id="gain" id="11139" interpolation-style="Exponential" time-domain="AudioTime" state="Play">
+        <events>a26195400000 0.103018
+a26460000000 0.103018
+a27705927659 0.15848899999999999
+a29690089649 0.17433799999999999
+a29750034428 0.221885
+a32909385991 0.221885
+a32935845991 0
+a34989114428 0
+a35042034428 0.253583
+a36923849006 0.237734
+a38815912867 0.14263999999999999
+a38921752867 0
+</events>
+      </AutomationList>
+    </MementoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseObject" zoom="1714" left-frame="4899439" y-origin="1932">
+        <Selection>
+          <Regions>
+            <Region id="11869"/>
+          </Regions>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseObject" zoom="1714" left-frame="4899439" y-origin="1932">
+        <Selection>
+          <Regions>
+            <Region id="11869"/>
+          </Regions>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-11T19:49:28.841792+05:30" name="delete selection">
+    <NoteDiffCommand midi-source="11844">
+      <ChangedNotes/>
+      <AddedNotes/>
+      <RemovedNotes>
+        <note id="1572241" note="81" channel="0" time="16:0" length="0:672" velocity="69"/>
+        <note id="1572251" note="81" channel="0" time="21:0" length="0:672" velocity="56"/>
+        <note id="1572249" note="81" channel="0" time="20:0" length="0:672" velocity="73"/>
+        <note id="1572247" note="81" channel="0" time="19:0" length="0:672" velocity="69"/>
+        <note id="1572245" note="81" channel="0" time="18:0" length="0:672" velocity="53"/>
+        <note id="1572243" note="81" channel="0" time="17:0" length="0:672" velocity="52"/>
+        <note id="1572269" note="73" channel="0" time="30:0" length="0:672" velocity="57"/>
+        <note id="1572253" note="81" channel="0" time="22:0" length="0:672" velocity="60"/>
+        <note id="1572255" note="81" channel="0" time="23:0" length="0:672" velocity="75"/>
+        <note id="1572257" note="76" channel="0" time="24:0" length="0:672" velocity="66"/>
+        <note id="1572259" note="76" channel="0" time="25:0" length="0:672" velocity="57"/>
+        <note id="1572261" note="76" channel="0" time="26:0" length="0:672" velocity="53"/>
+        <note id="1572263" note="76" channel="0" time="27:0" length="0:672" velocity="73"/>
+        <note id="1572265" note="76" channel="0" time="28:0" length="0:672" velocity="73"/>
+        <note id="1572267" note="80" channel="0" time="29:0" length="0:672" velocity="58"/>
+        <note id="1572271" note="73" channel="0" time="31:0" length="0:672" velocity="76"/>
+      </RemovedNotes>
+    </NoteDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseContent" zoom="1714" left-frame="0" y-origin="1176">
+        <Selection>
+          <Regions>
+            <Region id="11845"/>
+          </Regions>
+          <MIDINotes region-id="11845">
+            <note note-id="1572265"/>
+            <note note-id="1572263"/>
+            <note note-id="1572261"/>
+            <note note-id="1572259"/>
+            <note note-id="1572257"/>
+            <note note-id="1572255"/>
+            <note note-id="1572253"/>
+            <note note-id="1572251"/>
+            <note note-id="1572249"/>
+            <note note-id="1572247"/>
+            <note note-id="1572241"/>
+            <note note-id="1572245"/>
+            <note note-id="1572243"/>
+            <note note-id="1572267"/>
+            <note note-id="1572269"/>
+            <note note-id="1572271"/>
+          </MIDINotes>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseContent" zoom="1714" left-frame="0" y-origin="1176">
+        <Selection>
+          <Regions>
+            <Region id="11845"/>
+          </Regions>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+</UndoHistory>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UndoHistory>
+  <UndoTransaction timestamp="2026-11-12T10:45:03.261286+05:30" name="split">
+    <StatefulDiffCommand obj-id="902862" type-name="ARDOUR::MidiPlaylist">
+      <Changes>
+        <Regions>
+          <Add id="8149543"/>
+          <Add id="8149540"/>
+          <Remove id="7924764"/>
+        </Regions>
+      </Changes>
+    </StatefulDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseCut" zoom="2056" left-frame="1894540" y-origin="2666">
+        <Selection/>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseCut" zoom="2056" left-frame="1894540" y-origin="2666">
+        <Selection/>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T10:45:25.575155+05:30" name="split">
+    <StatefulDiffCommand obj-id="902862" type-name="ARDOUR::MidiPlaylist">
+      <Changes>
+        <Regions>
+          <Add id="8149559"/>
+          <Add id="8149562"/>
+          <Remove id="8149543"/>
+        </Regions>
+      </Changes>
+    </StatefulDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseCut" zoom="2056" left-frame="2484603" y-origin="2666">
+        <Selection/>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseCut" zoom="2056" left-frame="2484603" y-origin="2666">
+        <Selection/>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-12T10:45:56.477358+05:30" name="region drag">
+    <StatefulDiffCommand obj-id="902862" type-name="ARDOUR::MidiPlaylist">
+      <Changes>
+        <Regions>
+          <Remove id="8149559"/>
+        </Regions>
+      </Changes>
+    </StatefulDiffCommand>
+    <StatefulDiffCommand obj-id="8149569" type-name="ARDOUR::MidiPlaylist">
+      <Changes>
+        <Regions>
+          <Add id="8152577"/>
+        </Regions>
+      </Changes>
+    </StatefulDiffCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseObject" zoom="514" left-frame="2838749" y-origin="2666">
+        <Selection>
+          <Regions>
+            <Region id="8149559"/>
+          </Regions>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseObject" zoom="514" left-frame="2838749" y-origin="2666">
+        <Selection>
+          <Regions>
+            <Region id="8152577"/>
+          </Regions>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+</UndoHistory>

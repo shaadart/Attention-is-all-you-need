@@ -278,3 +278,72 @@ _analysis/track1/
 2. Write lyrics with the artist. The old sketch's lyric ideas are in [data/track1_final_old_sketch_notes.txt](data/track1_final_old_sketch_notes.txt) and Phase 1's keep list.
 3. Add slow-downs at section doors and one real recorded click.
 4. Align the ending and the wrong-note link with the Track 2 session (read its files; don't write to them).
+
+---
+
+## 8. Phase 2 (2026-11-12): the Phase 1 proposal, executed
+
+**Script:** [tools/build_phase2.py](tools/build_phase2.py). **Output:** a new snapshot `1/Training_Data_v4/Training_Data_v4_phase2.ardour` with new MIDI files `T1p2_*.mid` in the same session folder. `Training_Data_v4.ardour` and `T1_*.mid` are untouched. Full copy of the folder before any change: `1/Training_Data_v4_BACKUP_2026-11-12_pre-phase2/`.
+
+**Why a snapshot and not an overwrite:** Ardour was running with v4 open. A file overwritten underneath it would be lost on its next save.
+
+**Result:** 121 bars, 347 quarters, 2:44.1. Feed 18 bars (spin-up 44–46, gears 47–50, interior 51–58, convergence 59–61), Crack reduced to bars 62–63, Gold Star 64–78, Chorus 2 79–94, Prediction 95–110, Sleep 111–118, End 119–121.
+
+**Correction to the Phase 1 proposal:** it read hand-played notes that sit 10–20 ms before a bar line as pickups. The voice already lands on the hook in the chorus, and the verse already sang E–C–D–A. Glockenspiel pitches in the proposal are file pitches; they sound an octave higher.
+
+**Not auditioned.** The headless render carries the drone only (samplers are silent headless), so it proves the snapshot loads and has the right length, nothing more. Balance, the unmuted Domra and the Glok Highest level must be judged in Ardour.
+
+## 9. Phase 3 (2026-11-12): the Feed gets a tune, the Gold Star doubles
+
+**Script:** [tools/build_phase3.py](tools/build_phase3.py). **Input:** `T1p2_*.mid` and `Training_Data_v4_phase2.pending` (the artist's unsaved mix at 10:02; Ardour had Phase 2 open). **Output:** a new snapshot `1/Training_Data_v4/Training_Data_v4_phase3.ardour` with `T1p3_*.mid`. Phase 2 and v4 are untouched. Full copy of the folder before any change: `1/Training_Data_v4_BACKUP_2026-11-12_pre-phase3/`.
+
+**Result:** 141 bars, 392 quarters, 3:05.7 (Phase 2 was 2:44.1). Bars: Wind-up 1–6, Verse 7–22, Question 23–27, Chorus 28–43, Feed 44–66 (spin-up 44–46, gears 47–50, tune on harmonica 51–58, tune on violins with harmonica descant 59–64, convergence 65–66), Crack 67–68, Gold Star 69–98 (2/4), Chorus 2 99–114, Prediction 115–130, Sleep 131–138, End 139–141.
+
+**The Feed tune** (3/4, one chord a bar): `E— C | D— B | G B D | E— c d | F— D | E— C | G C E | A——` over F maj7 | G6 | Em7 | Am | Dm7 | F/G | C maj7 | Bb maj7#11, then again on violins over F maj7 | G6 | E7/G# | Am | Dm7 | F/G | Am/E | E7, rising to A5 and falling E D C | B into the cut. The fixed 16th ostinati are gone; the music box moves when the tune holds and rings when the tune moves. Kept from Phase 2: the click spin-up, the chromatic bass, the artist's own Glok line in bars 47–50, the toll every 4 beats, the click swell and hard cut.
+
+**Gold Star, 30 bars:** A (bars 69–72, untouched) | A' with the hook in C (73–76) | B on the chorus's own chords F C G Am F C/E Dm G7 with a new toy-piano tune (77–84) | A'' with hook plus answer over C G/B Am G7 (85–92) | wind-down: two C/E bars, the bugle runs down G E | C, the wind-up key from bar 1 catches, do-re into the chorus (93–98). All on the grid at fixed velocities.
+
+**Smaller changes:** verse strums breathe on every second bar; the Question's last two sung notes lean in; the oom-pah lingers four bars under Chorus 2 and fades; the Feed tune is remembered once in the Prediction (harmonica, bars 123–124) and once in the Sleep (lowest bells, bars 135–136); Sleep stays at 120 after the Prediction's slow-down instead of jumping back to 124; the last low A rings to the click. Mix: Glok Highest +6 dB, nothing else.
+
+**Checked:** every note before bar 47 and after the Gold Star survives (script asserts); semitone-clash scan of the new bars; the snapshot loads in `ardour9-export` on a scratch copy and renders 185.7 s. **Not auditioned:** samplers are silent headless. Nobody has heard Phase 2 or Phase 3.
+
+## 10. Phase 4 (2026-11-12): Feed and Crack halved, a solo, three Helm tracks
+
+**Script:** [tools/build_phase4.py](tools/build_phase4.py). **Input:** `T1p3_*.mid` and `Training_Data_v4_phase3.pending` (Ardour had Phase 3 open), plus the Helm LV2 processor XML and state file from `2/Track2_Ardour/AIAYN_Track2.ardour` as a template. **Output:** snapshot `1/Training_Data_v4/Training_Data_v4_phase4.ardour`, `T1p4_*.mid` (17 files), and `plugins/8096422|8096745|8097068/state1/` (the three Helm patches). Phase 3 is untouched. Backup before any change: `1/Training_Data_v4_BACKUP_2026-11-12_pre-phase4/`.
+
+**Result:** 128 bars, 353 quarters, 2:47.5 (Phase 3 was 3:05.7). Feed + Crack went from 74 quarters to 35. Bars: Feed 44–53 (spin-up 44–45, solo 46–51, convergence 52–53), Crack 54–55, Gold Star 56–85, Chorus 2 86–101, Prediction 102–117, Sleep 118–125, End 126–128. Everything outside bars 44–53 is Phase 3 note for note (script asserts).
+
+**New tracks (Helm, `http://tytel.org/helm`), notes only in bars 44–53:** `Helm far voice` (the solo: mono, legato glide, vibrato, echo), `Helm far choir` (slow detuned pad), `Helm far stars` (FM bell with echo). All three: Helm's own reverb, mostly wet, low-passed. Routes are clones of `rhodes` (straight to Master) with the instrument swapped. Patch values are written twice, as JSON state and as LV2 port values, with the raw-to-port ranges in the script.
+
+**The solo** (8 bars over F maj7 | G6 | E7/G# | Am | Dm7 | F/G | Am/E | E7): opens on the cell (E, up to C, D), runs up the E7 to E6, peaks on F6 in bar 50, falls E D C | B with everyone into the cut.
+
+**Cut from Phase 3:** the seven-bar click spin-up (now two bars), the artist's own Glok line in old bars 47–50, the harmonica and violin statements of the 16-bar tune (its second half survives as the harmony and descant under the solo). All of it is still in the Phase 3 snapshot.
+
+**Checked:** loads in `ardour9-export` on a scratch copy, 167.5 s. Helm does render headless: the Feed sits about 13 dB above the drone-only level, the strongest pitches follow the solo, and the level is back to the drone one second after the cut. **Not auditioned by ear;** samplers are still silent headless, so the Helm-to-sampler balance is a guess.
+
+## 11. Phase 5 (2026-11-12): the bass, "the electricity that powers the robot"
+
+**Script:** [tools/build_phase5.py](tools/build_phase5.py). **Input:** `T1p4_*.mid` and `Training_Data_v4_phase4.pending` (the artist's unsaved state at 13:58: a duplicated Domra track "Domra (low) 1" at -10.5 dB and some pan/gain moves, all kept). **Output:** snapshot `1/Training_Data_v4/Training_Data_v4_phase5.ardour`, `T1p5_*.mid` (copies of all 18 Phase 4 sources plus `T1p5_Bass (Zyn).mid`), and the Zyn patch in `plugins/8208115/state1/`. Phase 4 is untouched. Backup before any change: `1/Training_Data_v4_BACKUP_2026-11-12_pre-phase5/`.
+
+**The instrument is the album's own bass:** the ZynAddSubFX patch from Track 3's `bass` route (byte-identical to Track 2's `02 Bass (Zyn)`): a near-sine additive voice with a little vibrato. On the track after it: ZynDistortion at Track 2's cleaner setting (drive 40, level 100, not Track 3's 127) and Track 2's Bass Bus ACE EQ. New route `Bass (Zyn)`, cloned from `rhodes`, centre pan, fader -6 dB. Glides use the patch's own portamento (about 0.2 s, only on leaps of 3+ semitones), switched on per note with CC65.
+
+**The story it tells:**
+
+| Section | Bars | What the bass does |
+|---|---|---|
+| Wind-up | 1–6 | Off. One sub A0 on bar 6 beat 3. |
+| Verse 1 | 7–22 | Power-on glide A0 to A1. Long roots while the voice sings; small answers in its long notes (the lick F A C D \| C; the half-step F to E into every E chord; the lament A G F). |
+| Question | 23–27 | Opens with "the dive" (D2 slides down to F1); root and fifth with the Domra; the last bar hangs. |
+| Chorus 1 | 28–43 | The heartbeat: low root on 1, octave on 2-and, locked to the sitar. Fills in the voice's long notes. |
+| Feed | 44–53 | Spin-up doubles the Domra's chromatic floor an octave down (the surge). Solo: long rising floor F G G# A, slid into. Convergence: E1 8ths crescendo with the Domra. |
+| Crack | 54–55 | Bar 54 dark (power cut). Bar 55: a small slide up E1 to G1 (reboot). |
+| Gold Star | 56–85 | Regulated current: staccato, one velocity. Roots only in 56–63, then a walking second beat into each next root (G7's F resolves to E at bar 80). Wind-down slows with the key. |
+| Chorus 2 | 86–101 | Full current. The dive again, then the pulse follows the falling line F E D C A F E D E. Bar 92 plays the hook E C D \| A under the voice. |
+| Prediction | 102–117 | The chromatic fall alternates rolling bars and held bars (no notes against the Domra's beat-3 anticipations). Bb1 (Track 3's measured low Bb) sags down to E1. |
+| Sleep / End | 118–128 | Fewer notes, softer; sags E1 at 122 and 126; the last A1, then power-off glide A1 to A0. |
+
+**Rules kept:** no C# (saved for the voice), Bb once, nothing held across the cut at bar 54, everything on the grid, no notes in the Wind-up beyond the power-on, range A0–D3. Script asserts all of these.
+
+**Checked:** the snapshot loads and renders in `ardour9-export` (scratch copy, bass solo): 254 of 262 notes measured on pitch (the rest are the tracker failing on A0 and short 8ths), all glides traced (for example D2 to F1 in about 0.2 s at bars 23 and 86). The spectrum is a strong fundamental with the 2nd/3rd harmonic 7–17 dB down, which is Track 3's patch, not Zyn's default. Bass solo RMS -25 to -29 dBFS by section; 11–14 dB above the drone, about 4 dB above drone plus Helm in the Feed. Consonance scan against every low part and the vocal guide: the remaining flags are the song's own Fmaj7 (F under E4), E7b9 (Rhodes F3) and the Domra's F2 against the String 1 E2 pedal in bar 45. Re-running the script gives a byte-identical snapshot.
+
+**Not checked:** the balance against the toy band. Headless tools don't load the VST3 samplers ("plugin … unknown"), including `ardour9-lua` capture. The fader is the one knob to set by ear.
