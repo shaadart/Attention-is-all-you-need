@@ -1,36 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <UndoHistory>
-  <UndoTransaction timestamp="2026-11-10T13:22:37.983060+05:30" name="change velocities">
-    <NoteDiffCommand midi-source="7400010">
-      <ChangedNotes>
-        <Change property="Velocity" old="120" new="121" id="78892431"/>
-      </ChangedNotes>
-      <AddedNotes/>
-      <RemovedNotes/>
-    </NoteDiffCommand>
-    <MementoCommand obj-id="49" type-name="SelectionMemento">
-      <SelectionMemento mouse-mode="MouseContent" zoom="527" left-frame="4487622" y-origin="13146">
-        <Selection>
-          <Regions>
-            <Region id="7400012"/>
-          </Regions>
-          <MIDINotes region-id="7400012">
-            <note note-id="78892431"/>
-          </MIDINotes>
-        </Selection>
-      </SelectionMemento>
-      <SelectionMemento mouse-mode="MouseContent" zoom="527" left-frame="4487622" y-origin="13146">
-        <Selection>
-          <Regions>
-            <Region id="7400012"/>
-          </Regions>
-          <MIDINotes region-id="7400012">
-            <note note-id="78892431"/>
-          </MIDINotes>
-        </Selection>
-      </SelectionMemento>
-    </MementoCommand>
-  </UndoTransaction>
   <UndoTransaction timestamp="2026-11-10T13:22:37.999486+05:30" name="change velocities">
     <NoteDiffCommand midi-source="7400010">
       <ChangedNotes>
@@ -730,6 +699,34 @@ a46494680554 0.24074071645736694
           <Regions>
             <Region id="7400063"/>
           </Regions>
+        </Selection>
+      </SelectionMemento>
+    </MementoCommand>
+  </UndoTransaction>
+  <UndoTransaction timestamp="2026-11-11T23:59:57.741784+05:30" name="move marker">
+    <MementoCommand obj-id="67" type-name="ARDOUR::Locations">
+      <Locations>
+        <Location id="83806" name="session" start="b15360" end="b929280" flags="IsSessionRange" locked="0" timestamp="1776497397" cue="0"/>
+        <Location id="144049" name="end guitar" start="b523749" end="b523749" flags="IsMark" locked="0" timestamp="1777023494" cue="0"/>
+        <Location id="159865" name="mark2" start="b398586" end="b398586" flags="IsMark" locked="0" timestamp="1777087833" cue="0"/>
+        <Location id="166646" name="mark3" start="b899295" end="b899295" flags="IsMark" locked="0" timestamp="1777138005" cue="0"/>
+      </Locations>
+      <Locations>
+        <Location id="83806" name="session" start="b0" end="b929280" flags="IsSessionRange" locked="0" timestamp="1776497397" cue="0"/>
+        <Location id="144049" name="end guitar" start="b523749" end="b523749" flags="IsMark" locked="0" timestamp="1777023494" cue="0"/>
+        <Location id="159865" name="mark2" start="b398586" end="b398586" flags="IsMark" locked="0" timestamp="1777087833" cue="0"/>
+        <Location id="166646" name="mark3" start="b899295" end="b899295" flags="IsMark" locked="0" timestamp="1777138005" cue="0"/>
+      </Locations>
+    </MementoCommand>
+    <MementoCommand obj-id="49" type-name="SelectionMemento">
+      <SelectionMemento mouse-mode="MouseObject" zoom="8448" left-frame="0" y-origin="14721">
+        <Selection>
+          <Marker id="83806" start="1"/>
+        </Selection>
+      </SelectionMemento>
+      <SelectionMemento mouse-mode="MouseObject" zoom="8448" left-frame="0" y-origin="14721">
+        <Selection>
+          <Marker id="83806" start="1"/>
         </Selection>
       </SelectionMemento>
     </MementoCommand>
