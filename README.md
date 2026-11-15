@@ -18,7 +18,19 @@ A three-act concept album built in Ardour. One numbered folder per song, plus sh
 ├── docs/                   Album concept, lyrics, and video treatment
 │   ├── README.md
 │   ├── Album_Bible.md
-│   └── Videography.md
+│   ├── Videography.md
+│   └── Indepth Docs/       Interactive HTML Video Bible & source reference
+├── Fonts/                  Custom AIAYN type foundry (6 TTF/WOFF2 fonts + specimen)
+│   ├── README.md
+│   ├── build_fonts.py
+│   ├── specimen.html
+│   └── dist/
+├── Models/                 Parametric Blender 3D trilogy assets, build scripts & previews
+│   ├── Attention_Trilogy_Master.blend
+│   ├── _spec.json
+│   ├── validation.json
+│   ├── build/
+│   └── previews/
 ├── 1/                      Track 1 — Training Data (Ardour session)
 │   ├── README.md
 │   └── Training_Data_v4/
@@ -36,7 +48,7 @@ A three-act concept album built in Ardour. One numbered folder per song, plus sh
     └── track3/
 ```
 
-Every folder above has its own `README.md` with details on snapshots, caveats, and scripts.
+Track, doc, font, and analysis folders above have their own `README.md` with details on snapshots, caveats, and scripts.
 
 ## Important notes
 

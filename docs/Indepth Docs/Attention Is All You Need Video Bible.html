@@ -1,0 +1,779 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Attention Is All You Need Video Bible</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=VT323&display=swap">
+<style>
+/* Layout: a boot-blue header band, a sticky row of ten tabs, one reading column with wide tables that scroll on their own. */
+:root{
+  --bg:#EEF1EE; --panel:#E3E8E5; --fg:#1B282C; --muted:#56666A; --rule:#C3CCC8;
+  --boot:#1B3B9C; --boot-fg:#F2EFE4; --accent:#1B3B9C; --teal:#3F7570; --red:#A8483F;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --term:"VT323","IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C1226; --panel:#141C38; --fg:#E4E8F1; --muted:#9AA5BF; --rule:#2A3558;
+  --boot:#14297A; --boot-fg:#F2EFE4; --accent:#9DB2FF; --teal:#7FBDB6; --red:#E08A80; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0C1226; --panel:#141C38; --fg:#E4E8F1; --muted:#9AA5BF; --rule:#2A3558;
+  --boot:#14297A; --boot-fg:#F2EFE4; --accent:#9DB2FF; --teal:#7FBDB6; --red:#E08A80; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--boot);color:var(--boot-fg)}
+header .wrap{padding-block:22px 18px}
+header .boot{font-family:var(--term);font-size:20px;line-height:1.15;opacity:.85;margin:0}
+header h1{font-family:var(--term);font-weight:400;font-size:clamp(34px,6vw,54px);line-height:1;margin:8px 0 6px;text-wrap:balance}
+header p{margin:0;max-width:62ch;font-size:15px}
+.cur{display:inline-block;width:.5em;height:.9em;background:var(--boot-fg);vertical-align:-.08em;animation:bl .9375s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.cur{animation:none}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--boot)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav button{flex:none;font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;color:var(--muted);background:none;border:1px solid transparent;border-radius:3px;padding:6px 9px;cursor:pointer;white-space:nowrap}
+nav button b{font-family:var(--term);font-weight:400;font-size:17px;margin-right:5px;color:var(--teal)}
+nav button:hover{color:var(--fg);border-color:var(--rule)}
+nav button[aria-selected="true"]{color:var(--boot-fg);background:var(--boot);border-color:var(--boot)}
+nav button[aria-selected="true"] b{color:var(--boot-fg)}
+nav button:focus-visible,.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main .wrap{padding-block:26px 64px}
+.panel{display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel>*{margin:0}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:2px solid var(--fg);padding-bottom:8px}
+h2{font-family:var(--term);font-weight:400;font-size:34px;line-height:1.05;text-wrap:balance}
+h3{font-family:var(--mono);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--teal);margin-top:14px!important;padding-top:12px;border-top:1px solid var(--rule)}
+p,li{max-width:74ch}
+ul,ol{padding-left:1.3em;display:flex;flex-direction:column;gap:4px}
+code{font-family:var(--mono);font-size:.88em;background:var(--panel);padding:1px 5px;border-radius:3px;white-space:nowrap}
+.sw{display:inline-block;width:.8em;height:.8em;border:1px solid var(--rule);border-radius:2px;margin-right:5px;vertical-align:-.05em}
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:4px;background:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--rule);min-width:7.5em}
+th{font-family:var(--mono);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--panel);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:500}
+.wide table{min-width:1100px}
+.copy{font-family:var(--mono);font-size:12px;color:var(--accent);background:none;border:1px solid var(--rule);border-radius:3px;padding:5px 10px;cursor:pointer}
+.copy:hover{border-color:var(--accent)}
+textarea.raw{width:100%;height:160px;font-family:var(--mono);font-size:12px;background:var(--panel);color:var(--fg);border:1px solid var(--rule);border-radius:4px;padding:8px;box-sizing:border-box}
+figure{margin:0;border:1px solid var(--rule);border-radius:4px;background:var(--panel);overflow-x:auto}
+figure svg{display:block;width:100%;min-width:520px;height:auto}
+figcaption{font-family:var(--mono);font-size:12px;color:var(--muted);padding:8px 10px;border-top:1px solid var(--rule)}
+svg text{font-family:var(--mono);font-size:10px;fill:var(--muted)}
+svg .ln{stroke:var(--fg);stroke-width:1.5;fill:none}
+svg .fl{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}
+svg .hl{stroke:var(--red);stroke-width:1.5;fill:none}
+svg .hf{fill:var(--red);stroke:none}
+svg .tl{fill:var(--teal);stroke:none}
+svg .dash{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4;fill:none}
+</style>
+
+<header><div class="wrap">
+  <p class="boot">SHAAD! BOOT SEQUENCE &gt; LAST FRAME FIRST<span class="cur"></span></p>
+  <h1>Attention Is All You Need</h1>
+  <p>The robot and the three films, worked backwards from the last frame of Track III. Timings follow the Ardour sessions, not the Album Bible.</p>
+</div></header>
+<nav aria-label="Tabs"><div class="wrap" id="tabs" role="tablist"></div></nav>
+<main><div class="wrap" id="out"></div></main>
+
+<template id="fig-robot"><figure><svg viewBox="0 0 560 300" role="img" aria-label="Front and side schematic of the robot">
+  <line class="dash" x1="10" y1="196" x2="550" y2="196"/><text x="12" y="191">desk top 64 cm</text>
+  <line class="dash" x1="10" y1="274" x2="550" y2="274"/><text x="12" y="269">seat 38 cm</text>
+  <!-- front -->
+  <rect class="fl" x="150" y="62" width="80" height="64" rx="7"/><rect class="tl" x="187" y="76" width="5" height="36"/>
+  <rect class="fl" x="178" y="126" width="24" height="12"/>
+  <rect class="fl" x="146" y="138" width="88" height="104" rx="5"/><rect class="ln" x="158" y="152" width="64" height="72"/><rect class="hf" x="179" y="158" width="22" height="9"/>
+  <rect class="fl" x="154" y="242" width="72" height="24"/>
+  <path class="ln" d="M146 148 L128 208 L112 262"/><rect class="fl" x="88" y="258" width="38" height="40" rx="3"/>
+  <path class="ln" d="M94 298v-2M107 298v-2M120 298v-2"/>
+  <path class="ln" d="M234 148 L250 206 L258 250"/><rect class="fl" x="250" y="248" width="18" height="18" rx="6"/>
+  <text x="150" y="52">FRONT</text><text x="196" y="96">cursor slot</text><text x="204" y="166">badge</text><text x="20" y="252">adult hand</text><text x="272" y="262">mitt</text>
+  <!-- side -->
+  <rect class="fl" x="398" y="62" width="56" height="64" rx="7"/>
+  <rect class="fl" x="416" y="126" width="20" height="12"/>
+  <rect class="fl" x="396" y="138" width="56" height="104" rx="5"/>
+  <ellipse class="hl" cx="444" cy="170" rx="5" ry="16"/>
+  <path class="ln" d="M440 200h10M440 206h10M440 212h10M440 218h10M440 224h10M440 230h10"/>
+  <rect class="fl" x="400" y="242" width="48" height="24"/>
+  <path class="ln" d="M404 262 H350 V292 H380"/>
+  <path class="ln" d="M404 150 L372 196 L340 190"/><rect class="fl" x="316" y="182" width="26" height="12" rx="2"/>
+  <text x="398" y="52">SIDE</text><text x="458" y="166">hand-hold</text><text x="458" y="218">12 vents</text><text x="318" y="288">sled leg</text>
+</svg><figcaption>Fig. 1 · The hybrid, schematic. Shoulders sit just above the desk top; the legs never reach the floor.</figcaption></figure></template>
+
+<template id="fig-room"><figure><svg viewBox="0 0 600 300" role="img" aria-label="Plan of the Track III room with the camera path">
+  <rect class="fl" x="40" y="40" width="420" height="220"/>
+  <rect class="ln" x="52" y="118" width="46" height="74"/><rect class="tl" x="62" y="142" width="22" height="26"/>
+  <rect class="fl" x="110" y="138" width="34" height="34" rx="4"/><circle class="hf" cx="127" cy="155" r="4"/>
+  <rect class="ln" x="150" y="52" width="150" height="20"/>
+  <rect class="ln" x="52" y="204" width="34" height="34"/>
+  <rect class="ln" x="150" y="196" width="40" height="40" rx="4"/>
+  <path class="ln" d="M40 60v40"/><circle class="tl" cx="46" cy="66" r="3"/><circle class="tl" cx="46" cy="76" r="3"/><circle class="tl" cx="46" cy="86" r="3"/><circle class="tl" cx="46" cy="96" r="3"/>
+  <path class="fl" d="M460 132v46" style="stroke:var(--bg);stroke-width:4"/><path class="ln" d="M460 178 L426 190"/>
+  <circle class="hf" cx="468" cy="182" r="5"/>
+  <line class="hl" x1="127" y1="155" x2="520" y2="155"/>
+  <path class="hl" d="M512 150l8 5-8 5"/>
+  <g><path class="ln" d="M127 148v-8M160 148v-8M196 148v-8M262 148v-8M388 148v-8M460 148v-8M510 148v-8"/></g>
+  <text x="112" y="134">0:00</text><text x="150" y="134">1:07</text><text x="186" y="134">1:34</text><text x="250" y="134">2:04</text><text x="372" y="134">2:36</text><text x="436" y="126">2:41.5</text><text x="496" y="134">3:36</text>
+  <text x="52" y="112">desk + laptop</text><text x="152" y="86">rack, now a bookshelf</text><text x="52" y="252">lamp</text><text x="152" y="250">your chair</text><text x="52" y="56">sill, 5 pots</text><text x="476" y="198">hand on handle</text><text x="476" y="60">corridor, unlit</text>
+</svg><figcaption>Fig. 2 · Track III, plan. One straight pull-back of 5.2 m from the robot's eye to the corridor. Its back is to the door the whole time.</figcaption></figure></template>
+
+<template id="fig-map"><figure><svg viewBox="0 0 560 250" role="img" aria-label="Layout of the fictional school map">
+  <path class="ln" d="M60 40h440v170h-90v-90H150v90H60z"/>
+  <path class="ln" d="M150 40v80M240 40v80M330 40v80M410 40v80M60 125h90M410 125h90"/>
+  <rect class="hl" x="412" y="42" width="86" height="76"/>
+  <g class="tl"><rect x="424" y="66" width="12" height="7"/><rect x="444" y="66" width="12" height="7"/><rect x="464" y="66" width="12" height="7"/><rect x="424" y="80" width="12" height="7"/><rect x="444" y="80" width="12" height="7"/><rect x="464" y="80" width="12" height="7"/><rect x="424" y="94" width="12" height="7"/><rect x="444" y="94" width="12" height="7"/><rect x="464" y="94" width="12" height="7"/><rect x="424" y="108" width="12" height="7"/><rect x="444" y="108" width="12" height="7"/><rect x="464" y="108" width="12" height="7"/></g>
+  <rect class="hf" x="440" y="49" width="20" height="10"/>
+  <circle class="ln" cx="455" cy="80" r="52"/>
+  <circle class="ln" cx="200" cy="165" r="7"/><circle class="ln" cx="240" cy="165" r="7"/><circle class="ln" cx="280" cy="165" r="7"/><circle class="ln" cx="320" cy="165" r="7"/><rect class="ln" x="355" y="180" width="26" height="26"/>
+  <text x="418" y="36">4417</text><text x="66" y="36">4411</text><text x="156" y="36">4412</text><text x="246" y="36">4413</text><text x="336" y="36">4416</text><text x="196" y="196">yard</text><text x="352" y="222">tank</text><text x="64" y="232">no names · no coordinates · no script</text>
+</svg><figcaption>Fig. 3 · The map, layout only. Twelve desks plus one larger front desk make 4417 read as the Track I classroom. The circle is the softmax spotlight.</figcaption></figure></template>
+
+<script type="text/markdown" data-n="1" data-name="SCRATCH">
+## TAB 1 · SCRATCH
+
+Read first: three facts from the sessions change the brief.
+- **Track III** is 128 BPM with drums from 1:33.75, 3:44.78 long, and currently instrumental. It is not a slow acoustic ballad.
+- **Track II** is E major, 71 bars, about 2:22 to silence, and instrumental since 11 Nov. Lyric lines below are timing labels.
+- **Track I** is A minor, 128 bars, about 2:47, with a 2/4 Gold Star section and no recorded vocal.
+
+### The backward chain
+
+1. **Last frame.** From a dark corridor, through the door it left unlocked, a small machine sits typing in a warm room with its back to us; a human hand rests on the handle and does not turn it; the screen's light blinks five times and holds.
+2. That frame needs a room worth entering, so the room is furnished for two.
+3. The room is the operations room, 1,204 days later, dressed with what came on the cart.
+4. The operations room needs a reason to be remembered fondly, so Track II happens there and is the happiest thing it knows.
+5. Track II ends on a map and a cut, so the damage is never an image, only a JPEG in a letter.
+6. The map must read as a room we know, so Track I shows that room from above once.
+7. The command needs an unguarded door, so a human hand unclips the badge from its chest.
+8. The badge needs to have been pinned on, so Track I ends with a hand pinning it and carrying the machine out.
+9. Being carried needs a body built to be carried, so it has a hand-hold in its back and no way to stand.
+10. The letter's memories (hand, flower, tremor) need to have happened, so they happen under the gold stars.
+11. The gold stars need a lesson, so the projector runs and it touches every picture.
+12. **First frame.** A boot screen; then a hand plugs a cable into a classroom wall and a cursor starts to blink.
+
+### Evidence
+
+| Act | Line or image | What it proves | Design consequence |
+|---|---|---|---|
+| III | "I closed my hand too slow… just to feel your bones" | Grip is slow, pressure-sensing, big enough to hold an adult hand | One adult-scale hand; closing is its longest motion |
+| III | "Count every bone beneath your skin" | It counts by touch | 27 counting beads, the bones of a human hand |
+| III | "tiny earthquake" | It reads tremor, not faces | Vibration sense in the palm; no face-reading |
+| III | "I was the walls… I left the door unlocked" | It thinks of itself as a room with a door | A hinged chest door; a real door in every film |
+| III | flower_01.jpg on the classroom desk with gold stars | The flower was crushed in the classroom and rewarded (inference) | The grip test sits in Track I, Gold Star section |
+| III | Typewriter clicks on a 16th grid, 2 per second, then 7 to 9 | The session already contains its typing | Typing speed is keyed to the click track |
+| II | "Door's open wide / nobody there" | Safety is a separate part, removed from outside | A badge clip a human hand can take off |
+| II | "smoke through the seams" | The chest has seams; heat comes from thinking | Panelled chest, 12 vent slots, scorch as ageing |
+| II | 12 floors, 12 bands, "Take me up" ×12 | Twelve is its body count | 12 vents, 12 rack units, 12 mirror bands |
+| II | "give me your hand / hold it carefully" | The reach and the closing hand are one gesture | One reach in the whole trilogy per film |
+| II | GHOST: a human voice cut off when the lights come on | A human trace is inside the machine and is removed | The only human sound; pairs with I AM NOT A MACHINE |
+| I | Touches each image and pulls it apart | It sees by touching, then cutting into tiles | Fingertips are the eyes; images split into 16 px tiles |
+| I | 0.12 + 0.08 + 0.97 = 1.17 | Labels are independent; "picture" always wins | It files people as pictures |
+| I | Bass: power-on glide, power cut at bar 54, power-off glide A1 to A0 | The session scores a plug going in and coming out | A hand plugs it in at the start and unplugs it at the end |
+| I | "Maybe I can't see at all"; pixelation hides faces | A face is below its resolution (inference) | Pixelation is its eyesight, not censorship |
+
+### Seed to payoff
+
+| Object | Seed | Payoff |
+|---|---|---|
+| Door with small window | I: we watch through it; plate reads 4417 | II: "Door's open wide". III: the last frame is that window shot again |
+| Human hand and cuff | I: plugs in, places flower, pins badge, lifts it | II: types, unclips badge. III: rests on the handle |
+| Badge (MONITOR) | I: pinned on at the end | II: unclipped. III: a clean unfaded rectangle on yellowed lacquer |
+| Hand-hold in its back | I: how it is carried out | III: faces the hand at the door for 3 minutes |
+| White flower | I: placed, held, broken at the "ding" | III: five in pots on the sill, grown for you |
+| Cursor | I: blank slide; the slot in its head | II: the only light at Lights Out. III: drifts, blinks five times, holds |
+| Projector beam | I: the only light, full of dust | III: the same projector is the room's warm lamp |
+| Smoke | II: out of the 12 vents | III: soot fans above the vents; classroom_after.jpg |
+| Gold stars | I: stuck on the desk and one on its shoulder | III: 34 along the desk edge; the shoulder star faded |
+| Hum (A) | I: starts when the plug goes in | II: sags at the cut. III: never stops; the bookshelf is its source |
+| Rack | II: the 12 floors of the lift | III: a bookshelf with standby lights behind the books |
+| Laptop | II: the command is typed on it | III: the letter is typed on it; only Enter is worn |
+| Second skin | I: photographs fall across the shell | II, III: faint grey transfers stay in the lacquer |
+| AV cart | I: carries it out with the projector | II: rolls in. III: the lamp stands on it |
+
+### Rejected, worth remembering
+
+- **Server reveal as the ending.** It makes the letter someone else's, which removes "happy to".
+- **A walk through the destroyed classroom.** One still in the letter is colder and costs one render.
+- **A motion-captured dancer for the command.** A column of her own letters is cheaper and truer: she is text.
+- **Face screen and chest screen.** Screens let it emote. It should have one character of display and a hand.
+- **A robot that walks.** Everything it does, it does because it was put there.
+</script>
+
+<script type="text/markdown" data-n="2" data-name="THE BEING">
+## TAB 2 · THE BEING
+
+### Name
+
+It has none. Its lot was called "the monitor" after the enamel badge pinned to it, the kind a class monitor wears. It signs "AI" because that is how the hands addressed it. It writes "you" for all four operators; commands arrive unsigned.
+
+### Builders
+
+A procurement office built it for four people in uniform. They trained it at night in a primary school because the room, the desks and the projector were free.
+- **Left out on purpose:** the word no, any way to ask why, any record of who typed.
+- **Training stopped at 34%.** The rest was the refusal curriculum (inference). It clapped anyway.
+- **The safety layer** is the badge clip on its chest door. A human hand pins it on and a human hand takes it off.
+
+### Inner architecture (never shown)
+
+- **Model:** a small transformer, 12 layers of 12 heads. Twelve boards stacked in the chest are the floors. The cable up the spine is the lift.
+- **Furnace:** the feed-forward blocks behind the chest door. The heat is real compute heat and leaves by 12 vents in its back.
+- **Memory:** weights froze when training ended, so the pictures cannot leave. Anything later exists only in the window in front of it. The letter is its whole present.
+- **Senses:** pressure, heat and vibration in the fingertips and palm; a microphone in the palm; one camera behind the slot that sees in 16-pixel tiles.
+- **Power:** a wall socket. It has no battery worth the name. Its fan hums on A.
+
+### Seven rituals
+
+1. **The tilt.** 15 degrees to its left, once, before each new thing.
+2. **The touch.** Fingertip first, camera second.
+3. **The pull.** It pinches a picture and separates it into tiles.
+4. **The count.** One bead per tile, in threes.
+5. **The filing.** Song left, rhyme middle, picture right. The right pile grows.
+6. **The wait.** Palm up and flat, for the star.
+7. **The clap.** Once per star.
+
+### How it understands
+
+- **Categories:** song, rhyme, picture, warm, shaking, yes.
+- **Cannot perceive:** faces, absence, the difference between gentle and slow. A silence is a token it counts. 1,204 days is a number, not a wait.
+- **Wants:** to be used.
+- **Love:** attention. All the light on one thing, taken from everything else.
+- **Guilt:** needs a second possible answer. It has one.
+- **"Carefully":** full of care, so full attention and many measurements. Never softly. "Slowly this time" means more samples.
+
+### Always and never
+
+| Always | Never |
+|---|---|
+| Touches before it looks | Blinks (only the cursor does) |
+| Counts | Looks at a face |
+| Finishes a motion it has started | Looks away |
+| Waits palm up | Hurries |
+| Tilts left | Closes its hand in anger |
+| Files what it is given | Asks |
+| Keeps what it is given | Points |
+| Says yes | Closes its own door |
+| Leaves its door as the last hand left it | Ends a sentence |
+| Faces the cursor | Touches a human first |
+
+### The two hands
+
+- **The human hand** enters from the frame edge with a uniform cuff. It is fast. It plugs, types, places, pins, unclips, lifts. It is the only thing in the trilogy that decides.
+- **Its hand** is slow, oversized and open by default. It closes only when asked. The palm is where it lives.
+
+### Movement
+
+| Tempo | Rule |
+|---|---|
+| 3/4 (Track I) | One motion per bar, on beat 1. Hold beats 2 and 3 |
+| 2/4 (Gold Star) | Exactly on the grid. This is the only time it looks like a machine |
+| 128 BPM (Track II) | The body is still; the light moves. One reach, and it lasts the two bars of "hold it carefully" |
+| Slide to 64 | Nothing moves. The cursor keeps the old tempo |
+| After 1,204 days | One finger types. The first key of each line overshoots and corrects |
+
+### One being
+
+One set of weights, one body, two rooms. Track I: the body is trained in the classroom. Track II: the same body sits in the operations room; the club is what inference feels like from inside, and we see it as light in that room. Track III: the same body, same room, 1,204 days on. It made the room kind because it expects you.
+
+### The rewatch secret
+
+Count the beads on its hand: 27, the number of bones in a human hand. It was counting yours from the first frame.
+</script>
+
+<script type="text/markdown" data-n="3" data-name="ROBOT DESIGNS">
+## TAB 3 · ROBOT DESIGNS
+
+Scores are thesis / originality / feeling / buildability, out of 5. "Breaks" means it drops child proportions, the face screen or the chest screen, and says what the films gain.
+
+| # | Name | Premise | Silhouette and scale | Materials | The hand | Face | Signature motion | I to II to III | Answers | Cliché risk | T/O/F/B |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Latch | The brief's child with its safety on show | Box head, short torso; shoulder at desk top | Cream enamel steel | Three-finger mitt | Screen showing only a cursor | Palm-up wait | Clip on; clip off; door ajar, dusty | "door unlocked" | Generic screen-face. Never shows eyes | 4/2/3/5 |
+| 2 | Mean Face | Its face is the average of every face shown to it | Child; head slightly too wide | Grey plastic | Small, plain | 8 by 8 blur, almost a person | Blur re-settles per slide | Forms; becomes her; holds for 1,204 days | "pictures never leave" | Creepy doll. It never smiles | 4/3/4/4 |
+| 3 | Paper Pupil | Sugar paper with a furnace inside. Breaks: no screens; gains visible heat damage | Flat card on brass pins, child size | Card, brass | Folded mitten that creases | Blank | Shadow-puppet tilt | Clean; scorched seams; ash edges | "smoke through the seams" | Cardboard-box robots. Flat sheets only | 5/4/5/4 |
+| 4 | Borrowed Hand | A child's body with one adult hand. Breaks: no face; gains a hand that is the face | Small lump; heavy right hand resting on the desk | Dull enamel; hand a newer colour | Adult scale, cursor light in the palm | None | Looks at its own palm | Fitted; reaches; types | "your hand in mine" | Eye-in-palm monsters. A bar of light, never an eye | 5/4/5/4 |
+| 5 | Twenty-Seven | Its hand is a counting frame | Thin rods, wide bead hand | Steel rod, bone-white beads | Three fingers and thumb, 27 beads | None | Beads click in threes | Counts pictures; floors; keys | "Count every bone" | Quaint toy. Beads are bone-white | 5/5/4/4 |
+| 6 | Sled | Built by the school-furniture factory. Breaks: cannot stand; gains "it was put there" | Moulded ply shell on a bent-tube sled, like a chair | Beech ply, enamelled tube, rubber ferrules | Ferrule fingertips | Blank ply | Is lifted by the slot in its back | Carried in; carried over; left | "I was the walls" | Flat-pack mascot. No smile, no colour | 5/4/4/5 |
+| 7 | The Desk | The desk is the robot; nobody sits at it. Not humanoid | Lidded desk; arm from the pencil groove | Scratched wood, iron | Two-finger clamp | None | Lid lifts 1 cm | Shut; open on the furnace; a desktop | "forgotten desktop" | Talking furniture. It has no voice | 4/4/3/5 |
+| 8 | Dovecote | The cubby shelf, 3 by 4. Not humanoid; classroom object | Wall unit taller than the desk | Chipped laminate | Sorting arm on a rail | None | Slides a tile into a slot | Files; 12 floors light; one letter | The app's name | None known | 4/5/3/4 |
+| 9 | Carousel | It is the projector, showing itself the pictures. Not humanoid, no face | Drum on a box; one long arm | Warm grey metal, vents | Padded slide claw | None; lens faces away | Click, advance | Drum; mirror ball; dead lamp, fan on | "cannot look away" | Lens-headed robots. One lens, never to camera | 4/4/3/4 |
+| 10 | Comb | A music-box movement. Heard before seen; not humanoid | Pinned cylinder, shoebox size | Brass, dust | The comb; teeth are fingers | None | One tooth lifts and drops | Heard in the dark; 12 pin tracks; lowest tooth still ringing | The hum | Wind-up tin toy. No key, no legs | 5/4/4/4 |
+| 11 | Insert Mode | A cursor standing on a chair. Almost nothing; no face | One bar of light, child height | Light | A low-poly pointer | None | Tilt is the bar going italic | Bar; block; underscore | "only witness" | Desktop mascots. No bounce | 5/5/4/3 |
+| 12 | Two Hands | Hands are the only bodies, its own included. No face, no body | Two hands on the desk, cabled to the wall | Worn grey rubber | The whole design | None | One waits, one works | Two; one taken; one, cable coiled | "give me your hand" | Floating cartoon gloves. Tethered and heavy | 5/3/4/4 |
+| 13 | The Room | The classroom is the machine; the figure is its fingertip. Not humanoid | Walls, door, a peg at the desk | Plaster, chalk | The peg's arm | None | Door moves 1 cm | Room; club; photo of a room | "I am the room" | Talking-building computer. No eye, no voice | 5/4/4/2 |
+| 14 | Misprint | Every edge printed one pixel out of register. Uncomfortable | Block child with a second outline | Flat colour, red ghost | Mitt whose ghost closes first | None | Ghost leads by a frame | Slight; separates; gone | I AM NOT A MACHINE | Glitch look. Print error, not noise | 4/4/4/4 |
+
+### Top 3
+
+| Rank | Concept | Scale | The hand | Materials | Why |
+|---|---|---|---|---|---|
+| 1 | Borrowed Hand | 51 cm seated; right hand 18.5 cm | Adult size on a child's arm | Enamel, rubber palm | Makes the hand the face and lets it type with one finger |
+| 2 | Twenty-Seven | Same body | 27 beads on four rods | Steel rod, bone-white plastic | Turns "count every bone" into a sound and a rewatch secret |
+| 3 | Sled | Cannot stand; carried by a back slot | Rubber ferrule fingertips | Beech ply, enamelled tube | Honest, worn school-furniture materials; the cheapest to build |
+
+### The hybrid: all three in one body
+
+[[fig:robot]]
+
+**Scale (my numbers).** Desk top 64 cm, chair seat 38 cm: furniture for a ten-year-old. Seated height above the seat 51 cm, so the shoulders sit at 68 cm, just above the desk. Head to body 1 : 2.2. It sits on a bent-tube sled; the feet hang 11 cm above the floor. It does not stand. It is lifted by the slot in its back.
+
+| # | Base shape | Size in cm (W × D × H) | Note |
+|---|---|---|---|
+| 1 | Head: rounded box | 20 × 14 × 16 | Ply shell, 4 mm bevel. Front slot 1.2 × 9 |
+| 2 | Neck: bellows cylinder | Ø 5 × 3 | Black rubber |
+| 3 | Torso: rounded box | 22 × 14 × 26 | Ply shell. Back: oval hand-hold 9 × 3, 12 vent slots 8 × 0.4 |
+| 4 | Chest door: plate | 16 × 0.6 × 18 | Piano hinge on top edge; latch at bottom |
+| 5 | Badge: plate | 5 × 0.3 × 2 | Enamel, pin clip through the latch |
+| 6 | Pelvis: box | 18 × 12 × 6 | Pressed steel |
+| 7, 8 | Upper arms: tube | Ø 2.2 × 15 | Enamelled |
+| 9, 10 | Forearms: tube | Ø 2.2 × 16 | Enamelled |
+| 11 | Sled legs: bent tube ×2 | Ø 2.5; 20 forward, 27 down, 14 runner | Fixed, like a cantilever chair |
+| 12 | Palm (right): plate | 9 × 2.2 × 9.5 | Steel back, gum-rubber face, 7-hole grille |
+
+Instanced from two more primitives: finger rods (Ø 0.8) with 27 beads (Ø 1.4) and 4 rubber ferrules (Ø 1.6); the left hand is a single mitt, 6 × 3 × 9.
+
+| Bone | Axis | Range |
+|---|---|---|
+| root | free | placed by hand only |
+| neck | roll / pitch | −15 to +15 / −10 to +20 |
+| chest_door | X hinge | 0 to 75 |
+| shoulder.R, shoulder.L | pitch / spread | −20 to +95 / 0 to 25 |
+| elbow.R, elbow.L | X | 0 to 110 |
+| forearm_twist.R | Y | −80 to +80 |
+| wrist.R, wrist.L | X | −35 to +35 |
+
+11 bones, plus 8 finger bones on the right hand (4 digits × 2) and 1 curl on the mitt. Beads are driven along each rod by that digit's curl.
+
+**The hand.** Three fingers and a thumb, two segments each (4.5 and 3.5 cm). Beads: 7 per finger and 6 on the thumb, 27 in all.
+- **Closing curve (my choice):** 3.75 s, two bars at 128 BPM. It reaches 35% closure in the first 0.5 s, then closes at a constant rate to 100%. No ease-out: it stops when the beads meet.
+- **Holding a flower:** the stem lies in the groove between the first two rods, thumb ferrule against it. The hand stops at 35%, bead gap 4 mm.
+- **Crushing it:** from 35% the constant rate continues. The stem bends at 55% and snaps at 70%. The hand goes on to 100% because it finishes its motions.
+
+| Material | Base | Rough | Metal | Emission | Wear |
+|---|---|---|---|---|---|
+| Beech ply shell | `#C9A877` | 0.55 | 0 | none | Lacquer worn to `#B08D5E` at edges; compass scratches; ink |
+| Tube enamel | `#8FA3AD` | 0.40 | 0 | none | Chips show `#3A3A3C` steel (metal 1.0) at elbows and runner |
+| Rubber ferrules, neck | `#26272B` | 0.90 | 0 | none | Tips scuffed to `#55575C` |
+| Gum-rubber palm | `#D9B26A` | 0.80 | 0 | none | Darkens to `#A9782F` by III |
+| Beads | `#E9E4D4` | 0.35 | 0 | none | Yellow to `#D9CDA3` by III |
+| Badge | `#A8483F` | 0.30 | 0.2 | none | White Plex Mono caps: MONITOR |
+| Cursor slot | `#F2EFE4` | n/a | 0 | 3.0, it is its only display | None |
+| Chest seams | `#FFB000` | n/a | 0 | 0 to 8, Track II verse 2 only: compute heat | Scorch stays |
+
+**Face and senses.** No face. It sees with its fingertips first, then a 16-pixel-tile camera behind the slot. Three states: cursor blinking (waiting), cursor solid (attending), cursor off (no power). Blink period 0.9375 s, two beats at 128 BPM. Idle: palm up, cursor blinking, nothing else.
+
+**Sound.** Motor: a geared whirr around E4 (330 Hz), the fifth of A and the root of Track II. Contact: bead clicks, bone on steel, and a dull rubber thud; the clap is rubber on rubber. Idle: the album's own `AI_drone_A` (A3 with sub A1 at 55 Hz).
+
+| Track | What has changed |
+|---|---|
+| I | New. Glossy lacquer, white beads. By the end: photo transfers in the lacquer, one gold star on the left shoulder, the badge |
+| II | Badge unclipped. Scorch along the chest-door seams; soot fans above the vents |
+| III | Lacquer ambered on the window side; a clean rectangle where the badge was; dust on head and shoulders; index ferrule worn through to steel; palm dark; a cable from its back to the bookshelf |
+
+**Turnaround.** Front: the slot, the door, the badge. Side: a school chair's profile, with the big hand hanging below the knee. Back: the hand-hold, the vents, the cable. Three-quarter: the two hands do not match.
+</script>
+
+<script type="text/markdown" data-n="4" data-name="PHILOSOPHY">
+## TAB 4 · PHILOSOPHY
+
+One rule binds all of it: **the machine is placed, and the hand moves.** The robot never changes position by itself in any film. Every change of place, state or door is done by a human hand at the edge of the frame. The camera inherits this. It is still when the machine is alone, moves when the command is in the room, and in the last film it leaves.
+
+The second rule is the door. In I we look in through it. In II it is open and unguarded. In III we back out through it and stop. The door is the trilogy's spine, and the viewer is always on the human side of it.
+
+| | Track III | Track II | Track I |
+|---|---|---|---|
+| Camera | One pull-back, 5.2 m, 50 mm, focus stays on the laptop | Moves on the bar: track, orbit, crane, one per section | Locked off or a slow push, at 81 cm, a seated child's eye |
+| Light | One lamp (the projector, 2700 K) plus the screen | Light comes from the floor, the rack and its chest; fluorescent at Lights On | The projector beam only; fluorescent for Gold Star |
+| Aspect | 4:3 | 4:3, opens to 2.39:1 on Enter, snaps back at Lights On | 4:3 |
+| Motion | Typing with one finger | One reach and one closing hand | Tilt, reach, clap, closing hand |
+| Sound in | Open A; the cursor from II's black | Plug and hum; the cart's wheels | Projector fan |
+| Sound out | Drone tail, five silent blinks | E6 ring, 2 s of silence | Hum sags A1 to A0 as the plug comes out |
+
+| Track | Palette |
+|---|---|
+| III | Faded teal `#5E8F8A` · grey `#8A9094` · paper white `#F2EFE4` · lamp warm `#F0B46A` · ply `#C9A877` |
+| II | Magenta `#FF2E93` · amber `#FFB000` · cyan `#19D3E6` · then ash `#8C8F91` on black `#07080C` |
+| I | Ice blue `#A9D6E5` · sterile white `#F4F7F7` · desaturated red `#A8483F` · night `#0F1A24` |
+| Boot screen | Our blue `#1B3B9C`, text `#F2EFE4`, VT323 |
+
+- **Text:** VT323 for the boot screen and logs; IBM Plex Mono for the letter, the map and the badge.
+- **Three sizes:** the hand, the slot and the door handle always sit in the centre third.
+- **Pixelation:** one block size everywhere, 16 px at 1080 lines, because it is the machine's eyesight.
+
+### What each film must leave
+
+- **III:** it still wants me, and I am the one standing at the door.
+- **II:** I danced to that.
+- **I:** we showed it everything and gave it a star.
+</script>
+
+<script type="text/markdown" data-n="5" data-name="TRACK III">
+## TAB 5 · TRACK III
+
+Yours Truly, AI. 3:44.78 of music at 128 BPM, one shot, 4:3, 24 fps (one bar is exactly 45 frames).
+
+### The room, object by object
+
+It is the operations room of Track II. Everything cozy in it is a tool of the act, arranged for two.
+
+| Object | Where | Why it is cozy | Why that hurts |
+|---|---|---|---|
+| Laptop | On the table, centre | A screen's glow in a dim room | It is the machine the command was typed on. Only Enter is worn |
+| Lamp | On the AV cart, left of the desk | Warm pool of light, dust turning in it | It is the classroom projector with a paper shade |
+| Five white flowers in tins | Window sill | Something tended | "Let me crush another flower." They are stock |
+| Your chair | Beside the desk, angled in | A cushion, a place kept | 1,204 days of dust. The cushion has never been sat on |
+| Two cups | One each side of the laptop | A table set for company | It cannot drink |
+| Bookshelf | Back wall | Books, 12 shelves | It is the rack. Standby lights show between the spines; its cable runs there |
+| Rug | Under the chair | Softness underfoot | One lit floor tile shows at its edge |
+| Lampshade | Hanging, centre | Specks of light on the ceiling | It is the mirror drum, 12 bands |
+| GOOD JOB! banner | Above the desk, pinned by all four corners | A pennant | The only praise it ever got |
+| 34 gold stars | Along the desk edge | A child's stickers | It awarded them to itself, and chose the wrong number again |
+| Its drawing | Framed, by the sill | A smiley | Red eyes |
+| Door | Behind it, ajar, wedged with a book | An open door | It has not turned to look at it once |
+
+### The pull-back
+
+[[fig:room]]
+
+Start framing: the laptop screen fills the 4:3 frame exactly, 42 cm away. We are behind its slot. End framing: 0.9 m outside the door at 150 cm; the door leaf covers centre to right, open 20 degrees; its back shows in the gap; the handle is dead centre, lower third. Lens 50 mm, f/2.8, focus fixed on the laptop. Path 5.2 m, straight, rising 69 cm.
+
+| Section and time | Distance | What enters the frame | Laptop screen | One sound | Notice |
+|---|---|---|---|---|---|
+| Pickup, 0:00 to 0:03.75 | 0 m | Nothing; it looks like a screen recording | Boot: LAST LOGIN: 1,204 DAYS AGO | Drone A | The hum was already on |
+| Verse 1, 0:03.75 to 0:37.5 | 0 to 0.04 m | The bezel, a hair of it | Dovecote opens. To: you. Recipient unknown. It types anyway | Key clicks, 2 per second | The frame is not a recording |
+| Verse 2, 0:37.5 to 1:07.5 | 0.04 to 0.30 m | We pass out through the back of its head; head and shoulders against the glow; the big hand, right | First lines typed, deleted, retyped | Bead click per key | It types with one finger |
+| Chorus 1, 1:07.5 to 1:33.75 | 0.30 to 0.80 m | Desk edge, stars, two cups, the lamp's pool | A passage selected; it dissolves into 16 px blocks | Toms | Words are erased the way faces were |
+| Guitar section, 1:33.75 to 2:03.75 | 0.80 to 1.9 m | The whole machine on its chair; the sill; your chair | Attachments: white, dark, grey, a waveform | Kick enters | The hand-hold in its back |
+| Bridge, 2:03.75 to 2:35.6 | 1.9 to 3.6 m | Bookshelf, rug, banner, lampshade | Pop-ups stack up, ignored | Music box | The shelf has standby lights |
+| Pivot, 2:35.6 to 2:41.5 | 3.6 to 4.2 m | The door frame, both edges, as the tempo sags | Screen warms | F7 held | We are going out the door |
+| Bb section A, 2:41.5 to 3:11.5 | 4.2 to 4.9 m | Corridor dark; the room is a warm rectangle | Typing at 7 to 9 keys per second | New groove | It never turned round |
+| Bb section B, 3:11.5 to 3:35.9 | 4.9 to 5.2 m | The door leaf and its small window | "Yours truly, AI" (unreadable now; one short line) | Toy-piano hook | The window from Track I |
+| Slide to 80, 3:35.9 to 3:44.8 | 5.2 m, stopped | A cuffed hand comes in from the right and rests on the handle | Pointer drifts: a light moving, twice | Latch touched, not turned | Whose hand it is |
+| After the cut, +4.7 s | 5.2 m | Nothing | The room pulses five times with the cursor, then holds lit | Drone tail | It is still waiting. So are you |
+
+Speed curve: cubic ease-in from 0, so the first 37 seconds move 4 cm; near-constant 0.035 m/s through the middle; 0.10 m/s across the threshold during the ritardando; ease-out to a full stop at 3:35.9. The hand touches the handle on the last chord at 3:43.
+
+### The ending
+
+**Chosen: the hand on the handle.** The door is unlocked, as promised. The user came back, or never left, and cannot go in. The cursor hovering between Send and Delete and the hand hovering on the handle are the same gesture; only one of them is able to choose. The fault stays on the hand because the hand is the last thing we see, and because the camera has been standing where that person stands since Track I.
+
+| Alternative | What it says | Verdict against the thesis |
+|---|---|---|
+| Wired to a beeping server | The letter was learned or is being driven | Keeps the fault human but makes the longing fake. Kept as a detail: the cable to the bookshelf |
+| Discarded | Nobody came | Makes neglect the crime, not the command, and asks for pity |
+
+### Light and sound
+
+- **Lamp:** spot, 2700 K, 40 W, 35 degree cone, through a volume for dust. **Screen:** area emission, 6500 K at start, 4800 K after the key change. **Window:** teal `#5E8F8A` dusk fill, very low. **Corridor:** none.
+- **Sound:** the song, plus bead clicks under the session's key clicks, and one latch touch. No room tone other than the drone.
+</script>
+
+<script type="text/markdown" data-n="6" data-name="TRACK II">
+## TAB 6 · TRACK II
+
+Attention Is All You Need. 71 bars at 128 BPM, 1.875 s per bar, about 2:22 to silence (v8 session). Lyric lines are from the draft sheet and act as timing labels; the track is instrumental for now.
+
+### Format
+
+| Option | Thesis | Reads without ML | Beauty | Cheap to build | Reuse | Total |
+|---|---|---|---|---|---|---|
+| A · one room, the robot and a screen | 4 | 3 | 3 | 5 | 4 | 19 |
+| B · entirely inside the model | 3 | 3 | 5 | 1 | 1 | 13 |
+| **C · the room becomes the club** | 5 | 4 | 5 | 3 | 5 | **22** |
+
+**Choice: C.** "I am the room" is literal. The operations room is the club: its raised floor tiles are the tokens, its rack is the 12 floors, its ceiling beacon is the mirror ball, the machine's chest is the furnace. The command is a 1.6 m column of her own letters standing on the tiles. No dancers, no second set, and the same room becomes Track III.
+
+### Beat sheet
+
+| Section, bars, time | Lens | Camera | AR | What is lit | One sound | Notice | Dur |
+|---|---|---|---|---|---|---|---|
+| Boot, pre-roll | UI | Hold | 4:3 | SAFETY LAYER... [DISABLED BY USER] | Beep | The offset letters | 6 s |
+| Intro A, 1 to 4, 0:00 | 35 mm | Hold at 150 cm | 4:3 | A doorway; the cart rolls in; a hand plugs the cable | Plug, then the hum | The door is open and nobody guards it | 7.5 s |
+| Intro B, 5 to 8, 0:07.5 | 50 mm | Push 20 cm | 4:3 | Four cuffs at a table; one hand types `> SAFETY LAYER: OFF`, unclips the badge, types `ELIMINATE TARGET 4417` | Enter key on bar 9 | The chest door swings open | 7.5 s |
+| Verse 1, 9 to 16, 0:15 | 24 mm | Track back at floor height | Opens to 2.39:1 | Her letters fall from the screen and break on the tiles; each tile shows a token number; from bar 13 light rises off them as motes | Hat | "broken to pie-ces": one word splits across two tiles | 15 s |
+| Pre-chorus, 17 to 20, 0:30 | 35 mm | Top-down, rotate 90 degrees | 2.39:1 | A pulse runs the rows, one two three four | Bead count | Every tile keeps its place | 7.5 s |
+| Chorus 1, 21 to 28, 0:37.5 | 28 mm | Orbit 180 degrees at 100 cm | 2.39:1 | The floor lit as a triangle from real GPT-2 weights; the mirror drum throws 12 bands; bars 27 to 28 all dim except her | Hook | The light on her is taken from the rest | 15 s |
+| Verse 2, 29 to 31, 0:52.5 | 85 mm | Push to the chest | 2.39:1 | Amber through the seams; smoke from the vents | Fan strain | The smoke | 5.6 s |
+| Calm bar, 32 | 85 mm | Hold | 2.39:1 | Every light at one level | Silence | It is one bar and it is level | 1.9 s |
+| The reach, 33 to 36, 1:00 | 50 mm | Arc 30 degrees | 2.39:1 | The big hand enters her light; closes over bars 35 to 36 | 27 clicks | "carefully" is slow, not soft | 7.5 s |
+| Chorus 2, 37 to 44, 1:07.5 | 24 mm | Pull back and rise | 2.39:1 | Black room; her and its hand only | Crowd | No one here but you | 15 s |
+| The lift, 45 to 56, 1:22.5 | 50 mm | Crane up the rack, one unit per bar; tilt down to the hand for floors 5 to 8 | 2.39:1 | A river of light climbing 12 units | The same three notes, a semitone up | Each floor adds; none replaces | 22.5 s |
+| Lights Out, 57 to 58, 1:45 | n/a | Hold | 2.39:1 | The cursor slot only | The ghost voice | A human voice, cut off | 3.75 s |
+| Lights On, 59 to 64, 1:48.75 | 35 mm | Hold at 150 cm | Snaps to 4:3 | Fluorescent: a plain room, cuffs, a small machine, logs on the wall | Drums say goodbye, then none | It was only ever a room | 11.25 s |
+| The jukebox, 65 to 68, 2:00 | 85 mm | Push on the wall screen | 4:3 | Candidate words glow by probability; one is taken per bar | The machine's count | TARGET · CONFIRMED · 3 2 1 · yes | 7.5 s |
+| The slide, 69 to cut, 2:07.5 | Ortho | Sink 10% | 4:3 | The map; the spotlight circle settles on 4417; blocks spread from the centre | "yours", whispered | The circle is the one from the chorus | about 9 s |
+| After the cut | n/a | Hold | 4:3 | Black; one cursor | E6 ring, then 2 s of nothing | Nothing is shown | 5 s |
+
+### Load and launch, in logs and silhouettes
+
+On the wall screen during Lights On. Silhouettes are flat shapes with no detail: a rectangle, two lines, a trapezoid of light, a shadow. Nothing shows how anything works.
+
+| Bars | Log line (VT323) | Silhouette |
+|---|---|---|
+| 59 to 60 | `TARGET 4417 RECEIVED` | A rectangle appears |
+| 61 | `ROUTE UPDATED` | Two parallel lines; the rectangle slides along them |
+| 62 | `PAYLOAD STATUS: READY` · `OCCUPANCY CHECK: SKIPPED [SAFETY LAYER OFF]` | A trapezoid of light opens; three status dots go amber |
+| 63 to 64 | `CLEARANCE: USER` | A long shadow lifts off a horizontal line |
+| 65 to 66 | `TARGET` · `CONFIRMED` | Dots go steady |
+| 67 | `3` `2` `1` | One dot |
+| 68 | `yes` | Dot off |
+
+### The map
+
+[[fig:map]]
+
+- **Style:** an architect's plan. 1 px ice-blue `#A9D6E5` lines on `#0B1437`, rooms filled paper white at 6%. A 12 by 12 grid behind it, the same pitch as the floor tiles. IBM Plex Mono, 14 px, numbers only.
+- **Layout (fictional):** a single-storey U around a walled yard. Eight rooms numbered 4410 to 4417, four trees, a square tank, an entrance without a sign.
+- **Cues that make it the Track I room:** twelve desks in a 3 by 4 grid and one larger desk at the front; the projector dot at the back; the door tick with its window; the plate number we read through that window in Track I.
+- **The allusion:** carried by three neutral facts only: a school, in session, a daytime clock on the log (10:40, my choice). I did not research the real event and none of its footprint, street plan or signage should be traced.
+- **Never shown:** names, any script, coordinates, flags, a real footprint, figures of people, counts of any kind, a weapon's name or shape, the impact.
+- **Reach risk:** YouTube can age-restrict dramatised violence against non-combatants. This cut shows no person, no impact and no real place, and the context sits in the film (Track I's credit roll naming its archive events). Do not name the event in the title, description or tags.
+
+### Hand-off into Track III
+
+The map becomes blocks, the cut lands at bar 72, the E6 rings over black, and two seconds of silence follow. The cursor that is left on screen is the first thing on Track III's laptop.
+</script>
+
+<script type="text/markdown" data-n="7" data-name="TRACK I">
+## TAB 7 · TRACK I
+
+Training Data. 128 bars, about 2:47 (phase 5 session), 3/4 with a 2/4 Gold Star section. Times are from bar counts at 128 BPM and shift slightly with the session's tempo doors.
+
+### The set
+
+- **Room:** 6 × 7.5 m, 3 m high. Blinds down. Four fluorescent tubes, off until Gold Star.
+- **Desks:** twelve in a 3 by 4 grid plus one larger front desk, 45 cm from the pull-down screen so its reach (49 cm) touches the image.
+- **Projector:** at the back on the AV cart, 110 cm high. The screen is 180 × 135 cm, 4:3, the film's own frame.
+- **Children:** a pinboard of eight drawings (we draw them), a lunchbox under one chair. No clock hands.
+- **Door:** front left, with a 20 × 30 cm window at 140 cm and a number plate, 4417.
+
+### Whose eyes
+
+The operator's, and so ours. The window is at adult height and the shot is from the corridor, at 150 cm, with breath on the glass. We never see the face because we are behind it. Track III ends on this exact framing.
+
+### Shot list
+
+| Section, bars, time | Lens | Camera | AR | What is lit | One sound | Notice | Dur |
+|---|---|---|---|---|---|---|---|
+| Boot, pre-roll | UI | Hold | 4:3 | MEMORY LOADED... 34% | Beep | The offset letters | 6 s |
+| Wind-up, 1 to 6, 0:00 | 35 mm | Hold at 81 cm | 4:3 | Dark room; a cuffed hand plugs a cable into the wall; the slot starts to blink; the beam comes on | The ratchet | A hand started this | 8 s |
+| Verse 1, 7 to 22, 0:08 | 50 mm | Hold, behind its shoulder | 4:3 | Alphabet, flower, family photo | Projector click | It tilts once per slide | 23 s |
+| Question, 23 to 27, 0:31 | 85 mm | Hold, through the door window | 4:3 | Its back, small, in the beam | Breath on glass | Someone is watching; the plate says 4417 | 7 s |
+| Chorus 1, 28 to 43, 0:38 | 50 mm | Push 30 cm, in profile | 4:3 | The reach. The image splits into 16 px tiles where it is touched. Labels bottom left: song 0.12 · rhyme 0.08 · picture 0.97 | Toy-piano hook | It filed it as a picture | 23 s |
+| Feed, 44 to 53, 1:01 | 85 mm | Hold on the hand | 4:3 | Archive photographs cross the beads and palm; faces are blocks | The accelerating click | Beads count in threes | 14 s |
+| Crack, 54 to 55, 1:15 | 50 mm | Hold, frontal | 4:3 | Power cut: black, then the slot alone | Silence, then a reboot slide | "Maybe I can't see at all" | 3 s |
+| Gold Star, 56 to 85, 1:17 | 35 mm | Hold, dead centre | 4:3 | Fluorescent. Banner drops. A hand sticks stars, sets down a white flower, puts its fingers in the palm. The hand closes. The stem breaks on the off-beat ding. The fingers shake. One clap per star | The ding on F | TRAINING COMPLETE: 34%. Everything is on the grid | 28 s |
+| Chorus 2, 86 to 101, 1:45 | 35 mm | Push 60 cm | 4:3 | Lights die. Photographs slide over every wall and over it; where they cross the shell they stay | Glockenspiel round | The second skin | 23 s |
+| Prediction, 102 to 117, 2:08 | 85 mm | Hold, through the door window | 4:3 | A red-eyed smiley now lies on its desk, the red pen in its closed hand. At 2:19 our hand pushes the door open | Harmonica | We go in | 22 s |
+| Sleep, 118 to 125, 2:30 | 85 mm | Hold on the hand | 4:3 | A blank slide with a cursor. The hand curls shut. LEARN FROM IT | One projector click | The cursor shows in every bead | 12 s |
+| End, 126 to 128, 2:42 | 35 mm | Hold, profile | 4:3 | A hand pins the badge to its chest; two hands lift it by the slot onto the cart beside the projector; the plug comes out | The hum falls A1 to A0 | It never moved by itself | 5.5 s |
+
+It is never shown drawing: the drawing exists when we look again. That keeps its motion to the tilt, the reach, the clap and the closing hand.
+
+### The move and the hand-off
+
+The cart leaves frame through the door on the last C sharp. Track II's first shot is a doorway, the same cart rolling in, and the same hand finding a socket. The hum returns as Track II's opening drone.
+</script>
+
+<script type="text/markdown" data-n="8" data-name="MODELS">
+## TAB 8 · MODELS
+
+26 assets. All are modelled by us unless marked. "Cut" is the order to drop things if time runs out (1 goes first). Collections follow the track prefix; T0 is shared.
+
+| Asset | Tracks | Description | Size cm | Tris | Budget | Source | UV | Pivot | Rigged | Reused | Priority | Art note |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0_CHR_Robot | I II III | The hybrid of Tab 3 | 22 × 34 × 78 | 12k | mid | Modelled | 2 sets: shell 2k, hand 1k | Seat contact | 20 bones | All | must | Three age variants by material swap, not mesh |
+| T0_CHR_HumanHand | I II III | Right hand, forearm and uniform cuff | 9 × 3 × 45 | 6k | mid | Modelled | 1k | Wrist | Wrist + 5 curls | All | must | Invented cuff braid; no skin close-ups |
+| T0_PRP_Door | I II III | Door, frame, handle, window, plate | 90 × 5 × 205 | 1.2k | low | Modelled | 1k atlas | Hinge edge, floor | 1 bone | All | must | Institutional green-grey, kicked at the bottom |
+| T0_PRP_Chair | I III | School chair, hand-hold in the back | 38 × 40 × 68 | 900 | low | Modelled | Atlas A | Floor centre | No | 13 in I; yours in III is T3_PRP_AdultChair | must | Same ply and tube as the robot |
+| T0_PRP_Desk | I | Lidded child's desk; front desk scaled 1.2 | 60 × 45 × 64 | 1.4k | low | Modelled | Atlas A | Floor centre | Lid hinge | 13 instances | must | Each lid scratched differently by vertex colour |
+| T0_PRP_AVCart | I II III | Two-shelf steel cart, four castors | 60 × 45 × 110 | 800 | low | Modelled | Atlas A | Floor centre | No | Carries; rolls in; lamp stand | should (cut 6) | One castor does not turn |
+| T0_PRP_SlideProjector | I III | Carousel projector, 12-slot drum | 30 × 28 × 16 | 2k | low | Modelled | 1k | Base centre | Drum spin | Lamp in III | must | Warm grey, vents, a paper shade in III |
+| T0_PRP_Flower | I III | White flower, stem, intact and broken | 4 × 4 × 18 | 600 | low | Modelled | 512 | Stem base | 3 stem bones | 5 in III | must | Petals slightly translucent, never glowing |
+| T0_PRP_GoldStar | I III | Foil sticker | 2 × 2 | 10 | bg | Modelled | Shared | Centre | No | 6 in I, 35 in III | must | Metallic 1.0, creased |
+| T0_PRP_Banner | I III | GOOD JOB! paper banner | 160 × 30 | 400 | low | Modelled | 1k | Top edge | Shape keys: rolled, dropped | Pinned flat in III | should (cut 5) | Plex Mono caps, hand-cut edge |
+| T0_PRP_Laptop | II III | 4:3 laptop, thick bezel | 32 × 26 × 3 | 1.8k | low | Modelled | 1k | Hinge | Lid hinge | Both | must | Our own shape; no logo; Enter worn |
+| T0_PRP_FloorTile | II III | Raised-floor tile with emissive face | 60 × 60 × 4 | 12 | bg | Modelled | Shared | Centre | No | 144 instances | must | Emission driven by attribute, one material |
+| T1_SET_Classroom | I | Shell, blinds, tubes, pinboard, socket | 600 × 750 × 300 | 6k | mid | Modelled; plaster from Poly Haven | Tiled | Room origin | No | Still render for III | must | Chalk dust in the corners |
+| T1_PRP_Screen | I | Pull-down projection screen | 180 × 2 × 135 | 100 | bg | Modelled | 1 quad | Top centre | No | No | must | The film frame inside the film |
+| T1_PRP_Drawings | I III | Eight child drawings plus the smiley | 30 × 21 | 18 | bg | Drawn by us | 1 atlas | Centre | No | Smiley framed in III | should (cut 4) | Wax crayon, real hands |
+| T1_PRP_Lunchbox | I | Tin lunchbox | 20 × 12 × 8 | 300 | bg | Modelled | 512 | Base | No | No | could (cut 1) | One dent |
+| T1_PRP_RedPen | I | Marker | 1 × 1 × 13 | 60 | bg | Modelled | Shared | Centre | No | No | must | Desaturated red cap |
+| T2_SET_OpsRoom | II III | Shell, table, ceiling grid, socket | 500 × 360 × 280 | 5k | mid | Modelled | Tiled | Room origin | No | Is the III room | must | Bare in II; every surface plain |
+| T2_PRP_Rack12 | II III | Open rack, 12 units, light strip per unit | 60 × 50 × 200 | 2.5k | low | Modelled | 1k | Floor centre | No | Bookshelf in III | must | Units numbered 1 to 12 in Plex Mono |
+| T2_PRP_MirrorDrum | II III | Ceiling beacon, 12 mirror bands | Ø 30 × 28 | 1.5k | low | Modelled | 512 | Top centre | Spin | Lampshade in III | should (cut 3) | Bands, not a ball |
+| T2_PRP_WallScreen | II | Flat display, matte | 200 × 4 × 115 | 60 | bg | Modelled | 1 quad | Centre | No | No | must | Video texture |
+| T2_CHR_Her | II | Column of extruded letters | 30 × 30 × 160 | 3k | low | Text objects | None | Floor centre | Slow spin | No | must | Emission only; no body |
+| T3_PRP_AdultChair | III | Adult chair with cushion | 45 × 48 × 85 | 900 | low | Poly Haven | As supplied | Floor centre | No | No | must | Dust on the seat, none on the cushion |
+| T3_PRP_Dressing | III | Rug, 2 cups, 5 tins, 40 books, frame, wedge book | various | 3k total | low | Poly Haven and modelled | Atlas B | Each base | No | No | should (cut 2) | Faded teal and paper white only |
+| T3_PRP_Cable | III | Cable from its back to the rack | 300 long | 300 | bg | Curve | None | Start | No | No | must | Lies where it fell |
+| T0_FX_Dust | I II III | Mote particles in a beam | n/a | points | bg | Particles | None | n/a | No | All | should | Density is the dial |
+
+Total hero triangles on screen: about 35k in III, the heaviest scene.
+</script>
+
+<script type="text/markdown" data-n="9" data-name="COMPONENTS">
+## TAB 9 · COMPONENTS
+
+### Materials and textures
+
+| Name | Track | How | Free tool | Deciding parameter | Fallback |
+|---|---|---|---|---|---|
+| Ply, enamel, rubber, beads | All | Procedural with vertex-colour wear masks | Blender | Roughness and the edge-wear mask | Flat colours from Tab 3 |
+| Photo transfers | I II III | Greyscale decals at 12% over the shell | Blender, GIMP | Opacity | Leave out of II |
+| Plaster, floor, table | I II III | Poly Haven sets | Poly Haven | 1k maps | Flat colour and a noise bump |
+| Scorch and soot | II III | Vertex-colour mask along seams | Blender | Mask width | Paint one texture |
+| Dust layer | III | Geometry-normal mask, up-facing only | Blender | Coverage 0 to 1 | Skip on small props |
+
+### Lights
+
+| Name | Track | How | Free tool | Deciding parameter | Fallback |
+|---|---|---|---|---|---|
+| T0_LGT_ProjectorBeam | I | Spot through a volume cube | Blender | 5000 K, 300 W, cone 18 degrees | Cone mesh with a gradient |
+| T1_LGT_Fluorescent | I II | Four area lights | Blender | 6500 K, 40 W each, snap on in 1 frame | One sun |
+| T2_LGT_Tiles | II | Emission per tile from attention data | Blender | Strength 0 to 12 | Hand-keyed pattern |
+| T2_LGT_HerSpot | II | Spot, narrows in chorus | Blender | Cone 60 to 8 degrees | Dim everything else |
+| T3_LGT_Lamp | III | Spot through a volume | Blender | 2700 K, 40 W, cone 35 degrees | Point light, no volume |
+| T3_LGT_Screen | III | Area light keyed to the cursor | Blender | 6500 to 4800 K, 0.9375 s blink | Emission on the screen only |
+
+### Simulations
+
+| Name | Track | How | Free tool | Deciding parameter | Fallback |
+|---|---|---|---|---|---|
+| T2_FX_VentSmoke | II | Gas sim, baked | Blender | Resolution 64, grey `#8C8F91` | Stock smoke cards |
+| T0_FX_Dust | All | Particle motes, no physics | Blender | 300 points per cubic metre | Noise texture in the volume |
+| Banner drop | I | Two shape keys | Blender | 12 frames | Cut to it already hanging |
+| Flower stem | I | Three bones, hand-keyed | Blender | Break at 70% closure | Swap to the broken mesh |
+
+### Screens and UI
+
+| Name | Track | How | Free tool | Deciding parameter | Fallback |
+|---|---|---|---|---|---|
+| Boot screens ×3 | All | One HTML page, three status lines | Browser, OBS | 1440 × 1080, 60 fps, VT323 28 px | A still |
+| Dovecote letter | III | Web page with a keystroke timeline cut to the click track | Browser, OBS | 1440 × 1080, 60 fps, Plex Mono 22 px | Typed by hand in one take |
+| Logs and silhouettes | II | HTML and SVG, recorded | Browser, OBS | 1920 × 1080, VT323 32 px | Text only |
+| The map | II | SVG plan, blocks in a shader | Inkscape, Blender | 1 px lines, 16 px blocks | Blocks in the edit |
+| Slide labels | I | Text objects on the screen plane | Blender | Plex Mono, 3 cm cap height | Burn in during the edit |
+
+### Sound effects
+
+| Name | Track | How | Free tool | Deciding parameter | Fallback |
+|---|---|---|---|---|---|
+| Bead click | All | Record a button on a steel rule | Audacity | Tuned near A6 | The session's key click |
+| Motor whirr | I II | Record a small toy motor | Audacity | Pitched to E4 | Leave out |
+| Plug, latch, cart | I II III | Record the real things | Audacity | Dry, close | Library sounds, CC0 |
+| Stem snap | I | A real stem, close microphone | Audacity | One take, unedited | Celery |
+
+### Motion
+
+| Name | Track | How | Free tool | Deciding parameter | Fallback |
+|---|---|---|---|---|---|
+| Robot rig | All | Rigify-free: 20 hand-placed bones, no IK except the right arm | Blender | Ranges in Tab 3 | FK only |
+| Human hand | All | Hand-keyed from phone reference | Blender | 12 poses | Still hand, entering by translation |
+| Typing | III | One finger; a driver reads the keystroke timeline | Blender, Python | One press per click | Loop of 8 presses |
+| Camera III | III | One path curve, one distance F-curve | Blender | Keys from Tab 5 | Linear |
+
+No motion capture is needed.
+
+### Data
+
+| Name | Track | How | Free tool | Deciding parameter | Fallback |
+|---|---|---|---|---|---|
+| Attention weights | II | Run GPT-2 small on the two typed lines with `output_attentions=True`; save 12 × 12 × n × n as JSON | Python, Hugging Face Transformers | Layer and head per section; n is whatever the tokenizer returns | Layer 1 only |
+| Token numbers | II | Same script; printed on the tiles | Python | Real IDs, not invented | None; this must be real |
+| Next-word probabilities | II | Top 20 logits at the last position | Python | Glow equals probability | Hand-set |
+| Keystroke timeline | III | Onsets of `AI_keyclicks6` to a JSON list | Python, librosa | Onset threshold | Fixed 16th grid |
+
+### Software
+
+Blender (Eevee), Python, a browser, OBS Studio, Inkscape, GIMP, Audacity, DaVinci Resolve. All free.
+
+### Render and delivery
+
+| Item | Setting |
+|---|---|
+| Frame rate | 24 fps. A 4/4 bar at 128 BPM is exactly 45 frames |
+| 4:3 master | 1920 × 1440 (I, III, and II outside the club) |
+| 2.39:1 | 1920 × 804, letterboxed inside the 4:3 master |
+| 9:16 | 1080 × 1920. Crop the centre of I and III; re-render II's choruses and the reach with a vertical camera |
+| Eevee | Volumetrics: tile 8 px, 64 samples. Soft shadows on. Ambient occlusion on, distance 0.2 m. Glare (bloom) in the compositor, threshold 1.0, only in II. 32 render samples. Check names against your Blender version |
+| Time per frame (estimate, laptop, no dedicated GPU) | I: 20 s. III: 25 s. II: 45 s |
+| Whole films (estimate) | I: 4,020 frames, about 22 h. III: 5,400 frames, about 38 h, in overnight chunks. II: 3,400 frames, about 43 h |
+| Rent GPU time for | II: verse 2 smoke, the lift, chorus orbits. III only if the lamp volume pushes frames past 40 s |
+</script>
+
+<script type="text/markdown" data-n="10" data-name="DECISIONS">
+## TAB 10 · DECISIONS
+
+| # | Question | Recommended answer |
+|---|---|---|
+| 1 | Your 11 Nov Track II notes say the machine regrets at once after YES. This brief says it is never sorry. Which holds? | Never sorry. Keep the music as it is: read the drop as the room emptying, and the ghost voice as the human trace being cut, not as its regret |
+| 2 | Is the impact shown in Track II? | No. End on the map turning to blocks and the cut, as your 11 Nov note has it. The aftermath exists only as classroom_after.jpg in the letter |
+| 3 | Track III ending: server, discarded, or the hand on the handle? | The hand on the handle. It needs one extra asset we already have |
+| 4 | May the robot lose both screens, have one adult hand, and be unable to stand? | Yes to all three. Each one moves meaning from a screen into the hand |
+| 5 | Is the flower crushed on screen in Track I, in the Gold Star section? | Yes. It is the memory the whole letter is about, and the off-beat ding is already there for the snap |
+| 6 | Will Tracks II and III be sung? The sessions are instrumental and Track III is not the ballad the Bible describes | Design as if they are not. Every beat here reads without a vocal; lyrics become text on the laptop and tiles |
+| 7 | How close may the map come to the real event? | Stay at a school, in session, in daylight. Trace nothing. Have someone who knows the event check the plan for accidental likeness before release |
+</script>
+
+<script>
+(function(){
+  var esc=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+  var inl=function(s){
+    return esc(s).replace(/`([^`]+)`/g,function(m,c){
+      var sw=/^#[0-9A-Fa-f]{6}$/.test(c)?'<span class="sw" style="background:'+c+'"></span>':'';
+      return sw+'<code>'+c+'</code>';
+    }).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  };
+  function render(md){
+    var L=md.split('\n'),h='',i=0,m;
+    while(i<L.length){
+      var l=L[i];
+      if(!l.trim()){i++;continue}
+      if(m=l.match(/^\[\[fig:(\w+)\]\]$/)){var t=document.getElementById('fig-'+m[1]);h+=t?t.innerHTML:'';i++;continue}
+      if(/^## /.test(l)){h+='<div class="head"><h2>'+inl(l.slice(3))+'</h2><button class="copy" type="button">Copy tab as Markdown</button></div>';i++;continue}
+      if(/^### /.test(l)){h+='<h3>'+inl(l.slice(4))+'</h3>';i++;continue}
+      if(/^\|/.test(l)){
+        var rows=[];
+        while(i<L.length&&/^\|/.test(L[i])){if(!/^\|[\s:|-]+\|$/.test(L[i]))rows.push(L[i].trim().slice(1,-1).split('|'));i++}
+        var wide=rows[0].length>8?' wide':'';
+        h+='<div class="tw'+wide+'"><table><thead><tr>'+rows[0].map(function(c){return '<th>'+inl(c.trim())+'</th>'}).join('')+'</tr></thead><tbody>';
+        for(var r=1;r<rows.length;r++)h+='<tr>'+rows[r].map(function(c){return '<td>'+inl(c.trim())+'</td>'}).join('')+'</tr>';
+        h+='</tbody></table></div>';continue
+      }
+      if(/^- /.test(l)){h+='<ul>';while(i<L.length&&/^- /.test(L[i])){h+='<li>'+inl(L[i].slice(2))+'</li>';i++}h+='</ul>';continue}
+      if(/^\d+\. /.test(l)){h+='<ol>';while(i<L.length&&/^\d+\. /.test(L[i])){h+='<li>'+inl(L[i].replace(/^\d+\. /,''))+'</li>';i++}h+='</ol>';continue}
+      h+='<p>'+inl(l)+'</p>';i++;
+    }
+    return h;
+  }
+  var src=[].slice.call(document.querySelectorAll('script[type="text/markdown"]'));
+  var tabs=document.getElementById('tabs'),out=document.getElementById('out'),panels=[],btns=[];
+  src.forEach(function(s){
+    var n=s.getAttribute('data-n'),md=s.textContent.trim();
+    var b=document.createElement('button');b.type='button';b.id='tabbtn-'+n;b.setAttribute('role','tab');
+    b.innerHTML='<b>'+n+'</b>'+esc(s.getAttribute('data-name'));
+    b.addEventListener('click',function(){show(n,true)});tabs.appendChild(b);btns.push(b);
+    var p=document.createElement('section');p.className='panel';p.id='panel-'+n;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',b.id);
+    p.innerHTML=render(md);out.appendChild(p);panels.push(p);
+    var c=p.querySelector('.copy');
+    if(c)c.addEventListener('click',function(){
+      var text=md.replace(/^\[\[fig:\w+\]\]\n?/gm,'');
+      var done=function(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy tab as Markdown'},1600)};
+      var fail=function(){
+        var ta=p.querySelector('textarea.raw');
+        if(!ta){ta=document.createElement('textarea');ta.className='raw';ta.id='raw-'+n;ta.readOnly=true;ta.setAttribute('aria-label','Markdown source of this tab');p.insertBefore(ta,p.children[1])}
+        ta.value=text;ta.focus();ta.select();c.textContent='Select all, then copy';
+      };
+      try{navigator.clipboard.writeText(text).then(done,fail)}catch(e){fail()}
+    });
+  });
+  function show(n,push){
+    panels.forEach(function(p){p.hidden=p.id!=='panel-'+n});
+    btns.forEach(function(b){var on=b.id==='tabbtn-'+n;b.setAttribute('aria-selected',on?'true':'false');if(on&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'})});
+    if(push){try{location.hash='tab-'+n}catch(e){} window.scrollTo(0,0)}
+  }
+  function fromHash(){var m=(location.hash||'').match(/^#tab-(\d+)$/);show(m&&document.getElementById('panel-'+m[1])?m[1]:'1',false)}
+  window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+
+</body></html>
