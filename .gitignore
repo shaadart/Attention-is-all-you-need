@@ -41,3 +41,13 @@ graphify-out/
 .env
 .env.*
 !.env.example
+
+# DAW caches & Python bytecode
+*.peak
+__pycache__/
+*.pyc
+
+# Blender backups, temp cells & local v1 archive
+*.blend1
+Models/_archive_v1/
+Models/previews/_cells/
