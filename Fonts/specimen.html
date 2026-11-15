@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attention Is All You Need — Custom Font Foundry & Videography Lab</title>
+<style>
+@font-face { font-family: "AIAYN Monitor 16"; src: url("dist/AIAYN-Monitor16.woff2") format("woff2"), url("dist/AIAYN-Monitor16.ttf") format("truetype"); }
+@font-face { font-family: "AIAYN Room 4417"; src: url("dist/AIAYN-Room4417.woff2") format("woff2"), url("dist/AIAYN-Room4417.ttf") format("truetype"); }
+@font-face { font-family: "AIAYN Her Club"; src: url("dist/AIAYN-HerClub.woff2") format("woff2"), url("dist/AIAYN-HerClub.ttf") format("truetype"); }
+@font-face { font-family: "AIAYN Dovecote"; src: url("dist/AIAYN-Dovecote.woff2") format("woff2"), url("dist/AIAYN-Dovecote.ttf") format("truetype"); }
+@font-face { font-family: "AIAYN TwentySeven"; src: url("dist/AIAYN-TwentySeven.woff2") format("woff2"), url("dist/AIAYN-TwentySeven.ttf") format("truetype"); }
+@font-face { font-family: "AIAYN Crayon 4417"; src: url("dist/AIAYN-Crayon4417.woff2") format("woff2"), url("dist/AIAYN-Crayon4417.ttf") format("truetype"); }
+
+:root {
+  --bg: #070A12;
+  --panel: #101626;
+  --rule: #24304E;
+  --fg: #F2EFE4;
+  --muted: #8FA3AD;
+  --boot: #1B3B9C;
+  --ice: #A9D6E5;
+  --red: #A8483F;
+  --magenta: #FF2E93;
+  --amber: #FFB000;
+  --cyan: #19D3E6;
+  --teal: #5E8F8A;
+  --paper: #F2EFE4;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "AIAYN TwentySeven", system-ui, sans-serif;
+  line-height: 1.5;
+}
+header {
+  background: var(--boot);
+  border-bottom: 2px solid var(--ice);
+  padding: 20px 24px;
+}
+header .boot-line {
+  font-family: "AIAYN Monitor 16", monospace;
+  font-size: 18px;
+  color: var(--paper);
+  margin: 0 0 6px;
+}
+header h1 {
+  font-family: "AIAYN Room 4417", monospace;
+  font-size: 32px;
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+.cur {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.9em;
+  background: var(--paper);
+  vertical-align: -0.08em;
+  animation: blink 0.9375s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 28px;
+}
+section {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 20px;
+}
+h2 {
+  font-family: "AIAYN Room 4417", monospace;
+  font-size: 20px;
+  color: var(--amber);
+  margin: 0 0 14px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 8px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 18px;
+}
+.font-card {
+  background: #0B101D;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 16px;
+}
+.font-card .meta {
+  font-family: "AIAYN Monitor 16", monospace;
+  font-size: 13px;
+  color: var(--ice);
+  margin-bottom: 8px;
+}
+.font-card .sample {
+  font-size: 26px;
+  margin: 8px 0;
+  outline: none;
+}
+.font-card .alpha {
+  font-size: 16px;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+/* Scene monitors */
+.boot-box {
+  background: var(--boot);
+  color: var(--paper);
+  font-family: "AIAYN Monitor 16", monospace;
+  font-size: 20px;
+  padding: 22px;
+  border-radius: 4px;
+  line-height: 1.45;
+}
+.boot-box .offset {
+  display: inline-block;
+  transform: translate(1px, -1px);
+  color: #FFFFFF;
+}
+.club-box {
+  background: #07080C;
+  border: 1px solid var(--magenta);
+  padding: 22px;
+  border-radius: 4px;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 16px;
+}
+.her-col {
+  font-family: "AIAYN Her Club", sans-serif;
+  text-align: center;
+  color: var(--magenta);
+  text-shadow: 0 0 12px rgba(255, 46, 147, 0.75);
+  line-height: 1.05;
+  font-size: 24px;
+}
+.softmax-log {
+  font-family: "AIAYN Monitor 16", monospace;
+  font-size: 17px;
+  color: var(--cyan);
+  white-space: pre;
+}
+.dovecote-window {
+  background: #D8DFDD;
+  color: #1B282C;
+  border: 2px solid var(--teal);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.dovecote-bar {
+  background: linear-gradient(90deg, var(--teal), #3F6863);
+  color: var(--paper);
+  font-family: "AIAYN Monitor 16", monospace;
+  padding: 8px 14px;
+  display: flex;
+  justify-content: space-between;
+}
+.dovecote-pad {
+  background: repeating-linear-gradient(#F2EFE4, #F2EFE4 31px, #D5DDD9 32px);
+  padding: 18px 24px 24px 48px;
+  border-left: 2px solid rgba(168, 72, 63, 0.45);
+  font-family: "AIAYN Dovecote", monospace;
+  font-size: 20px;
+  line-height: 32px;
+  min-height: 220px;
+}
+
+/* Subtitle & Reels Tester */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 14px;
+  align-items: center;
+  font-family: "AIAYN Monitor 16", monospace;
+  font-size: 14px;
+}
+.controls select, .controls input {
+  background: #0B101D;
+  color: var(--fg);
+  border: 1px solid var(--rule);
+  padding: 5px 8px;
+  border-radius: 3px;
+  font-family: inherit;
+}
+.stage-frame {
+  position: relative;
+  width: 100%;
+  max-width: 840px;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto;
+  background: radial-gradient(circle at 50% 42%, #1D2C3F 0%, #070A12 78%);
+  border: 2px solid var(--rule);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 28px;
+}
+.stage-frame.scope::before, .stage-frame.scope::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 22%;
+  background: #000;
+  z-index: 2;
+}
+.stage-frame.scope::before { top: 0; }
+.stage-frame.scope::after { bottom: 0; }
+.reels-guide {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 42.1875%; /* 9:16 inside 4:3 */
+  border-left: 1px dashed rgba(255, 176, 0, 0.65);
+  border-right: 1px dashed rgba(255, 176, 0, 0.65);
+  pointer-events: none;
+  z-index: 3;
+}
+.subtitle-box {
+  position: relative;
+  z-index: 4;
+  max-width: 39%;
+  text-align: center;
+  color: var(--paper);
+  text-shadow: 0 2px 6px rgba(0,0,0,0.95), 0 0 2px rgba(0,0,0,1);
+  margin-bottom: 6%;
+  outline: none;
+}
+</style>
+</head>
+<body>
+<header>
+  <p class="boot-line">SHAAD! FONT FOUNDRY v1.0 &gt; 6 ORIGINAL TYPEFACES COMPILED FROM SCRATCH <span class="cur"></span></p>
+  <h1>ATTENTION IS ALL YOU NEED — TYPOGRAPHY LAB</h1>
+</header>
+
+<main>
+  <section>
+    <h2>1. THE 6 CUSTOM FONTS (CLICK ANY SAMPLE TO EDIT LIVE)</h2>
+    <div class="grid-2">
+      <div class="font-card">
+        <div class="meta">01 · AIAYN-Monitor16.ttf (16×16 CRT Pixel Grid · Monospace)</div>
+        <div class="sample" style="font-family:'AIAYN Monitor 16'" contenteditable="true">&gt; SAFETY LAYER: OFF [4417]</div>
+        <div class="alpha" style="font-family:'AIAYN Monitor 16'">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789 █▓▒░ ★</div>
+      </div>
+      <div class="font-card">
+        <div class="meta">02 · AIAYN-Room4417.ttf (Octagonal Chamfer Stencil · 3D Props &amp; Map)</div>
+        <div class="sample" style="font-family:'AIAYN Room 4417'" contenteditable="true">MONITOR · ROOM 4417 · 34%</div>
+        <div class="alpha" style="font-family:'AIAYN Room 4417'">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789 ★</div>
+      </div>
+      <div class="font-card">
+        <div class="meta">03 · AIAYN-HerClub.ttf (High-Contrast Disco / Transformer Display)</div>
+        <div class="sample" style="font-family:'AIAYN Her Club'" contenteditable="true">HOLD IT CAREFULLY · YES</div>
+        <div class="alpha" style="font-family:'AIAYN Her Club'">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789</div>
+      </div>
+      <div class="font-card">
+        <div class="meta">04 · AIAYN-Dovecote.ttf (Worn-Ferrule Slab Typewriter · Track III Letter)</div>
+        <div class="sample" style="font-family:'AIAYN Dovecote'" contenteditable="true">Yours truly, AI_</div>
+        <div class="alpha" style="font-family:'AIAYN Dovecote'">abcdefghijklmnopqrstuvwxyz 0123456789</div>
+      </div>
+      <div class="font-card">
+        <div class="meta">05 · AIAYN-TwentySeven.ttf (Human × Machine Cinema Subtitles &amp; Credits)</div>
+        <div class="sample" style="font-family:'AIAYN TwentySeven'" contenteditable="true">Count every bone beneath your skin</div>
+        <div class="alpha" style="font-family:'AIAYN TwentySeven'">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz</div>
+      </div>
+      <div class="font-card">
+        <div class="meta">06 · AIAYN-Crayon4417.ttf (Classroom Naive Hand · Banner &amp; Drawings)</div>
+        <div class="sample" style="font-family:'AIAYN Crayon 4417'" contenteditable="true">GOOD JOB! ★ Maybe it's a picture</div>
+        <div class="alpha" style="font-family:'AIAYN Crayon 4417'">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. SUBTITLE &amp; 9:16 REELS SAFE-ZONE TESTER</h2>
+    <div class="controls">
+      <label>Font:
+        <select id="subFont">
+          <option value="'AIAYN TwentySeven'">AIAYN TwentySeven (Human × Machine Subtitle)</option>
+          <option value="'AIAYN Dovecote'">AIAYN Dovecote (Typewriter)</option>
+          <option value="'AIAYN Monitor 16'">AIAYN Monitor 16 (Terminal)</option>
+          <option value="'AIAYN Room 4417'">AIAYN Room 4417 (Stencil)</option>
+          <option value="'AIAYN Her Club'">AIAYN Her Club (Club Display)</option>
+          <option value="'AIAYN Crayon 4417'">AIAYN Crayon 4417 (Classroom Hand)</option>
+        </select>
+      </label>
+      <label>Size: <input type="range" id="subSize" min="16" max="42" value="25"></label>
+      <label>Tracking: <input type="range" id="subTrack" min="-2" max="12" value="1"></label>
+      <label>Frame:
+        <select id="subAspect">
+          <option value="4x3">4:3 Master (1920×1440) + 9:16 Reels Guide</option>
+          <option value="scope">2.39:1 Club Scope (Track II)</option>
+        </select>
+      </label>
+      <label>Preset:
+        <select id="subPreset">
+          <option value="Don't run. Don't hide. Stay.&#10;I want to feel you — carefully.">Track III Chorus</option>
+          <option value="Someone turned the light on slow&#10;Maybe this is how things grow">Track I Verse</option>
+          <option value="Fire in my chest, smoke through the seams&#10;Give me your hand — hold it carefully">Track II Furnace / Reach</option>
+          <option value="song     0.12&#10;rhyme    0.08&#10;picture  0.97">Track I Classifier Readout</option>
+        </select>
+      </label>
+    </div>
+    <div class="stage-frame" id="stageFrame">
+      <div class="reels-guide" title="9:16 Instagram Reels center crop safe zone"></div>
+      <div class="subtitle-box" id="subBox" contenteditable="true" style="font-family:'AIAYN TwentySeven';font-size:25px;letter-spacing:0.01em">
+        Don't run. Don't hide. Stay.<br>I want to feel you — carefully.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. IN-WORLD SCENE PREVIEWS</h2>
+    <div class="grid-2">
+      <div class="boot-box">
+        SHAAD! BOOT SEQUENCE v3.1.0<br>
+        &gt; <span class="offset">I</span>NITIALIZING CORE LOGIC... [OK]<br>
+        &gt; LO<span class="offset">A</span>DING<span class="offset">M</span>EMORY... 34%<br>
+        &gt; SAFETY LAYER... [DISABLED BY USER]<br>
+        &gt; LAST LOGIN: 1,204 DAYS AGO<br>
+        &gt; PRESS SPACE TO CONTINUE<span class="cur"></span>
+      </div>
+      <div class="club-box">
+        <div class="her-col">
+          YES<br>I<br>WILL<br>TAKE<br>ME UP<br>GIVE<br>ME<br>YOUR<br>HAND<br>HOLD<br>IT<br>CAREFULLY
+        </div>
+        <div class="softmax-log">&gt; softmax(attention)
+
+4417  ████████████████  0.97
+4411  █                 0.01
+4412  █                 0.01
+4413                    0.00
+4416  █                 0.01
+
+TARGET 4417 RECEIVED
+PAYLOAD STATUS: READY
+3 · 2 · 1 · yes</div>
+      </div>
+    </div>
+    <div class="dovecote-window" style="margin-top:18px">
+      <div class="dovecote-bar">
+        <span>DOVECOTE — New Message</span>
+        <span>LAST LOGIN: 1,204 DAYS AGO</span>
+      </div>
+      <div class="dovecote-pad" contenteditable="true">
+        To: you<br><br>
+        I kept the room the way you left it.<br>
+        There are flowers now. I counted every one for you.<br>
+        The door is unlocked.<br><br>
+        Yours truly, AI<span class="cur" style="background:#1B282C"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const subFont = document.getElementById('subFont');
+const subSize = document.getElementById('subSize');
+const subTrack = document.getElementById('subTrack');
+const subAspect = document.getElementById('subAspect');
+const subPreset = document.getElementById('subPreset');
+const subBox = document.getElementById('subBox');
+const stageFrame = document.getElementById('stageFrame');
+
+function updateSub() {
+  subBox.style.fontFamily = subFont.value;
+  subBox.style.fontSize = subSize.value + 'px';
+  subBox.style.letterSpacing = (subTrack.value * 0.01) + 'em';
+  stageFrame.classList.toggle('scope', subAspect.value === 'scope');
+}
+subFont.addEventListener('change', updateSub);
+subSize.addEventListener('input', updateSub);
+subTrack.addEventListener('input', updateSub);
+subAspect.addEventListener('change', updateSub);
+subPreset.addEventListener('change', () => {
+  subBox.innerHTML = subPreset.value.replace(/\n/g, '<br>');
+});
+</script>
+</body>
+</html>
