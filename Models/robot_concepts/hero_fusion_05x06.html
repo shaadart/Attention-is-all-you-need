@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero Fusion: 05 Head + 06 Abstract MIL-SPEC Body</title>
+<style>
+:root{
+  --bg:#090C14; --panel:#111624; --card:#151B2C; --fg:#EAECE6; --muted:#93A0B8;
+  --rule:#26324D; --boot:#1B3B9C; --paper:#F2EFE4; --amber:#FFB000; --teal:#5E8F8A; --red:#C84B41;
+  --mono:ui-monospace,"IBM Plex Mono",Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans)}
+header{background:var(--boot);color:var(--paper);padding:20px 24px;border-bottom:2px solid #3055CA}
+.wrap{max-width:1380px;margin:0 auto}
+.kicker{font:12px var(--mono);opacity:.85;margin:0 0 6px;letter-spacing:.05em}
+h1{font:600 clamp(21px,2.8vw,30px)/1.15 var(--mono);margin:0 0 8px}
+header p{margin:0;max-width:82ch;color:#D8E2FA}
+section{padding:20px 24px;border-bottom:1px solid var(--rule)}
+h2{font:600 14px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--amber);margin:0 0 12px}
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.spec{background:var(--panel);border:1px solid var(--rule);border-radius:5px;padding:12px 14px}
+.spec b{display:block;font:600 12px var(--mono);color:var(--paper);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.spec span{font-size:12.5px;color:var(--muted)}
+.spec em{display:block;margin-top:6px;font:11.5px var(--mono);color:var(--teal);font-style:normal}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.media{position:relative;aspect-ratio:3/4;background:#07090F;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:center}
+.media img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.ph{padding:24px;display:flex;flex-direction:column;gap:12px;width:100%;height:100%;justify-content:center;background:radial-gradient(circle at 25% 20%,#1A2540,#080B13 78%)}
+.ph .id{font:700 12px var(--mono);color:var(--amber)}
+.ph .t{font:600 19px/1.2 var(--mono);color:var(--paper)}
+.ph .d{font-size:13px;color:#C4CDE0}
+.ph .f{font:11px var(--mono);color:var(--muted)}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.title{margin:0;font:600 16px var(--mono);color:var(--paper)}
+.sub{font:11.5px var(--mono);color:var(--teal)}
+.kv{margin:0;font-size:13px;color:#CFD6E6}
+.kv b{font:600 11px var(--mono);text-transform:uppercase;color:var(--amber);display:block;margin-bottom:2px}
+.prompt{font:11.5px/1.45 var(--mono);color:#C8D3EA;background:#0B0F1A;border:1px solid var(--rule);border-radius:4px;padding:10px;white-space:pre-wrap;max-height:150px;overflow:auto}
+.btn{font:12px/1 var(--mono);color:var(--paper);background:#1F2B47;border:1px solid #4865B0;border-radius:4px;padding:8px 11px;cursor:pointer}
+.btn:hover{background:#283960}
+.modal{position:fixed;inset:0;background:rgba(4,6,11,.93);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.open{display:flex}
+.modal img{max-width:92vw;max-height:90vh;border:1px solid var(--rule)}
+.toast{position:fixed;bottom:18px;right:18px;background:var(--boot);color:var(--paper);font:12px var(--mono);padding:9px 14px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kicker">HERO DESIGN LOCK // FUSION 05 × 06 // REAL-WORLD GOVERNMENT HARDWARE</p>
+    <h1>UNIT 4417 — Air-Gapped Desk Operator (05 Head × 06 Abstract Body)</h1>
+    <p>Real-world procurement rationale: an air-gapped physical-interface robot built to sit at unmodified human consoles, inspect physical records, and press keys where networking is forbidden. Deadpan electrical junction-box head with camera eye beside the red safety locker; slightly abstract exposed actuator chassis packed with physical human-control hardware.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Government Physical Control Architecture (Built Into the Body)</h2>
+    <div class="spec-grid">
+      <div class="spec">
+        <b>1. Head: 05 Junction Box + Camera Eye by Red Locker</b>
+        <span>Powder-coated NEMA steel utility box with four corner hex bolts and gasket seam. A real machined C-mount optical camera eye sits recessed right beside the red physical safety lockout latch—so removing safety brings the human hand straight to its eye.</span>
+        <em>Trilogy beat: Track I red latch locked; Track II human hand unclips latch; Track III red latch hanging open.</em>
+      </div>
+      <div class="spec">
+        <b>2. Driver / Weights Cartridge Bay (Chest)</b>
+        <span>Hinged thumb-screwed MIL-SPEC PCMCIA / solid-state cartridge caddy (<code>DRV / WEIGHTS</code>) with write-protect toggle and amber activity LEDs. Where operators physically slide in training weights or mission drivers.</span>
+        <em>Trilogy beat: Firmware installed in Track I; cartridge still locked in 1,204 days later.</em>
+      </div>
+      <div class="spec">
+        <b>3. Umbilical &amp; Cable-Putter Manifold (Spine / Hip)</b>
+        <span>Heavy knurled MIL-DTL-38999 circular aviation bayonet plugs (<code>48V PWR</code>, <code>CMD/SYNC</code>, <code>DIAG</code>) with chained aluminum dust caps, plus a recessed DB-25 / RJ45 diagnostic block and DIP switches.</span>
+        <em>Trilogy beat: Human hand plugs power/umbilical in Track I; cable runs to the bookshelf rack in Track III.</em>
+      </div>
+      <div class="spec">
+        <b>4. 12-Blade Open Compute Core (Abstract Torso)</b>
+        <span>Slightly abstracted, asymmetrical anodized-aluminum truss chassis (not a literal human ribcage) housing 12 vertical removable blade cards with edge ejector tabs and cooling louvers—visible behind protective steel bars.</span>
+        <em>Trilogy beat: 12 transformer layers blaze amber/cyan and vent real compute heat in Track II.</em>
+      </div>
+      <div class="spec">
+        <b>5. ISO Quick-Release Wrist + 27-Bead Tactile Hand</b>
+        <span>Real-world pneumatic/mechanical ISO wrist coupler with force-torque load-cell ring driving a precision right manipulator (micro-sensor beads along tendons, rubber acoustic palm) built to touch archival photos and type on air-gapped keyboards.</span>
+        <em>Trilogy beat: Slow constant-torque closure crushes the flower in Track I; one-finger typing in Track III.</em>
+      </div>
+      <div class="spec">
+        <b>6. Dorsal Lifting Bail &amp; E-Stop Lockout (Rear)</b>
+        <span>Stamped steel carry handle bolted to upper back frame (<code>LIFT HERE · 28 KG</code>) beside a shrouded red Emergency Stop switch and keyed manual brake-release lever—emphasizing it is moved, locked, and switched only by human hands.</span>
+        <em>Trilogy beat: Carried out by hand in Track I; its back + handle face the corridor door throughout Track III.</em>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+      <h2 style="margin:0">5 Hero Fusion Variations (Drop Renders Into images/hero_A.png .. hero_E.png)</h2>
+      <button class="btn" id="copyAll">Copy All 5 Prompts</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<div class="modal" id="modal"><img id="modalImg" alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const BASE = "Full-body character concept photograph, 3:4 portrait, zero watermarks or overlaid UI. Cinematic dark atmospheric A24 film still / realistic practical hardware photography, dimly lit vintage primary-school classroom at night, seated at a worn wooden child's desk under a dusty overhead beam, a single tiny white daisy flower on the desk near its right hand. Authentic real-world government defense-procurement robotics engineering (DARPA prototype meets 1998 state laboratory hardware), ultra-tactile scratched metal, real bolts, cables, dust, zero sci-fi superhero gloss or cartoon tropes.";
+
+const HEROES = [
+  {
+    id:"hero_A", label:"Hero A", name:"UNIT 4417 — Balanced 05×06 Air-Gapped Operator",
+    angle:"Closest direct fusion of #05's junction-box head + #06's exposed actuator body, made slightly more abstract and packed with real government ports.",
+    features:"Camera eye recessed right beside the red locker latch; chest driver-cartridge caddy with thumb-screws; knurled MIL-SPEC umbilical bayonet plugs; asymmetrical 12-blade glowing compute bay; ISO wrist coupler with 27-bead tactile right hand.",
+    prompt: BASE + " Head: #05-style deadpan weathered matte-grey industrial steel NEMA electrical junction box tilted 15 degrees downward, four corner hex bolts, subtle stencil wear, a physical red steel lockout latch/locker on its front edge, and a real recessed machined black C-mount industrial optical camera eye lens mounted cleanly right beside the red locker with a tiny faint amber status diode. Body: slightly abstracted evolution of exposed orthopedic robotics—asymmetrical machined aluminum truss frame, olive-drab and burnt-ochre linear hydraulic actuators, brass micro-gears, and a semi-open central backplane cage holding 12 glowing warm-amber and cyan vertical compute blade cards behind protective steel bars. Built directly onto the torso for government operator control: a front-left hinged rugged driver/firmware cartridge installer bay with knurled thumb-screws, a lower-chest diagnostic port strip (DB-25 serial plug, RJ45 port, tiny metal toggle switches), and heavy knurled circular military bayonet umbilical cables plugged into its collar and hip with dangling chained aluminum dust caps. Right arm has an industrial quick-release wrist flange ending in an articulated dark-steel and bone-white 27-bead tactile hand gently touching the white daisy."
+  },
+  {
+    id:"hero_B", label:"Hero B", name:"Asymmetric Field-Test Truss (More Abstract)",
+    angle:"Pushes #06's body further away from human symmetry into an honest, unsettling, off-balance optical-bench instrumentation chassis.",
+    features:"Offset vertical aluminum extrusion spine; cantilevered right shoulder crane arm; exposed vertical 12-card server module on left flank; protruding cable-putter manifold + red shrouded E-stop.",
+    prompt: BASE + " Head: weathered matte battleship-grey industrial electrical steel junction box mounted slightly off-center on a multi-axis gimbal stalk, featuring four corner screws, a prominent red metal locking hasp/locker on the front face, and a small real dark-glass C-mount machine-vision camera lens installed directly beside the red locker. Body: distinctly abstract, non-symmetrical real-world government testbed robot—instead of human ribs, an exposed vertical CNC-machined anodized-aluminum extrusion truss and industrial rail frame. The left flank houses a naked 12-slot vertical compute-blade rack glowing softly cyan-amber behind mesh guards, a rugged slide-in solid-state driver/firmware cartridge caddy with mechanical eject lever, a recessed terminal block of labeled toggle switches, and a heavy umbilical cable-putter manifold with three thick braided black military connectors and chained dust caps. The right side features oversized matte olive-green and ochre linear actuators powering a heavy industrial manipulator arm with an ISO tool-changer wrist and precision skeletal fingers poised gently over the white daisy. Shrouded red industrial emergency-stop button mounted on its upper shoulder frame."
+  },
+  {
+    id:"hero_C", label:"Hero C", name:"1998 Ministry Procurement Prototype (Gritty MIL-SPEC)",
+    angle:"Feels genuinely built by a late-90s state defense ministry: heavy olive powder-coat, aviation connectors, key-switch override, bolted steel cages.",
+    features:"Keyed physical override switch + red OSHA lockout tag next to driver door; thicker olive/slate hardware castings; protruding CCTV-style optical lens beside red locker; dark soot and paint chips.",
+    prompt: BASE + " Head: scarred matte light-grey cast-aluminum military electrical junction box with gasket seam, four corner hex bolts, a bright red metal padlock/lockout latch on the front right, and a real dark anodized CCTV/machine-vision camera lens protruding slightly right next to the red locker. Body: authentic 1998 government-procured robotic unit—heavy matte olive-drab and dark gunmetal structural brackets, exposed linear hydraulic pistons with ochre cylinder sleeves, braided steel hoses, and an open slatted steel torso bay revealing 12 vertical glowing amber transformer circuit cards inside. Visible real-world human control points bolted across the chassis: a front metal driver-installer service bay door with thumb-latches and small physical key-switch override, a vertical row of heavy knurled circular MIL-DTL aviation cable connectors on the shoulder and waist with thick umbilical cords trailing down, a small yellow-and-black industrial caution plate, and a rear steel lifting handle visible behind its shoulder. Slender articulated mechanical legs sit folded at the tiny school desk; its precision articulated steel right hand with ivory sensor beads reaches slowly toward the white daisy."
+  },
+  {
+    id:"hero_D", label:"Hero D", name:"Clean-Room Telemetry Rig (Surgical Abstraction)",
+    angle:"Sterile, cold, terrifyingly precise government lab hardware—anodized silver linkages, polycarbonate blade shroud, fiber/serial patch bay.",
+    features:"Translucent smoky polycarbonate shield over 12 compute blades; clean recessed serial/driver cassette bay; stark monochrome grey junction box with razor-sharp black optical lens by the red latch.",
+    prompt: BASE + " Head: clean matte industrial pale-grey aluminum junction box with crisp machined edges, four recessed Allen bolts, a minimalist red anodized locking toggle latch on the front, and a razor-sharp recessed dark glass optical camera eye mounted tightly adjacent to the red latch. Body: sleekly abstract, clinical real-world government research-laboratory automaton—exposed brushed-aluminum orthopedic linkages, muted sage and ochre precision micro-actuators, dark corrugated cable conduits, and an abstract narrow torso cage wrapped in a smoky translucent polycarbonate protective shield revealing 12 finely spaced vertical cyan-and-amber glowing circuit blades inside. Engineered with unmistakable human-control interfaces: a flush front-mounted driver/firmware cassette slot with tiny indicator LEDs, an exposed stainless patch panel with miniature coaxial/RJ45/DB-25 ports and micro DIP switches, and two heavy locking umbilical power/data cables plugged directly into the torso flank. Precision multi-jointed mechanical right hand with tiny bone-white tactile beads hovering carefully over the white daisy."
+  },
+  {
+    id:"hero_E", label:"Hero E", name:"Tethered Station Unit (Sled-Mounted, Cannot Walk)",
+    angle:"Locks the Video Bible's hardest law ('the machine is placed; it never walks') into authentic government hardware—bolted station skids + heavy umbilical tether.",
+    features:"No walking legs—bolted olive tubular station skid clamped to the school chair; heavy rear lifting bail; full front driver-installer + cable-putter manifold; 05 camera-locker head.",
+    prompt: BASE + " Head: weathered matte-grey industrial steel NEMA electrical junction box tilted gently left, four corner screws, a red metal locking latch/locker on the front panel, and a real recessed black optical camera eye lens mounted right beside the red locker. Body: slightly abstracted, real-world government stationary desk-operator robot—instead of human walking legs, its exposed machined-aluminum and olive/ochre hydraulic actuator torso terminates in a bolted industrial steel cantilever mounting sled with rubber leveling feet resting firmly on the wooden school chair seat (clearly built to be carried and placed, never to walk). Open abstract truss torso displays 12 glowing warm-amber vertical compute blade cards behind protective steel rods, flanked by a rugged front-mounted driver/weights cartridge bay with eject lever, a dense industrial cable-putter junction manifold with heavy circular bayonet plugs and thick braided black umbilical cables trailing off the back, a row of small hardware DIP switches, and a heavy stamped steel carry-handle bail visible at its upper back. Its long precision articulated steel right arm ends in a quick-release wrist collar and delicate 27-bead tactile fingers hovering gently over the white daisy on the desk."
+  }
+];
+
+const grid = document.getElementById("grid");
+const modal = document.getElementById("modal");
+const modalImg = document.getElementById("modalImg");
+const toastEl = document.getElementById("toast");
+
+function toast(m){
+  toastEl.textContent = m;
+  toastEl.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => toastEl.classList.remove("show"), 1800);
+}
+
+HEROES.forEach(h => {
+  const c = document.createElement("article");
+  c.className = "card";
+  const media = document.createElement("div");
+  media.className = "media";
+  const img = document.createElement("img");
+  img.src = `images/${h.id}.png`;
+  img.alt = h.name;
+  let triedJpg = false;
+  img.onerror = () => {
+    if(!triedJpg){ triedJpg = true; img.src = `images/${h.id}.jpg`; return; }
+    img.remove();
+    const ph = document.createElement("div");
+    ph.className = "ph";
+    ph.innerHTML = `<div class="id">${h.label}</div><div class="t">${h.name}</div><div class="d">${h.angle}</div><div class="f">Drop render at: images/${h.id}.png (or .jpg)</div><div><button class="btn cp">Copy Prompt</button></div>`;
+    ph.querySelector(".cp").onclick = () => { navigator.clipboard.writeText(h.prompt); toast(`Copied ${h.label} prompt`); };
+    media.appendChild(ph);
+  };
+  img.onclick = () => { modalImg.src = img.src; modal.classList.add("open"); };
+  media.appendChild(img);
+
+  const body = document.createElement("div");
+  body.className = "body";
+  body.innerHTML = `
+    <div><h3 class="title">${h.label} · ${h.name}</h3><div class="sub">${h.angle}</div></div>
+    <p class="kv"><b>Key Hardware &amp; Control Points</b>${h.features}</p>
+    <div class="prompt"></div>
+    <div><button class="btn cp2">Copy ${h.label} Prompt</button></div>
+  `;
+  body.querySelector(".prompt").textContent = h.prompt;
+  body.querySelector(".cp2").onclick = () => { navigator.clipboard.writeText(h.prompt); toast(`Copied ${h.label} prompt`); };
+  c.append(media, body);
+  grid.appendChild(c);
+});
+
+document.getElementById("copyAll").onclick = () => {
+  const txt = HEROES.map(h => `=== ${h.label}: ${h.name} -> images/${h.id}.png ===\n${h.prompt}`).join("\n\n");
+  navigator.clipboard.writeText(txt);
+  toast("Copied all 5 Hero Fusion prompts");
+};
+modal.onclick = () => modal.classList.remove("open");
+document.addEventListener("keydown", e => { if(e.key === "Escape") modal.classList.remove("open"); });
+</script>
+</body>
+</html>

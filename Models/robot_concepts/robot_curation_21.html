@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attention Is All You Need — 21 Curated Robot Designs</title>
+<style>
+:root{
+  --bg:#0A0D16; --panel:#121726; --card:#151B2D; --fg:#EAECE6; --muted:#95A0B8;
+  --rule:#25304A; --boot:#1B3B9C; --paper:#F2EFE4; --amber:#FFB000; --teal:#5E8F8A; --red:#C8554A;
+  --mono:ui-monospace,"IBM Plex Mono",Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans)}
+header{background:var(--boot);color:var(--paper);padding:20px 24px 18px;border-bottom:2px solid #2E52C4}
+.wrap{max-width:1460px;margin:0 auto}
+.boot{font:13px/1.2 var(--mono);opacity:.85;margin:0 0 6px;letter-spacing:.04em}
+h1{font:600 clamp(22px,3vw,32px)/1.1 var(--mono);margin:0 0 8px}
+header p{margin:0;max-width:78ch;color:#D8E0F8;font-size:14px}
+.notice{background:#1B140C;border-bottom:1px solid #593B11;color:#F6CF86;padding:10px 24px;font:12.5px/1.45 var(--mono)}
+.notice b{color:#FFE5B0}
+.dna{background:var(--panel);border-bottom:1px solid var(--rule);padding:14px 24px}
+.dna-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 18px;font-size:12.5px;color:var(--muted)}
+.dna-grid strong{display:block;color:var(--paper);font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.toolbar{position:sticky;top:0;z-index:10;background:rgba(10,13,22,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:10px 24px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.btn{font:12px/1 var(--mono);color:var(--muted);background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:7px 10px;cursor:pointer}
+.btn:hover{color:var(--fg);border-color:#4B6192}
+.btn.active{background:var(--boot);color:var(--paper);border-color:#3D65DC}
+.btn.accent{background:#1F2B47;color:var(--paper);border-color:#4865B0}
+.btn.pick.picked{background:var(--amber);color:#111;border-color:var(--amber);font-weight:700}
+main{padding:22px 24px 64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.card.picked{border-color:var(--amber);box-shadow:0 0 0 1px rgba(255,176,0,.35)}
+.media{position:relative;aspect-ratio:3/4;background:#080A11;border-bottom:1px solid var(--rule);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.media img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.media .alt-toggle{position:absolute;bottom:10px;right:10px;z-index:2;font:11px var(--mono);background:rgba(10,13,22,.85);color:var(--paper);border:1px solid var(--rule);border-radius:3px;padding:5px 8px;cursor:pointer}
+.media .tag-num{position:absolute;top:10px;left:10px;font:700 12px var(--mono);background:rgba(10,13,22,.86);color:var(--paper);padding:4px 8px;border:1px solid var(--rule);border-radius:3px}
+.media .tag-status{position:absolute;top:10px;right:10px;font:11px var(--mono);padding:4px 8px;border-radius:3px;text-transform:uppercase;letter-spacing:.05em}
+.tag-status.live{background:rgba(36,118,84,.9);color:#E8FFF4}
+.tag-status.pending{background:rgba(40,48,68,.9);color:#C4CCE0;border:1px solid #3C4A6B}
+.placeholder{padding:26px 22px;text-align:left;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px;background:radial-gradient(circle at 30% 20%,#1A233B,#090C14 75%)}
+.placeholder .ph-fam{font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--teal)}
+.placeholder .ph-title{font:600 20px/1.2 var(--mono);color:var(--paper)}
+.placeholder .ph-sil{font:13px/1.5 var(--sans);color:#C5CEE2}
+.placeholder .ph-file{font:11px var(--mono);color:var(--muted)}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.title{margin:0;font:600 16px/1.25 var(--mono);color:var(--paper)}
+.fam{font:11px var(--mono);color:var(--teal);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.kv{margin:0;font-size:13px;color:#CFD6E6}
+.kv b{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--amber);display:block;margin-bottom:2px}
+.kv.muted{color:var(--muted);font-size:12.5px}
+.kv.muted b{color:#8FA9C9}
+details{margin-top:auto;border-top:1px solid var(--rule);padding-top:10px}
+summary{font:11.5px var(--mono);color:var(--muted);cursor:pointer;user-select:none}
+.prompt-box{margin-top:8px;font:11.5px/1.45 var(--mono);color:#C8D3EA;background:#0C101B;border:1px solid var(--rule);border-radius:4px;padding:10px;white-space:pre-wrap}
+.prompt-actions{display:flex;gap:8px;margin-top:8px}
+.modal{position:fixed;inset:0;background:rgba(5,7,12,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+.modal.open{display:flex}
+.modal img{max-width:92vw;max-height:88vh;border:1px solid var(--rule);border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.modal .cap{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);font:12.5px var(--mono);background:rgba(12,16,27,.9);color:var(--paper);padding:8px 14px;border:1px solid var(--rule);border-radius:4px}
+.toast{position:fixed;bottom:18px;right:18px;background:var(--boot);color:var(--paper);font:12px var(--mono);padding:9px 14px;border-radius:4px;border:1px solid #4A73E8;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="boot">SHAAD! // ATTENTION IS ALL YOU NEED // ROBOT REDESIGN CURATION (21 CONCEPTS)</p>
+    <h1>21 Thought-Provoking, Non-Fitting Robot Designs</h1>
+    <p>Curated from both Pinterest boards (<code>attention-is-all-you-need</code> + <code>/char/</code>) against the trilogy thesis: <em>not the machine, the hand that wrote the command</em>. Replaces the polite beech-ply box in <code>T0_CHR_Robot</code> with forms that actively clash with a primary-school classroom, gold stars, and an unsent love letter.</p>
+  </div>
+</header>
+
+<div class="notice">
+  <div class="wrap">
+    <b>CURATION STATUS:</b> <b>9 / 21 rendered live</b> (<code>#04</code> + uniform alt, <code>#05</code>, <code>#06</code>, <code>#07</code>, <code>#10</code>, <code>#12</code>, <code>#13</code>, <code>#15</code>, <code>#16</code>). Click <b>Rendered (9)</b> to compare your active pool side-by-side, or drop any remaining renders into <code>images/XX_slug.png</code> (or <code>.jpg</code>) to populate automatically.
+  </div>
+</div>
+
+<section class="dna">
+  <div class="wrap dna-grid">
+    <div><strong>Board DNA — Salvaged Hardware</strong>Life-size CRT-head mannequin with gutted CD-ROM/stereo chest in leather boots; RCA/USB-plug &amp; Windows-keycap keychain bot; chaotic DIY PCB/cable helmet.</div>
+    <div><strong>Board DNA — Exposed Anatomy</strong>Symmetrical crimson synthetic muscle fibers woven inside an ivory/steel ribcage; chrome anatomical leg; thin dark endoskeleton turnaround; wall-mounted ribcage with utility-box head.</div>
+    <div><strong>Board DNA — Scrap &amp; Minimalism</strong>Weathered blue tin stop-motion toy; chipped olive dome mech; crouched rusted iron crab-claw; velvety matte sage monolithic figure with tiny gloss-black pebble head; brutalist grey block walker.</div>
+    <div><strong>Board DNA — Digital Uncanny</strong>PS1 low-poly classical head on cobalt blue; child with torn paper collage over face; Windows 95 icon sheets &amp; DOS boot screens; tangled copper-wire nests &amp; blue network graphs.</div>
+  </div>
+</section>
+
+<div class="toolbar">
+  <div class="wrap bar">
+    <div class="filters" id="filters"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn accent" id="copyShortlist">Copy Shortlist (0)</button>
+      <button class="btn" id="copyPending">Copy 12 Remaining Prompts</button>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap"><div class="grid" id="grid"></div></div></main>
+
+<div class="modal" id="modal"><img id="modalImg" alt=""><div class="cap" id="modalCap"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SHARED_STYLE = "Full-body character concept art, 3:4 portrait, zero text or watermarks. Cinematic dark atmospheric 3D/practical-miniature photography (A24 film still / high-craft Blender Cycles look), dimly lit vintage primary-school classroom at night, seated at or beside a small weathered wooden child's school desk under a single dusty projector beam, a single tiny white daisy flower near its right hand. Tactile real materials, melancholic, haunting, intentionally out-of-place, zero generic glossy sci-fi or Pixar tropes.";
+
+const CONCEPTS = [
+  // Family 1: Salvaged E-Waste
+  {
+    id:"01", slug:"01_av_rack_cathode", fam:"1. Salvaged E-Waste",
+    name:"The AV-Rack Cathode",
+    unfit:"Way too tall, gaunt, and domestic-creepy for a ten-year-old's wooden desk—knees jammed under the lid in scuffed black leather boots.",
+    dna:"Tall CRT-head mannequin with gutted 90s stereo/CD-ROM chest in black lace-up boots + retro DOS CRT monitors.",
+    arc:"I: Dead CRT bezel gets a gold star; drives whirr as slides file. II: Gutted rack chest blazes magenta/amber; smoke pours from drive bays. III: Warm screen glow reflects on its dark CRT glass; leather boots dusty under the table.",
+    blender:"High readability in Eevee: boxy CRT head + open rack shell + simple instanced drives/ribbons + tubular limbs.",
+    prompt: SHARED_STYLE + " A hauntingly tall, gaunt, overly lanky salvaged-electronics robot awkwardly folded onto a tiny primary-school chair, knees jammed under the small wooden desk. Head: heavy tilted 1990s beige boxy CRT computer monitor with dark glassy screen and a faint pale glowing horizontal cursor reflection. Torso: open-front steel 19-inch rack-mount chassis stuffed visibly with stacked vintage CD-ROM drives, stereo VU dials, circuit boards, and grey IDE ribbon cables. Thin aluminum conduit arms end in one delicate brass caliper hand resting near the white daisy; spindly legs wear scuffed black lace-up leather boots. One tiny shiny gold foil star sticker sits on the CRT bezel corner."
+  },
+  {
+    id:"02", slug:"02_patch_bay_automaton", fam:"1. Salvaged E-Waste",
+    name:"Jack-in-the-Box (Patch-Bay Automaton)",
+    unfit:"Built entirely out of connectors—playful, scrappy IT-drawer junk that looks like a forbidden craft project executing a real launch order.",
+    dna:"Found-object RCA/audio-jack/USB-plug keychain robot with keyboard keycap belly + tangled rainbow copper wires.",
+    arc:"I: Colorful braided patch cords and an ENTER keycap sternum; one dead lamp, one amber lamp. II: Patch-cord body pulses like live signal cables. III: Faded dusty cords; ENTER keycap worn glossy from 1,204 days.",
+    blender:"Moderate: spline curves for cables + simple lathe plugs + blocky bakelite head box.",
+    prompt: SHARED_STYLE + " A small, poignant, fragile patchwork automaton built entirely from salvaged vintage audio-video cables and electronic connectors, seated at a wooden primary-school desk. Compact torso woven from colorful braided vintage synth patch cords, dark coiled phone wires, and a single worn beige mechanical keyboard ENTER keycap embedded like a chest plate. Slender bundled-cable limbs ending in vintage quarter-inch TRS audio jacks, red/white/yellow RCA plugs for feet, and delicate wire-and-pincer fingers beside a white daisy. Small weathered dark bakelite telephone switchboard junction-box head with two mismatched tiny glass indicator lamps (one dead, one softly glowing warm amber) on a crooked coiled phone-cord neck. Intimate macro stop-motion photography feel."
+  },
+  {
+    id:"03", slug:"03_slide_head_crown", fam:"1. Salvaged E-Waste",
+    name:"The Slide-Head Crown",
+    unfit:"A frail, smooth child-sized body crushed under an overgrown, chaotic bird's-nest helmet of slide-projector guts and loose 35mm slides.",
+    dna:"Woman wearing massive DIY tangled-electronics PCB helmet + Track 1 slide projector motif.",
+    arc:"I: Literally cannot see except through the 35mm slides jammed into its own skull. II: Crown fans spin red-hot and spill disco light through loose slides. III: Half the slides faded and dusty; one faint projector lens doubles as the room's glow.",
+    blender:"Easy smooth mannequin torso + kitbashed lens/PCB/wire crown cluster on head bone.",
+    prompt: SHARED_STYLE + " A surreal, unsettling yet tender full-body figure seated quietly at a child's wooden desk. Below the neck: frail, slightly slumped smooth pale-grey vintage mannequin torso and slim matte articulated arms. Where its head should be sits a massive, heavy, chaotic asymmetrical bird's-nest crown of salvaged 1970s slide-projector lenses, exposed green circuit boards, tangled copper wires, small cooling fans, and loose glowing 35mm photographic slides caught in the cables—crushing down onto fragile shoulders. Zero face, only one recessed glass projector lens throwing a faint dusty light beam forward. One slender pale mechanical hand rests beside a tiny white daisy."
+  },
+
+  // Family 2: Exposed Anatomy
+  {
+    id:"04", slug:"04_flayed_pupil", fam:"2. Exposed Anatomy",
+    name:"The Flayed Pupil",
+    live:true, img:"images/04_flayed_pupil.jpg",
+    alt:"images/04b_flayed_pupil_uniform.jpg",
+    unfit:"Looks like a haunted cybernetic medical-anatomy specimen sitting politely at a primary desk with a foil gold star on its exposed collarbone.",
+    dna:"Symmetrical crimson synthetic muscle ribcage + chrome-and-red biomechanical leg + dark skeletal turnaround.",
+    arc:"I: Pure ivory bone and taut crimson braided muscle; built for torque without skin or nerves. II: Crimson fibers strain and vent heat between the ribs. III: Bone yellowed, crimson tendons darkened with dust; smooth eyeless brow slit holds steady in lamp light.",
+    blender:"Very strong hero asset: mirrored bone geometry + curve-based braided muscle bundles + simple smooth ovoid head.",
+    prompt: SHARED_STYLE + " An eerie anatomical biomechanical robot with child-like seated proportions, built like an exquisite exposed medical anatomy specimen. Skeleton of matte ivory-ceramic and brushed gunmetal steel, with taut bundles of deep crimson braided synthetic muscle fibers woven symmetrically across its open ribcage, shoulders, and slightly oversized right forearm. Head: smooth, pale bone-white ovoid featureless mask tilted 15 degrees, completely eyeless and mouthless, with one thin horizontal recessed slit glowing softly warm paper-white across the brow. Tiny gold foil star sticker stuck on its exposed ivory collarbone. Delicate articulated skeletal right hand hovers gently over a tiny white daisy."
+  },
+  {
+    id:"05", slug:"05_junction_box_skeleton", fam:"2. Exposed Anatomy",
+    name:"The Junction-Box Skeleton",
+    live:true, img:"images/05_junction_box_skeleton.png",
+    unfit:"Bureaucracy wearing a human frame—a tragic gothic blackened-iron ribcage topped by a shockingly mundane grey electrical utility box.",
+    dna:"Wall-mounted dark mechanical skeleton bust with tiny grey cube junction-box head + Video Bible 12-layer furnace + 27 counting beads.",
+    arc:"I: Hollow dark ribs reveal 12 stacked metal blades; spidery 27-bead hand counts slides. II: All 12 blades inside its ribcage glow blazing amber-white. III: Soot stains the grey electrical-box chin; one red latch hangs unclipped.",
+    blender:"Fast Eevee geometry: instanced rib arcs + 12 emissive chest plates + trivial beveled junction-box head.",
+    prompt: SHARED_STYLE + " A stark, haunting full-body figure seated politely on a wooden school chair. Torso and limbs: slender intricate blackened-steel anatomical ribcage and articulated spine—completely hollow inside the ribs except for 12 stacked glowing warm-amber vertical metal plates humming softly like furnace blades. Atop this tragic human-like iron skeleton sits a shockingly mundane, tiny weathered grey industrial electrical steel junction box for a head—plain, four corner screws, subtle scratches, one tiny red metal latch, zero face. Long spidery dark-steel right hand has 27 small bone-white ceramic counting beads threaded cleanly along the finger rods, delicately touching a white daisy stem."
+  },
+  {
+    id:"06", slug:"06_orthopedic_joint_study", fam:"2. Exposed Anatomy",
+    name:"The Orthopedic Joint-Study",
+    live:true, img:"images/06_orthopedic_joint_study.png",
+    unfit:"A naked university-lab mechanism escaped into a dark classroom—every piston, gear, and spring visible, proving there is no hidden malice, only linkages.",
+    dna:"Colorful multi-axis robotics textbook hip/knee actuator diagrams + naked exposed hydraulic harness torso + machined dark prosthetic ankle.",
+    arc:"I: Clinically legible aluminum clevis joints and ochre/olive pistons tilt a glass prism head curiously. II: Clear chest struts pulse with 12 neon indicator bars. III: Oil stains and dust collect in the brass gears; prism reflects the blinking laptop cursor.",
+    blender:"Kitbash-friendly hard-surface cylinders, pistons, and glass prism—zero organic sculpting required.",
+    prompt: SHARED_STYLE + " An astonishingly honest, naked-mechanism robot inspired by vintage robotics engineering cutaway diagrams and precision orthopedic prosthetics, seated at a small wooden desk. Zero outer shell: every multi-axis hip, elbow, and shoulder linkage is exposed machined aluminum clevis joints, muted olive-green and burnt-ochre hydraulic linear actuators, brass micro-gears, fine steel springs, and clear ribbed glass chest struts showing 12 faint glowing cyan-and-amber vertical indicator bars inside. Instead of a human head, a delicate gimbal-mounted clear optical glass prism with fine brass framing tilts curiously toward a white daisy on the desk."
+  },
+
+  // Family 3: Weathered Scrap
+  {
+    id:"07", slug:"07_tin_can_monitor", fam:"3. Weathered Scrap",
+    name:"The Tin-Can Monitor",
+    live:true, img:"images/07_tin_can_monitor.png",
+    unfit:"Looks like an unloved child's tin-can science-fair puppet—fragile, folkloric, lopsided—wired into a world-ending launch terminal.",
+    dna:"Handmade weathered blue-painted tin toy robot with crooked wire antenna, mismatched eyes, and oversized round feet.",
+    arc:"I: Flaking schoolhouse-blue paint, crooked wire antenna, crinkled gold star on its rusty belly. II: Dented tin rattles and vents smoke through riveted seams. III: Paint peeled further, one cloudy glass marble eye catching warm lamp light.",
+    blender:"Very fast low-poly cylinders + procedural flaking-paint/rust shader—ideal for Eevee.",
+    prompt: SHARED_STYLE + " A heartbreaking, handmade stop-motion-style weathered tin robot seated on a small wooden school chair. Built from hammered, dented sheet tin with flaking faded slate-blue and chalky teal paint, soft rust streaks along riveted seams, and a single thin crooked bent-wire antenna sprouting from a slightly lopsided cylindrical tin head. Face has two mismatched vintage glass lens eyes of slightly different sizes (one cloudy, one dimly catching warm projector light) and no mouth. Thin spindly articulated tin-and-wire limbs end in overly large heavy worn iron feet hanging above the floor, while one carefully jointed tin hand reaches toward a tiny white daisy. A crinkled gold star sticker clings to its rusty chest."
+  },
+  {
+    id:"08", slug:"08_oxidized_bell_diver", fam:"3. Weathered Scrap",
+    name:"The Oxidized Bell-Diver",
+    unfit:"Silhouette whispers military ordnance or diving-bell armor, yet children drew chalk scribbles on its belly and sat it at a front desk.",
+    dna:"Weathered olive-drab chubby dome-head Ma.K / Ashley Wood scrap mech with faded graffiti and recessed visor slit.",
+    arc:"I: Heavy chipped olive hull with faint white chalk smiley; weirdly delicate brass-and-rubber right hand holds a petal. II: Hinged belly hatch glows like a blast furnace. III: Scorched hatch seam, olive paint darkened in warm lamp shadow.",
+    blender:"Chunky curved shell primitives + procedural chipped enamel/chalk texture—super clean to rig.",
+    prompt: SHARED_STYLE + " A stout, heavy, weathered matte olive-drab cast-iron automaton shaped like a miniature vintage deep-sea diving bell or field stove, sitting incongruously behind a tiny wooden child's school desk. Thick, chipped, rust-stained olive metal hull covered in faint childlike white chalk scribbles and a tiny scratched smiley on its rounded belly hatch; faint warm amber furnace light seeps through the thin vertical seam of the chest hatch. Low rounded armored dome head sits recessed into shoulders with a single dark shadowed visor slit. In sharp contrast to its armored hull, its right arm ends in a weirdly delicate slender articulated brass-and-dark-rubber hand gently touching a white daisy."
+  },
+  {
+    id:"09", slug:"09_hunched_iron_crab_claw", fam:"3. Weathered Scrap",
+    name:"The Hunched Iron Crab-Claw",
+    unfit:"Unmistakably gothic, fairy-tale monstrous silhouette—yet its folded posture is timid, gentle, and pathetically eager for approval.",
+    dna:"Crouched rusted sheet-metal hunchback automaton on pedestal with hollow rib interior and sweeping crab-claw arms.",
+    arc:"I: Hooded iron cowl and hanging caliper claws hover timidly over the flower. II: Hollow slatted iron ribs blaze neon from the single diode inside. III: Folded motionless over the laptop, typing slowly with one curved claw tip.",
+    blender:"Expressive flat bent-plate geometry + dark iron rust shader—distinctive silhouette even in total silhouette.",
+    prompt: SHARED_STYLE + " A stark, gothic, forward-hunched rusted sheet-metal automaton perched timidly on a small school chair. Dark oxidized brown-iron body with a curved, hood-like pointed metal cowl head (blank and shadowed beneath, no eyes), an open slatted hollow rib-frame torso revealing dusty dark iron gears and a single tiny glowing pale-white rectangular LED deep inside, and disproportionately long sweeping articulated riveted metal arms hanging low like a shy mantis or ape, ending in curved precision steel caliper claws hovering with aching gentleness over a tiny fragile white daisy."
+  },
+
+  // Family 4: Sculptural Minimalism
+  {
+    id:"10", slug:"10_sage_monolith", fam:"4. Sculptural Minimalism",
+    name:"The Sage Monolith",
+    live:true, img:"images/10_sage_monolith.png",
+    unfit:"Zero robot tropes, zero expression—a silent gallery vinyl/ceramic sculpture that shouldn't move, forcing the viewer to project all emotion onto it.",
+    dna:"Matte sage-green monolithic capsule figure with tiny gloss-black pebble head, six chest dimples, flat dark paddle arms, and stubby stilt legs.",
+    arc:"I: Smooth velvety sage stillness; tiny black pebble tilts 15° left. II: Razor-thin vertical chest hairline splits open with blinding disco light. III: Matte sage dusty on one side; tiny obsidian head catches the laptop blue like a dark mirror.",
+    blender:"Fastest possible model to build and render cleanly—pure sculptural surfaces and lighting.",
+    prompt: SHARED_STYLE + " A deeply eerie, quiet sculptural soft-brutalist figure seated straight-backed on a small school chair. Upright monolithic capsule-like torso cast in velvety matte sage-grey porcelain/vinyl resin, tapering cleanly into two short stubby stilt legs dangling off the chair edge. Six small recessed circular button-dimples run symmetrically down its chest, with a razor-thin vertical glowing amber hairline seam along the center. Long flat matte charcoal-black paddle-like arms hang quietly at its sides, one reaching gently onto the desk near a white daisy. Atop its smooth wide shoulders sits a shockingly tiny smooth gloss-black obsidian pebble head tilted 15 degrees left—completely featureless, zero eyes, zero mouth."
+  },
+  {
+    id:"11", slug:"11_brutalist_slab_walker", fam:"4. Sculptural Minimalism",
+    name:"The Brutalist Slab-Walker",
+    unfit:"A concrete ministry monument shrunk to desk height—literalizing 'I was the walls' as a hulking architectural mass trying to be gentle.",
+    dna:"Hunched brutalist modular grey Lego/architectural block biped with massive faceless cantilevered shoulders.",
+    arc:"I: Massive concrete-grey slab hunches over tiny wooden desk; one tiny gold star on its brutalist shoulder. II: Interlocking blocks separate slightly, leaking neon magenta/amber between architectural joints. III: Dust settles on flat grey ledges; offset white cursor blinks calmly.",
+    blender:"Pure hard-surface chamfered boxes—trivial polycount, dramatic architectural shadow play in Eevee.",
+    prompt: SHARED_STYLE + " A stark architectural brutalist automaton constructed entirely from heavy sharp-edged interlocking matte concrete-grey modular rectangular blocks and chamfered geometric slabs, hunched heavily forward over a tiny wooden child's school desk. Massive cantilevered blocky shoulders with zero neck—just a vast dark featureless grey monolith brow with one tiny crisp glowing white rectangular cursor light set asymmetrically off to one side. Long angular mechanical pylon legs fold awkwardly beneath the tiny chair, while one surprisingly delicate articulated multi-block mechanical hand rests gently beside a tiny white daisy. One tiny gold foil star sticker sits on its massive concrete shoulder."
+  },
+  {
+    id:"12", slug:"12_monowheel_stork", fam:"4. Sculptural Minimalism",
+    name:"The Monowheel Stork",
+    live:true, img:"images/12_monowheel_stork.png",
+    unfit:"Precarious, surgical, museum-fragile—balances on reverse-joint mono-wheels so it literally falls over the moment no one supports it.",
+    dna:"Slender reverse-joint biomechanical wireframe legs ending in mono-wheels + sculptural porcelain elegance.",
+    arc:"I: Tall glossy ceramic insulator torso and glowing glass vacuum-tube head lean like a shy heron. II: Vacuum tube flares incandescent; mono-wheels spin in place on lit floor tiles. III: Leaned silently against the desk edge, vacuum tube dim warm tungsten.",
+    blender:"Clean lathe ceramic body + glass vacuum tube + slender mechanical leg rig.",
+    prompt: SHARED_STYLE + " An impossibly slender, fragile museum-like non-humanoid tall robot standing poised beside a small wooden school desk. Balances delicately on two razor-thin reverse-joint brushed-aluminum prosthetic bird-legs ending in small black rubber mono-wheels. Narrow sculptural glossy bone-white ceramic torso curves like an antique porcelain electrical insulator or hourglass. Instead of a head, a single tall vintage glass vacuum tube glows faintly warm amber atop a slender brass collar, leaning curiously forward like a shy heron. One long cantilevered drafting-lamp arm extends from its chest ending in an eerily realistic delicate ivory-ceramic articulated hand gently cradling a tiny white daisy."
+  },
+
+  // Family 5: PS1 & Collage
+  {
+    id:"13", slug:"13_low_poly_saint", fam:"5. PS1 & Collage",
+    name:"The Low-Poly Saint",
+    live:true, img:"images/13_low_poly_saint.png",
+    unfit:"Breaks physical reality itself—a crisp 1998 PlayStation 1 faceted low-poly head casting real shadows inside a photorealistic dusty classroom.",
+    dna:"PS1 low-poly Botticelli/Renaissance head on jagged prism neck against deep cobalt blue + Video Bible 'pixelation is its eyesight'.",
+    arc:"I: Blurry painted low-poly face cannot resolve real humans; cobalt steel body feels heavy and real. II: Faceted head turns iridescent under disco strobes. III: Low-res eyes stare unblinking at the Dovecote letter in warm lamplight.",
+    blender:"Literally a 150-tri flat-shaded head with nearest-neighbor 64x64 texture inside a high-craft Blender scene—pure genius.",
+    prompt: SHARED_STYLE + " A startling visual collision: inside an otherwise photorealistic, richly textured dusty dark classroom sits a physical robot whose entire head and neck appear like an eerie 1998 PlayStation 1 low-polygon 3D mesh materialized into real physical matte painted resin—crisp visible flat triangular polygons, angled faceted neck, and a slightly blurry soft vintage classical-painting face texture staring neutrally without emotion. Below the faceted neck sits a stark real heavy deep-cobalt-blue enameled steel box torso with scuffed edges, coiled dark wires trailing to the wall, and one crisp mechanical jointed steel hand holding a photorealistic white daisy over the wooden desk."
+  },
+  {
+    id:"14", slug:"14_collage_mask_child", fam:"5. PS1 & Collage",
+    name:"The Collage-Mask Child",
+    unfit:"Magritte-meets-Svankmajer vessel with no face of its own—only hand-torn paper scraps of human photography binder-clipped onto a blank dark head.",
+    dna:"Portrait of a child with torn square collage taped directly over their face + archival photograph motif of Track 1.",
+    arc:"I: Each slide lesson swaps the paper scrap clipped to its face—literally wearing its training data. II: Paper collage curls and singes at the edges from chest heat. III: Same yellowed torn scrap stays clipped on for 1,204 days.",
+    blender:"Wood/brass lay-figure rig + swappable image plane held by two binder clips—supports live texture swaps effortlessly.",
+    prompt: SHARED_STYLE + " A haunting Magritte-meets-Svankmajer surrealist figure seated quietly at a child's wooden school desk. Body: vintage ball-jointed pale wooden artist's lay-figure / antique tailor's mannequin reinforced with oxidized brass hinges, dark rubber tendons, and a small recessed metal inspection hatch on its chest with a glowing warm slit. Head: completely blank matte charcoal-black smooth ovoid—EXCEPT clipped directly onto the front of its face with two real small silver steel binder clips is a jagged hand-torn square paper photograph collage showing a fragmented misaligned vintage sepia eye, a slice of blue sky, and black halftone static. Wooden-and-brass articulated right hand gently touches a white daisy."
+  },
+  {
+    id:"15", slug:"15_desktop_icon_totem", fam:"5. PS1 & Collage",
+    name:"The Desktop Icon Totem",
+    live:true, img:"images/15_desktop_icon_totem.png",
+    unfit:"Weaponized 1997 computer-lab nostalgia—beige floppy-drive chest, pastel sticker, and oversized blocky cursor-glove hand carrying out a strike.",
+    dna:"Windows 95 pixel icons + Hamtaro pastel-kitsch contrast + blue DOS/BIOS boot screens on the main board.",
+    arc:"I: Cozy beige 1995 PC totem with cobalt-blue `#1B3B9C` blinking-cursor face and cute faded sticker. II: Floppy slot glows molten amber; blocky pointer-glove reaches for the command. III: Yellowed ABS plastic beside the real laptop; same cursor blinking on both screens.",
+    blender:"Clean retro hard-surface plastic boxes + emissive blue screen shader—matches the trilogy's boot-screen identity seamlessly.",
+    prompt: SHARED_STYLE + " An eerie nostalgic hardware-chimera automaton built like late-1990s personal-computer metaphors made flesh, seated at a wooden primary-school desk. Boxy warm-beige retro-plastic torso styled like a stacked 1995 desktop computer unit with a glowing 3.5-inch floppy-disk slot across its chest, tiny ventilation louvers, and a faded pastel sticker of a cute retro pixel star stuck beside a faint dark scorch mark. Head: compact tilted beige CRT display frame showing ONLY a stark deep-cobalt-blue screen (#1B3B9C) with a single bright blinking white vertical block cursor (no face, no letters). One arm ends in an oversized surreal blocky matte-white mechanical pointing-cursor glove hand delicately poised above a tiny white daisy; short beige monitor-swivel legs rest on the chair."
+  },
+
+  // Family 6: Non-Humanoid
+  {
+    id:"16", slug:"16_glass_reliquary", fam:"6. Non-Humanoid",
+    name:"The Glass Reliquary",
+    live:true, img:"images/16_glass_reliquary.png",
+    unfit:"A solemn Victorian museum vitrine / sacred shrine sitting in a primary schoolroom—turning the 12 transformer layers into illuminated glass slides.",
+    dna:"Sacred archival gravity of Track 1 + 12-layer transformer architecture + antique optical hardware.",
+    arc:"I: 12 translucent glass plates store glowing archival imprints; antique brass lens tilts like a bird. II: All 12 plates ignite in neon bands inside smoky glass. III: Condensation and dust blur the glass; one ivory anatomical hand on a gooseneck types gently.",
+    blender:"Architectural brass frame + 12 instanced glass planes + single detailed hero hand—maximum elegance for low polycount.",
+    prompt: SHARED_STYLE + " A solemn, haunting non-humanoid machine styled like a dark antique apothecary vitrine or sacred museum reliquary perched on four slender dark bent-steel legs on a wooden school chair. Tall narrow rectangular torso made of dark oxidized brass framing and clear dusty glass walls—clearly housing 12 suspended horizontal translucent glowing warm-amber glass plates stacked vertically inside faint swirling dust. Perched atop the cabinet like a small attentive bird's head is a single matte-black antique brass camera-bellows optical lens tilted downward. Extending unexpectedly from the cabinet's right side is one astonishingly delicate slender articulated ivory-and-steel anatomical human hand on a dark ribbed rubber gooseneck, poised tenderly over a white daisy."
+  },
+  {
+    id:"17", slug:"17_wire_nest_oracle", fam:"6. Non-Humanoid",
+    name:"The Wire-Nest Oracle",
+    unfit:"Drops the robot silhouette entirely—an incomprehensible bird's nest of tangled rainbow weights extending ONE immaculate porcelain hand for connection.",
+    dna:"Dense multicolored copper-wire tangle pin + cobalt network-node spiderweb graph on the main board.",
+    arc:"I: Chaotic multicolored wire sphere balanced on a thin stand; shy pale slit peeks from inside. II: Sparks and neon pulses race through the dense wire knot. III: Dust coats the rainbow insulation; the single porcelain arm rests calmly on the keyboard.",
+    blender:"Geometry Nodes curve-tangle sphere around dark core + one sculpted hero arm/hand—looks mind-blowing in Eevee.",
+    prompt: SHARED_STYLE + " A breathtaking surreal non-humanoid being perched at a primary-school desk: its entire torso and head are a dense, chaotic, intricately tangled spherical weaver-bird's nest of thousands of multicolored vintage insulated copper telephone wires and synth patch cables tightly bound around a dark iron core, balanced awkwardly on a thin vintage dark steel tripod stand on the chair. Deep inside the tangled multicolored wire thicket, a tiny recessed pale-white glowing rectangular slit peeks out like a shy eye. Emerging cleanly out of the chaotic cable nest is ONE immaculately smooth, calm pale-porcelain mechanical arm and articulated hand reaching gently across the wooden desk toward a single white daisy."
+  },
+  {
+    id:"18", slug:"18_music_box_metronome", fam:"6. Non-Humanoid",
+    name:"The Music-Box Metronome",
+    unfit:"A 19th-century deterministic parlor automaton executing a 21st-century strike—reminding us it has no agency, only pins rotating on a brass drum.",
+    dna:"Track 1's pitched-down music box waltz + exposed clockwork/mechanical precision + 27-bead counting hand.",
+    arc:"I: Rotating 12-track brass drum plucks softly in 3/4 time; arched prism neck leans shyly over slides. II: Drum spins violently at 128 BPM throwing amber sparks. III: Only the lowest steel comb tooth still vibrates on A in the quiet room.",
+    blender:"Clean pyramid enclosure + rotating brass drum cylinder + instanced pins + slender rod arms.",
+    prompt: SHARED_STYLE + " A melancholic exquisite non-humanoid automaton shaped like an oversized antique dark-ebony wood and tarnished-brass pyramid metronome/music-box sitting on a small school chair behind a wooden desk. Open front housing reveals a finely machined pinned brass music-box cylinder with 12 gleaming pin tracks and a delicate steel musical comb catching warm amber light from inside. Rising from the pyramid apex is a slender arched brass optical-prism neck leaning curiously down toward the desk like a shy heron. Two slender articulated brass-rod arms emerge from its sides, its right hand crafted like an intricate counting frame with 27 tiny ivory abacus beads threaded on steel finger rods gently hovering over a white daisy."
+  },
+
+  // Family 7: Uncanny Hybrids
+  {
+    id:"19", slug:"19_hollow_coat_form", fam:"7. Uncanny Hybrids",
+    name:"The Hollow Coat-Form",
+    unfit:"Literally shows 'the light is on, but no one is home'—you can see the empty classroom wall straight through its wire chest and behind its floating mask.",
+    dna:"Cobalt wireframe/network-mesh aesthetic + Video Bible hollow interior + theatrical empty innocence.",
+    arc:"I: Floating paper-white mask held ahead of an empty caliper neck; single warm bulb hangs inside its wire ribs. II: 12 copper rib-rings blaze neon inside the empty cage. III: Warm filament dims against the dark corridor; door open behind its see-through back.",
+    blender:"Wireframe modifier on dressmaker torso + simple bulb + curved mask plane—extraordinarily light and photogenic.",
+    prompt: SHARED_STYLE + " A haunting, achingly empty theatrical automaton seated politely at a child's wooden desk. Torso: delicate completely hollow dark-iron wire-mesh tailor's dressmaker form—the dark classroom wall is clearly visible straight through its open wire-grid chest—holding only a single suspended warm-glowing amber filament glass bulb and 12 delicate thin copper rib-rings floating inside the emptiness. Spindly blackened-steel limbs sit folded on the school chair. Where its head should be floats a quiet blank matte paper-white theatre mask angled gently 15 degrees downward, held slightly forward on a slender dark brass caliper stem clearly revealing the empty hollow space behind the mask. One delicate articulated steel hand hovers over a tiny white daisy; a single shiny gold star sticker sits on its wire shoulder."
+  },
+  {
+    id:"20", slug:"20_caged_bird_monitor", fam:"7. Uncanny Hybrids",
+    name:"The Caged Bird-Monitor",
+    unfit:"Part prison, part Faraday shield, part Dovecote—turning Track 1's climax ('Maybe it's a cage / Maybe it's a key') into its literal body.",
+    dna:"Dovecote motif + dark skeletal cage + green-phosphor oscilloscope monitors + Video Bible mismatched mitt & 27-bead hand.",
+    arc:"I: Tiny oscilloscope tube tilts inside the head-cage like a bird; 12 paper archive cards flutter inside its wire chest. II: Oscilloscope spikes green/magenta; paper cards whirl in furnace updraft. III: Cards yellowed and still; 27-bead hand types to the unlocked door.",
+    blender:"Wireframe cage meshes + floating planes for 12 cards + oscilloscope tube + asymmetric hands.",
+    prompt: SHARED_STYLE + " A deeply poetic, fragile yet stark automaton whose entire head and torso are constructed from finely welded charcoal-black steel wire birdcage mesh (a Faraday cage / dovecote), seated at a small wooden primary-school desk. Suspended inside the empty head-cage hangs a tiny vintage cylindrical green-amber glowing oscilloscope cathode tube tilted gently downward like a small attentive bird. Inside the hollow wire rib-cage torso hang 12 tiny crisp off-white paper archive index cards trembling slightly. Slender dark enameled tubular arms are dramatically mismatched: the left ends in a simple blunt padded dark-rubber mitt resting quietly in its lap, while the right is an elongated delicate skeletal bone-white hand with 27 tiny ceramic counting beads along the finger rods reaching carefully toward a white daisy."
+  },
+  {
+    id:"21", slug:"21_ceramic_seam_vessel", fam:"7. Uncanny Hybrids",
+    name:"The Ceramic Seam-Vessel (Kintsugi Furnace)",
+    unfit:"Shows the whole thesis in ONE silhouette: fragile museum-porcelain innocence violently bolted to an adult blackened-steel & crimson-tendon weapon hand.",
+    dna:"Soft monolithic ceramic stillness + crimson synthetic muscle tendons + Video Bible furnace seams + Borrowed Hand asymmetry.",
+    arc:"I: Clean matte bisque porcelain with off-center pinhole lens and brass-stapled crack; one monstrously bolted adult hand holds a daisy. II: Vertical crack blazes furnace-amber with soot staining the white bisque. III: Heavy soot halos the brass staples; gold star still clinging to the clean white left shoulder.",
+    blender:"Simple smooth bisque body with boolean crack + glowing interior plane + detailed hero prosthetic right arm.",
+    prompt: SHARED_STYLE + " An iconic museum-grade sculptural character design seated at a child's wooden school desk. Body cast in smooth quiet unglazed matte bone-white bisque porcelain with simple fragile child-like figurine proportions and a small smooth round porcelain head with ZERO eyes or mouth—only one tiny recessed black pinhole lens slightly off-center. Splitting cleanly down the center of its porcelain face and chest is a jagged fractured seam held together by heavy dark industrial brass repair staples, glowing fiercely warm furnace-amber from deep inside the crack with faint wisps of soot staining the white porcelain rim. In jarring heartbreaking contrast to its fragile ceramic body, its oversized adult-scale right arm and hand are brutally heavy exposed blackened-steel mechanics interlaced with taut crimson synthetic tendons—clearly bolted onto the delicate porcelain shoulder by heavy steel collars—reaching slowly and tenderly toward a tiny white daisy. A single gold foil star sticker clings to its clean white left shoulder."
+  }
+];
+
+const STORE_KEY = "aiayn_robot_shortlist_v1";
+let picks = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || "[]"));
+let activeFam = "Rendered";
+
+const families = ["All", "Rendered", ...new Set(CONCEPTS.map(c => c.fam)), "Shortlisted"];
+const filtersEl = document.getElementById("filters");
+const gridEl = document.getElementById("grid");
+const modal = document.getElementById("modal");
+const modalImg = document.getElementById("modalImg");
+const modalCap = document.getElementById("modalCap");
+const toastEl = document.getElementById("toast");
+
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => toastEl.classList.remove("show"), 2000);
+}
+
+function savePicks(){
+  localStorage.setItem(STORE_KEY, JSON.stringify([...picks]));
+  document.getElementById("copyShortlist").textContent = `Copy Shortlist (${picks.size})`;
+  renderFilters();
+}
+
+function renderFilters(){
+  filtersEl.innerHTML = "";
+  families.forEach(f => {
+    const b = document.createElement("button");
+    b.className = "btn" + (activeFam === f ? " active" : "");
+    const count = f === "All" ? CONCEPTS.length : f === "Rendered" ? CONCEPTS.filter(c => c.live).length : f === "Shortlisted" ? picks.size : CONCEPTS.filter(c => c.fam === f).length;
+    b.textContent = `${f} (${count})`;
+    b.onclick = () => { activeFam = f; renderFilters(); renderGrid(); };
+    filtersEl.appendChild(b);
+  });
+}
+
+function buildPlaceholder(c){
+  const ph = document.createElement("div");
+  ph.className = "placeholder";
+  ph.innerHTML = `
+    <div class="ph-fam">${c.fam}</div>
+    <div class="ph-title">#${c.id} · ${c.name}</div>
+    <div class="ph-sil">${c.unfit}</div>
+    <div class="ph-file">Expected file: images/${c.slug}.png (or .jpg)</div>
+    <div><button class="btn accent copy-one">Copy Image Prompt</button></div>
+  `;
+  ph.querySelector(".copy-one").onclick = () => {
+    navigator.clipboard.writeText(c.prompt);
+    toast(`Copied prompt for #${c.id} ${c.name}`);
+  };
+  return ph;
+}
+
+function renderGrid(){
+  const list = CONCEPTS.filter(c => {
+    if(activeFam === "All") return true;
+    if(activeFam === "Rendered") return !!c.live;
+    if(activeFam === "Shortlisted") return picks.has(c.id);
+    return c.fam === activeFam;
+  });
+  gridEl.innerHTML = "";
+  list.forEach(c => {
+    const card = document.createElement("article");
+    card.className = "card" + (picks.has(c.id) ? " picked" : "");
+
+    const media = document.createElement("div");
+    media.className = "media";
+
+    const img = document.createElement("img");
+    const primarySrc = c.img || `images/${c.slug}.png`;
+    let triedFallback = !!c.img;
+    let showingAlt = false;
+    img.src = primarySrc;
+    img.alt = `#${c.id} ${c.name}`;
+    img.loading = "lazy";
+
+    const numTag = document.createElement("span");
+    numTag.className = "tag-num";
+    numTag.textContent = `#${c.id}`;
+
+    const statusTag = document.createElement("span");
+    statusTag.className = "tag-status " + (c.live ? "live" : "pending");
+    statusTag.textContent = c.live ? "Rendered" : "Awaiting Gen";
+
+    img.onload = () => {
+      statusTag.className = "tag-status live";
+      statusTag.textContent = "Rendered";
+    };
+    img.onerror = () => {
+      if(!triedFallback){
+        triedFallback = true;
+        img.src = `images/${c.slug}.jpg`;
+        return;
+      }
+      img.remove();
+      statusTag.className = "tag-status pending";
+      statusTag.textContent = "Awaiting Gen";
+      media.appendChild(buildPlaceholder(c));
+    };
+    img.onclick = () => {
+      modalImg.src = img.src;
+      modalCap.textContent = `#${c.id} ${c.name} — ${c.fam}`;
+      modal.classList.add("open");
+    };
+
+    media.append(img, numTag, statusTag);
+
+    if(c.alt){
+      const altBtn = document.createElement("button");
+      altBtn.className = "alt-toggle";
+      altBtn.textContent = "Toggle Alt (Uniform)";
+      altBtn.onclick = (e) => {
+        e.stopPropagation();
+        showingAlt = !showingAlt;
+        img.src = showingAlt ? c.alt : primarySrc;
+        altBtn.textContent = showingAlt ? "Toggle Main (Slit Mask)" : "Toggle Alt (Uniform)";
+      };
+      media.appendChild(altBtn);
+    }
+
+    const body = document.createElement("div");
+    body.className = "body";
+    body.innerHTML = `
+      <div class="head-row">
+        <div>
+          <h2 class="title">${c.name}</h2>
+          <div class="fam">${c.fam}</div>
+        </div>
+        <button class="btn pick ${picks.has(c.id) ? "picked" : ""}">${picks.has(c.id) ? "Picked ★" : "Shortlist"}</button>
+      </div>
+      <p class="kv"><b>Why it does not fit</b>${c.unfit}</p>
+      <p class="kv muted"><b>Board DNA</b>${c.dna}</p>
+      <p class="kv muted"><b>Trilogy Arc (I / II / III)</b>${c.arc}</p>
+      <p class="kv muted"><b>Blender / Eevee Note</b>${c.blender}</p>
+      <details>
+        <summary>Image generation prompt (images/${c.slug}.jpg)</summary>
+        <div class="prompt-box"></div>
+        <div class="prompt-actions"><button class="btn copy-p">Copy Prompt</button></div>
+      </details>
+    `;
+    body.querySelector(".prompt-box").textContent = c.prompt;
+    body.querySelector(".copy-p").onclick = () => {
+      navigator.clipboard.writeText(c.prompt);
+      toast(`Copied prompt for #${c.id} ${c.name}`);
+    };
+    body.querySelector(".pick").onclick = () => {
+      if(picks.has(c.id)) picks.delete(c.id); else picks.add(c.id);
+      savePicks();
+      renderGrid();
+    };
+
+    card.append(media, body);
+    gridEl.appendChild(card);
+  });
+}
+
+modal.onclick = () => modal.classList.remove("open");
+document.addEventListener("keydown", e => { if(e.key === "Escape") modal.classList.remove("open"); });
+
+document.getElementById("copyShortlist").onclick = () => {
+  const chosen = CONCEPTS.filter(c => picks.has(c.id));
+  if(!chosen.length){ toast("No designs shortlisted yet."); return; }
+  const out = chosen.map(c => `#${c.id} ${c.name} (${c.fam})`).join("\n");
+  navigator.clipboard.writeText(out);
+  toast(`Copied ${chosen.length} shortlisted design(s)`);
+};
+
+document.getElementById("copyPending").onclick = () => {
+  const pending = CONCEPTS.filter(c => !c.live);
+  const out = pending.map(c => `=== #${c.id} ${c.name} -> images/${c.slug}.png ===\n${c.prompt}`).join("\n\n");
+  navigator.clipboard.writeText(out);
+  toast(`Copied ${pending.length} remaining prompts`);
+};
+
+savePicks();
+renderGrid();
+</script>
+</body>
+</html>
