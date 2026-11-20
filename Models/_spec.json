@@ -1,5 +1,5 @@
 {
- "_source": "docs/Fable Iterations/Attention Is All You Need Video Bible.html, tabs 2,3,4,8,9,10 (Tab 10 overrides). Brief of 2026-11-15 adds: expressive gaze slit, monitored Track III room.",
+ "_source": "docs/Indepth Docs/Attention Is All You Need Video Bible.html, tabs 2,3,4,8,9,10. Brief 2026-11-15: expressive gaze slit, monitored Track III room. Redesign 2026-11-20: UNIT 4417 Clean-Room Telemetry Rig (Hero D: #05 pale-grey NEMA junction-box head + red face lock + adjacent C-mount camera eye x #06 abstract brushed-aluminum/sage/ochre orthopedic body with smoky polycarbonate 12-blade core & government control bays).",
  "law": [
   "the machine is placed; the hand moves",
   "robot never walks or stands; lifted by back hand-hold",
@@ -238,7 +238,7 @@
     35
    ]
   },
-  "gaze": "brief 2026-11-15: the slot light is the face. Cursor bar shape keys: point, squint, soft, lift, gaze_L, gaze_R; a spot light throws the slit onto what it attends to",
+  "gaze": "redesign 2026-11-20: recessed C-mount camera eye next to red anodized face lock + lower-left cursor status bar (shape keys: point, wide, squint, soft, lift, tilt, gaze_L, gaze_R); spot light throws gaze onto target",
   "hand_curve": {
    "dur_s": 3.75,
    "fast_to": 0.35,
@@ -353,11 +353,11 @@
    "id": "T0_CHR_Robot",
    "col": "T0",
    "dims": [
-    22,
-    34,
+    21,
+    35,
     78
    ],
-   "tris": 12000,
+   "tris": 30000,
    "pivot": "seat contact",
    "uv": [
     "UV_Shell",
