@@ -143,6 +143,15 @@ def emit(name, hx, strength, attr=None, tint=None, base='#050506', rough=0.4):
     return m
 
 
+def emit_heat(name, hx, idle, heat_mul, base='#080A0E', rough=0.22):
+    """Standby emission plus compute-heat flare driven by object custom prop `heat`."""
+    m, nt, p = new(name)
+    nt.set(p.inputs['Base Color'], hexc(base)); nt.set(p.inputs['Roughness'], rough); nt.set(p.inputs['Metallic'], 0.2)
+    nt.set(p.inputs['Emission Color'], hexc(hx))
+    nt.set(p.inputs['Emission Strength'], nt.math('ADD', idle, nt.math('MULTIPLY', nt.attr('heat'), heat_mul)))
+    return m
+
+
 def volume(name, density, hx='#FFFFFF', aniso=0.6, noise=0.5):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = NT(m.node_tree); m.node_tree.nodes.clear()
     P = nt.n('ShaderNodeTexCoord').outputs['Object']
@@ -190,6 +199,19 @@ DEFS = {
     'Steel': lambda: surface('T0_MAT_Steel', _m('steel')['hex'], _m('steel')['rough'], _m('steel')['metal'], bump=0.05, var=0.2),
     'Pressed': lambda: surface('T0_MAT_PressedSteel', '#6F7C83', 0.42, 0.0, wear=(_m('steel')['hex'], 1.0, 0.35, 0.6), chips=0.4, coat=0.25, bump=0.05),
     'Brass': lambda: surface('T0_MAT_Brass', '#B08D4C', 0.3, 1.0, bump=0.05, var=0.25),
+    'JunctionBox': lambda: surface('T0_MAT_JunctionBox', '#B8BEC2', 0.40, 0.32, wear=('#52575C', 1.0, 0.30, 0.45), chips=0.25, coat=0.18,
+                                   amber='#A4A8A2', mask='scorch', bump=0.07, bump_scale=220, dirt=0.38),
+    'MilOlive': lambda: surface('T0_MAT_MilOlive', '#728476', 0.44, 0.22, wear=('#4F5652', 1.0, 0.32, 0.50), chips=0.35, coat=0.24,
+                                amber='#626D62', mask='scorch', bump=0.07, bump_scale=180, dirt=0.40),
+    'ActOchre': lambda: surface('T0_MAT_ActOchre', '#C2823A', 0.36, 0.45, wear=('#D8BC90', 1.0, 0.25, 0.45), chips=0.22, coat=0.30, bump=0.04, dirt=0.35),
+    'MachAlum': lambda: surface('T0_MAT_MachAlum', '#C2C8CD', 0.28, 0.90, wear=('#E2E6EA', 1.0, 0.20, 0.45), bump=0.03, bump_scale=320, var=0.14, dirt=0.38),
+    'LockRed': lambda: surface('T0_MAT_LockRed', '#C92822', 0.26, 0.35, wear=('#584A48', 1.0, 0.34, 0.42), chips=0.28, coat=0.72, bump=0.025, dirt=0.28),
+    'CautionYellow': lambda: surface('T0_MAT_CautionYellow', '#C99D28', 0.50, 0.0, wear=('#3E3C39', 0.8, 0.5, 0.5), chips=0.35, bump=0.05, dirt=0.35),
+    'OpticGlass': lambda: flat('T0_MAT_OpticGlass', '#03060B', 0.012, 0.08, Transmission_Weight=0.45, IOR=1.58, Coat_Weight=1.0, Coat_Roughness=0.01),
+    'SmokyPoly': lambda: flat('T0_MAT_SmokyPoly', '#465866', 0.07, 0.0, Transmission_Weight=0.88, IOR=1.56, Coat_Weight=0.95, Coat_Roughness=0.03),
+    'PCB': lambda: surface('T0_MAT_PCB', '#182C26', 0.40, 0.18, coat=0.42, bump=0.12, bump_scale=340, var=0.08, dirt=0.3),
+    'CoreAmber': lambda: emit_heat('T0_MAT_CoreAmber', '#FFB236', 3.4, 2.2),
+    'CoreCyan': lambda: emit_heat('T0_MAT_CoreCyan', '#34E4F5', 2.8, 1.9),
     'Foil': lambda: flat('T0_MAT_GoldFoil', _m('foil')['hex'], _m('foil')['rough'], _m('foil')['metal'], bump=0.6, bump_scale=90),
     'Petal': lambda: flat('T0_MAT_Petal', _m('petal')['hex'], _m('petal')['rough'], Transmission_Weight=_m('petal')['transmission'],
                           Subsurface_Weight=0.4, Subsurface_Scale=0.005, bump=0.15, bump_scale=500),

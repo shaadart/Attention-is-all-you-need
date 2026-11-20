@@ -51,3 +51,6 @@ __pycache__/
 *.blend1
 Models/_archive_v1/
 Models/previews/_cells/
+
+# Track 1 video dataset: archival images, rights vary, never commit
+_video/track1/dataset/

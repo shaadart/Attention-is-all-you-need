@@ -347,3 +347,48 @@ _analysis/track1/
 **Checked:** the snapshot loads and renders in `ardour9-export` (scratch copy, bass solo): 254 of 262 notes measured on pitch (the rest are the tracker failing on A0 and short 8ths), all glides traced (for example D2 to F1 in about 0.2 s at bars 23 and 86). The spectrum is a strong fundamental with the 2nd/3rd harmonic 7–17 dB down, which is Track 3's patch, not Zyn's default. Bass solo RMS -25 to -29 dBFS by section; 11–14 dB above the drone, about 4 dB above drone plus Helm in the Feed. Consonance scan against every low part and the vocal guide: the remaining flags are the song's own Fmaj7 (F under E4), E7b9 (Rhodes F3) and the Domra's F2 against the String 1 E2 pedal in bar 45. Re-running the script gives a byte-identical snapshot.
 
 **Not checked:** the balance against the toy band. Headless tools don't load the VST3 samplers ("plugin … unknown"), including `ardour9-lua` capture. The fader is the one knob to set by ear.
+
+## 12. Phase 6 (2026-11-19): two inner voices, a robot Omnichord and a robot sarangi
+
+**Script:** [tools/build_phase6.py](tools/build_phase6.py). **Input:** `Training_Data_v4_phase5.ardour` exactly as the artist saved it at 14:14, with their tracks `Helm far voice 1`, `Helm far voice 1 1`, `Helm far voice 2`, their takes and their mix. The script checks that all 29 Phase 5 routes come through with the same gain, pan, mute and plugins. **Output:** snapshot `1/Training_Data_v4/Training_Data_v4_phase6.ardour`, `T1p6_*.mid` (copies of all 28 MIDI sources plus the two new ones), and two Helm states in `plugins/8346562|8346885/state1/`. Phase 5 is untouched. Backup before any change: `1/Training_Data_v4_BACKUP_2026-11-19_pre-phase6/`.
+
+**The brief:** two subtle inner tracks that move very differently from the rest but complement it. Robotic, Omnichord-like, very melodious, with the feel of soulful Bollywood or Punjabi music.
+
+**The register:** the voice sits at G3–E4. The bells, the toy-piano top and Helm stars sit at E5 and above. Both new tracks live in the gap between them, about G4–A5.
+
+**No Omnichord samples are installed on this machine,** so both new tracks are Helm (LV2), cloned from the `Helm far stars` route. Helm renders headless, so both tracks could be measured.
+
+| Track | Sound | How it moves |
+|---|---|---|
+| `Omnichord` (pan 0.36, fader -17 dB) | Strum-plate "sonic strings": a plucked triangle, an 8-step octave wave (the robot), a detuned pair (the chorus), constant vibrato, a dotted-8th echo, no sustain | Up-sweeps of 4 chord tones, one string every 1/12 quarter, at fixed velocities. The sweeps run on a 3+3+2 eighth grid (the bhangra *chaal*). Over 3/4 this grid takes 4 bars to come round, so it floats across the waltz and lands with it on every 4th downbeat. In the 2/4 Gold Star it fits into 2 bars, where it becomes the march's own bhangra. Each group of three sweeps climbs (low, mid, high). A sweep on the last eighth of a bar takes the next bar's chord. |
+| `Robo sarangi` (pan 0.64, fader -11 dB, Helm volume 0.3) | A thin saw plus square through Helm's formant filter, mono, legato | Written by hand in A harmonic minor (G# on E chords: the Kirwani colour). It sings in the bars where the voice holds a long note and holds where the voice moves. *Meend* = a legato glide (auto portamento, so only overlapping notes glide). *Murki* = quick 16th-note turns before a long note. In the Question it sinks while the voice's question rises. In the Prediction it climbs while the bass falls chromatically. In the End it holds the home A under the voice's C#. |
+
+**Where they play:**
+
+| Section | Bars | Omnichord | Robo sarangi |
+|---|---|---|---|
+| Verse 1, first half | 7–14 | — | — |
+| Verse 1, second half | 15–22 | One sweep every 8 eighths | Sighs, from bar 16 |
+| Question | 23–27 | — | Long falling line |
+| Chorus 1 | 28–43 | Full 3+3+2 | Its own hook |
+| Feed, Crack, Gold Star A | 44–63 | — | — |
+| Gold Star B + A'' | 64–79 | 3+3+2 | — |
+| Chorus 2 | 86–101 | Full 3+3+2 | Its own hook |
+| Prediction | 102–117 | Full 3+3+2 | Rising line |
+| Sleep | 118–121 | Sweeps that slow down | Fading |
+| Sleep, End | 122–127 | — | Fading; last held A |
+
+Neither track plays a C#.
+
+**Checked:**
+- **Clash scan** against every unmuted part, including the artist's takes, with Glok tracks raised 12: 40 of 456 Omnichord strings were dropped for a minor 2nd or 9th against another part. The sarangi has 0 such overlaps after the line was rewritten in 14 places.
+- **Re-run:** the script produces a byte-identical snapshot.
+- **Load:** the snapshot loads and renders in `ardour9-export` on a scratch copy.
+- **Pitch:** an FFT of the sarangi's long notes is on pitch (C5 at 522.7 Hz, B4 at 494.2 Hz). The YIN tracker is fooled by the echo tails, so don't use it on this track.
+- **Levels:** solo renders were measured against the artist's own GUI mixdown `export/nearcome_session.wav` (14:02, same length and sample-aligned). By section, the Omnichord sits 20–22 dB under the mix and the sarangi 17–20 dB under it (15 dB in the sparse Sleep and End).
+- **Preview:** `export/T1_phase6_preview_your_mix_plus_inner.wav` is that mixdown plus the two solo renders. It is an approximation: each part went through the master limiter on its own.
+
+**Not checked:**
+- Nobody has heard it.
+- The formant vowel (x 0.35, y 0.6) was not tuned by ear.
+- The 14:02 mixdown is 12 minutes older than the snapshot.
