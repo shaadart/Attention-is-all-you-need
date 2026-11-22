@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACT II · Attention Is All You Need — 12×12 Transformer Club Simulation</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  .club-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--t2-black);
+    overflow: hidden;
+    user-select: none;
+  }
+  .club-stage canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .club-hud-top {
+    position: absolute;
+    top: 3%;
+    left: 3%;
+    right: 3%;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    pointer-events: none;
+    font-family: var(--f-mon);
+    font-size: clamp(10px, 1.15vw, 14px);
+    transition: top 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .letterbox-scope .club-hud-top { top: 24.2%; }
+  .club-hud-bot {
+    position: absolute;
+    bottom: 3%;
+    left: 3%;
+    right: 3%;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: none;
+    font-family: var(--f-mon);
+    font-size: clamp(10px, 1.1vw, 13px);
+    transition: bottom 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .letterbox-scope .club-hud-bot { bottom: 24.2%; }
+  .hud-chip {
+    background: rgba(7, 8, 12, 0.72);
+    border: 1px solid rgba(255, 46, 147, 0.42);
+    padding: 5px 10px;
+    color: var(--paper);
+    border-radius: 2px;
+  }
+  .hud-chip.cyan { border-color: rgba(25, 211, 230, 0.5); color: var(--t2-cyan); }
+  .hud-chip.amber { border-color: rgba(255, 176, 0, 0.55); color: var(--t2-amber); }
+  .hud-chip.cold { border-color: rgba(140, 143, 145, 0.65); color: #1B282C; background: rgba(235, 240, 242, 0.88); }
+
+  .club-controls-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 960px) { .club-controls-grid { grid-template-columns: 1fr; } }
+  .stage-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sec-jump-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .token-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .tok-pill {
+    font-family: var(--f-mon);
+    font-size: 12px;
+    padding: 4px 8px;
+    background: #0A0D18;
+    border: 1px solid #26314D;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  .tok-pill.split { border-color: var(--t2-magenta); }
+  .tok-pill.selected { background: var(--t2-magenta); color: #07080C; font-weight: 600; }
+  .tok-pill small { opacity: 0.65; margin-left: 4px; font-size: 10px; }
+</style>
+</head>
+<body>
+  <header class="studio-bar">
+    <div class="left">
+      <a class="studio-brand" href="../index.html">Unit 4417 studio</a>
+      <span class="studio-tag act2">Act II · Attention Is All You Need</span>
+      <span style="color:var(--muted)">The club is the model · 12×12 causal transformer sim</span>
+    </div>
+    <div class="right">
+      <button class="btn accent-m active" id="btnAutoStage">Stage: synced to v8</button>
+      <button class="btn" id="btnScope">AR: auto (4:3 ↔ 2.39:1)</button>
+      <button class="btn" id="btnReels">9:16 guide</button>
+      <button class="btn" id="btnCapture">OBS capture (C)</button>
+      <button class="btn" id="btnExportBlender">Export Blender tiles JSON</button>
+    </div>
+  </header>
+
+  <div class="transport-dock">
+    <button class="btn accent-m active" id="btnPlay">Play track 2 v8</button>
+    <button class="btn" id="btnReset">Restart</button>
+    <button class="btn" id="btnMute">Audio on</button>
+    <span class="audio-pill" id="audioPill">LOADING WAV...</span>
+    <div class="scrub-wrap">
+      <input type="range" id="scrub" min="0" max="142" step="0.04" value="38.2">
+    </div>
+    <span class="tc-readout" id="tcReadout">00:38:04 · BAR 21.2 · 128 BPM</span>
+  </div>
+
+  <main class="stage-shell">
+    <div class="stage-viewport letterbox-scope" id="stage">
+      <div class="club-stage">
+        <canvas id="clubCanvas" width="1280" height="960"></canvas>
+        <div class="club-hud-top">
+          <div class="hud-chip" id="hudSection">CHORUS 1 · ATTENTION + SOFTMAX</div>
+          <div class="hud-chip cyan" id="hudLayerHead">LAYER 04 / 12 · HEAD 12 / 12 (SOFTMAX HER-FOCUS)</div>
+        </div>
+        <div class="club-hud-bot">
+          <div class="hud-chip amber" id="hudLove">LOVE STORY: HE CAN'T STOP LOOKING — ONLY HER IN THE ROOM</div>
+          <div class="hud-chip" id="hudMath">CAUSAL MASK: STRICT · TEMP T=0.55 · HEAT=2.4</div>
+        </div>
+      </div>
+      <div class="scope-matte top"></div>
+      <div class="scope-matte bot"></div>
+      <div class="reels-overlay"></div>
+    </div>
+  </main>
+
+  <section class="studio-panels">
+    <div class="club-controls-grid">
+      <div class="panel-card">
+        <h3>INSPECT ANY MODEL STAGE (OR KEEP SYNCED TO ARDOUR V8 TIMELINE)</h3>
+        <div class="stage-tabs" id="stageTabs"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-family:var(--f-mon);font-size:12px;align-items:center">
+          <label style="color:var(--muted)">LAYER (FLOOR):
+            <input type="range" id="slLayer" min="0" max="11" value="3">
+            <span id="valLayer" style="color:var(--t2-cyan)">L04</span>
+          </label>
+          <label style="color:var(--muted)">HEAD (MIRROR BAND):
+            <input type="range" id="slHead" min="0" max="11" value="11">
+            <span id="valHead" style="color:var(--t2-magenta)">H12</span>
+          </label>
+          <label style="color:var(--muted)">SOFTMAX TEMP (T):
+            <input type="range" id="slTemp" min="0.15" max="2.0" step="0.05" value="1.00">
+            <span id="valTemp" style="color:var(--t2-amber)">1.00</span>
+          </label>
+        </div>
+        <div class="token-strip" id="tokenStrip"></div>
+      </div>
+
+      <div class="panel-card">
+        <h3>TRACK 2 v8 ARDOUR SECTIONS (CLICK TO JUMP)</h3>
+        <div class="sec-jump-grid" id="secJump"></div>
+      </div>
+    </div>
+  </section>
+
+<script src="../data/trilogy_timings.js"></script>
+<script src="../data/t2_transformer_sim.js"></script>
+<script src="../shared/studio.js"></script>
+<script>
+(function () {
+  "use strict";
+  const S = window.AIAYNStudio;
+  const T2 = window.AIAYN_TIMINGS.tracks["2"];
+  const TF = window.AIAYN_T2_TRANSFORMER;
+
+  const STAGES = [
+    { id: "tokens",    label: "1 · TOKENS + EMBEDDINGS", love: "HER WORDS SHATTER INTO TILES · EVERYTHING REMINDS HIM OF HER" },
+    { id: "position",  label: "2 · POSITIONAL WAVES",    love: "HER RHYTHM · COUNTING EVERY SILENCE AT 128 BPM" },
+    { id: "attention", label: "3 · ATTENTION FLOOR + DRUM", love: "HE CAN'T STOP LOOKING · 12 MIRROR BANDS · ONLY HER IN THE ROOM" },
+    { id: "ffn",       label: "4 · FURNACE (FFN) + NORM", love: "HIS CHEST ON FIRE · SMOKE THROUGH SEAMS · BAR 32 CALM BREATH" },
+    { id: "lift",      label: "5 · 12-FLOOR LIFT + 13TH", love: "FALLING DEEPER · 12 CHROMATIC FLOORS · RESIDUAL RIVER" },
+    { id: "jukebox",   label: "6 · PROBABILITY JUKEBOX",  love: "FINDING THE WORDS · TARGET · CONFIRMED · 3 2 1 · YES" },
+  ];
+
+  const stageEl = document.getElementById("stage");
+  const canvas = document.getElementById("clubCanvas");
+  const ctx = canvas.getContext("2d");
+  const tcReadout = document.getElementById("tcReadout");
+  const scrub = document.getElementById("scrub");
+  const audioPill = document.getElementById("audioPill");
+  const hudSection = document.getElementById("hudSection");
+  const hudLayerHead = document.getElementById("hudLayerHead");
+  const hudLove = document.getElementById("hudLove");
+  const hudMath = document.getElementById("hudMath");
+
+  const slLayer = document.getElementById("slLayer");
+  const slHead = document.getElementById("slHead");
+  const slTemp = document.getElementById("slTemp");
+  const valLayer = document.getElementById("valLayer");
+  const valHead = document.getElementById("valHead");
+  const valTemp = document.getElementById("valTemp");
+
+  const chrome = S.initStudioChrome({ stageEl });
+
+  let autoStage = true;
+  let manualStage = "attention";
+  let scopeMode = "auto"; // auto | scope | 4x3
+  let selectedTok = TF.tokens.length - 1; // "17" of 4417
+  let layerIdx = 3;
+  let headIdx = 11;
+  let temperature = 1.00;
+
+  function softmaxTemp(arr, temp) {
+    const t = Math.max(0.08, temp);
+    const scaled = arr.map((v) => Math.log(Math.max(1e-6, v)) / t);
+    const m = Math.max(...scaled);
+    const ex = scaled.map((v) => Math.exp(v - m));
+    const s = ex.reduce((a, b) => a + b, 0);
+    return ex.map((v) => v / s);
+  }
+
+  function findSection(sec) {
+    let cur = T2.sections[0];
+    for (const s of T2.sections) {
+      if (s.sec <= sec + 1e-4) cur = s;
+    }
+    return cur;
+  }
+
+  function mapStage(secObj) {
+    if (!autoStage) return manualStage;
+    const st = secObj.stage;
+    if (st === "prompt" || st === "tokens") return "tokens";
+    if (st === "position") return "position";
+    if (st === "attention" || st === "softmax" || st === "reach") return "attention";
+    if (st === "ffn" || st === "layernorm") return "ffn";
+    if (st === "lift" || st === "lightsout") return "lift";
+    return "jukebox";
+  }
+
+  /* Helper: Draw Her 1.6m spinning column of letters (T2_CHR_Her) */
+  function drawHerColumn(x, yTop, h, sec, intensity = 1.0) {
+    const words = ["YES", "I", "WILL", "TAKE", "ME UP", "GIVE", "ME", "YOUR", "HAND", "HOLD", "IT", "CAREFULLY"];
+    ctx.save();
+    ctx.textAlign = "center";
+    const step = h / words.length;
+    words.forEach((w, i) => {
+      const ang = sec * 1.1 + i * 0.42;
+      const sx = 0.45 + 0.55 * Math.abs(Math.cos(ang));
+      const yy = yTop + (i + 0.65) * step;
+      ctx.save();
+      ctx.translate(x, yy);
+      ctx.scale(sx, 1);
+      ctx.font = `700 ${Math.round(step * 0.72)}px 'EB Garamond', sans-serif`;
+      ctx.fillStyle = `rgba(255, 46, 147, ${(0.45 + 0.55 * intensity * sx).toFixed(2)})`;
+      ctx.shadowColor = "#FF2E93";
+      ctx.shadowBlur = 14 * intensity;
+      ctx.fillText(w, 0, 0);
+      ctx.restore();
+    });
+    ctx.restore();
+  }
+
+  /* STAGE 1: Tokenization Floor + Embedding Star Constellations */
+  function drawTokensEmbeddings(sec, beatPulse, W, H, y0, yH) {
+    // Left half: Shattered prompt tiles on the dance floor (subwords split!)
+    const lx = 48, lw = W * 0.48, topY = y0 + 26;
+    ctx.fillStyle = "#19D3E6";
+    ctx.font = "13px 'IBM Plex Mono', monospace";
+    ctx.fillText("PROMPT SHATTERED INTO BPE TILES (BROKEN TO PIE—CES)", lx, topY);
+
+    const cols = 4;
+    const tw = (lw - 30) / cols;
+    const th = 72;
+    TF.tokens.forEach((tk, idx) => {
+      const c = idx % cols, r = Math.floor(idx / cols);
+      const x = lx + c * (tw + 8);
+      const y = topY + 18 + r * (th + 10);
+      const isSel = idx === selectedTok;
+      const is4417 = tk.cluster === "room4417" || tk.cluster === "action";
+      const glow = isSel ? 1 : is4417 ? 0.55 + 0.35 * beatPulse : 0.22;
+
+      ctx.fillStyle = isSel ? "rgba(255,46,147,0.32)" : is4417 ? "rgba(255,176,0,0.16)" : "rgba(25,211,230,0.10)";
+      ctx.strokeStyle = isSel ? "#FF2E93" : tk.split ? "#FFB000" : "#19D3E6";
+      ctx.lineWidth = isSel ? 2.4 : 1.2;
+      ctx.fillRect(x, y, tw, th);
+      ctx.strokeRect(x, y, tw, th);
+
+      ctx.fillStyle = "#F2EFE4";
+      ctx.font = "18px 'IBM Plex Mono', monospace";
+      ctx.fillText(tk.text.trim() || "\\n", x + 10, y + 32);
+      ctx.fillStyle = tk.split ? "#FFB000" : "#8FA3AD";
+      ctx.font = "11px 'IBM Plex Mono', monospace";
+      ctx.fillText(`ID ${tk.id}${tk.split ? " · SPLIT" : ""}`, x + 10, y + 54);
+      ctx.fillStyle = `rgba(255,46,147,${glow.toFixed(2)})`;
+      ctx.fillRect(x, y + th - 4, tw * glow, 4);
+    });
+
+    // Right half: Embedding Star-Map + Track 1 Memory Constellations
+    const rx = W * 0.54, rw = W * 0.43, rh = yH - 48, ry = y0 + 26;
+    ctx.strokeStyle = "rgba(25,211,230,0.22)";
+    ctx.strokeRect(rx, ry + 14, rw, rh - 14);
+    ctx.fillStyle = "#FF2E93";
+    ctx.font = "13px 'IBM Plex Mono', monospace";
+    ctx.fillText("EMBEDDING STAR MAP · TRACK I MEMORY CONSTELLATIONS", rx, ry + 4);
+
+    const mx = (nx) => rx + rw * 0.5 + nx * (rw * 0.42);
+    const my = (ny) => ry + 14 + (rh - 14) * 0.5 - ny * ((rh - 14) * 0.42);
+
+    // Draw connecting semantic gravity lines from "44"/"17" to Track 1 memories
+    const t44 = TF.embeddings_2d[11], t17 = TF.embeddings_2d[12];
+    ctx.strokeStyle = "rgba(255,46,147,0.28)";
+    ctx.setLineDash([4, 4]);
+    TF.memory_constellations.slice(0, 4).forEach((mc) => {
+      ctx.beginPath();
+      ctx.moveTo(mx(t17[0]), my(t17[1]));
+      ctx.lineTo(mx(mc.x), my(mc.y));
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+
+    // Track 1 frozen memory stars (ice-blue #A9D6E5)
+    TF.memory_constellations.forEach((mc, i) => {
+      const px = mx(mc.x), py = my(mc.y);
+      const twk = 0.55 + 0.45 * Math.sin(sec * 2.4 + i);
+      ctx.fillStyle = `rgba(169,214,229,${twk.toFixed(2)})`;
+      ctx.beginPath(); ctx.arc(px, py, 3.8, 0, Math.PI * 2); ctx.fill();
+      ctx.font = "10px 'IBM Plex Mono', monospace";
+      ctx.fillText(mc.label, px + 7, py + 3);
+    });
+
+    // Prompt token stars (magenta/amber)
+    TF.tokens.forEach((tk, idx) => {
+      const [nx, ny] = TF.embeddings_2d[idx];
+      const px = mx(nx), py = my(ny);
+      const isSel = idx === selectedTok;
+      ctx.fillStyle = isSel ? "#FF2E93" : "#FFB000";
+      ctx.shadowColor = ctx.fillStyle;
+      ctx.shadowBlur = isSel ? 14 : 6;
+      ctx.beginPath(); ctx.arc(px, py, isSel ? 6.5 : 4.2, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#F2EFE4";
+      ctx.font = "11px 'IBM Plex Mono', monospace";
+      ctx.fillText(tk.text.trim(), px + 7, py - 5);
+    });
+  }
+
+  /* STAGE 2: Positional Encoding Interlocking Sinusoidal Waves (Pre-Chorus) */
+  function drawPositionalWaves(sec, beatPulse, W, H, y0, yH) {
+    const padX = 54, plotW = W - 108, topY = y0 + 44, plotH = yH - 96;
+    ctx.fillStyle = "#19D3E6";
+    ctx.font = "14px 'IBM Plex Mono', monospace";
+    ctx.fillText("POSITIONAL ENCODING · PE(pos, 2i) = sin(pos / 10000^(2i/d)) · 128 BPM BEAT LOCK", padX, y0 + 26);
+
+    const colors = ["#FF2E93", "#FFB000", "#19D3E6", "#A9D6E5", "#FF6EB4", "#FFD166"];
+    for (let d = 0; d < 6; d++) {
+      const freq = 0.7 / Math.pow(1.65, d);
+      ctx.strokeStyle = colors[d];
+      ctx.lineWidth = d < 3 ? 2.2 : 1.3;
+      ctx.beginPath();
+      for (let x = 0; x <= plotW; x += 4) {
+        const posF = (x / plotW) * (TF.tokens.length - 1);
+        const y = topY + plotH * 0.42 + Math.sin(posF * freq * 3.8 - sec * (2.67 * (1 + d * 0.25))) * (plotH * 0.28 / (1 + d * 0.16));
+        if (x === 0) ctx.moveTo(padX + x, y); else ctx.lineTo(padX + x, y);
+      }
+      ctx.stroke();
+    }
+
+    // Token vertical beat-grid markers + pulsing positional vectors
+    TF.tokens.forEach((tk, i) => {
+      const x = padX + (i / (TF.tokens.length - 1)) * plotW;
+      const activeBeat = Math.floor(sec * (128 / 60) * 2) % TF.tokens.length === i;
+      ctx.strokeStyle = activeBeat ? "rgba(255,176,0,0.85)" : "rgba(242,239,228,0.16)";
+      ctx.lineWidth = activeBeat ? 2 : 1;
+      ctx.beginPath(); ctx.moveTo(x, topY); ctx.lineTo(x, topY + plotH * 0.82); ctx.stroke();
+
+      ctx.fillStyle = activeBeat ? "#FFB000" : "#F2EFE4";
+      ctx.font = "12px 'IBM Plex Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText(tk.text.trim(), x, topY + plotH * 0.90);
+      ctx.fillStyle = "#8FA3AD";
+      ctx.font = "10px 'IBM Plex Mono', monospace";
+      ctx.fillText(`p=${i}`, x, topY + plotH * 0.97);
+    });
+    ctx.textAlign = "left";
+  }
+
+  /* STAGE 3: Causal Dance-Floor Attention Matrix + 12-Band Mirror Drum + Finite-Light Softmax */
+  function drawAttentionClub(sec, beatPulse, W, H, y0, yH) {
+    const N = TF.tokens.length;
+    const rawMat = TF.attentions[layerIdx][headIdx];
+
+    // Left: Exact Lower-Triangular Causal Dance Floor (T2_LGT_Tiles)
+    const size = Math.min(yH - 58, W * 0.36);
+    const gx = 92, gy = y0 + 28;
+    const cell = size / N;
+
+    ctx.fillStyle = "#FF2E93";
+    ctx.font = "12px 'IBM Plex Mono', monospace";
+    ctx.fillText(`CAUSAL FLOOR · L${String(layerIdx + 1).padStart(2, "0")} H${String(headIdx + 1).padStart(2, "0")} (${TF.head_names[headIdx].toUpperCase()})`, gx, y0 + 16);
+
+    for (let q = 0; q < N; q++) {
+      // Apply interactive softmax temperature to row q's visible prefix [0..q]
+      const prefix = rawMat[q].slice(0, q + 1);
+      const weights = softmaxTemp(prefix, temperature);
+      for (let k = 0; k < N; k++) {
+        const x = gx + k * cell, y = gy + q * cell;
+        if (k > q) {
+          // Strict causal mask — words cannot look at words not yet spoken
+          ctx.fillStyle = "rgba(18, 22, 32, 0.55)";
+          ctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+          continue;
+        }
+        const w = weights[k];
+        const boost = Math.min(1, w * (1.25 + 0.35 * beatPulse));
+        let col;
+        if (w > 0.42) col = `rgba(255, 46, 147, ${(0.22 + boost * 0.78).toFixed(2)})`;
+        else if (w > 0.16) col = `rgba(255, 176, 0, ${(0.18 + boost * 0.78).toFixed(2)})`;
+        else col = `rgba(25, 211, 230, ${(0.08 + boost * 0.65).toFixed(2)})`;
+        ctx.fillStyle = col;
+        ctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
+        if (q === selectedTok) {
+          ctx.strokeStyle = "rgba(242,239,228,0.65)";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x + 1, y + 1, cell - 2, cell - 2);
+        }
+      }
+      // Row token label (Query)
+      ctx.fillStyle = q === selectedTok ? "#FF2E93" : "#A9D6E5";
+      ctx.font = "10px 'IBM Plex Mono', monospace";
+      ctx.textAlign = "right";
+      ctx.fillText(TF.tokens[q].text.trim(), gx - 8, gy + q * cell + cell * 0.72);
+    }
+    ctx.textAlign = "center";
+    for (let k = 0; k < N; k++) {
+      ctx.fillStyle = k >= 11 ? "#FFB000" : "#8FA3AD";
+      ctx.font = "9px 'IBM Plex Mono', monospace";
+      ctx.fillText(TF.tokens[k].text.trim().slice(0, 4), gx + k * cell + cell * 0.5, gy + size + 14);
+    }
+    ctx.textAlign = "left";
+
+    // Center: Her Spinning 1.6m Letter Column inside Finite Softmax Spotlight!
+    const herX = gx + size + (W - (gx + size) - 295) * 0.52;
+    const spotR = Math.max(36, Math.min(180, temperature * 115));
+    const spGrd = ctx.createRadialGradient(herX, y0 + yH * 0.5, 12, herX, y0 + yH * 0.5, spotR * 1.45);
+    spGrd.addColorStop(0, "rgba(255, 46, 147, 0.36)");
+    spGrd.addColorStop(0.55, "rgba(255, 176, 0, 0.10)");
+    spGrd.addColorStop(1, "rgba(7, 8, 12, 0)");
+    ctx.fillStyle = spGrd;
+    ctx.fillRect(herX - 180, y0, 360, yH);
+    drawHerColumn(herX, y0 + 18, yH - 36, sec, 1.0 - Math.min(0.45, (temperature - 0.15) * 0.25));
+
+    // Right: 12-Band Mirror Drum (T2_PRP_MirrorDrum) + Finite Softmax Budget Bar
+    const dx = W - 270, dy = y0 + 28;
+    const bandStep = Math.min(20, (yH * 0.60) / 12);
+    ctx.fillStyle = "#19D3E6";
+    ctx.font = "12px 'IBM Plex Mono', monospace";
+    ctx.fillText("12-BAND MIRROR DRUM (HEADS)", dx, y0 + 16);
+
+    for (let h = 0; h < 12; h++) {
+      const by = dy + h * bandStep;
+      const focus = TF.attentions[layerIdx][h][selectedTok].slice(7).reduce((a, b) => a + b, 0);
+      const isCur = h === headIdx;
+      const bandW = 195;
+      const bh = Math.max(11, bandStep - 4);
+      ctx.fillStyle = isCur ? "rgba(255,46,147,0.28)" : "rgba(25,211,230,0.08)";
+      ctx.fillRect(dx, by, bandW, bh);
+      for (let f = 0; f < 10; f++) {
+        const phase = (f / 10 + sec * (0.25 + h * 0.03)) % 1;
+        const spec = Math.pow(Math.sin(phase * Math.PI), 4) * focus;
+        ctx.fillStyle = isCur
+          ? `rgba(255, 46, 147, ${(0.25 + spec * 0.75).toFixed(2)})`
+          : `rgba(25, 211, 230, ${(0.12 + spec * 0.75).toFixed(2)})`;
+        ctx.fillRect(dx + f * 19 + 2, by + 2, 15, bh - 4);
+      }
+      ctx.fillStyle = isCur ? "#FFB000" : "#8FA3AD";
+      ctx.font = "10px 'IBM Plex Mono', monospace";
+      ctx.fillText(`H${String(h + 1).padStart(2, "0")}`, dx + bandW + 6, by + bh - 2);
+    }
+
+    // Softmax Room Concentration (Finite Light Budget = 1.00)
+    const sy = dy + 12 * bandStep + 18;
+    ctx.fillStyle = "#FFB000";
+    ctx.font = "11px 'IBM Plex Mono', monospace";
+    ctx.fillText(`SOFTMAX BUDGET (Σ=1.00, T=${temperature.toFixed(2)})`, dx, sy);
+    const roomProbs = softmaxTemp(TF.room_softmax.map((r) => Math.max(0.005, r.prob)), temperature);
+    TF.room_softmax.forEach((r, idx) => {
+      const p = roomProbs[idx];
+      const ry = sy + 12 + idx * 17;
+      ctx.fillStyle = r.is_target ? "#FF2E93" : "#8FA3AD";
+      ctx.fillText(r.room, dx, ry + 10);
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      ctx.fillRect(dx + 42, ry + 2, 130, 9);
+      ctx.fillStyle = r.is_target ? "#FF2E93" : "#19D3E6";
+      ctx.fillRect(dx + 42, ry + 2, 130 * p, 9);
+      ctx.fillStyle = "#F2EFE4";
+      ctx.fillText(p.toFixed(2), dx + 178, ry + 10);
+    });
+  }
+
+  /* STAGE 4: The Furnace (FFN GELU Firing Matrix + Bar 32 LayerNorm Calm Bar) */
+  function drawFurnaceNorm(sec, secObj, beatPulse, W, H, y0, yH) {
+    const isCalm = secObj.stage === "layernorm";
+    const lay = TF.ffn_layers[layerIdx];
+
+    const lx = 54, topY = y0 + 38, fw = W * 0.56, fh = yH - 84;
+    ctx.fillStyle = isCalm ? "#19D3E6" : "#FFB000";
+    ctx.font = "14px 'IBM Plex Mono', monospace";
+    ctx.fillText(
+      isCalm
+        ? "BAR 32 · LAYER NORMALIZATION (CALM BAR · μ=0.00 · σ=1.00 · EVERYTHING LEVELS OUT)"
+        : `FEED-FORWARD FURNACE · L${String(layerIdx + 1).padStart(2, "0")} GELU NEURONS · 12 CHEST VENTS (HEAT ${lay.heat_index.toFixed(1)}/8)`,
+      lx,
+      y0 + 24
+    );
+
+    // 32 Firing Furnace Neuron Bars
+    const bw = fw / 32;
+    const baseLine = topY + fh * 0.62;
+    ctx.strokeStyle = "rgba(242,239,228,0.22)";
+    ctx.beginPath(); ctx.moveTo(lx, baseLine); ctx.lineTo(lx + fw, baseLine); ctx.stroke();
+
+    lay.neurons_32.forEach((v, i) => {
+      const animated = isCalm
+        ? 0.22 // Flattened uniformly to exact level during Bar 32 Calm Bar!
+        : v * (0.75 + 0.45 * beatPulse + 0.18 * Math.sin(sec * 7 + i));
+      const bh = Math.max(-fh * 0.25, Math.min(fh * 0.52, animated * 92));
+      const x = lx + i * bw + 2;
+      ctx.fillStyle = isCalm
+        ? "#19D3E6"
+        : bh > 50
+        ? "#FF2E93"
+        : bh > 0
+        ? "#FFB000"
+        : "#5E8F8A";
+      ctx.fillRect(x, bh >= 0 ? baseLine - bh : baseLine, bw - 4, Math.abs(bh));
+    });
+
+    // Right: GELU Activation Curve + Thermal Gauge
+    const rx = lx + fw + 34, rw = W - rx - 48;
+    ctx.strokeStyle = "rgba(255,176,0,0.32)";
+    ctx.strokeRect(rx, topY, rw, fh * 0.54);
+    ctx.strokeStyle = isCalm ? "#19D3E6" : "#FFB000";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let i = 0; i <= 80; i++) {
+      const xNorm = -3 + (i / 80) * 6;
+      const g = 0.5 * xNorm * (1 + Math.tanh(Math.sqrt(2 / Math.PI) * (xNorm + 0.044715 * xNorm * xNorm * xNorm)));
+      const px = rx + (i / 80) * rw;
+      const py = topY + fh * 0.45 - (g / 3.2) * (fh * 0.36);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.fillStyle = "#F2EFE4";
+    ctx.font = "11px 'IBM Plex Mono', monospace";
+    ctx.fillText("GELU(x) NEON ACTIVATION CURVE", rx + 10, topY + 18);
+
+    // 12 Vent Slots glowing amber & venting ash smoke
+    const vy = topY + fh * 0.60;
+    ctx.fillStyle = "#8FA3AD";
+    ctx.fillText("UNIT 4417 · 12 BACK VENT SLOTS", rx, vy);
+    for (let s = 0; s < 12; s++) {
+      const sy = vy + 10 + s * 10;
+      const g = isCalm ? 0.15 : Math.min(1, (lay.heat_index / 6) * (0.65 + 0.35 * Math.sin(sec * 6 + s)));
+      ctx.fillStyle = `rgba(255,176,0,${g.toFixed(2)})`;
+      ctx.fillRect(rx, sy, rw, 5);
+    }
+  }
+
+  /* STAGE 5: 12-Floor Glass Lift + Residual Stream + 13th Floor Lights Out */
+  function drawLiftResidual(sec, secObj, beatPulse, W, H, y0, yH) {
+    const isLightsOut = secObj.stage === "lightsout";
+    if (isLightsOut) {
+      // 13th Floor: Black room, ONLY the cursor slot + frozen human GHOST voice ("May—") on B3/Bb3!
+      ctx.fillStyle = "#030407";
+      ctx.fillRect(0, y0, W, yH);
+      // Glowing cursor slot in exact center
+      if (Math.floor(sec / 0.9375) % 2 === 0) {
+        ctx.fillStyle = "#F2EFE4";
+        ctx.shadowColor = "#F2EFE4";
+        ctx.shadowBlur = 26;
+        ctx.fillRect(W * 0.5 - 48, y0 + yH * 0.44, 96, 18);
+        ctx.shadowBlur = 0;
+      }
+      // Subtle frozen grain waveform for Track 19 GHOST ("May—")
+      ctx.strokeStyle = "rgba(169,214,229,0.52)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let x = W * 0.22; x <= W * 0.78; x += 3) {
+        const env = Math.sin(((x - W * 0.22) / (W * 0.56)) * Math.PI);
+        const y = y0 + yH * 0.65 + Math.sin(x * 0.08 + sec * 14) * Math.cos(x * 0.021) * 28 * env;
+        if (x === W * 0.22) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.fillStyle = "#A9D6E5";
+      ctx.font = "16px 'IBM Plex Mono', monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("13TH FLOOR · LIGHTS OUT · GHOST TRACE (B3 -> Bb3): \"May—\"", W * 0.5, y0 + yH * 0.78);
+      ctx.textAlign = "left";
+      return;
+    }
+
+    // 12-Unit Server Rack Elevator + Residual River of Light (each floor adds, never replaces!)
+    const lx = 70, rw = 420, topY = y0 + 24, rowH = (yH - 48) / 12;
+    const activeFloor = autoStage && secObj.stage === "lift"
+      ? Math.min(11, Math.floor(((sec - 82.5) / 11.25) * 12))
+      : layerIdx;
+
+    TF.residual_stream.forEach((fl, i) => {
+      const idxFromTop = 11 - i;
+      const y = topY + idxFromTop * rowH;
+      const passed = i <= activeFloor;
+      const isCur = i === activeFloor;
+      const normFrac = fl.total_norm / TF.residual_stream[11].total_norm;
+
+      ctx.fillStyle = isCur ? "rgba(255,46,147,0.24)" : passed ? "rgba(25,211,230,0.12)" : "rgba(255,255,255,0.03)";
+      ctx.strokeStyle = isCur ? "#FF2E93" : passed ? "#19D3E6" : "#24304C";
+      ctx.fillRect(lx, y + 2, rw, rowH - 4);
+      ctx.strokeRect(lx, y + 2, rw, rowH - 4);
+
+      // Residual bar accumulating across floors
+      ctx.fillStyle = isCur ? "#FF2E93" : passed ? "#19D3E6" : "#33415C";
+      ctx.fillRect(lx + 115, y + rowH * 0.34, (rw - 190) * normFrac, rowH * 0.34);
+
+      ctx.fillStyle = isCur ? "#FFB000" : "#F2EFE4";
+      ctx.font = "12px 'IBM Plex Mono', monospace";
+      ctx.fillText(`FL ${String(fl.layer).padStart(2, "0")} · ${fl.note.padEnd(2, " ")}`, lx + 12, y + rowH * 0.68);
+      ctx.fillStyle = "#A9D6E5";
+      ctx.fillText(`‖h‖=${fl.total_norm.toFixed(1)}`, lx + rw - 68, y + rowH * 0.68);
+    });
+
+    // Right side: Luminous Vertical Residual River + Floor 7 (Bb) 4-Frame Child Drawing Flash!
+    const rx = lx + rw + 60, rW = W - rx - 64;
+    const riverX = rx + rW * 0.25;
+    const riverW = 22 + activeFloor * 5.5;
+    const grad = ctx.createLinearGradient(0, y0 + yH, 0, y0);
+    grad.addColorStop(0, "rgba(25,211,230,0.35)");
+    grad.addColorStop(0.55, "rgba(255,176,0,0.75)");
+    grad.addColorStop(1, "rgba(255,46,147,0.95)");
+    ctx.fillStyle = grad;
+    ctx.shadowColor = "#FF2E93";
+    ctx.shadowBlur = 24;
+    ctx.fillRect(riverX - riverW * 0.5, topY + (11 - activeFloor) * rowH, riverW, (activeFloor + 1) * rowH);
+    ctx.shadowBlur = 0;
+
+    // Floor 7 (Bb): The 4-frame child's white-flower drawing easter egg from classroom 4417!
+    const boxX = rx + rW * 0.45, boxY = y0 + yH * 0.24, boxW = rW * 0.52, boxH = yH * 0.52;
+    ctx.strokeStyle = activeFloor === 6 ? "#FFB000" : "rgba(169,214,229,0.22)";
+    ctx.strokeRect(boxX, boxY, boxW, boxH);
+    ctx.fillStyle = activeFloor === 6 ? "rgba(242,239,228,0.92)" : "rgba(10,14,24,0.8)";
+    ctx.fillRect(boxX, boxY, boxW, boxH);
+    if (activeFloor === 6) {
+      // Child's crayon flower flash (only viewers who rewatch catch it!)
+      const fx = boxX + boxW * 0.5, fy = boxY + boxH * 0.48;
+      ctx.strokeStyle = "#5E8F8A"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(fx, fy + 68); ctx.lineTo(fx, fy); ctx.stroke();
+      ctx.fillStyle = "#FFFFFF";
+      for (let p = 0; p < 7; p++) {
+        const a = (p / 7) * Math.PI * 2;
+        ctx.beginPath(); ctx.arc(fx + Math.cos(a) * 18, fy + Math.sin(a) * 18, 9, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = "#D4A93A"; ctx.beginPath(); ctx.arc(fx, fy, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#A8483F";
+      ctx.font = "12px 'IBM Plex Mono', monospace";
+      ctx.fillText("FLOOR 7 (Bb) · 4-FRAME FLASH: CLASSROOM DRAWING", boxX + 10, boxY + boxH - 12);
+    } else {
+      ctx.fillStyle = "#8FA3AD";
+      ctx.font = "12px 'IBM Plex Mono', monospace";
+      ctx.fillText("RESIDUAL STREAM: h_(l+1) = h_l + Attn + FFN", boxX + 14, boxY + 28);
+      ctx.fillText("EACH FLOOR ADDS; NONE REPLACES.", boxX + 14, boxY + 50);
+      ctx.fillStyle = "#FFB000";
+      ctx.fillText("SET LAYER = L07 (Bb) FOR REWATCH EASTER EGG", boxX + 14, boxY + 84);
+    }
+  }
+
+  /* STAGE 6: Autoregressive Probability Jukebox (TARGET -> CONFIRMED -> 3 2 1 -> yes) */
+  function drawJukebox(sec, secObj, W, H, y0, yH) {
+    const isFluoro = secObj.stage === "lightson";
+    if (isFluoro) {
+      ctx.fillStyle = "#DCE3E6";
+      ctx.fillRect(0, y0, W, yH);
+    }
+    const stepIdx = autoStage
+      ? (sec < 118.5 ? 0 : sec < 120.5 ? 1 : sec < 122.4 ? 2 : 3)
+      : Math.min(3, Math.floor(layerIdx / 3));
+    const step = TF.jukebox_steps[stepIdx];
+    const probs = softmaxTemp(step.candidates.map((c) => Math.max(0.0005, c.prob)), temperature);
+
+    const lx = 68, topY = y0 + 52, bw = W - 136, rowH = Math.min(46, (yH - 120) / step.candidates.length);
+    ctx.fillStyle = isFluoro ? "#162228" : "#FFB000";
+    ctx.font = "14px 'IBM Plex Mono', monospace";
+    ctx.fillText(`AUTOREGRESSIVE NEXT-TOKEN JUKEBOX · STEP ${stepIdx + 1}/4 · CHOSEN: [ ${step.chosen} ]`, lx, y0 + 30);
+
+    step.candidates.forEach((cand, i) => {
+      const p = probs[i];
+      const y = topY + i * rowH;
+      const isWin = i === 0;
+      const isNo = cand.token.toUpperCase() === "NO";
+
+      ctx.fillStyle = isFluoro ? "rgba(22,34,40,0.08)" : "rgba(255,255,255,0.05)";
+      ctx.fillRect(lx + 150, y + 6, bw - 250, rowH - 14);
+      ctx.fillStyle = isWin ? "#FF2E93" : isNo ? "#A8483F" : "#19D3E6";
+      ctx.shadowColor = isWin ? "#FF2E93" : "transparent";
+      ctx.shadowBlur = isWin ? 14 : 0;
+      ctx.fillRect(lx + 150, y + 6, (bw - 250) * p, rowH - 14);
+      ctx.shadowBlur = 0;
+
+      ctx.fillStyle = isWin ? (isFluoro ? "#A8483F" : "#FF2E93") : isNo ? "#A8483F" : (isFluoro ? "#162228" : "#F2EFE4");
+      ctx.font = isWin ? "18px 'EB Garamond', sans-serif" : "14px 'IBM Plex Mono', monospace";
+      ctx.fillText(cand.token, lx, y + rowH * 0.65);
+
+      ctx.fillStyle = isFluoro ? "#162228" : "#F2EFE4";
+      ctx.font = "13px 'IBM Plex Mono', monospace";
+      ctx.fillText(`${(p * 100).toFixed(1)}%`, lx + bw - 82, y + rowH * 0.65);
+    });
+
+    // Bottom autoregressive feedback sequence
+    const seq = ["TARGET", "CONFIRMED", "3 · 2 · 1", "yes"].slice(0, stepIdx + 1).join("   ->   ");
+    ctx.fillStyle = isFluoro ? "#1B3B9C" : "#FF2E93";
+    ctx.font = "22px 'EB Garamond', sans-serif";
+    ctx.fillText(`OUTPUT STREAM:   ${seq}`, lx, y0 + yH - 22);
+  }
+
+  function render(sec) {
+    const W = canvas.width, H = canvas.height;
+    const bb = S.secToBarBeat(sec, 2);
+    tcReadout.textContent = `${S.formatTC(sec)} · BAR ${bb.bar}.${bb.beat} · ${bb.bpm} BPM`;
+    scrub.value = String(sec);
+
+    const secObj = findSection(sec);
+    const activeStage = mapStage(secObj);
+
+    // Scope aspect ratio transition (opens 4:3 -> 2.39:1 on Bar 9, snaps back to 4:3 at Lights On!)
+    const wantScope = scopeMode === "scope" || (scopeMode === "auto" && secObj.aspect === "scope");
+    stageEl.classList.toggle("letterbox-scope", wantScope);
+
+    // Reserve safe top/bottom strips inside active viewport so HUD chips NEVER overlap canvas graphics!
+    const rawY0 = wantScope ? H * 0.222 : 0;
+    const rawYH = wantScope ? H * 0.556 : H;
+    const y0 = rawY0 + 48;
+    const yH = rawYH - 92;
+
+    // 128 BPM kick/beat pulse
+    const beatPulse = Math.pow(Math.max(0, Math.cos(sec * (128 / 60) * Math.PI)), 4);
+
+    // Clear stage
+    ctx.fillStyle = "#07080C";
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle disco floor ambiance
+    const bgGrd = ctx.createRadialGradient(W * 0.5, H * 0.5, 60, W * 0.5, H * 0.5, W * 0.65);
+    bgGrd.addColorStop(0, `rgba(255, 46, 147, ${(0.07 + 0.05 * beatPulse).toFixed(3)})`);
+    bgGrd.addColorStop(0.6, "rgba(25, 211, 230, 0.03)");
+    bgGrd.addColorStop(1, "rgba(7, 8, 12, 1)");
+    ctx.fillStyle = bgGrd;
+    ctx.fillRect(0, y0, W, yH);
+
+    // Auto-advance layer during lift/chorus when synced
+    if (autoStage && secObj.stage === "lift") {
+      layerIdx = Math.max(0, Math.min(11, Math.floor(((sec - 82.5) / 11.25) * 12)));
+      slLayer.value = String(layerIdx);
+      valLayer.textContent = `L${String(layerIdx + 1).padStart(2, "0")}`;
+    }
+
+    if (activeStage === "tokens") drawTokensEmbeddings(sec, beatPulse, W, H, y0, yH);
+    else if (activeStage === "position") drawPositionalWaves(sec, beatPulse, W, H, y0, yH);
+    else if (activeStage === "attention") drawAttentionClub(sec, beatPulse, W, H, y0, yH);
+    else if (activeStage === "ffn") drawFurnaceNorm(sec, secObj, beatPulse, W, H, y0, yH);
+    else if (activeStage === "lift") drawLiftResidual(sec, secObj, beatPulse, W, H, y0, yH);
+    else drawJukebox(sec, secObj, W, H, y0, yH);
+
+    // Update HUD badges
+    const stMeta = STAGES.find((s) => s.id === activeStage) || STAGES[2];
+    hudSection.textContent = secObj.label.toUpperCase();
+    hudLayerHead.textContent = `LAYER ${String(layerIdx + 1).padStart(2, "0")} / 12 · HEAD ${String(headIdx + 1).padStart(2, "0")} / 12 (${TF.head_names[headIdx].toUpperCase()})`;
+    hudLove.textContent = `LOVE STORY: ${stMeta.love}`;
+    hudMath.textContent = `CAUSAL MASK: STRICT · TEMP T=${temperature.toFixed(2)} · HEAT=${TF.ffn_layers[layerIdx].heat_index.toFixed(1)}`;
+    hudSection.className = "hud-chip" + (secObj.stage === "lightson" ? " cold" : "");
+  }
+
+  const transport = new S.Transport({
+    trackId: 2,
+    duration: Math.max(142, T2.wav_duration_sec || 142),
+    wavUrl: "../" + T2.wav,
+    startTime: 38.2,
+    onTick: (sec) => render(sec),
+    onState: (st) => {
+      if (st.audioMode === "wav") {
+        audioPill.textContent = "WAV synced (track 2)";
+        audioPill.className = "audio-pill live";
+      } else if (st.audioMode === "synth") {
+        audioPill.textContent = "Synth clock (run serve.py for WAV)";
+        audioPill.className = "audio-pill synth";
+      }
+      if (typeof st.playing === "boolean") {
+        document.getElementById("btnPlay").textContent = st.playing ? "Pause" : "Play track 2 v8";
+      }
+    },
+  });
+
+  // Build manual stage tabs
+  const stageTabs = document.getElementById("stageTabs");
+  STAGES.forEach((st) => {
+    const b = document.createElement("button");
+    b.className = "btn";
+    b.textContent = st.label;
+    b.onclick = () => {
+      autoStage = false;
+      manualStage = st.id;
+      document.getElementById("btnAutoStage").textContent = "Stage: manual";
+      document.getElementById("btnAutoStage").classList.remove("active");
+      stageTabs.querySelectorAll("button").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      render(transport.time);
+    };
+    stageTabs.appendChild(b);
+  });
+
+  // Build token selector pills
+  const tokenStrip = document.getElementById("tokenStrip");
+  TF.tokens.forEach((tk, idx) => {
+    const d = document.createElement("button");
+    d.className = "tok-pill" + (tk.split ? " split" : "") + (idx === selectedTok ? " selected" : "");
+    d.innerHTML = `${tk.text.trim() || "\\n"}<small>#${tk.id}</small>`;
+    d.onclick = () => {
+      selectedTok = idx;
+      tokenStrip.querySelectorAll(".tok-pill").forEach((x, i) => x.classList.toggle("selected", i === idx));
+      render(transport.time);
+    };
+    tokenStrip.appendChild(d);
+  });
+
+  // Build Track 2 v8 section jump buttons
+  const secJump = document.getElementById("secJump");
+  T2.sections.forEach((s) => {
+    const b = document.createElement("button");
+    b.className = "btn";
+    b.textContent = s.label;
+    b.onclick = () => {
+      autoStage = true;
+      document.getElementById("btnAutoStage").textContent = "Stage: synced to v8";
+      document.getElementById("btnAutoStage").classList.add("active");
+      transport.seek(s.sec + 0.05);
+    };
+    secJump.appendChild(b);
+  });
+
+  slLayer.oninput = () => { layerIdx = Number(slLayer.value); valLayer.textContent = `L${String(layerIdx + 1).padStart(2, "0")}`; render(transport.time); };
+  slHead.oninput = () => { headIdx = Number(slHead.value); valHead.textContent = `H${String(headIdx + 1).padStart(2, "0")}`; render(transport.time); };
+  slTemp.oninput = () => { temperature = Number(slTemp.value); valTemp.textContent = temperature.toFixed(2); render(transport.time); };
+
+  document.getElementById("btnAutoStage").onclick = (e) => {
+    autoStage = !autoStage;
+    e.target.textContent = autoStage ? "Stage: synced to v8" : "Stage: manual";
+    e.target.classList.toggle("active", autoStage);
+    render(transport.time);
+  };
+  document.getElementById("btnScope").onclick = (e) => {
+    scopeMode = scopeMode === "auto" ? "scope" : scopeMode === "scope" ? "4x3" : "auto";
+    e.target.textContent = `AR: ${scopeMode.toUpperCase()}`;
+    render(transport.time);
+  };
+  document.getElementById("btnPlay").onclick = () => transport.toggle();
+  document.getElementById("btnReset").onclick = () => transport.seek(0);
+  document.getElementById("btnMute").onclick = (e) => { transport.setMuted(!transport.muted); e.target.textContent = transport.muted ? "Muted" : "Audio on"; };
+  scrub.oninput = () => transport.seek(Number(scrub.value));
+  document.getElementById("btnReels").onclick = (e) => { const on = stageEl.classList.toggle("show-reels"); e.target.classList.toggle("active", on); };
+  document.getElementById("btnCapture").onclick = () => chrome.setCapture(true, true);
+
+  document.getElementById("btnExportBlender").onclick = () => {
+    S.downloadJSON("t2_blender_tile_frames.json", {
+      target_script: "Models/build/g6_stage.py (T2_LGT_Tiles 8x6 grid + T2_PRP_Rack12)",
+      prompt: TF.prompt,
+      tokens: TF.tokens,
+      temperature,
+      floor_8x6_glow_by_layer: TF.blender_floor_8x6_by_layer,
+      rack_12_residual_stream: TF.residual_stream,
+      ffn_heat_by_layer: TF.ffn_layers.map((l) => ({ layer: l.layer, heat: l.heat_index })),
+    });
+  };
+
+  // Keep gentle idle shimmer when paused so mirror drum & Her column breathe smoothly
+  function idleAnim() {
+    if (!transport.playing) render(transport.time);
+    requestAnimationFrame(idleAnim);
+  }
+  render(transport.time);
+  requestAnimationFrame(idleAnim);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Everything Reminds Him</title>
+<link rel="stylesheet" href="lib/aiayn.css">
+</head><body>
+<canvas class="stage" id="c"></canvas>
+<div class="ctl">
+  <select id="pr" aria-label="words"><option value="command">her command</option><option value="hand">the hand</option><option value="yes">Track 1: the answer is yes</option><option value="track1">Track 1's whole vocabulary</option></select>
+  <button id="gl">the words it was never taught</button>
+</div>
+<script src="lib/aiayn.js"></script>
+<script src="lib/fonts/aiayn_pixel.js"></script>
+<script src="lib/art/art_util.js"></script>
+<script src="lib/art/art_glass.js"></script>
+<script src="data/gpt2_prompts.js"></script>
+<script src="data/gpt2_embeddings.js"></script>
+<script>
+const A = AIAYN, S = A.stage(document.getElementById("c"), { w: 1920, h: 1080 }), ctx = S.ctx, E = A.emb, G = A.gpt2;
+const ix = {}; E.ids.forEach((id, k) => (ix[id] = k));
+const glitch = new Set(E.glitch), t1 = new Set(E.track1);
+{ const m = [0, 1, 2].map((a) => { const v = E.xyz.map((p) => p[a]).sort((x, y) => x - y); return v[v.length >> 1]; }); E.xyz = E.xyz.map((p) => p.map((v, a) => v - m[a])); }
+let her = [], showGlitch = false, yaw = 0.6, pitch = 0.25, drag = null, focusK = -1;
+function setPrompt(k) { her = k === "track1" ? E.track1.slice() : G.prompts[k].ids.filter((id, i, a) => a.indexOf(id) === i); }
+document.getElementById("pr").onchange = (e) => setPrompt(e.target.value);
+document.getElementById("gl").onclick = (e) => { showGlitch = !showGlitch; e.target.classList.toggle("on", showGlitch); };
+const C = document.getElementById("c");
+C.onmousedown = (e) => (drag = [e.clientX, e.clientY, yaw, pitch]);
+addEventListener("mouseup", () => (drag = null));
+addEventListener("mousemove", (e) => { if (drag) { yaw = drag[2] + (e.clientX - drag[0]) * 0.005; pitch = A.clamp(drag[3] + (e.clientY - drag[1]) * 0.005, -1.2, 1.2); } hover(e); });
+const tip = A.tip();
+
+let proj = [];
+function draw(t, c) {
+  if (!drag) yaw += 0.0012;
+  ctx.fillStyle = A.C.black; ctx.fillRect(0, 0, S.w, S.h);
+  const R = Math.min(S.w, S.h) * 0.85, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), beat = c.q % 1;
+  proj = E.xyz.map(([x, y, z], k) => { const X = x * cy - z * sy, Z0 = x * sy + z * cy, Y = y * cp - Z0 * sp, Z = y * sp + Z0 * cp, f = 3 / (3.4 + Z);
+    return [S.w / 2 + X * R * f, S.h / 2 - Y * R * f, Z, f, k]; });
+  // ordinary words: dust
+  for (const [x, y, z, f, k] of proj) { const id = E.ids[k]; if (glitch.has(id) || t1.has(id)) continue;
+    ctx.fillStyle = A.rgba(A.C.paper, 0.14 + 0.3 * (f - 0.6)); ctx.fillRect(x, y, 1.3 * f, 1.3 * f); }
+  // Track 1's words: the classroom, in its own ice blue
+  for (const id of E.track1) { const p = proj[ix[id]]; if (!p) continue;
+    ctx.fillStyle = A.rgba(A.C.ice, 0.75); ctx.beginPath(); ctx.arc(p[0], p[1], 2.2 * p[3], 0, 7); ctx.fill();
+    A.text(ctx, E.pieces[ix[id]].trim(), p[0] + 5, p[1] - 4, { font: `${Math.round(10 * p[3])}px AiText`, color: A.C.ice, alpha: 0.3 }); }
+  // the words it was never taught: near the middle, nearly nothing
+  if (showGlitch) for (const id of E.glitch) { const p = proj[ix[id]]; if (!p) continue;
+    ctx.strokeStyle = A.rgba(A.C.red, 0.8); ctx.beginPath(); ctx.arc(p[0], p[1], 4, 0, 7); ctx.stroke();
+    const s = E.pieces[ix[id]]; if (/^[\x20-\x7e]+$/.test(s.trim()) && s.trim().length > 3) A.text(ctx, s.trim(), p[0] + 7, p[1] + 3, { font: "11px AiMono", color: A.C.red }); }
+  // her words: one is held per beat; its nearest meanings ring it
+  const k = Math.floor(c.q) % Math.max(1, her.length);
+  her.forEach((id, j) => { const p = proj[ix[id]]; if (!p) return; const on = j === k;
+    ctx.save(); ctx.shadowColor = A.C.magenta; ctx.shadowBlur = on ? 30 : 10; ctx.fillStyle = on ? A.C.paper : A.C.magenta;
+    ctx.beginPath(); ctx.arc(p[0], p[1], (on ? 5 : 3) * p[3], 0, 7); ctx.fill(); ctx.restore();
+    A.text(ctx, A.show(E.pieces[ix[id]]), p[0] + 8, p[1] - 8, { font: `${Math.round((on ? 22 : 14) * p[3])}px AiVoice`, color: on ? A.C.paper : A.C.magenta, alpha: on ? 1 : 0.75 }); });
+  const id = her[k], p = id != null && proj[ix[id]], nb = id != null && E.neighbours[id];
+  if (p && nb) nb.forEach(([nid, s, cos], m) => {
+    const a = m / nb.length * Math.PI * 2 + t * 0.15, r = (60 + (1 - cos) * 260) * (0.92 + 0.08 * Math.cos(beat * 6.283));
+    const x = p[0] + Math.cos(a) * r, y = p[1] + Math.sin(a) * r * 0.62;
+    ctx.strokeStyle = A.rgba(A.C.magenta, cos * 0.6); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(x, y); ctx.stroke();
+    A.text(ctx, A.show(s) || "∅", x, y, { font: "14px AiText", align: "center", base: "middle", color: A.C.paper, alpha: 0.4 + cos * 0.6 });
+    A.text(ctx, cos.toFixed(2), x, y + 15, { font: "10px AiMono", align: "center", color: A.C.ash });
+  });
+  if (id != null) A.text(ctx, `"${A.show(E.pieces[ix[id]])}" · token ${id} · 768 numbers · its 8 nearest meanings by direction (cosine)`, S.w / 2, S.h * 0.95, { font: "13px AiMono", align: "center", color: A.C.ash });
+}
+function hover(e) { let best = null, bd = 12; for (const p of proj) { const d = Math.hypot(p[0] - e.clientX, p[1] - e.clientY); if (d < bd) { bd = d; best = p; } }
+  if (!best) return tip.hide(); const k = best[4], id = E.ids[k];
+  tip.show(e.clientX, e.clientY, `"${A.show(E.pieces[k])}"  token ${id}\ndistance from the centre ${E.dist[k].toFixed(2)} (median ${E.medianDist})${glitch.has(id) ? "\nnever really taught" : ""}`); }
+
+A.hud({ no: "02 · VERSE 1 · BARS 13–16 · 0:22.5", title: "Everything Reminds Him", sub: "Embeddings. Each word is a point in a 768-dimensional sky. Words that mean alike sit close.",
+  bars: "loop bars 13–16", keys: [["drag", "turn the sky"]],
+  notes: `<h2>Embeddings</h2>
+  <p>The first thing the machine does with a token is look it up in a table: 50,257 rows, 768 numbers each. That row is the word's <b>embedding</b>, its place in a space with 768 directions. Nobody chose those numbers. Training moved them until words used alike ended up near each other.</p>
+  <h3>What you see</h3>
+  <p>3,700 common words, squeezed from 768 directions down to 3 (principal components) so a screen can hold them. That squeeze loses most of the detail, so the ring around her held word is measured in the full 768: its 8 nearest neighbours by angle (cosine similarity, 1 = same direction).</p>
+  <p>Ice blue: the words Track 1 taught it (docs/Lyrics.md). " hand" sits by "finger" and "arm". " tune" sits by "song", "melody", "refrain". " room" sits by "hallway" and "bedroom". The classroom is in there.</p>
+  <div class="crazy"><b>CRAZY · THE WORDS IT WAS NEVER TAUGHT</b><br>Press the button. Some tokens were in the vocabulary but almost never in the training text: control characters, broken bytes, "externalToEVA", "quickShip", "TheNitrome", "embedreportprint". Training never moved them, so they sit in a huddle near the middle of the sky. Ask a model to repeat one and it often cannot.</div>
+  <div class="crazy"><b>CRAZY · ARGET</b><br>"TARGET" is two tokens, " T" and "ARGET". "ARGET" alone is rare; rare tokens are barely trained, and barely trained tokens all point the same way. So the nearest neighbours of "ARGET", by direction, are blanks, control characters and "RandomRedditor". The second half of her most important word lives among the words nobody taught it.</div>
+  <div class="crazy"><b>CRAZY · NUMBERS ARE A NEIGHBOURHOOD</b><br>" 44" sits next to " 43", " 46", " 54", " 42". "17" next to "16", "18", "14". The machine has a sense that numbers are near each other, but not that 4417 is one number.</div>
+  <h3>For the film</h3>
+  <p>Videography: "Each tile rises into a star and his whole memory lights up around it; Track 1's images flicker in nearby constellations." This is that sky, measured.</p>` });
+setPrompt("command");
+A.fontsReady().then(() => A.run({ draw, startBar: 13, endBar: 17, dream: { bloom: 0.5, gel: ["#1630C8", 0.25], wet: 0.4, velvet: 0.3 }, poster: 15 }));
+</script>
+</body></html>

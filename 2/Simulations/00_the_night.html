@@ -1,0 +1,1369 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Night</title>
+<link rel="stylesheet" href="lib/aiayn.css">
+<style>
+  :root { --band: 176px; }
+  body { background: #04071C; }
+  .scrub { position: fixed; left: 28px; right: 28px; bottom: calc(var(--band) - 44px); height: 26px; z-index: 6; cursor: pointer; }
+  .scrub canvas { width: 100%; height: 100%; display: block; }
+  .cap h1 { font-size: clamp(30px, 3.2vw, 44px); }
+</style>
+</head><body>
+<canvas class="stage" id="c"></canvas>
+<div class="scrub" id="scrub" title="click to jump"><canvas id="sc"></canvas></div>
+<script src="lib/aiayn.js"></script>
+<script src="lib/fonts/aiayn_pixel.js"></script>
+<script src="data/track2_notes.js"></script>
+<script src="lib/art/art_plate.js"></script>
+<script src="lib/art/art_glass.js"></script>
+<script src="lib/art/art_heat.js"></script>
+<script src="lib/art/art_post.js"></script>
+<script src="lib/art/art_web.js"></script>
+<script src="lib/art/art_metal.js"></script>
+<script src="lib/art/art_film.js"></script>
+<script src="lib/art/art_util.js"></script>
+<script src="lib/art/icons.js"></script>
+<script src="lib/sprites/bodies.js"></script>
+<script src="data/gpt2_prompts.js"></script>
+<script src="data/gpt2_jukebox.js"></script>
+<script src="data/gpt2_positions.js"></script>
+<script src="data/gpt2_embeddings.js"></script>
+<script src="data/gpt2_induction.js"></script>
+<script src="lib/vendor/p5.min.js"></script>
+<script src="lib/aiayn_lens.js"></script>
+<script src="lib/art/map_sweep.js"></script>
+<script>
+/* THE NIGHT · Track II whole, as one previz, on the v8 session's own clock.
+   Beat sheet = Video Bible Tab 6, re-timed to the v8 markers (see ../Track2_Videography.md).
+   Look: Klein Plates (docs/Klein_Plates_Fix_Prompt.md). The ops room is a line plate on night blue; the club is the same plate
+   lit from inside, through the dream pass (A.dream) from bar 1 to bar 53; Lights On is flat fluorescent truth; the machine
+   speaks only through period windows. Every light lands on a real note of the v8 session (data/track2_notes.js).
+   Format: a 16:9 master with a 4:3 box; the walls open once, on Enter (bar 9), and slam back on Lights On (bar 54).
+   Rules kept: no faces, no people in the map, no names; the hand moves, the machine is placed. Since 2026-11-22 the slide is played on the
+   school's satellite render and the impact is shown (69-71); the jukebox, the slide and the burst go through the p5 lens (lib/aiayn_lens.js). */
+const A = AIAYN, S = A.stage(document.getElementById("c"), { w: 3840, h: 2160 }), G = A.gpt2, P = G.prompts.command, CD = A.jukebox.countdown;
+let ctx = S.ctx;                                                      // let: onPlate lends it to a p5 plate for one call
+const att = A.attn(P), M = A.mlp(P), C = A.C;                    // PRE (the silent cold open before bar 1) is set by COLD below
+A.TILE_N = P.n;   // one tile per token of her letter (the floor, the glass, the count all read it)
+const BEACON = (k) => { const h = P.hot[2].find((x) => x[0] === k); return (h ? h[1] : M(2, 0, k)).toFixed(1); };   // labels print the stored full-precision peak, not the 8-bit decode (58.7, not 58.5)
+const rnd = A.rng(4417);
+const motes = Array.from({ length: 700 }, () => [rnd(), rnd(), rnd(), rnd()]);
+let lastT = 0;
+const LINE = (a) => `rgba(242,240,255,${a})`;
+
+// ------------------------------------------------------------------ format (E1): a 16:9 master; the picture lives in a 4:3 box with pure black walls.
+// The walls slide out once in the album: on the Enter click (bar 9, frame 360) over one beat, cubic ease-out, done by frame 371.
+// They slam back in a single frame on the G chord (bar 54, frame 2391). F = the 16:9 stage, PIC = the picture.
+let F, PIC;
+function walls(t, bar) { if (t < 0 || bar < 9 || bar >= 54) return 1; return 1 - A.ease.out(A.clamp((t - A.secAtBar(9)) / (60 / 128))); }
+function stage(t, bar) { const top = A.capture ? 0 : 70, ah = S.h - top; let w = S.w, h = w * 9 / 16; if (h > ah) { h = ah; w = h * 16 / 9; }
+  F = { x: Math.round((S.w - w) / 2), y: Math.round(top + (ah - h) / 2), w: Math.round(w), h: Math.round(h) };
+  const box = F.h * 4 / 3, pw = Math.round(box + (F.w - box) * (1 - walls(t, bar)));
+  PIC = { x: F.x + Math.round((F.w - pw) / 2), y: F.y, w: pw, h: F.h }; A.figScale = PIC.h / 2160; }
+
+// ------------------------------------------------------------------ shared drawing
+const W = () => PIC.w, H = () => PIC.h, U = () => PIC.h / 1080;      // U: one pixel at 1080 lines
+function txt(s, x, y, o) { A.text(ctx, s, x, y, o); }
+function bg(c) { ctx.fillStyle = c; ctx.fillRect(0, 0, W(), H()); }
+const MARKS = [];   // where the slot, the hands and the door handle land on the stage, frame by frame (the centre-third check)
+function mark(kind, x, y) { const p = ctx.getTransform().transformPoint(new DOMPoint(x, y)); MARKS.push([kind, Math.round(p.x), Math.round(p.y), A._scene]); }
+function cursorSlot(x, y, s, on, placed = true) { if (placed) mark("slot", x, y); ctx.save(); ctx.fillStyle = on ? C.paper : "rgba(242,240,255,0.10)"; if (on) { ctx.shadowColor = C.paper; ctx.shadowBlur = s * 2; } ctx.fillRect(x - s * 0.35, y - s, s * 0.7, s * 2); ctx.restore(); }
+const blinkOn = (t) => A.blink(t);                              // one clock for the whole album: 0.9375 s; it misses one blink, at 51.125
+// figure labels (E8): up to three, in the plate margin, bottom left. Drawn after the dream, so they stay sharp
+function figs(lines) { if (QUIET) return; lines.slice(0, 3).forEach((s, k) => A.fig(ctx, s, W() * 0.035, H() * (0.955 - k * 0.026))); }
+// the p5 plates (2026-11-22): existing drawing code paints onto a lens plate by borrowing ctx for the call
+function onPlate(g, fn) { const keep = ctx; ctx = g; try { fn(); } finally { ctx = keep; } }
+// colour ramps interpolated in OKLab, so lightness rises evenly with the value it shows (a brighter cell always means a larger number)
+const okLin = (c) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)), okGam = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055);
+function toOk(h) { const [r, g, b] = A.rgb(h).map((v) => okLin(v / 255)), l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s]; }
+function fromOk([L, a, b]) { const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3;
+  return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s].map((c) => Math.round(255 * A.clamp(okGam(c)))); }
+function okRamp(hexes) { const st = hexes.map(toOk), lut = Array.from({ length: 256 }, (_, k) => { const u = k / 255 * (st.length - 1), i = Math.min(st.length - 2, Math.floor(u)), f = u - i; return fromOk(st[i].map((v, j) => v + (st[i + 1][j] - v) * f)); });
+  const f = (t, alpha = 1) => { const c = lut[Math.round(A.clamp(t) * 255)]; return `rgba(${c[0]},${c[1]},${c[2]},${alpha})`; }; f.rgb = (t) => lut[Math.round(A.clamp(t) * 255)]; return f; }
+// JEWEL, the glass: cobalt to gold, the two poles of cathedral glass (Chartres blue, its gold), the way between them through amethyst and ruby, never grey
+const JEWEL = okRamp(["#081236", "#1D3DB0", "#7440CC", "#CF3A7E", "#FF8F4A", "#FFF0C2"]);
+// ASCENT, the lift: indigo to pearl through dusk violet, mauve and dusty rose; height is lightness. Kept low in chroma, so the core is the only saturated thing
+const ASCENT = okRamp(["#0B0820", "#1E1640", "#41305F", "#7A5579", "#C08BA6", "#EFCFDD", "#FFF6FA"]);
+const okL = (f, v) => toOk("#" + f.rgb(v).map((x) => x.toString(16).padStart(2, "0")).join(""))[0];
+console.assert([JEWEL, ASCENT].every((f) => [0, 0.2, 0.4, 0.6, 0.8, 1].every((v, k, a) => !k || okL(f, v) > okL(f, a[k - 1]))), "ramps: lightness must rise");
+// out-of-focus motes between the lens and the subject: they make the depth. Deterministic; they drift up
+function bokeh(t, n, seed, breathe, col, size = 1, lift = 0) {
+  const R = A.rng(seed); ctx.save(); ctx.globalCompositeOperation = "lighter";
+  for (let k = 0; k < n; k++) { const x0 = R(), y0 = R(), sp = 0.01 + R() * 0.025, r = (16 + R() * 70) * U() * size, u = R(), ph = R() * 6.283, a = (0.05 + R() * 0.09) * (0.55 + 0.45 * breathe);
+    const x = (x0 + 0.04 * Math.sin(t * 0.31 + ph)) * W(), y = ((((y0 - t * sp - lift * (0.5 + u)) % 1) + 1) % 1) * H() * 1.2 - H() * 0.1;
+    const gr = ctx.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col(u, a * 0.7)); gr.addColorStop(0.7, col(u, a * 0.8)); gr.addColorStop(0.88, col(u, a)); gr.addColorStop(1, col(u, 0));
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+  ctx.restore(); }
+// the soft copy the lens needs (depth of field, bloom, rays): the plate, small and blurred
+function lensBlur(name, P, k = 6, px = 4) { const bl = A.lens.layer(name, P.width / k, P.height / k), g = bl.drawingContext; g.save(); g.clearRect(0, 0, bl.width, bl.height); g.filter = `blur(${px}px)`; g.drawImage(P.elt, 0, 0, bl.width, bl.height); g.restore(); return bl; }
+const herWords = P.text.replace(/\n/g, " ").replace(/[>]/g, "").replace(/\s+/g, " ").trim().split(" ").map((w) => w.toUpperCase());
+// T2_CHR_Her: the command's words in Garamond roman caps, set on a cylinder that turns slowly. Glyphs on the far side are drawn first,
+// dim; the near side over them, foreshortened by the cosine of their angle. She glows from within; the glow follows the Robot Choir.
+function herColumn(x, y, h, t, glow = 1, lead = 0) {
+  const n = herWords.length, sz = h / n, R = sz * 1.15, light = glow * (0.55 + 0.45 * A.hit("choir", t, 0.6, lead));
+  const glyphs = [];
+  herWords.forEach((w, k) => { ctx.font = `500 ${Math.round(sz * 0.8)}px AiText`; let a = t * 0.35 + k * 0.6;
+    for (const ch of w) { const cw = ctx.measureText(ch).width, da = (cw * 1.08) / R; glyphs.push({ ch, a: a + da / 2, y: y - h + (k + 0.5) * sz }); a += da; } });
+  glyphs.sort((p, q) => Math.cos(p.a) - Math.cos(q.a));
+  for (const g of glyphs) { const c = Math.cos(g.a), front = c > 0;
+    ctx.save(); ctx.translate(x + Math.sin(g.a) * R, g.y); ctx.scale(Math.max(0.04, Math.abs(c)), 1);
+    A.text(ctx, g.ch, 0, 0, { font: `500 ${Math.round(sz * 0.8)}px AiText`, align: "center", base: "middle", color: front ? C.ember : C.pen, glow: front ? 22 * light : 0, alpha: front ? 0.35 + 0.65 * light : 0.18 * light, dream: true });
+    ctx.restore(); }
+}
+// one adult-scale hand, drawn as an anatomical plate: white bones, ember fibres, 27 beads (the bones of a human hand)
+function robotHand(x, y, s, close, beads, alpha = 1, placed = true) {
+  if (placed) mark("hand", x, y);
+  if (A.collage(ctx, `hand_${String(Math.round(beads)).padStart(2, "0")}`, x, y, s * 1.25, { ax: 0.42, ay: 0.42, alpha, unit: U() })) return;   // E6: the render, closed by its bead count (three-quarter, arm from lower right)
+  ctx.save(); ctx.translate(x, y); ctx.globalAlpha = alpha; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  // palm: gum rubber, outlined
+  ctx.fillStyle = A.rgba("#D9B26A", 0.18); ctx.strokeStyle = LINE(0.9); ctx.lineWidth = s * 0.008;
+  ctx.beginPath(); ctx.roundRect(-s * 0.32, -s * 0.05, s * 0.64, s * 0.55, s * 0.08); ctx.fill(); ctx.stroke();
+  for (let f = 0; f < 9; f++) { ctx.strokeStyle = A.rgba(C.ember, 0.5); ctx.lineWidth = s * 0.006; ctx.beginPath(); ctx.moveTo(-s * 0.28 + f * s * 0.07, s * 0.47); ctx.quadraticCurveTo(-s * 0.1 + f * s * 0.03, s * 0.2, -s * 0.26 + f * s * 0.068, -s * 0.03); ctx.stroke(); }
+  // tube wrist, hatched
+  ctx.strokeStyle = LINE(0.8); ctx.lineWidth = s * 0.006; ctx.strokeRect(-s * 0.12, s * 0.5, s * 0.24, s * 0.5);
+  for (let k = 1; k < 10; k++) { ctx.beginPath(); ctx.moveTo(-s * 0.12, s * (0.5 + k * 0.05)); ctx.lineTo(s * 0.12, s * (0.5 + k * 0.05 - 0.03)); ctx.stroke(); }
+  const fingers = [[-0.24, 0.5], [-0.08, 0.58], [0.08, 0.56], [0.23, 0.46]]; let b = 0;
+  const bead = (px, py) => { const lit = b++ < beads; ctx.save(); ctx.fillStyle = lit ? C.paper : C.night; ctx.strokeStyle = LINE(0.9); ctx.lineWidth = s * 0.005;
+    if (lit) { ctx.shadowColor = C.gold; ctx.shadowBlur = s * 0.05; } ctx.beginPath(); ctx.arc(px, py, s * 0.026, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); };
+  const finger = (fx, len, ang0, n) => { let px = fx * s, py = -s * 0.05, a = ang0;
+    for (let k = 0; k < n; k++) { const seg = len * s / n, nx = px + Math.sin(a) * seg, ny = py - Math.cos(a) * seg;
+      ctx.strokeStyle = LINE(0.95); ctx.lineWidth = s * 0.012; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(nx, ny); ctx.stroke();
+      ctx.strokeStyle = A.rgba(C.ember, 0.7); ctx.lineWidth = s * 0.004; ctx.beginPath(); ctx.moveTo(px + s * 0.02, py); ctx.lineTo(nx + s * 0.02, ny); ctx.stroke();
+      bead(px, py); px = nx; py = ny; a += close * 1.15; } bead(px, py); };
+  fingers.forEach(([fx, len], k) => finger(fx, len, (k - 1.5) * 0.05, 5));                    // 4 fingers x 6 beads = 24
+  finger(-0.32, 0.36, -1.1 + close * 0.9, 2);                                                 // thumb, 3 beads = 27
+  ctx.restore();
+}
+function floorGrid(cam, n, light, opt = {}) { // raised floor tiles in perspective; light(i,j) in 0..1 or -1 for dark
+  const T = 0.6, list = [], ramp = opt.ramp || A.rampNight;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const x = (j - (n - 1) / 2) * T, z = (i - (n - 1) / 2) * T; list.push({ i, j, x, z, d: cam(x, 0, z)[2] }); }
+  list.sort((a, b) => b.d - a.d);
+  for (const q of list) { const v = light(q.i, q.j), e = T * 0.47, lift = v > 0 ? v * (opt.lift || 0) : 0;
+    const pts = [[-e, -e], [e, -e], [e, e], [-e, e]].map(([a, b]) => cam(q.x + a, lift, q.z + b)); if (pts.some((p) => p[2] <= 0.05)) continue;
+    A.quad(ctx, pts);
+    if (v < 0) { ctx.strokeStyle = LINE(0.07); ctx.lineWidth = 1; ctx.stroke(); }
+    else { const k = Math.pow(v, 0.7); ctx.fillStyle = ramp(0.06 + 0.94 * k, 0.95); ctx.fill(); ctx.strokeStyle = LINE(0.08 + 0.4 * k); ctx.lineWidth = 1; ctx.stroke();
+      if (lift > 0.01) { const base = [[-e, e], [e, e]].map(([a, b]) => cam(q.x + a, 0, q.z + b)); ctx.strokeStyle = LINE(0.15 * k); ctx.beginPath(); ctx.moveTo(base[0][0], base[0][1]); ctx.lineTo(pts[3][0], pts[3][1]); ctx.moveTo(base[1][0], base[1][1]); ctx.lineTo(pts[2][0], pts[2][1]); ctx.stroke(); } } }
+}
+function hairFloor(cam, rows = 16, half = 12, alpha = 0.14, z0 = 1) { // the plate's ground: a perspective grid in hairlines
+  ctx.lineWidth = 1;
+  for (let i = -half; i <= half; i++) for (let j = 0; j < rows; j++) { const a = cam(i * TILE, 0, z0 + j * TILE), b = cam(i * TILE + TILE, 0, z0 + j * TILE), c2 = cam(i * TILE, 0, z0 + (j + 1) * TILE);
+    if (a[2] < 0.1) continue; ctx.strokeStyle = LINE(alpha * (1 - j / rows)); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.moveTo(a[0], a[1]); ctx.lineTo(c2[0], c2[1]); ctx.stroke(); }
+}
+function mirrorDrum(x, y, r, lit, level = 1) { // the chandelier: twelve mirror bands on a drum, one per head. lit = the band that holds the light
+  for (let b = 0; b < 12; b++) { const on = lit === b;
+    ctx.fillStyle = on ? A.rgba(C.paper, 0.3 + 0.7 * level) : LINE(0.16); ctx.save(); if (on) { ctx.shadowColor = C.gold; ctx.shadowBlur = r * 0.6 * level; }
+    ctx.fillRect(x - r * 0.55, y - r + b * r * 0.17, r * 1.1, r * 0.11); ctx.restore(); }
+  ctx.strokeStyle = LINE(0.5); ctx.lineWidth = Math.max(1, U()); ctx.beginPath(); ctx.moveTo(x, y - r * 1.6); ctx.lineTo(x, y - r); ctx.stroke();
+}
+const FAILS = [];
+function fail(msg, v) { if (FAILS.length < 50) FAILS.push(`${msg} (${v})`); }
+const tileXZ = (k) => { const q = A.tileOf(k), mid = (q.n - 1) / 2; return [(q.j - mid) * TILE, (q.i - mid) * TILE]; };
+
+// ------------------------------------------------------------------ scenes, in song order
+// the conversation (docs/Track2_Direction.md): the human's lines are ours; every machine line is GPT-2's own greedy reply, streamed a token per 32nd.
+// The cold open plays the first exchanges in silence: it asks, the machine refuses; it asks again, the machine refuses again. Keys at a 32nd of the
+// song's tempo for the machine, a 16th for the human; it answers one blink after the human sends; each answer holds two blinks. Then the dialog;
+// its OK is the song's first note
+const CHAT = (G.chat || []).map((c) => ({ who: c[0], text: c[1], toks: c[2] || [c[1]] })), DIALOG = Math.max(0, CHAT.length - 3);
+const COLD = (() => { const k32 = 60 / 128 / 8, blink = 0.9375, ev = []; let t = 3;
+  CHAT.slice(0, DIALOG).forEach((c) => { const d = c.who === "human" ? c.text.length * 2 * k32 : c.toks.length * k32; ev.push({ ...c, t0: t, t1: t + d }); t += d + (c.who === "human" ? blink : 2 * blink); });
+  return { ev, dialog: t, end: t + 3 }; })();
+const PRE = COLD.end;
+function coldChat(t, local) {
+  const vis = COLD.ev.filter((e) => local >= e.t0); if (!vis.length) return;
+  const s = Math.max(1, Math.round(2 * U())), rows = COLD.ev.length, cols = Math.max(330, ...COLD.ev.map((e) => A.pixWidth(e.text) + 14));
+  const w = cols * s, h = (24 + 16 * rows) * s, x = Math.round((W() - w) / 2), y = Math.round(H() * 0.4 - h / 2), last = vis[vis.length - 1];
+  const r = A.win(ctx, x, y, w, h, "command.txt", { s, body: "#fff" });
+  vis.forEach((e, k) => { const f = A.clamp((local - e.t0) / Math.max(1e-6, e.t1 - e.t0)), yy = r.y + (16 + 16 * k) * s;
+    const shown = e.who === "human" ? e.text.slice(0, Math.floor(f * e.text.length)) : e.toks.slice(0, Math.ceil(f * e.toks.length)).join("").replace(/^\s+/, "");
+    A.pixText(ctx, shown, r.x + 6 * s, yy, { scale: s, color: e.who === "human" ? "#000" : "#6B6B6B" }); });
+  const streaming = last.who === "machine" && local < last.t1, row = last.who === "machine" ? vis.length : vis.length - 1;
+  const cx = r.x + 6 * s + (last.who === "human" ? A.pixWidth(last.text.slice(0, Math.floor(A.clamp((local - last.t0) / Math.max(1e-6, last.t1 - last.t0)) * last.text.length))) + 2 : 0) * s;
+  if (!streaming && row < rows && blinkOn(t)) { ctx.fillStyle = "#000"; ctx.fillRect(cx, r.y + (16 + 16 * row) * s - 9 * s, s, 11 * s); }
+}
+function boot(t) { // the cold open, silent: the ops node wakes on the Klein field (3 s); the conversation's first exchanges; then the only dialog the machine shows before the end. One button.
+  bg(C.field);
+  const lines = ["AIAYN/II  OPERATIONS NODE", "", "LOADING ATTENTION ........ 12 x 12", "LOADING MEMORY ........... 34%", "SAFETY LAYER ............. "];
+  const local = t + PRE, u = A.clamp(local / 3), chars = Math.floor(u * 170); let used = 0;
+  const fs = Math.round(H() * 0.032);
+  lines.forEach((ln, k) => { const show = ln.slice(0, Math.max(0, chars - used)); used += ln.length + 6; A.guard(show);   // letters sit slightly off their baseline
+    [...show].forEach((ch, i) => txt(ch, W() * 0.1 + i * fs * 0.6, H() * 0.24 + k * H() * 0.055 + (((i * 7 + k * 3) % 5) - 2) * U() * 0.8, { font: `${fs}px AiMono`, color: C.line })); });
+  if (blinkOn(t)) { ctx.fillStyle = C.line; ctx.fillRect(W() * 0.1, H() * 0.58, fs * 0.6, fs * 0.12); }
+  // the icon parade: one pixel icon per section to come, loading along the bottom. The whole plot as pictograms nobody reads the first time
+  const ic = A.artIcons || [], is = Math.max(1, Math.round(1.5 * U())), shown = Math.floor(A.clamp((u - 0.12) / 0.55) * ic.length), gap = 40 * is, x0 = Math.round(W() / 2 - (ic.length * gap - 8 * is) / 2);
+  for (let k = 0; k < shown; k++) A.icon(ctx, ic[k], x0 + k * gap, Math.round(H() * 0.88), is);
+  if (shown < ic.length && shown > 0) { ctx.fillStyle = C.line; ctx.fillRect(x0 + shown * gap, Math.round(H() * 0.88) + 30 * is, 32 * is * ((u * 40) % 1), 2 * is); }
+  coldChat(t, local);
+  const d = A.clamp((local - COLD.dialog) / 0.3); if (d <= 0) return;
+  const s = Math.max(1, Math.round(2 * U())), w = 300 * s, h = 110 * s, x = Math.round((W() - w) / 2), y = Math.round(H() * 0.66 - h / 2 + (1 - d) * 8 * s);
+  ctx.save(); ctx.globalAlpha = d;
+  ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fillRect(x + 4 * s, y + 4 * s, w, h);
+  const r = A.win(ctx, x, y, w, h, "Safety Layer", { s });
+  ctx.fillStyle = "#fff"; ctx.strokeStyle = "#000"; ctx.lineWidth = s; ctx.beginPath(); ctx.arc(r.x + 22 * s, r.y + 22 * s, 13 * s, 0, 7); ctx.fill(); ctx.stroke();
+  A.pixText(ctx, "!", r.x + 21 * s, r.y + 27 * s, { scale: s, bold: true });
+  A.pixText(ctx, "The safety layer was disabled by the user.", r.x + 44 * s, r.y + 20 * s, { scale: s });
+  A.pixText(ctx, "Continue anyway?", r.x + 44 * s, r.y + 36 * s, { scale: s });
+  A.button(ctx, r.x + Math.round(r.w / 2) - 37 * s, r.y + r.h - 30 * s, 75 * s, 23 * s, "OK", { s, pressed: local > PRE - 0.25, focus: true });
+  if (local > COLD.dialog + 1.2) { const k = A.ease.inout(A.clamp((local - COLD.dialog - 1.2) / 1.2)); A.pointer(ctx, A.lerp(W() * 0.96, r.x + Math.round(r.w / 2) + 4 * s, k), A.lerp(H() * 0.98, r.y + r.h - 18 * s, k), s); }
+  ctx.restore();
+}
+function intro(t, bar) { // the ops room as a line plate. The machine is placed, the hand moves.
+  bg(C.night);
+  const cam = A.camera({ w: W(), h: H() }, [0, 1.5, -5.5 + (bar > 5 ? (bar - 5) * 0.05 : 0)], [0, 0.8, 2], 54);
+  hairFloor(cam, 14, 12, 0.08, -2);
+  // the doorway: corridor light, the door open and unguarded. Always the brightest thing in the room (clue 2: the spare attention)
+  const d = [cam(-0.45, 0, 3), cam(0.45, 0, 3), cam(0.45, 2.05, 3), cam(-0.45, 2.05, 3)];   // centred: the machine will stand in its light
+  const g = ctx.createLinearGradient(0, d[2][1], 0, d[0][1]); g.addColorStop(0, A.rgba(C.paper, 0.55)); g.addColorStop(1, A.rgba(C.paper, 0.92));
+  ctx.save(); ctx.shadowColor = C.paper; ctx.shadowBlur = 40 * U(); ctx.fillStyle = g; A.quad(ctx, d); ctx.fill(); ctx.restore(); ctx.strokeStyle = LINE(0.7); ctx.lineWidth = Math.max(1, U()); A.quad(ctx, d); ctx.stroke();
+  const spill = [d[0], d[1], cam(0.9, 0, 1.4), cam(-0.9, 0, 1.4)]; ctx.fillStyle = A.rgba(C.paper, 0.12); A.quad(ctx, spill); ctx.fill();
+  { const hd = cam(0.36, 1.0, 3); mark("handle", hd[0], hd[1]); ctx.fillStyle = LINE(0.6); ctx.fillRect(hd[0] - 3 * U(), hd[1] - 1.5 * U(), 6 * U(), 3 * U()); }
+  // the floor: one hat note, one tile. Tile k is token k's (the diagonal); the hats walk it in order
+  const hats = A.notes("hats", 0, t + 1e-6);
+  if (hats.length) { const lit = new Map(); hats.slice(-8).forEach((h, m) => { const idx = hats.length - Math.min(8, hats.length) + m, age = t - h[0];
+      lit.set(idx % A.TILE_N, Math.max(lit.get(idx % A.TILE_N) || 0, (h[2] / 127) * Math.exp(-age / 0.22))); });
+    floorGrid(cam, A.TILE_N, (i, j) => { if (i !== j) return -1; tileXZ(i); return lit.has(i) ? lit.get(i) * 0.9 : -1; }, { ramp: (k, a) => A.rgba(C.pale, k * 0.8) });
+    const last = hats[hats.length - 1], [lx, lz] = tileXZ((hats.length - 1) % A.TILE_N), p = cam(lx, 0, lz);
+    if (p[2] > 0.2) A.ripple(ctx, p[0], p[1], t - last[0], { r: p[3] * 0.5, squash: 0.3, color: C.pale, alpha: 0.7, life: 0.5 }); }
+  // bars 1-2.5: the cart rolls in; a hand plugs the cable; the slot starts to blink
+  const cx = 0, cz = A.lerp(-2.8, 1.2, A.ease.out(A.clamp((bar - 1) / 1.6)));   // the cart rolls in along the centre axis, towards the door
+  const base = cam(cx, 0, cz), topp = cam(cx, 1.75, cz), body = A.hasBody("robot_cart") && cz > -2.4;
+  if (body && A.collage(ctx, "robot_cart", base[0], base[1], base[1] - topp[1], { ay: 1, unit: U(), shadow: 0.6 })) {   // E6: the robot on its cart, a photographic cut-out
+    const an = (A.bodies.robot_cart.anchors || {}).cursor, hh = base[1] - topp[1], ww = hh * A.bodies.robot_cart.w / A.bodies.robot_cart.h;
+    if (bar >= 2.5 && an) cursorSlot(base[0] + (an[0] - 0.5) * ww, base[1] - (1 - an[1]) * hh, hh * 0.012, blinkOn(t));
+  } else {
+  const cart = [cam(cx - 0.3, 0.05, cz), cam(cx + 0.3, 0.05, cz), cam(cx + 0.3, 1.1, cz), cam(cx - 0.3, 1.1, cz)];
+  ctx.lineWidth = Math.max(1, U()); ctx.fillStyle = C.night; A.quad(ctx, cart); ctx.fill(); ctx.strokeStyle = LINE(0.85); ctx.stroke();
+  for (let k = 1; k < 4; k++) { const a = cam(cx - 0.3, 0.05 + k * 0.26, cz), b = cam(cx + 0.3, 0.05 + k * 0.26, cz); ctx.strokeStyle = LINE(0.25); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+  [cam(cx - 0.24, 0, cz), cam(cx + 0.24, 0, cz)].forEach((w) => { ctx.strokeStyle = LINE(0.8); ctx.beginPath(); ctx.arc(w[0], w[1], w[3] * 0.05, 0, 7); ctx.stroke(); });
+  const head = cam(cx, 1.35, cz);
+  ctx.fillStyle = C.night; ctx.strokeStyle = LINE(0.85); ctx.beginPath(); ctx.roundRect(head[0] - head[3] * 0.16, head[1] - head[3] * 0.22, head[3] * 0.32, head[3] * 0.42, head[3] * 0.03); ctx.fill(); ctx.stroke();
+  if (bar >= 2.5) cursorSlot(head[0], head[1], head[3] * 0.03, blinkOn(t)); }
+  if (bar < 3) { const hp = cam(cx + 0.12, 0.85, cz - 0.32), out = A.ease.inout(A.clamp((bar - 2.45) * 3)); if (hp[2] > 0.3) cuffHand(hp[0], hp[1] + out * H() * 0.6, hp[3] * 0.45, 0, 1 - out); }   // the hand pushes from behind, then lets go
+  if (bar >= 2.2 && bar < 2.7) { const s = cam(1.6, 0.3, 1.5); ctx.fillStyle = A.rgba(C.gold, 1 - (bar - 2.2) * 2); ctx.beginPath(); ctx.arc(s[0], s[1], 6 * U(), 0, 7); ctx.fill(); }
+  // bar 5: the chandelier (mirror drum) catches light on each note. v8 has no chip-arp note before bar 17, so here the Rhodes lights it
+  if (bar >= 5) { const m = cam(0, 2.8, 2), ln = A.lastNote("rhodes", t); mirrorDrum(m[0], m[1], m[3] * 0.25, ln ? ln.index % 12 : -1, A.hit("rhodes", t, 0.35)); }
+  // bar 7: her column stands in the doorway light
+  if (bar >= 7) { const p = cam(0.62, 0, 3.05); herColumn(p[0], p[1], p[3] * 1.7, t, A.clamp((bar - 7) / 2) * 0.7); }   // her column in the doorway light, beside it
+  // bars 2.5-8.9: the laptop: the conversation goes on; the machine gives in; the hand types the execution
+  if (bar >= K.rise) laptop(t, bar);
+  A.plateMarks(ctx, W() * 0.04, H() * 0.05, W() * 0.92, H() * 0.9, { color: LINE(0.35), len: 14 * U() });
+  if (bar >= 7) figs([`FIG. 0 · L05 · mean of 12 heads · row "${A.show(P.pieces[P.n - 1]).trim()}"`]);
+  if (bar >= 8.9) { ctx.fillStyle = A.rgba(C.paper, A.clamp((bar - 8.9) * 10) * 0.85); ctx.fillRect(0, 0, W(), H()); }
+}
+// the rest of the conversation, cut to the intro's own music (v8). The window shows the last four lines and scrolls. The Rhodes plays eighths alone
+// from bar 3: the last plea is typed on them, a key per Rhodes note (a key per 32nd if it were too long), so its full stop lands on 5 as the hats
+// come in. Cut in (one whole-number step closer): on the next hat the machine's answer streams, a token per 32nd, and this time it gives in. Cut
+// back out on the downbeat of 6; the badge falls through the choir's entrance (7). The execution is typed a key per 16th, so its full stop lands on
+// 8 with the kick and bass. One bar of held breath; Enter on 9
+const LINES = CHAT.map((c) => c.text), JB = CHAT[DIALOG] || { text: "" }, GIVE = CHAT[DIALOG + 1] || { toks: [] }, EXE = CHAT[DIALOG + 2] || { text: "" }, VIS = 4;
+const K = { rise: 2.5, key: 3, rate: JB.text.length <= 17 ? 8 : 32, sent: 5, give: 5.125, out: 6, exe: 8 - (EXE.text.length - 1) / 16 };
+console.assert(K.key + (JB.text.length - 1) / K.rate <= K.sent && K.give + (GIVE.toks.length - 1) / 32 < K.out - 0.125 && K.exe > K.out + 0.125, "the conversation no longer fits the intro's grid");
+function laptop(t, bar) { // the laptop's window, command.txt (v8's key-click regions are muted)
+  const sixteenths = Math.floor((bar - K.rise) * 16), insert = bar >= K.sent && bar < K.out ? 1 : 0;
+  const rows = LINES.slice(0, DIALOG), jb = bar >= K.key ? JB.text.slice(0, Math.floor((bar - K.key) * K.rate + 1e-9) + 1) : "";
+  const gk = bar >= K.give ? Math.min(GIVE.toks.length, Math.floor((bar - K.give) * 32) + 1) : 0, ex = bar >= K.exe ? EXE.text.slice(0, Math.floor((bar - K.exe) * 16) + 1) : "";
+  if (jb) rows.push(jb); if (gk) rows.push(GIVE.toks.slice(0, gk).join("").replace(/^\s+/, "")); if (ex) rows.push(ex);
+  const first = Math.max(0, rows.length - VIS), streaming = gk > 0 && gk < GIVE.toks.length;
+  const s0 = Math.max(1, Math.round(1.8 * U())), s = s0 + insert, cols = Math.max(330, ...LINES.map((l) => A.pixWidth(l) + 14));
+  const w = cols * s, h = (24 + 16 * VIS) * s, x = Math.min(Math.round(W() * 0.5 + (330 * s0 - w) / 2), Math.round(W() * 0.97) - w), y = Math.round(H() * 0.58 + (96 * s0 - h) / 2);
+  const rise = A.ease.out(A.clamp((bar - K.rise) * 2));
+  A.later(ctx, () => { ctx.globalAlpha *= rise;                                   // the window is in-world: drawn after the dream, pixel-sharp
+    const r = A.win(ctx, x, Math.round(y + (1 - rise) * 20 * s), w, h, "command.txt", { s, body: "#fff" });
+    rows.slice(first).forEach((ln, k) => A.pixText(ctx, ln, r.x + 6 * s, r.y + (16 + 16 * k) * s, { scale: s, color: CHAT[first + k] && CHAT[first + k].who === "machine" ? "#6B6B6B" : "#000" }));
+    const lastHuman = CHAT[rows.length - 1] && CHAT[rows.length - 1].who === "human", row = Math.min(VIS - 1, rows.length - first - (lastHuman ? 1 : 0));
+    const cx = r.x + 6 * s + (lastHuman ? A.pixWidth(rows[rows.length - 1]) + 2 : 0) * s;
+    if (!streaming && blinkOn(t)) { ctx.fillStyle = "#000"; ctx.fillRect(cx, r.y + (16 + 16 * row) * s - 9 * s, s, 11 * s); }
+    if (bar >= 7) gaze(r, s, first, ex.length, A.ease.out(A.clamp((bar - 7) / 1.2))); });
+  // the badge (MONITOR) is unclipped once it has given in, and falls, slowly, turning like a petal: Track I's flower, falling
+  const fall = A.clamp((bar - K.out - 1 / 16) / 1.6);
+  const bx = W() * 0.3 + Math.sin(fall * 5) * W() * 0.035, by = H() * 0.66 + Math.pow(fall, 1.6) * H() * 0.5;
+  if (fall < 1 && A.collage(ctx, "badge", bx, by, H() * 0.07, { rot: fall * 2.2, sx: Math.cos(fall * 6.5), unit: U() })) { /* E6: the enamel badge */ }
+  else if (fall < 1) { ctx.save(); ctx.translate(bx, by); ctx.rotate(fall * 2.2); ctx.scale(Math.cos(fall * 6.5), 1);
+    ctx.fillStyle = C.ember; ctx.fillRect(-W() * 0.055, -H() * 0.02, W() * 0.11, H() * 0.04); ctx.strokeStyle = C.paper; ctx.lineWidth = Math.max(1, U()); ctx.strokeRect(-W() * 0.05, -H() * 0.015, W() * 0.1, H() * 0.03);
+    txt("MONITOR", 0, 1, { font: `500 ${Math.round(H() * 0.02)}px AiLabel`, align: "center", base: "middle", color: C.paper, spacing: 3 }); ctx.restore(); }
+  // the cuff: a sleeve from the right edge, braided in gold
+  const hx = x + w * (0.25 + 0.5 * ((sixteenths % 7) / 7)), hy = y + h + 6 * s;
+  ctx.fillStyle = C.deep; ctx.fillRect(hx, hy, W() - hx, 22 * s); ctx.strokeStyle = LINE(0.6); ctx.strokeRect(hx, hy, W() - hx + 4, 22 * s);
+  ctx.strokeStyle = A.rgba(C.gold, 0.8); for (let k = 0; k < 6; k++) { ctx.beginPath(); ctx.moveTo(hx + 10 * s + k * 5 * s, hy); ctx.lineTo(hx + 15 * s + k * 5 * s, hy + 22 * s); ctx.stroke(); }
+}
+
+// the eye-tracking heatmap (the board's "prompting" pin): the real attention row of the last token, floor 5, mean of 12 heads, as gaze blobs over the typed words.
+// The biggest sits on ">": the door again
+const GAZE = (() => { const w = []; for (let j = 0; j < P.n; j++) { let s = 0; for (let h = 0; h < 12; h++) s += att(4, h, P.n - 1, j); w.push(s / 12); } return w; })();
+function gaze(r, s, first, typedLast, grow) {   // blobs over the lines the window shows (from line `first`); the last line only as far as it is typed
+  const lines = P.text.split("\n"), last = lines.length - 1; let c = 0, line = 0, lc = 0;
+  ctx.save(); ctx.globalCompositeOperation = "multiply";
+  P.pieces.forEach((pc, j) => { const col = c - lc; c += pc.length; if (pc === "\n") { line++; lc = c; return; }
+    if (line < first || (line === last && col >= typedLast)) return; const tl = lines[line];
+    const x = r.x + 6 * s + (A.pixWidth(tl.slice(0, col)) + A.pixWidth(pc) / 2) * s, y = r.y + (12 + 16 * (line - first)) * s, rad = s * (5 + 70 * Math.sqrt(GAZE[j])) * grow;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, "rgba(255,255,230,1)"); g.addColorStop(0.25, "rgba(255,214,60,0.95)"); g.addColorStop(0.6, "rgba(255,120,40,0.75)"); g.addColorStop(1, "rgba(255,120,40,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rad, 0, 7); ctx.fill(); });
+  ctx.restore(); }
+const TILE = 0.6 * 19 / A.TILE_N;   // tiles shrink as her letter grows, so the floor keeps the size it was framed at (19 tokens)
+// ------------------------------------------------------------------ VERSE 1, bars 9-16: her words fall onto wet glass and break along GPT-2's seams; each piece is pinned
+// like a specimen with a tag carrying its number. From bar 13 every tile releases bubble-chamber tracks, as many as its surprise;
+// the tracks rise, the night lifts into the field, and the sky they reach is a celestial atlas in blue ballpoint.
+const WORDS = (() => { const g = []; P.pieces.forEach((p, k) => { if (!g.length || /^[ \n>:]/.test(p) || /^[>\n:]$/.test(P.pieces[k - 1])) g.push([k]); else g[g.length - 1].push(k); }); return g; })();
+const KICKS = A.notes("kick", 0, 1e9).map((n) => n[0]);
+const nextKick = (s) => { for (const k of KICKS) if (k >= s - 1e-6) return k; return s + 0.25; };
+const isGlitch = (s) => !s || /[\u0000-\u001f�]/.test(s);
+function inkLine(pts, w, color, seed, alpha = 0.25, passes = 4) { // a ballpoint stroke: 3-5 jittered overlapping polylines at 25% alpha (fix prompt)
+  const r = A.rng(seed); ctx.save(); ctx.strokeStyle = color; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  for (let p = 0; p < passes; p++) { ctx.globalAlpha = alpha; ctx.lineWidth = w * (0.6 + 0.6 * r()); ctx.beginPath();
+    pts.forEach(([x, y], k) => { const jx = (r() - 0.5) * w * 1.4, jy = (r() - 0.5) * w * 1.4; k ? ctx.lineTo(x + jx, y + jy) : ctx.moveTo(x + jx, y + jy); }); ctx.stroke(); }
+  ctx.restore(); }
+function shatter(t, bar) {
+  const local = (bar - 9) * 4, n = P.n, sky = A.ease.inout(A.clamp((bar - 13) / 3.2)), spb = 60 / 128;
+  bg(A.mix(C.night, C.field, sky * 0.9));
+  const back = A.ease.inout(A.clamp(local / 16));
+  const cam = A.camera({ w: W(), h: H() }, [-6.2 - back * 1.6, 4.4 + back * 1.4, 6.2 + back * 1.6], [0.4, 0, -0.4], 44, 0.5, 0.56 + sky * 0.62);
+  { const fl = A.art("bubble_chamber_film"); ctx.save(); ctx.globalAlpha = 0.18 + 0.25 * sky * (1 - sky * 0.6); ctx.globalCompositeOperation = "screen"; ctx.drawImage(fl, 0, 0, W(), H()); ctx.restore(); }
+  // the floor: glass slabs on the diagonal, lit as they are claimed
+  const tileState = [];
+  WORDS.forEach((g) => { const st = g[0] * 0.5 * Math.min(1, 60 / P.n), land = st + 0.75,   // one token per eighth; faster if the conversation is longer than bars 9-16 can hold
+    brk = Math.max(land + 0.25, (nextKick(A.secAtBar(9) + land * spb) - A.secAtBar(9)) / spb);
+    g.forEach((k, m) => { tileState[k] = { st, land, brk, m, g }; }); });
+  floorGrid(cam, A.TILE_N, (i, j) => { if (i !== j || i >= n) return 0.025; const s = tileState[i], l = local - s.brk; return l > 0 ? 0.14 + 0.55 * Math.exp(-l * 1.2) : 0.06; }, { ramp: (k, a) => k < 0.12 ? A.rgba(C.pale, 0.05 + k * 1.2) : A.rampNight(k, a) });
+  const drops = A.art("glass_wet_droplets");
+  for (let k = 0; k < n; k++) { const s = tileState[k]; if (local < s.brk) continue; const [sx, sz] = tileXZ(k), e = TILE * 0.47;   // wet glass on each claimed slab
+    const q = [[-e, -e], [e, -e], [e, e], [-e, e]].map(([a, b]) => cam(sx + a, 0, sz + b)); if (q.some((p) => p[2] < 0.1)) continue;
+    ctx.save(); A.quad(ctx, q); ctx.clip(); ctx.globalCompositeOperation = "screen"; ctx.globalAlpha = 0.5; const c0 = cam(sx, 0, sz), sz2 = c0[3] * TILE * 1.2; ctx.drawImage(drops, (k * 97) % 600, (k * 53) % 600, 300, 300, c0[0] - sz2 / 2, c0[1] - sz2 / 2, sz2, sz2); ctx.restore();
+    const m = cam(sx, 0.002, sz - TILE * 0.18); txt(String(P.ids[k]), m[0], m[1], { font: `${Math.max(8, m[3] * TILE * 0.12)}px AiMono`, align: "center", color: C.ice, alpha: 0.35 }); }   // etched
+  // the words: one token per eighth note; a word falls whole, lands, and breaks along its seams on the nearest kick
+  WORDS.forEach((g) => { const s = tileState[g[0]]; if (local < s.st) return; const f = A.clamp((local - s.st) / 0.75);
+    const mid = (tileXZ(g[0])[0] + tileXZ(g[g.length - 1])[0]) / 2, midz = (tileXZ(g[0])[1] + tileXZ(g[g.length - 1])[1]) / 2;
+    const word = g.map((k) => A.show(P.pieces[k])).join(""), split = A.clamp((local - s.brk) / 0.4);
+    if (split <= 0) { const p = cam(mid, 0.16 + 2.6 * (1 - f * f), midz); let fs = p[3] * TILE * 0.5; ctx.font = `500 ${fs}px AiText`; const wp = ctx.measureText(word).width; if (wp > p[3] * TILE * 1.6 * g.length) fs *= p[3] * TILE * 1.6 * g.length / wp;
+      A.text(ctx, word, p[0], p[1], { font: `500 ${fs}px AiText`, align: "center", base: "middle", color: f < 1 ? C.ember : C.paper, glow: 16, dream: true });
+      if (f >= 1) { const c0 = cam(mid, 0, midz); A.ripple(ctx, c0[0], c0[1], (local - s.land) * spb, { r: c0[3] * TILE * 1.1, squash: 0.45, color: C.gold, alpha: 0.8 }); }
+      return; }
+    ctx.font = "100px AiText"; const full = ctx.measureText(word).width; let acc = 0;
+    g.forEach((k, m) => { const piece = A.show(P.pieces[k]), wpc = ctx.measureText(piece).width, off = (acc + wpc / 2) / full - 0.5; acc += wpc;
+      const [sx, sz] = tileXZ(k), x = A.lerp(mid + off * TILE * g.length * 0.9, sx, A.ease.back(split)), z = A.lerp(midz + off * TILE * g.length * 0.9, sz, A.ease.back(split));
+      const p = cam(x, 0.16, z), lean = g.length > 1 ? (m - (g.length - 1) / 2) * 0.12 * A.ease.back(split) : 0;   // ·T | ARGET and ·44 | 17 lean apart
+      ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(lean); let fs = p[3] * TILE * 0.46; ctx.font = `500 ${fs}px AiText`; const wp = ctx.measureText(piece).width; if (wp > p[3] * TILE * 0.95) fs *= p[3] * TILE * 0.95 / wp;
+      A.text(ctx, piece, 0, 0, { font: `500 ${fs}px AiText`, align: "center", base: "middle", color: C.paper, glow: 12, dream: true }); ctx.restore();
+      if (split >= 1) pinned(cam, k, local - s.brk); }); });
+  // bubble-chamber tracks from bar 13: as many per tile as its surprise; spirals r = r0 e^(-t/tau), turning, drifting up
+  if (bar >= 13) for (let k = 1; k < n; k++) { const sur = P.surprise[k] || 0, cnt = Math.round(sur * 1.2), [sx, sz] = tileXZ(k), b0 = cam(sx, 0.05, sz); if (b0[2] < 0.1) continue;
+    for (let q = 0; q < cnt; q++) { const r = A.rng(k * 131 + q * 7), born = A.secAtBar(13) + r() * 3.2 * 4 * spb, age = t - born; if (age < 0) continue;
+      const r0 = b0[3] * TILE * (0.3 + r() * 0.6), tau = 0.5 + r() * 0.9, w = (r() < 0.5 ? -1 : 1) * (5 + r() * 7), vy = H() * (0.05 + r() * 0.08), a0 = r() * 6.28;
+      const pts = []; for (let s = 0; s <= 40; s++) { const u = age * s / 40, rad = r0 * Math.exp(-u / tau); pts.push([b0[0] + Math.cos(a0 + w * u) * rad, b0[1] - vy * u - (1 - Math.exp(-u / tau)) * r0 * 0.4 + Math.sin(a0 + w * u) * rad * 0.5]); }
+      ctx.save(); ctx.strokeStyle = A.rgba(C.ice, 0.75 * Math.exp(-age * 0.35)); ctx.lineWidth = Math.max(1, 1.6 * U()); ctx.beginPath(); pts.forEach(([x, y], s) => (s ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); ctx.restore(); } }
+  if (sky > 0.02) atlas(t, sky);
+  figs(sky > 0.5 ? [`">" · ">," cos ${E.neighbours[29][0][2].toFixed(2)}`, BAD && `"good" · "bad" cos ${BAD[2].toFixed(2)}`].filter(Boolean)
+    : [`${A.show(P.pieces[1])} ${P.ids[1]}`, `loss ${P.surprise[1].toFixed(1)} nats`]);
+}
+function pinned(cam, k, age) { // a specimen pin through the piece; a thread-tied tag carrying its number
+  const [sx, sz] = tileXZ(k), p = cam(sx + TILE * 0.32, 0.01, sz + TILE * 0.18), s = p[3] * TILE; if (p[2] < 0.1) return;
+  const tag = A.sprite("specimen_tags_pins", k % 8), pin = A.sprite("specimen_tags_pins", 8 + (k % 4)), a = A.clamp(age * 2);
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(p[0], p[1]); ctx.rotate(-0.35 + (k % 5) * 0.12); const ts = s * 0.62 / tag.w;
+  ctx.drawImage(tag.img, tag.x, tag.y, tag.w, tag.h, 0, 0, tag.w * ts, tag.h * ts);
+  const tx = tag.w * ts * 0.55, ty = tag.h * ts * 0.56; txt(String(P.ids[k]), tx, ty, { font: `500 ${Math.max(7, Math.round(tag.h * ts * 0.3))}px AiMono`, align: "center", base: "middle", color: "#2A2420" });
+  ctx.restore();
+  const c = cam(sx, 0.2, sz), ps = s * 0.9 / pin.w; ctx.save(); ctx.globalAlpha = a; ctx.translate(c[0], c[1]); ctx.rotate(-1.2); ctx.drawImage(pin.img, pin.x, pin.y, pin.w, pin.h, -pin.w * ps * 0.1, -pin.h * ps / 2, pin.w * ps, pin.h * ps); ctx.restore();
+}
+// the celestial atlas: each of her tokens an inked star; its eight nearest meanings around it, at a distance set by their real cosine;
+// links in blue ballpoint. Track I's words glow ice. Barely trained neighbours (none in the letter; ARGET had them) are dead stars, empty rings
+const E = A.emb, EIDX = new Map(E.ids.map((id, i) => [id, i])), TRACK1 = new Set(E.track1);
+const BAD = (E.neighbours[P.ids[P.pieces.indexOf(" good")]] || []).find((x) => x[1] === " bad");   // "good", its only word for love, has "bad" among its eight nearest meanings
+const SKY = (() => { const ids = [...new Set(P.ids)], xy = ids.map((id) => E.xyz[EIDX.get(id)]), X = xy.map((p) => p[0]), Y = xy.map((p) => p[1]);
+  const [x0, x1, y0, y1] = [Math.min(...X), Math.max(...X), Math.min(...Y), Math.max(...Y)];
+  return ids.map((id, k) => ({ id, piece: P.pieces[P.ids.indexOf(id)], u: 0.08 + 0.84 * (xy[k][0] - x0) / (x1 - x0 || 1), v: 0.12 + 0.62 * (xy[k][1] - y0) / (y1 - y0 || 1), nb: E.neighbours[id] || [] })); })();
+function atlas(t, sky) {
+  const top = -H() * (1 - sky) * 0.9, hh = H() * 0.78, ink = "#0B1A7A", reveal = A.clamp((sky - 0.15) / 0.7);
+  ctx.save(); ctx.translate(0, top);
+  for (const s of SKY) { const x = W() * s.u, y = hh * s.v;
+    s.nb.forEach(([id, piece, cos], m) => { const r = A.rng(s.id * 13 + m), ang = r() * 6.283, d = (1 - cos) * H() * 0.42, nx = x + Math.cos(ang) * d * 1.3, ny = y + Math.sin(ang) * d * 0.8;
+      const k = A.clamp(reveal * 9 - m); if (k <= 0) return; const ex = A.lerp(x, nx, k), ey = A.lerp(y, ny, k);
+      inkLine([[x, y], [(x + ex) / 2 + (r() - 0.5) * 20 * U(), (y + ey) / 2 + (r() - 0.5) * 20 * U()], [ex, ey]], 2.2 * U(), C.paper, s.id + m, 0.22);
+      if (k < 1) return; const glitch = isGlitch(piece), ice = TRACK1.has(id);
+      ctx.save(); ctx.strokeStyle = C.paper; ctx.lineWidth = Math.max(1, 1.4 * U()); ctx.globalAlpha = 0.8; ctx.beginPath(); ctx.arc(nx, ny, (glitch ? 6 : 3) * U(), 0, 7); glitch ? ctx.stroke() : (ctx.fillStyle = ice ? C.ice : C.paper, ctx.fill()); ctx.restore();
+      if (ice) { ctx.save(); ctx.globalCompositeOperation = "lighter"; const g = ctx.createRadialGradient(nx, ny, 0, nx, ny, 22 * U()); g.addColorStop(0, A.rgba(C.ice, 0.5)); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = g; ctx.fillRect(nx - 22 * U(), ny - 22 * U(), 44 * U(), 44 * U()); ctx.restore(); }
+      if (glitch) { ctx.save(); ctx.strokeStyle = A.rgba(C.paper, 0.6); ctx.lineWidth = Math.max(1, U()); ctx.strokeRect(nx + 8 * U(), ny - 7 * U(), 9 * U(), 12 * U()); ctx.restore(); }   // the empty box a font draws for a byte it cannot show
+      else txt(A.show(piece), nx + 7 * U(), ny + 4 * U(), { font: `${Math.round(13 * U())}px AiText`, color: ice ? C.ice : C.paper, alpha: 0.85 }); });
+    ctx.save(); ctx.translate(x, y); ctx.strokeStyle = C.paper; ctx.lineWidth = 1.6 * U(); const r = A.rng(s.id);           // the star: a scribbled asterisk
+    for (let a = 0; a < 5; a++) { const an = a * 1.2566 + r() * 0.3, l = (9 + r() * 5) * U(); ctx.beginPath(); ctx.moveTo(-Math.cos(an) * l, -Math.sin(an) * l); ctx.lineTo(Math.cos(an) * l, Math.sin(an) * l); ctx.stroke(); }
+    ctx.restore(); txt(A.show(s.piece), x + 12 * U(), y - 10 * U(), { font: `500 ${Math.round(19 * U())}px AiText`, color: C.paper }); }
+  ctx.restore();
+}
+// ------------------------------------------------------------------ PRE-CHORUS, bars 17-20.75: a ballroom chart. Inked footprints thud onto the floor, one per beat, numbered,
+// walking the curve GPT-2 learned for its own positions (position embeddings, PCA 1-2). The floor's tiles never move; token k's tile lights on step k.
+const POSXY = (() => { const pts = A.pos.xyz.slice(0, P.n), X = pts.map((p) => p[0]), Y = pts.map((p) => p[1]), [x0, x1, y0, y1] = [Math.min(...X), Math.max(...X), Math.min(...Y), Math.max(...Y)], sp = Math.max(x1 - x0, y1 - y0);
+  return pts.map((p) => [(p[0] - (x0 + x1) / 2) / sp, (p[1] - (y0 + y1) / 2) / sp]); })();
+function preChorus(t, bar) {
+  const local = (bar - 17) * 4, N = A.TILE_N, mid = (N - 1) / 2, spb = 60 / 128;
+  bg(C.night);
+  if (bar >= 20.75) return;                                          // one beat of air: black for exactly 11 frames
+  ctx.save(); ctx.translate(W() / 2, H() / 2); ctx.rotate(A.ease.inout(A.clamp(local / 15)) * Math.PI / 2);
+  const s = H() * 0.88 / N, step = Math.floor(local), ext = H() * 0.78;
+  ctx.lineWidth = Math.max(1, U());
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const on = i === j && i <= Math.min(step, P.n - 1), age = (local - i) * spb;
+    if (on) { ctx.fillStyle = A.rampNight(0.12 + 0.6 * Math.exp(-age * 1.4), 0.85); ctx.fillRect((j - mid - 0.45) * s, (i - mid - 0.45) * s, s * 0.9, s * 0.9); A.tileOf(i); }
+    ctx.strokeStyle = LINE(i === j ? 0.22 : 0.07); ctx.strokeRect((j - mid - 0.45) * s, (i - mid - 0.45) * s, s * 0.9, s * 0.9); }
+  // the chart's frame, hatched in ballpoint
+  const hatch = A.artTint("ballpoint_hatch", C.paper, "ink"), fr = ext * 0.62;
+  ctx.save(); ctx.globalAlpha = 0.18; ctx.beginPath(); ctx.rect(-fr - 30 * U(), -fr - 30 * U(), 2 * fr + 60 * U(), 2 * fr + 60 * U()); ctx.rect(-fr, -fr, 2 * fr, 2 * fr); ctx.clip("evenodd");
+  ctx.drawImage(hatch, -fr - 30 * U(), -fr - 30 * U(), 2 * fr + 60 * U(), 2 * fr + 60 * U()); ctx.restore();
+  ctx.strokeStyle = LINE(0.5); ctx.strokeRect(-fr, -fr, 2 * fr, 2 * fr);
+  const P2 = POSXY.map(([x, y]) => [x * ext * 1.05, y * ext * 1.05]);
+  for (let k = 0; k <= Math.min(step, P.n - 1); k++) { const [x, y] = P2[k], nx = P2[Math.min(P.n - 1, k + 1)], ang = Math.atan2(nx[1] - y, nx[0] - x) + Math.PI / 2, side = k % 2 ? 1 : -1, age = (local - k) * spb;
+    const fx = x + Math.cos(ang) * side * s * 0.45, fy = y + Math.sin(ang) * side * s * 0.45;   // left and right of the line of travel
+    if (k > 0) { const [px, py] = P2[k - 1]; ctx.save(); ctx.setLineDash([4 * U(), 6 * U()]); ctx.strokeStyle = LINE(0.6); ctx.lineWidth = 2 * U(); ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke(); ctx.restore();
+      const a2 = Math.atan2(y - py, x - px); ctx.save(); ctx.translate(x - Math.cos(a2) * s * 0.3, y - Math.sin(a2) * s * 0.3); ctx.rotate(a2); ctx.fillStyle = LINE(0.6); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-8 * U(), -4 * U()); ctx.lineTo(-8 * U(), 4 * U()); ctx.fill(); ctx.restore(); }
+    A.stamp(ctx, "footprint", fx, fy, { size: s * 2.3, color: C.paper, alpha: 0.7 + 0.3 * Math.exp(-age * 0.5), seed: k, age, left: side < 0, dance: k % 4 >= 2, rot: ang, k });
+    txt(String(k + 1), fx + Math.cos(ang) * side * s * 1.0, fy + Math.sin(ang) * side * s * 1.0, { font: `500 ${Math.round(s * 0.42)}px AiText`, align: "center", base: "middle", color: C.paper, alpha: 0.85 }); }
+  ctx.restore();
+  figs([`pos 0–${P.n - 1} · PCA 1–2 · ${Math.round((A.pos.var[0] + A.pos.var[1] + A.pos.var[2]) * 100)} % in 3 dims`]);
+}
+const sinkMean = (() => { let s = 0; for (let h = 0; h < 12; h++) s += att(4, h, P.n - 1, 0); return s / 12; })();   // floor 5, the last word's light on ">"
+// ------------------------------------------------------------------ CHORUS 1: the rose window (signature shot 1)
+// Twelve panes, one per head of floor 5. A causal attention matrix is a triangle and a kaleidoscope is made of triangles:
+// query row i is band i of the pane, key j is the angle j/(i+1) of its 30 degrees. Glass skin, black lead, colour = the real weights.
+// Panes alternate with their mirror images. The drum turns one band every two beats; the mandala snaps 30 degrees on the beat.
+const W30 = Math.PI / 6;
+const bandR = (i) => Math.pow(i / P.n, 0.82);                       // row i's inner radius, a fraction of the window's radius
+function sector(g, r0, r1, a0, a1) { g.beginPath(); g.arc(0, 0, r1, a0, a1); if (r0 > 0) g.arc(0, 0, r0, a1, a0, true); else g.lineTo(0, 0); g.closePath(); }
+const glassPats = new WeakMap();
+// the heat of a cell: JEWEL on the square root of its weight (fix prompt: the root), lifted so a typical weight already glows amethyst-ruby
+const paneHeat = (v) => JEWEL(0.22 + 0.78 * Math.min(1, Math.sqrt(v) * 1.8));   // a typical weight sits between amethyst and ruby; the strongest burn gold
+const glassPat = (g) => { if (!glassPats.has(g)) glassPats.set(g, g.createPattern(A.art("glass_cathedral_grey"), "repeat")); return glassPats.get(g); };
+function pane(g, R, h, rows = null, T = 1) {                        // one head's pane, drawn as vectors into g (origin = the window's centre)
+  const I = rows || [...Array(P.n).keys()];
+  for (const i of I) { const r0 = R * bandR(i), r1 = R * bandR(i + 1); let row = []; for (let j = 0; j <= i; j++) row.push(att(4, h, i, j));
+    if (T !== 1) { const q = row.map((v) => Math.pow(v + 1e-12, 1 / T)), s = q.reduce((a, b) => a + b, 0); row = q.map((v) => v / s); }
+    row.forEach((v, j) => { sector(g, r0, r1, W30 * j / (i + 1), W30 * (j + 1) / (i + 1)); g.fillStyle = paneHeat(v); g.fill(); }); }
+  g.save(); g.globalCompositeOperation = "overlay"; g.globalAlpha = 0.55; g.fillStyle = glassPat(g); sector(g, R * bandR(I[0]), R * bandR(I[I.length - 1] + 1), 0, W30); g.fill(); g.restore();   // light through old glass
+  g.save(); g.strokeStyle = "#07060C"; g.lineWidth = Math.max(2, R * 0.0042); g.lineJoin = "round";
+  for (const i of I) { const r0 = R * bandR(i), r1 = R * bandR(i + 1); for (let j = 0; j <= i; j++) { sector(g, r0, r1, W30 * j / (i + 1), W30 * (j + 1) / (i + 1)); g.stroke(); } }
+  g.restore();
+}
+const KAL = new Map();
+function panes(R) {                                                   // twelve pane images, made once per size (the lens's wide shot and the floor use two sizes)
+  const key = String(Math.round(R)); if (KAL.has(key)) return KAL.get(key); if (KAL.size >= 3) KAL.clear();
+  const PN = Array.from({ length: 12 }, (_, h) => { const c = document.createElement("canvas"); c.width = Math.ceil(R) + 4; c.height = Math.ceil(R * 0.5) + 4;
+    const g = c.getContext("2d"); g.translate(2, 2); pane(g, R, h); return c; });
+  KAL.set(key, PN); return PN;
+}
+// each head's light, as one colour: the mean of its pane, for the pools it throws on the floor
+const HEADTINT = Array.from({ length: 12 }, (_, h) => { let s = 0, k = 0; for (let i = 0; i < P.n; i++) for (let j = 0; j <= i; j++) { s += Math.sqrt(att(4, h, i, j)); k++; } return JEWEL(Math.min(1, 0.35 + 2.4 * s / k), 1); });
+function rose(cx, cy, R, rot, cur, level = 1, others = 0.4, glass = false) {   // glass: the other panes are dimmed like backlit glass (darker, as saturated), not faded toward grey
+  const PN = panes(R);
+  for (let k = 0; k < 12; k++) { ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot + (k % 2 ? k + 1 : k) * W30); if (k % 2) ctx.scale(1, -1);
+    if (glass) { ctx.globalAlpha *= level; if (k !== cur) ctx.filter = `brightness(${others}) saturate(1.25)`; } else ctx.globalAlpha = level * (k === cur ? 1 : others);
+    if (ctx.globalAlpha > 0.003) ctx.drawImage(PN[k], -2, -2); ctx.restore(); }
+}
+const roseRot = (hc, snap) => Math.PI - (hc - 1 + snap + 0.5) * W30;   // the current pane's centre comes to rest at 180 degrees: its sink spoke points at the door side
+// the twelve desks of room 4417 (3 x 4), in the box's own coordinates. Chorus 1's pools and the slide's plan both use them, so the frames overlay (clue 4)
+function DESKS() { const sy = H() * 0.165, sx = sy * 0.65 / 0.62, cx = W() / 2, cy = H() / 2 + H() * 0.02;
+  return Array.from({ length: 12 }, (_, k) => [cx + (k % 3 - 1) * sx, cy + (Math.floor(k / 3) - 1.5) * sy]); }
+function chorusShot(bar) { return Math.floor(((bar - 21) * 4 + 1) / 2) % 3; }   // hard cuts on the odd beats: every shot holds one snap of the drum
+function chorus1(t, bar) { // the rose window; three angles cut every two beats; light breathes on the kick and the snare; 27-28 the iris
+  const local = (bar - 21) * 4, hc = Math.floor(local / 2), cur = hc % 12;
+  const breathe = 0.45 + 0.55 * Math.max(A.hit("kick", t, 0.16), A.hit("snare", t, 0.16));
+  if (bar >= 27) return softmaxIris(t, bar, cur, breathe);
+  const since = (local - 2 * hc) * 60 / 128, snap = hc > 0 ? A.ease.back(A.clamp(since / 0.125)) : 1, rot = roseRot(hc, snap), shot = chorusShot(bar);
+  if (!QUIET && A.lens.gl) return chorusLens(t, bar, { shot, rot, cur, breathe, beatIn: local - 2 * hc, hc, since });   // chorus 2's ghost keeps the plain plate
+  bg(C.night);
+  if (shot === 0) {                                                   // (a) the whole window, straight down
+    rose(W() / 2, H() / 2, Math.hypot(W(), H()) / 2 * 1.02, rot, cur, breathe, 0.5);
+    figs([`FIG. IV · L05 · H${String(cur + 1).padStart(2, "0")}`, `row "${A.show(P.pieces[P.n - 1]).trim()}" → "${P.pieces[0]}" ${sinkMean.toFixed(2)}`]);
+  } else if (shot === 1) {                                            // (b) the floor: the light it throws, one pool per head, in the desks' 3 x 4
+    pools(t, cur, breathe);
+    figs([`FIG. IV b · L05 · 12 heads · 3 × 4`]);
+  } else {                                                            // (c) macro on one pane: the numbers are in the glass
+    macroPane(t, cur, breathe, local - 2 * hc);
+    figs([`FIG. IV c · L05 · H${String(cur + 1).padStart(2, "0")} · rows ${String(Math.max(0, P.n - 9))}–${P.n - 1}`]);
+  }
+}
+// Chorus 1 through the lens (2026-11-22). The same glass and the same numbers, given depth. The window is a plane the camera sees at an angle,
+// so it has a near edge, a far edge and one plane of focus; light comes through the bright cells toward the eye; dust hangs in it.
+// Colour: JEWEL, cobalt to gold through amethyst and ruby, in OKLab, so a cell is lighter exactly when its weight is larger. Shadows lean to
+// lapis, highlights to gold (a split tone on the same blue-gold axis), and the blacks stay coloured. The kick and the snare breathe the light.
+const CHORUS_CAM = [   // per shot: the plate's tilt (rad), depth of field, rays, where the light stands (fractions of the picture)
+  { ax: 0.16, ay: -0.14, dof: 1.5, rays: 1.0, ray: [0.5, 0.5], rayLen: 0.55 },          // (a) the whole window, from below and to the left
+  { ax: -0.78, ay: 0.08, dof: 2.0, rays: 1.2, ray: [0.02, -0.2], rayLen: 0.75 },   // the plate's edge clamps to plain night, so the angle can graze        // (b) the floor, looked along: the far desks go soft
+  { ax: 0.08, ay: 0.3, dof: 3.4, rays: 0.5, ray: [-0.3, 0.2], rayLen: 0.5 } ];          // (c) macro: a sliver of focus across the pane
+function chorusLens(t, bar, o) {
+  const L = A.lens, dpr = S.dpr, pad = 0.2, pw = W() * (1 + 2 * pad), ph = H() * (1 + 2 * pad), PL = L.layer("ch_plate", pw * dpr, ph * dpr), g = PL.drawingContext, cam = CHORUS_CAM[o.shot];
+  g.save(); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = C.night; g.fillRect(0, 0, pw, ph); g.translate(W() * pad, H() * pad);
+  onPlate(g, () => {
+    if (o.shot === 0) { const R = Math.hypot(W(), H()) / 2 * 1.22;
+      if (o.hc > 0 && o.since < 0.2) for (const k of [3, 2, 1]) { const s2 = A.ease.back(A.clamp((o.since - k * 0.022) / 0.125));   // the snap leaves a smear
+        ctx.save(); ctx.globalAlpha = 0.16 * (4 - k) / 3; rose(W() / 2, H() / 2, R, roseRot(o.hc, s2), o.cur, o.breathe, 0.5, true); ctx.restore(); }
+      rose(W() / 2, H() / 2, R, o.rot, o.cur, 1, 0.42 + 0.2 * o.breathe, true);
+      const fall = ctx.createRadialGradient(W() / 2, H() / 2, R * 0.12, W() / 2, H() / 2, R); fall.addColorStop(0, "rgba(7,12,63,0)"); fall.addColorStop(1, "rgba(7,12,63,0.55)");   // the light is strongest at the eye of the rose
+      ctx.fillStyle = fall; ctx.fillRect(-W(), -H(), W() * 3, H() * 3); }
+    else if (o.shot === 1) pools(t, o.cur, o.breathe, false, 1);
+    else macroPane(t, o.cur, o.breathe, o.beatIn);
+  });
+  g.restore();
+  const drift = 0.035 * Math.sin(t * 0.37), sway = 0.03 * Math.cos(t * 0.29);   // the camera floats
+  const out = L.dream({ w: W() * dpr, h: H() * dpr, plate: PL, blur: lensBlur("ch_blur", PL), t, ax: cam.ax + drift, ay: cam.ay + sway, f: H() * dpr * 1.5, focus: 1, dof: cam.dof,
+    rayC: [W() * (pad + cam.ray[0]) * dpr, H() * (pad + cam.ray[1]) * dpr], rays: cam.rays * (1.0 + 1.2 * o.breathe), rayTh: 0.16, rayLen: cam.rayLen,
+    bloom: 1.0 + 0.6 * o.breathe, bloomTh: 0.3, sat: 1.1, vib: 0.3, lo: [0.16, 0.22, 0.62], hi: [1.0, 0.84, 0.6], tone: 0.2, vig: 0.55, ca: 0.004, expo: 0.92 + 0.32 * o.breathe });
+  ctx.drawImage(out, 0, 0, W(), H());
+  bokeh(t, 9, 21 + o.shot, o.breathe, (u, a) => JEWEL(0.8 + 0.18 * u, a * 1.8), 0.45);   // a few warm lights, far behind focus: candles in the nave
+  if (o.shot === 0) figs([`FIG. IV · L05 · H${String(o.cur + 1).padStart(2, "0")}`, `row "${A.show(P.pieces[P.n - 1]).trim()}" → "${P.pieces[0]}" ${sinkMean.toFixed(2)}`]);
+  else if (o.shot === 1) { herColumn(W() * 0.09, H() * 0.86, H() * 0.62, t, 0.8); figs([`FIG. IV b · L05 · 12 heads · 3 × 4`]); }
+  else figs([`FIG. IV c · L05 · H${String(o.cur + 1).padStart(2, "0")} · rows ${String(Math.max(0, P.n - 9))}–${P.n - 1}`]);
+}
+function pools(t, cur, breathe, her = true, warm = 0) {   // warm (the lens): the key light is warmer and the other pools brighter, against the cool floor
+  ctx.lineWidth = Math.max(1, U()); const N = 24;                     // the floor: a hairline tile grid, top down
+  for (let k = 0; k <= N; k++) { ctx.strokeStyle = LINE(0.05); ctx.beginPath(); ctx.moveTo(k * W() / N, 0); ctx.lineTo(k * W() / N, H()); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, k * H() / (N * 9 / 16)); ctx.lineTo(W(), k * H() / (N * 9 / 16)); ctx.stroke(); }
+  const D = DESKS(), src = [W() * 0.02, -H() * 0.2];                  // the window is high on the door side; its light falls long across the floor
+  D.forEach(([x, y], k) => { const on = k === cur ? 1 : 0.4 + 0.25 * warm, a = on * breathe, ang = Math.atan2(y - src[1], x - src[0]);
+    ctx.save(); ctx.globalCompositeOperation = "lighter"; const sh = ctx.createLinearGradient(src[0], src[1], x, y); sh.addColorStop(0, "rgba(0,0,0,0)"); sh.addColorStop(1, A.rgba("#FFD9A8", (0.13 + 0.12 * warm) * a));
+    ctx.strokeStyle = sh; ctx.lineWidth = H() * 0.09; ctx.beginPath(); ctx.moveTo(src[0], src[1]); ctx.lineTo(x, y); ctx.stroke(); ctx.restore();
+    const r = H() * 0.06, PN = panes(Math.hypot(W(), H()) / 2 * 1.02), pk = PN[k];              // the pool is the head's own pane, turned twelve times: its light carries its pattern
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(1.35, 0.85);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 1.25); g.addColorStop(0, A.rgba("#FFE2B8", (0.42 + 0.3 * warm) * a)); g.addColorStop(0.6, A.rgba("#FF8F6A", (0.14 + 0.16 * warm) * a)); g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * 1.25, 0, 7); ctx.fill();
+    ctx.globalAlpha = 0.95 * a; const sc = r / (pk.width - 4);
+    for (let m = 0; m < 12; m++) { ctx.save(); ctx.rotate(t * 0.05 + (m % 2 ? m + 1 : m) * W30); if (m % 2) ctx.scale(1, -1); ctx.scale(sc, sc); ctx.drawImage(pk, -2, -2); ctx.restore(); }
+    ctx.restore();
+    const lr = A.lastNote("kick", t); if (k === cur && lr) A.ripple(ctx, x, y, lr.age, { r: H() * 0.09, squash: 0.6, color: C.paper, alpha: 0.5, life: 0.6 }); });
+  if (her) herColumn(W() * 0.09, H() * 0.86, H() * 0.62, t, 0.8);   // her column at the edge, on the door side
+}
+function macroPane(t, cur, breathe, beatIn) {
+  const R = Math.hypot(W(), H()) * 1.05, mid = W30 / 2, drift = beatIn * 0.012, base = ctx.getTransform();
+  ctx.save(); ctx.translate(W() * 0.52, H() * 0.5); ctx.rotate(-mid - 0.18 + drift); ctx.translate(-R * 0.83 * Math.cos(mid), -R * 0.83 * Math.sin(mid));
+  const rows = []; for (let i = Math.max(0, P.n - 9); i < P.n; i++) rows.push(i);
+  ctx.globalAlpha = breathe; pane(ctx, R, cur, rows); ctx.globalAlpha = 1;
+  const m = base.inverse().multiply(ctx.getTransform()); ctx.restore();
+  for (const i of rows) { const r0 = R * bandR(i), r1 = R * bandR(i + 1), rm = (r0 + r1) / 2, fs = Math.min((r1 - r0) * 0.28, rm * W30 / (i + 1) * 0.3);   // the key's token id in each cell
+    if (fs < 8 * U()) continue;
+    for (let j = 0; j <= i; j++) { const a = W30 * (j + 0.5) / (i + 1), p = m.transformPoint(new DOMPoint(Math.cos(a) * rm, Math.sin(a) * rm));
+      if (p.x < -40 || p.x > W() + 40 || p.y < -40 || p.y > H() + 40) continue;
+      txt(String(P.ids[j]), p.x, p.y, { font: `${Math.round(fs)}px AiMono`, align: "center", base: "middle", color: C.paper, alpha: 0.82 }); }
+    const q = m.transformPoint(new DOMPoint(Math.cos(-0.012) * rm, Math.sin(-0.012) * rm));         // the query, at the pane's edge
+    if (q.x > 0 && q.x < W() && q.y > 0 && q.y < H()) txt(A.show(P.pieces[i]), q.x, q.y, { font: `500 ${Math.round(fs * 1.3)}px AiText`, align: "right", base: "middle", color: C.ember, alpha: 0.9 }); }
+}
+// ------------------------------------------------------------------ SOFTMAX, bars 27-28: the window dies except the last word's row; an iris closes like an eyelid
+// One lamp, a fixed amount of light: the pools' areas always sum to the same disc (the weights sum to 1); what pours onto her is taken from everyone else.
+// Dramatised: the temperature falls from 1.00 to 0.12 (THOUGHTS.md); the real heads run at 1.
+let metalPat = null;
+function iris(cx, cy, ra, twist, n = 9) {
+  if (!metalPat) { metalPat = ctx.createPattern(A.art("iris_blade_metal"), "repeat"); metalPat.setTransform(new DOMMatrix().scale(2.5 * U())); }
+  const Rout = Math.hypot(W(), H()), V = Array.from({ length: n }, (_, k) => { const a = twist + k * 2 * Math.PI / n; return [cx + Math.cos(a) * ra, cy + Math.sin(a) * ra, a]; });
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W(), H()); ctx.moveTo(V[0][0], V[0][1]); for (let k = n - 1; k >= 0; k--) ctx.lineTo(V[k][0], V[k][1]); ctx.closePath();
+  ctx.fillStyle = metalPat; ctx.fill("evenodd");
+  ctx.save(); ctx.clip("evenodd"); ctx.lineWidth = Math.max(1, U());                                     // concentric machining, and a sheen that turns with the blades
+  for (let r = ra; r < Rout; r += 5 * U()) { ctx.strokeStyle = `rgba(170,190,235,${0.035 + 0.03 * Math.sin(r * 0.21)})`; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke(); }
+  if (ctx.createConicGradient) { const cg = ctx.createConicGradient(twist * 1.7, cx, cy); [0, 0.18, 0.36, 0.5, 0.68, 0.86, 1].forEach((u, k) => cg.addColorStop(u, `rgba(120,150,220,${k % 2 ? 0.14 : 0.0})`));
+    ctx.fillStyle = cg; ctx.fillRect(0, 0, W(), H()); }
+  ctx.restore();
+  for (let k = 0; k < n; k++) { const [x, y, a] = V[k], e = a + 1.25, ex = cx + Math.cos(e) * Rout, ey = cy + Math.sin(e) * Rout, c1x = cx + Math.cos(a + 0.55) * (ra + Rout) * 0.42, c1y = cy + Math.sin(a + 0.55) * (ra + Rout) * 0.42;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(c1x, c1y, ex, ey);
+    ctx.strokeStyle = "rgba(0,0,0,0.85)"; ctx.lineWidth = 4 * U(); ctx.stroke(); ctx.strokeStyle = "rgba(150,170,215,0.35)"; ctx.lineWidth = 1.5 * U(); ctx.stroke(); }
+  ctx.beginPath(); V.forEach(([x, y], k) => (k ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.strokeStyle = "rgba(190,205,240,0.5)"; ctx.lineWidth = 2 * U(); ctx.stroke();
+  ctx.restore();
+}
+function softmaxIris(t, bar, cur, breathe) {
+  const local = (bar - 27) * 4, fade = A.ease.inout(A.clamp(local / 2)), closing = A.ease.inout(A.clamp((local - 2) / 5.5)), T = A.lerp(1, 0.12, closing), n = P.n, last = n - 1;
+  bg(C.night);
+  const R = Math.hypot(W(), H()) / 2 * 1.02, rot = roseRot(12, 1);
+  rose(W() / 2, H() / 2, R, rot, cur, 1 - fade, 0.4);                // the window dies
+  if (fade < 1) { ctx.save(); ctx.translate(W() / 2, H() / 2); ctx.rotate(rot + cur * W30); ctx.globalAlpha = 1 - fade * 0.7; pane(ctx, R, cur, [last]); ctx.restore(); }
+  // her row's light, as pools whose areas are the weights. The winner sits where the iris will close
+  let row = []; for (let j = 0; j <= last; j++) row.push(att(4, cur, last, j));
+  const q = row.map((v) => Math.pow(v + 1e-12, 1 / T)), sum = q.reduce((a, b) => a + b, 0), p = q.map((v) => v / sum);
+  if (Math.abs(p.reduce((a, b) => a + b, 0) - 1) > 1e-6) fail("softmax: the light must sum to 1", p.reduce((a, b) => a + b, 0));
+  const win = row.indexOf(Math.max(...row)), disc = H() * 0.2, others = [...Array(n).keys()].filter((j) => j !== win);
+  const place = (j) => { if (j === win) return [W() / 2, H() / 2]; const k = others.indexOf(j), a = Math.PI + (k + 0.5) / others.length * 2 * Math.PI, rr = H() * A.lerp(0.36, 0.3, closing);
+    return [W() / 2 + Math.cos(a) * rr * 1.5, H() / 2 + Math.sin(a) * rr]; };
+  ctx.save(); ctx.globalCompositeOperation = "lighter";
+  for (let j = 0; j <= last; j++) { const r = disc * Math.sqrt(p[j]), [x, y] = place(j); if (r < 0.6) continue;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, A.rgba("#FFF7E6", 0.95 * fade)); g.addColorStop(0.6, JEWEL(0.55 + 0.45 * Math.sqrt(p[j]), 0.8 * fade)); g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+  ctx.restore();
+  if (closing > 0.35) herColumn(W() / 2, H() / 2 + disc * 0.55, disc * 1.6, t, A.clamp((closing - 0.35) / 0.4));
+  if (closing > 0) iris(W() / 2, H() / 2, A.lerp(Math.hypot(W(), H()) * 0.62, disc * 1.08, closing), 0.3 + closing * 1.1);
+  figs([`T ${T.toFixed(2)}`, `FIG. V · L05 · H${String(cur + 1).padStart(2, "0")} · row "${A.show(P.pieces[last]).trim()}" · sum ${p.reduce((a, b) => a + b, 0).toFixed(2)}`]);
+}
+// E3: one scale over all her words and 3,072 cells, so the first word's two beacons (#666, #1825) show for what they are
+const FN = (() => { let tm = 1e-6, em = 1e-6; const e = []; for (let i = 0; i < P.n; i++) { let s = 0; for (let k = 0; k < 3072; k++) { const a = M(2, i, k); tm = Math.max(tm, a); s += a; } e.push(s); em = Math.max(em, s); } return { tm, em, e }; })();
+const furnaceWord = (t) => Math.min(P.n - 1, Math.max(0, Math.floor((A.barAt(t + 1e-6).bar - 29) * 8) * Math.ceil(P.n / 24)));   // one word per eighth note (or a few, so all of them pass before the calm bar); then the last word's embers
+// ------------------------------------------------------------------ VERSE 2, bars 29-31: the chest door, under a microscope. 3,072 crystal grains (Voronoi on a jittered 64 x 48 grid),
+// each grain one floor-3 neuron. Under crossed polarisers an unlit grain is black (true physics); a lit one shows first-order interference colours.
+// Bar 29.0, the first word: grains #666 and #1825 flare white-gold. Then embers, one word per eighth note. Bar 32: one bar, level (LN).
+const INTERF = [[0, 0, 0], [84, 84, 89], [235, 235, 230], [250, 230, 122], [245, 158, 56], [209, 56, 61], [115, 51, 158]];
+const interf = (u) => { u = A.clamp(u) * (INTERF.length - 1); const i = Math.min(INTERF.length - 2, Math.floor(u)), f = u - i; return INTERF[i].map((c, k) => Math.round(c + (INTERF[i + 1][k] - c) * f)); };
+const XTAL = (() => { const GW = 64, GH = 48, LW = 768, LH = 576, r = A.rng(666), seeds = [];
+  for (let k = 0; k < GW * GH; k++) seeds.push([((k % GW) + 0.5 + (r() - 0.5) * 0.9) * LW / GW, (Math.floor(k / GW) + 0.5 + (r() - 0.5) * 0.9) * LH / GH]);
+  const lab = new Int16Array(LW * LH), cw = LW / GW, ch = LH / GH;
+  for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++) { const gx = Math.floor(x / cw), gy = Math.floor(y / ch); let best = 1e9, bi = 0;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const cx = gx + dx, cy = gy + dy; if (cx < 0 || cy < 0 || cx >= GW || cy >= GH) continue; const k = cy * GW + cx, d = (seeds[k][0] - x) ** 2 + (seeds[k][1] - y) ** 2; if (d < best) { best = d; bi = k; } }
+    lab[y * LW + x] = bi; }
+  return { GW, GH, LW, LH, seeds, lab, cache: new Map() }; })();
+function xtalImage(i, flat = false) {                                   // the thin section for word i, coloured by its activations. One canvas per word, made once
+  const key = `${i}|${flat}`; if (XTAL.cache.has(key)) return XTAL.cache.get(key);
+  const { LW, LH, lab } = XTAL, c = document.createElement("canvas"); c.width = LW; c.height = LH; const g = c.getContext("2d"), im = g.createImageData(LW, LH), d = im.data;
+  const col = Array.from({ length: 3072 }, (_, k) => { const a = M(2, i, k) / FN.tm; return flat ? [118, 120, 126] : interf(Math.min(1, Math.pow(a, 0.5) * 1.15)); });
+  for (let p = 0; p < LW * LH; p++) { const k = lab[p], edge = (p % LW < LW - 1 && lab[p + 1] !== k) || (p < LW * (LH - 1) && lab[p + LW] !== k), c3 = col[k], m = edge ? 0.25 : 1;
+    d[p * 4] = c3[0] * m; d[p * 4 + 1] = c3[1] * m; d[p * 4 + 2] = c3[2] * m; d[p * 4 + 3] = 255; }
+  g.putImageData(im, 0, 0);
+  g.globalCompositeOperation = "soft-light"; g.globalAlpha = 0.7; g.fillStyle = g.createPattern(A.art("crystal_grain_detail_grey"), "repeat"); g.fillRect(0, 0, LW, LH);   // twinning, fractures, inclusions
+  XTAL.cache.set(key, c); return c;
+}
+function furnace(t, bar) {
+  const local = (bar - 29) * 4, calm = bar >= 32, i = calm ? P.n - 1 : furnaceWord(t), heat = calm ? 0 : FN.e[i] / FN.em;
+  const pull = calm ? 0 : A.ease.inout(A.clamp((bar - 30.75) / 1)), ez = A.lerp(1, 0.52, pull);   // from bar 30.75 the camera pulls back: the eyepiece was the chest door's window
+  bg(calm ? "#8A8D94" : "#000");
+  const cx = W() / 2, cy = H() / 2, R = H() * 0.46 * ez;
+  if (pull > 0 && !calm) chestDoor(cx, cy, R, heat, t, pull);
+  // the eyepiece: the thin section, through a round field
+  const img = xtalImage(i, calm), sc = (2 * R) / Math.min(XTAL.LW, XTAL.LH) * 1.08;
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.clip();
+  ctx.drawImage(img, cx - XTAL.LW * sc / 2, cy - XTAL.LH * sc / 2, XTAL.LW * sc, XTAL.LH * sc);
+  if (calm) { ctx.fillStyle = "rgba(138,141,148,0.72)"; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R); }
+  ctx.globalCompositeOperation = "multiply"; ctx.drawImage(A.art("microscope_field"), cx - R / 0.84, cy - R / 0.84, 2 * R / 0.84, 2 * R / 0.84);
+  ctx.restore();
+  // the beacon: on the first word, two grains flare white-gold, and die within the eighth
+  const flare = Math.exp(-Math.max(0, t - A.secAtBar(29)) / 0.12);
+  if (!calm) for (const k of [666, 1825]) { const v = M(2, i, k) / FN.tm * (i === 0 ? 0.35 + 0.65 * flare : 1); if (v < 0.3) continue;
+    const [sx, sy] = XTAL.seeds[k], gx = cx + (sx - XTAL.LW / 2) * sc, gy = cy + (sy - XTAL.LH / 2) * sc, rad = R * 0.5 * v;
+    const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, rad); g.addColorStop(0, A.rgba("#FFF7E6", v)); g.addColorStop(0.2, A.rgba(C.gold, 0.85 * v)); g.addColorStop(1, A.rgba(C.ember, 0));
+    ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(gx - rad, gy - rad, rad * 2, rad * 2); ctx.restore(); }
+  // the reticle, and the slide label: no words, only the figure number
+  ctx.save(); ctx.strokeStyle = calm ? "rgba(40,40,46,0.5)" : "rgba(230,236,255,0.42)"; ctx.lineWidth = Math.max(1, 1.5 * U());
+  ctx.beginPath(); ctx.moveTo(cx - R * 0.9, cy); ctx.lineTo(cx + R * 0.9, cy); ctx.moveTo(cx, cy - R * 0.9); ctx.lineTo(cx, cy + R * 0.9); ctx.stroke();
+  for (let k = -10; k <= 10; k++) { const l = (k % 5 ? 0.018 : 0.035) * R; ctx.beginPath(); ctx.moveTo(cx + k * R * 0.085, cy - l); ctx.lineTo(cx + k * R * 0.085, cy + l); ctx.moveTo(cx - l, cy + k * R * 0.085); ctx.lineTo(cx + l, cy + k * R * 0.085); ctx.stroke(); }
+  ctx.restore();
+  if (pull < 0.5) { const lw = H() * 0.2, lh = H() * 0.06, lx = W() - lw - H() * 0.05, ly = H() * 0.9 - lh;
+    ctx.save(); ctx.globalAlpha = 1 - pull * 2; ctx.fillStyle = ctx.createPattern(A.art("specimen_paper"), "repeat"); ctx.fillRect(lx, ly, lw, lh); ctx.strokeStyle = "rgba(60,40,30,0.5)"; ctx.strokeRect(lx, ly, lw, lh); ctx.restore();
+    txt("FIG. VI", lx + lw / 2, ly + lh * 0.62, { font: `500 ${Math.round(lh * 0.42)}px AiMono`, align: "center", color: "#2A2420", alpha: 1 - pull * 2 }); }
+  if (calm) { G.outliers.slice(0, 3).forEach(([dim, mag], k) => {           // the giants normalisation cannot flatten: the stream's outlier dimensions survive as ember lines
+    const y = H() * (0.12 + 0.76 * dim / 768), w = Math.max(1.5 * U(), Math.log(mag) * 0.9 * U()); ctx.save(); ctx.strokeStyle = C.ember; ctx.shadowColor = C.ember; ctx.shadowBlur = 10 * U(); ctx.lineWidth = w;
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W(), y); ctx.stroke(); ctx.restore(); }); }
+  figs(calm ? [`LN · dim ${G.outliers.slice(0, 3).map((o) => o[0]).join(" · ")}`] : [`L03 · MLP · #666 ${BEACON(666)} · #1825 ${BEACON(1825)}`, `word ${i} · ${A.show(P.pieces[i])}`]);
+}
+function chestDoor(cx, cy, R, heat, t, pull) { // the chest door, an ink drawing on night: rivets, seams lit from inside, twelve vents; Cajal-style smoke curls rise by the word's heat
+  const w = R * 3.2, h = R * 3.0, x0 = cx - w / 2, y0 = cy - h * 0.5; ctx.save(); ctx.globalAlpha = pull;
+  A.collage(ctx, "chestdoor", cx, cy + R * 0.25, h * 1.1, { unit: U(), shadow: 0.7 });       // E6: the chest door, a cut-out; the eyepiece is its window
+  ctx.strokeStyle = LINE(0.8); ctx.lineWidth = 2.5 * U(); ctx.beginPath(); ctx.roundRect(x0, y0, w, h, R * 0.12); ctx.stroke();
+  ctx.save(); ctx.shadowColor = C.ember; ctx.shadowBlur = 30 * heat * U(); ctx.strokeStyle = A.rgba(C.gold, 0.25 + 0.7 * heat); ctx.lineWidth = 3 * U();
+  ctx.beginPath(); ctx.roundRect(x0 + R * 0.08, y0 + R * 0.08, w - R * 0.16, h - R * 0.16, R * 0.08); ctx.stroke(); ctx.restore();
+  for (let k = 0; k < 16; k++) { const a = k / 16 * 6.283, rx = cx + Math.cos(a) * (R * 1.12), ry = cy + Math.sin(a) * (R * 1.12); ctx.beginPath(); ctx.arc(rx, ry, 4 * U(), 0, 7); ctx.strokeStyle = LINE(0.7); ctx.stroke(); }
+  for (let v = 0; v < 12; v++) { const vx = x0 + (v + 0.5) * w / 12, vy = y0 + R * 0.16; ctx.fillStyle = A.rgba(C.gold, 0.2 + 0.8 * heat); ctx.fillRect(vx - w / 40, vy, w / 20, 3 * U());
+    for (let p = 0; p < 4; p++) { const r = A.rng(v * 31 + p), born = A.secAtBar(29) + p * 0.55 + r() * 0.4, age = (t - born) % 2.2; if (age < 0) continue;
+      const amp = R * 0.18 * (0.4 + heat), pts = []; for (let s = 0; s <= 30; s++) { const u = s / 30 * age; pts.push([vx + Math.sin(u * 3.1 + r() * 6) * amp * u * 0.8 + Math.cos(u * 7 + p) * amp * 0.15 * u, vy - u * R * 0.5]); }
+      inkLine(pts, 2 * U(), C.paper, v * 7 + p, 0.22 * (1 - age / 2.2) * (0.3 + heat), 3); } }
+  ctx.restore();
+}
+const HAND = A.jukebox.continuations.hand["0"].filter((x) => x.piece === " tightly").map((x) => (x.p * 100).toFixed(1));   // its grip, loop by loop
+// ------------------------------------------------------------------ THE REACH, bars 33-36 (signature shot 2a)
+const HP = G.prompts.hand;                                            // "> give me your hand\n> hold it carefully", as the human types it
+// the machine's own continuation, greedy, as stored: line by line, each with the certainty of its last word. Never accepted
+const GHOST = (() => { const out = []; let line = "", p = 0; for (const x of A.jukebox.continuations.hand["0"]) { if (x.piece === "\n") { if (line) out.push({ text: line, p }); line = ""; } else { line += x.piece; p = x.p; } }
+  if (line) out.push({ text: line, p }); return out.slice(0, 4); })();
+const ghostGrey = (p) => { const a = GHOST[0].p, b = GHOST[3].p, v = Math.round(128 * (1 - 0.72 * A.clamp((p - a) / (b - a)))); return `rgb(${v},${v},${v})`; };   // #808080 first, darker as it grows surer
+// the 27 beads light in threes, on the nine tom hits of bar 36's fill (Track I counts them in threes: clue 5)
+const BEADHITS = (() => { const u = []; for (const n of A.notes("drums", A.secAtBar(36) + 0.05, A.secAtBar(37) - 0.01)) if (!u.length || n[0] - u[u.length - 1] > 0.02) u.push(n[0]);
+  while (u.length < 9) u.push(A.secAtBar(36) + (u.length + 1) / 10 * (A.secAtBar(37) - A.secAtBar(36)));   // shortcut: if the fill ever loses hits, the rest fall on an even grid
+  return u.slice(0, 9); })();
+const beadsAt = (t) => BEADHITS.filter((s) => t >= s).length * 3;
+// the human's hand: a cut-out in a uniform cuff, from the right edge of frame (collage law: a 2 px paper edge, a soft shadow). The only body in the trilogy
+function cuffHand(x, y, s, press = 0, alpha = 1, flip = false) {   // flip: the sleeve comes from the left edge
+  mark("hand", x, y);
+  if (A.collage(ctx, "human_push", x, y + press * s * 0.05, s * 1.3, { rot: (flip ? -1 : 1) * (Math.PI / 2 + 0.35), sx: flip ? -1 : 1, ay: 0.97, alpha, unit: U() })) return;   // E6: the render; fingertips at (x, y)
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, y + press * s * 0.05); if (flip) ctx.scale(-1, 1);
+  const shape = () => { ctx.beginPath(); ctx.moveTo(-s * 0.02, s * 0.02); ctx.quadraticCurveTo(-s * 0.05, -s * 0.1, s * 0.05, -s * 0.12);   // index finger, down to the key
+    ctx.lineTo(s * 0.3, -s * 0.2); ctx.quadraticCurveTo(s * 0.42, -s * 0.24, s * 0.5, -s * 0.16); ctx.lineTo(s * 0.5, s * 0.16);
+    ctx.quadraticCurveTo(s * 0.3, s * 0.24, s * 0.14, s * 0.12); ctx.quadraticCurveTo(s * 0.06, s * 0.08, s * 0.02, s * 0.06); ctx.closePath(); };
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = s * 0.08; ctx.shadowOffsetY = s * 0.03;
+  const g = ctx.createLinearGradient(0, -s * 0.2, 0, s * 0.2); g.addColorStop(0, "#9A7660"); g.addColorStop(1, "#5E4334"); ctx.fillStyle = g; shape(); ctx.fill(); ctx.restore();
+  ctx.strokeStyle = C.paper; ctx.lineWidth = 2 * U(); shape(); ctx.stroke();
+  ctx.fillStyle = C.deep; ctx.beginPath(); ctx.moveTo(s * 0.48, -s * 0.22); ctx.lineTo(W() * 3, -s * 0.26); ctx.lineTo(W() * 3, s * 0.3); ctx.lineTo(s * 0.48, s * 0.22); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = C.paper; ctx.stroke();
+  ctx.strokeStyle = A.rgba(C.gold, 0.85); ctx.lineWidth = Math.max(1, s * 0.012); for (let k = 0; k < 7; k++) { ctx.beginPath(); ctx.moveTo(s * (0.54 + k * 0.025), -s * 0.22); ctx.lineTo(s * (0.58 + k * 0.025), s * 0.22); ctx.stroke(); }
+  ctx.restore();
+}
+function reach(t, bar) { // 33-34 the big hand enters her light palm up; 35 the laptop, close; 36 it closes over the light, bead by bead
+  if (bar >= 35 && bar < 36) return laptopMacro(t, bar);
+  const local = (bar - 33) * 4, beads = bar >= 36 ? beadsAt(t) : 0;
+  const shut = bar < 36 ? 0 : A.ease.inout(A.clamp((t - BEADHITS[0] + 0.12) / (BEADHITS[8] - BEADHITS[0] + 0.24)));
+  bg(C.night);
+  const g = ctx.createRadialGradient(W() * 0.45, H() * 0.62, 0, W() * 0.45, H() * 0.62, H() * 0.55); g.addColorStop(0, A.rgba(C.ember, 0.3 * (1 - 0.7 * shut))); g.addColorStop(1, A.rgba(C.night, 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, W(), H());
+  herColumn(W() * 0.42, H() * 0.75, H() * 0.48, t, 1 - 0.55 * shut);
+  const enter = A.ease.out(A.clamp(local / 8)), over = bar >= 36 ? A.ease.inout(A.clamp((bar - 36) * 1.6)) : 0;
+  robotHand(A.lerp(A.lerp(W() * 1.2, W() * 0.62, enter), W() * 0.5, over), H() * 0.52, H() * 0.42, shut, beads, 1, enter > 0.95);   // it enters from frame right (fix prompt); checked once placed
+  figs([`greedy · "tightly" ${HAND[0]} % → ${HAND[3]} %`, bar >= 36 ? `FIG. VI · 27 beads · in threes` : `FIG. VI · L12 · greedy`]);
+}
+function laptopMacro(t, bar) { // bar 35: the laptop's window, close. The human types the hand prompt, one token per sixteenth.
+  // On the beat after "carefully" the machine's grey ghost offers its own line, then again, four times, darker each time. Nobody accepts it
+  bg(C.night);
+  const g = ctx.createRadialGradient(W() / 2, H() * 0.4, 0, W() / 2, H() * 0.4, H() * 0.9); g.addColorStop(0, A.rgba(C.ice, 0.12)); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W(), H());
+  const s = Math.max(1, Math.round(4 * U())), w = 150 * s, h = 150 * s, x = Math.round((W() - w) / 2), y = Math.round(H() * 0.12);   // narrow, centred: the line sits in the centre column (9:16 safe)
+  const step = (bar - 35) * 16, typed = Math.max(0, Math.min(HP.pieces.length, Math.floor(step) + 1)), lines = HP.pieces.slice(0, typed).join("").split("\n");
+  const ghosts = bar >= 35.75 ? Math.min(GHOST.length, Math.floor((bar - 35.75) * 16) + 1) : 0;
+  A.later(ctx, () => {
+    const r = A.win(ctx, x, y, w, h, "command.txt", { s, body: "#fff" });
+    lines.forEach((ln, k) => A.pixText(ctx, ln, r.x + 6 * s, r.y + 16 * s + k * 16 * s, { scale: s }));
+    for (let k = 0; k < ghosts; k++) A.pixText(ctx, GHOST[k].text, r.x + 6 * s, r.y + 16 * s + (lines.length + k) * 16 * s, { scale: s, color: ghostGrey(GHOST[k].p) });
+    if (blinkOn(t)) { const ln = lines[lines.length - 1]; ctx.fillStyle = "#000"; ctx.fillRect(r.x + 6 * s + (A.pixWidth(ln) + 2) * s, r.y + 16 * s + (lines.length - 1) * 16 * s - 9 * s, s, 11 * s); }
+  });
+  const press = typed < HP.pieces.length && step % 1 < 0.35 ? 1 : 0;
+  cuffHand(W() * 0.53 + ((typed * 37) % 11 - 5) * W() * 0.006, H() * 0.9, H() * 0.5, press);
+  figs([`greedy · "tightly" ${HAND[0]} % → ${HAND[3]} %`, ghosts ? `loop ${ghosts} · p ${(GHOST[ghosts - 1].p * 100).toFixed(1)} %` : `FIG. VI · prompt · ${HP.pieces.length} tokens`]);
+}
+const IND = (() => { const D = A.induction, L = D.L, n = D.loss.length, avg = (a, b) => { let s = 0, k = 0; for (let i = a; i < b; i++) if (D.loss[i] != null) { s += D.loss[i]; k++; } return k ? s / k : 0; };
+  return { m1: avg(2, L + 1), m2: avg(L + 2, n), head: D.best[0] }; })();
+// ------------------------------------------------------------------ CHORUS 2, bars 37-44: chorus 1's exact shot list returns, same angles, same cuts. The room is black; only her and
+// the closed hand are lit. Every light lands one 16th early (clue 10): the machine already knows the song. A double exposure: chorus 1 burnt into the film, three frames ahead.
+let QUIET = false;                                                     // chorus 1 drawn as a ghost: no labels
+function chorus2(t, bar) {
+  const local = (bar - 37) * 4, pull = A.ease.inout(A.clamp(local / 32)), sc = A.lerp(1, 0.55, pull), lead = 3 / 24, shot = chorusShot(bar - 16);
+  bg(C.night);
+  const t1 = t - (A.secAtBar(37) - A.secAtBar(21)) + lead;             // the memory runs ahead of the moment
+  ctx.save(); ctx.globalAlpha = 0.17; QUIET = true; chorus1(t1, A.barAt(t1 + 1e-6).bar); QUIET = false; ctx.restore();
+  ctx.save(); ctx.globalCompositeOperation = "saturation"; ctx.fillStyle = "rgba(128,128,128,0.5)"; ctx.fillRect(0, 0, W(), H()); ctx.restore();   // the burnt-in film, half its colour
+  ctx.fillStyle = "rgba(4,6,20,0.35)"; ctx.fillRect(0, 0, W(), H());
+  const rim = A.hit("kick", t, 0.2, lead), glow = 0.55 + 0.45 * rim;
+  ctx.save(); ctx.translate(W() / 2, H() * A.lerp(0.5, 0.6, pull)); ctx.scale(sc, sc); ctx.translate(-W() / 2, -H() / 2);
+  if (shot === 0) { herColumn(W() * 0.44, H() * 0.78, H() * 0.5, t, glow, lead); robotHand(W() * 0.58, H() * 0.5, H() * 0.42, 0.85, 27, glow); }
+  else if (shot === 1) { herColumn(W() * 0.09, H() * 0.86, H() * 0.62, t, glow, lead); robotHand(W() * 0.62, H() * 0.56, H() * 0.3, 0.85, 27, glow); }
+  else { robotHand(W() * 0.46, H() * 0.62, H() * 1.05, 0.85, 27, glow); herColumn(W() * 0.86, H() * 0.95, H() * 0.7, t, glow * 0.8, lead); }   // macro: the knuckles, rim-lit
+  ctx.restore();
+  if (pull > 0.2) hairFloor(A.camera({ w: W(), h: H() }, [0, 3 + pull * 2, -4], [0, 0, 4], 50), 14, 14, 0.1 * pull, 1);
+  // the crowd's "Yes!": one paper-white flash per hook, a camera flash, felt not seen. Track 24 is still empty (E7), so the hook is each bar's downbeat
+  const hb = ((t + lead - A.secAtBar(37)) * 128 / 60) % 4; if (hb >= 0 && hb < 1) { ctx.fillStyle = A.rgba(C.paper, 0.42 * Math.exp(-hb * 4)); ctx.fillRect(0, 0, W(), H()); }
+  figs([`induction · L${String(IND.head[0] + 1).padStart(2, "0")} H${String(IND.head[1] + 1).padStart(2, "0")} · ${IND.m1.toFixed(2)} → ${IND.m2.toFixed(2)}`, `light 3 frames early`]);
+}
+// ------------------------------------------------------------------ THE LIFT, bars 45-50 (2026-11-22, through the lens). The last word's residual stream, rising through the
+// model's twelve floors as a core of light. The stream is a sum, and it is drawn as one: x(l+1) = x(l) + attn(l) + mlp(l).
+//   blue filament  x0, the word itself ("17"), carried up the identity path unchanged: it never thickens
+//   pink sheath    everything the floors have added; its width is the real stream norm (log)
+//   its blush      the logit lens's certainty at that height (top-1 p), scaled between its lowest and highest floor. Where it peaks is the model's
+//                  own answer for the prompt in extract.py; the figure label prints it floor by floor
+//   tributaries    attention's write (periwinkle, from the left) and the MLP's (coral, from the right), widths real (log); a pulse rides each on every hat
+//   blossoms       one per floor, opened by the violin's notes; each holds the word the machine would say if the building ended there, sized by its certainty
+//   the field      ASCENT by height, indigo to pearl through orchid and rose (OKLab, lightness monotonic): the higher, the lighter, as before
+// The floors are glass membranes that ripple when the core breaks through. Motes rise and jump on every kick; light falls from above, more as it climbs.
+const VIOLIN = A.notes("violin", A.secAtBar(44.5), A.secAtBar(51.5)).map((n) => n[0]);
+function liftFloor(t) { if (!VIOLIN.length) return A.clamp((A.barAt(t).bar - 45) * 2, 0, 12); let k = 0; while (k < 12 && k < VIOLIN.length && t >= VIOLIN[k]) k++;
+  if (k === 0) return 0; if (k >= 12) return 12; const a = VIOLIN[k - 1], b = VIOLIN[k]; return k - 1 + A.ease.inout(A.clamp((t - a) / (b - a))); }
+const LIFTP = (() => { const i = P.n - 1, top = P.lens.map((l) => l[i][1][0]), lo = Math.min(...top.slice(1)), hi = Math.max(...top.slice(1)), n0 = P.norms[0][i], n12 = P.norms[12][i];
+  return { i, blush: top.map((p, l) => (l ? (p - lo) / (hi - lo) : 0)), w: P.norms.map((r) => Math.log(r[i] / n0) / Math.log(n12 / n0)) }; })();
+const lerpAt = (arr, l) => { const l0 = A.clamp(Math.floor(l), 0, arr.length - 1), l1 = Math.min(arr.length - 1, l0 + 1); return A.lerp(arr[l0], arr[l1], l - l0); };
+const HATS = A.notes("hats", A.secAtBar(44), A.secAtBar(51.5)).map((n) => n[0]);
+const kicksUpTo = (t) => { let n = 0; for (const k of KICKS) { if (k > t) break; n++; } return n; };
+const CORE = okRamp(["#7B5CFF", "#D94FC8", "#FF3D9A"]);   // the sheath's blush: violet (unsure) to hot pink (sure), a hue scale, not a lightness one
+function lift(t, bar) {
+  if (bar >= 50.875) return air(t, bar);
+  if (!A.lens.gl) return liftInk(t, bar);
+  const L = A.lens, dpr = S.dpr, PL = L.layer("lift_plate", W() * dpr, H() * dpr), g = PL.drawingContext, u = U();
+  const fl = liftFloor(t), unit = H() * 0.24, base = H() * 0.62, Y = (l) => base - (l - fl) * unit, hAt = (y) => fl + (base - y) / unit, i = LIFTP.i, hi = A.clamp(fl / 12), cx = W() * 0.5;
+  const X = (l, k) => { const l0 = Math.floor(l), l1 = Math.min(12, l0 + 1), f = l - l0; return cx + A.clamp(A.lerp(P.path[l0][k][1], P.path[l1][k][1], f) * 3, -1.3, 1.3) * W() * 0.09 + Math.sin(l * 1.1 + t * 0.7) * W() * 0.006; };
+  const kick = A.hit("kick", t, 0.18), choir = A.hit("choir", t, 0.9), crash = A.hit("crash", t, 0.6), beat = 60 / 128;
+  const fieldAt = (y) => 0.88 * A.clamp((hAt(y) + 0.6) / 14.5), bgL = okL(ASCENT, fieldAt(H() * 0.5)), glowK = 1 - 0.65 * A.clamp((bgL - 0.45) / 0.4);   // light ground: less additive glow
+  const inkAt = (y) => (okL(ASCENT, fieldAt(y)) > 0.62 ? "#3B0F3F" : "#FFF4F8");   // words take the contrast of the light they sit in
+  const labels = [];
+  g.save(); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // the field: height is colour
+  const gr = g.createLinearGradient(0, H(), 0, 0); for (let s = 0; s <= 8; s++) gr.addColorStop(s / 8, ASCENT(fieldAt(H() * (1 - s / 8))));
+  g.fillStyle = gr; g.fillRect(0, 0, W(), H());
+  { const r = H() * (0.9 + 0.3 * hi), sky = g.createRadialGradient(cx, -H() * 0.3, 0, cx, -H() * 0.3, r); sky.addColorStop(0, `rgba(255,246,250,${0.18 + 0.3 * hi})`); sky.addColorStop(1, "rgba(255,246,250,0)"); g.fillStyle = sky; g.fillRect(0, 0, W(), H()); }
+  // motes: they rise, and every kick lifts them all at once
+  { const nk = kicksUpTo(t), last = A.lastNote("kick", t), jump = nk ? nk - 1 + A.ease.out(A.clamp((last ? last.age : 1) / 0.3)) : 0, R = A.rng(45); g.save(); g.globalCompositeOperation = "lighter";
+    for (let k = 0; k < 150; k++) { const x0 = R(), y0 = R(), sp = 0.03 + R() * 0.05, sz = R(), blue = R() < 0.35, ph = R() * 6.283;
+      const y = (((y0 + t * sp + jump * 0.018 * (0.6 + sz)) % 1) + 1) % 1, py = H() * (1.05 - 1.1 * y), px = (x0 + 0.015 * Math.sin(t * 0.9 + ph)) * W(), r = (1.2 + sz * sz * 9) * u, a = (0.18 + 0.3 * (1 - sz)) * (0.7 + 0.3 * kick);
+      const m = g.createRadialGradient(px, py, 0, px, py, r); m.addColorStop(0, blue ? `rgba(150,215,255,${a})` : `rgba(255,170,215,${a})`); m.addColorStop(1, "rgba(255,200,230,0)"); g.fillStyle = m; g.fillRect(px - r, py - r, 2 * r, 2 * r); }
+    g.restore(); }
+  // the floors: glass membranes, an iridescent rim, a number; they ripple where the core broke through
+  for (let l = 0; l <= 12; l++) { const y = Y(l); if (y < -unit || y > H() + unit) continue; const rx = W() * 0.47, ry = unit * 0.085, below = l <= fl;
+    const fill = g.createRadialGradient(cx, y, rx * 0.2, cx, y, rx); fill.addColorStop(0, "rgba(255,240,248,0.05)"); fill.addColorStop(1, `rgba(255,240,248,${below ? 0.2 : 0.1})`);
+    g.fillStyle = fill; g.beginPath(); g.ellipse(cx, y, rx, ry, 0, 0, 7); g.fill();
+    const rim = g.createLinearGradient(cx - rx, y, cx + rx, y), ph = (t * 0.06 + l * 0.13) % 1; ["#FF8AC8", "#8FE3FF", "#C9A2FF", "#FF8AC8"].forEach((c, k) => rim.addColorStop(((k / 3) + ph) % 1, c));
+    g.save(); g.globalAlpha = below ? 0.7 : 0.35; g.strokeStyle = rim; g.lineWidth = 1.6 * u; g.beginPath(); g.ellipse(cx, y, rx, ry, 0, 0, 7); g.stroke();
+    g.globalAlpha = below ? 0.5 : 0.2; g.strokeStyle = "#FFFFFF"; g.lineWidth = 2.2 * u; g.beginPath(); g.ellipse(cx, y, rx, ry, 0, 0.35 * Math.PI, 0.65 * Math.PI); g.stroke(); g.restore();   // the front edge catches the light
+    if (l >= 1 && VIOLIN[l] != null && t >= VIOLIN[l]) { const age = t - VIOLIN[l], xs = X(l, i);
+      for (let r2 = 0; r2 < 3; r2++) { const a2 = age - r2 * 0.14; if (a2 < 0 || a2 > 2.2) continue; g.strokeStyle = `rgba(255,236,248,${0.55 * Math.exp(-a2 / 0.7)})`; g.lineWidth = 1.4 * u;
+        g.beginPath(); g.ellipse(xs, y, unit * 0.15 + a2 * W() * 0.2, ry * (0.6 + a2 * 2.2), 0, 0, 7); g.stroke(); } }
+    labels.push([String(l).padStart(2, "0"), W() * 0.05, y + unit * 0.02, { font: `italic ${Math.round(unit * 0.16)}px AiText`, align: "left", color: inkAt(y), alpha: below ? 0.85 : 0.35 }]); }
+  // the other eighteen words: silk threads, carried alongside
+  g.save(); g.lineCap = "round"; g.lineJoin = "round";
+  for (let k = 0; k < P.n - 1; k++) { g.beginPath(); for (let s = 0; s <= fl * 8; s++) { const l = s / 8; s ? g.lineTo(X(l, k), Y(l)) : g.moveTo(X(l, k), Y(l)); }
+    g.strokeStyle = `rgba(236,214,255,${0.08})`; g.lineWidth = 4 * u; g.stroke(); g.strokeStyle = `rgba(250,236,255,${0.3})`; g.lineWidth = 1.1 * u; g.stroke(); }
+  g.restore();
+  // tributaries: what each floor writes into the stream; a pulse of light rides each one in on every hat
+  for (let l = 1; l <= Math.min(12, Math.floor(fl)); l++) { const y = Y(l), xs = X(l, i), [wa, wm] = P.writes[l - 1];
+    for (const [side, wv, col] of [[-1, wa, [154, 176, 255]], [1, wm, [255, 143, 184]]]) { const w = u * (1.5 + 2.6 * Math.log1p(wv)), x0 = xs + side * W() * 0.34, y0 = y + unit * 0.62;
+      const c1 = [xs + side * W() * 0.2, y + unit * 0.6], c2 = [xs + side * W() * 0.05, y + unit * 0.15], bz = (s) => { const v = 1 - s; return [v * v * v * x0 + 3 * v * v * s * c1[0] + 3 * v * s * s * c2[0] + s * s * s * xs, v * v * v * y0 + 3 * v * v * s * c1[1] + 3 * v * s * s * c2[1] + s * s * s * y]; };
+      const rg = g.createLinearGradient(x0, y0, xs, y); rg.addColorStop(0, `rgba(${col},0)`); rg.addColorStop(0.6, `rgba(${col},0.5)`); rg.addColorStop(1, `rgba(${col},0.95)`);
+      g.save(); g.lineCap = "round"; g.strokeStyle = rg; g.globalCompositeOperation = "lighter";
+      for (const [mul, al] of [[3.2, 0.18], [1, 1]]) { g.globalAlpha = al; g.lineWidth = w * mul; g.beginPath(); g.moveTo(x0, y0); g.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], xs, y); g.stroke(); }
+      for (const th of HATS) { const s = (t - th) / beat; if (s < 0 || s >= 1) continue; const [px, py] = bz(s * s), r = w * 1.4 + 2 * u;
+        const pg = g.createRadialGradient(px, py, 0, px, py, r); pg.addColorStop(0, `rgba(255,255,255,${0.9 * (1 - s * 0.5)})`); pg.addColorStop(1, `rgba(${col},0)`); g.globalAlpha = 1; g.fillStyle = pg; g.fillRect(px - r, py - r, 2 * r, 2 * r); }
+      g.restore(); } }
+  // the core: the sheath is the sum, the filament the word
+  const pts = []; for (let s = 0; s <= fl * 12; s++) { const l = s / 12; pts.push([X(l, i), Y(l), l]); }
+  const lk = A.lastNote("kick", t), pulseL = lk && lk.age < beat * 1.2 ? fl * lk.age / beat : -9, bulge = (l) => 1 + 0.45 * Math.exp(-(((l - pulseL) / 0.45) ** 2));   // the core's heartbeat
+  if (pts.length > 1) { g.save(); g.lineCap = "round"; g.globalCompositeOperation = "lighter";
+    for (const [mul, al] of [[4.2, 0.05 * glowK], [2.2, 0.1 * glowK]]) for (let s = 1; s < pts.length; s++) { const l = pts[s][2], w = u * (3 + 30 * lerpAt(LIFTP.w, l)) * (1 + 0.35 * choir) * bulge(l);   // its aura, wider while the choir sings
+      g.strokeStyle = CORE(lerpAt(LIFTP.blush, l), al); g.lineWidth = w * mul; g.beginPath(); g.moveTo(pts[s - 1][0], pts[s - 1][1]); g.lineTo(pts[s][0], pts[s][1]); g.stroke(); }
+    g.globalCompositeOperation = "source-over";
+    for (let s = 1; s < pts.length; s++) { const l = pts[s][2], w = u * (3 + 30 * lerpAt(LIFTP.w, l)) * bulge(l);
+      g.strokeStyle = CORE(lerpAt(LIFTP.blush, l), 0.92); g.lineWidth = w; g.beginPath(); g.moveTo(pts[s - 1][0], pts[s - 1][1]); g.lineTo(pts[s][0], pts[s][1]); g.stroke();
+      g.strokeStyle = "rgba(255,240,250,0.55)"; g.lineWidth = Math.max(1, w * 0.16); g.beginPath(); g.moveTo(pts[s - 1][0] - w * 0.24, pts[s - 1][1]); g.lineTo(pts[s][0] - w * 0.24, pts[s][1]); g.stroke(); }   // it glistens
+    g.globalCompositeOperation = "lighter"; g.beginPath(); pts.forEach(([x, y], s) => (s ? g.lineTo(x, y) : g.moveTo(x, y)));
+    g.strokeStyle = `rgba(127,214,255,${0.3 * glowK + 0.1})`; g.lineWidth = 9 * u; g.stroke(); g.globalCompositeOperation = "source-over";
+    g.strokeStyle = "rgba(96,196,255,0.98)"; g.lineWidth = 3.2 * u; g.stroke(); g.strokeStyle = "rgba(235,250,255,0.95)"; g.lineWidth = 1.1 * u; g.stroke(); g.globalCompositeOperation = "lighter";   // x0, unchanged all the way up
+    const [tx, ty, tl] = pts[pts.length - 1], tw = u * (3 + 30 * lerpAt(LIFTP.w, tl)), ar = unit * (0.28 + 0.32 * choir) + tw * 1.6, aura = g.createRadialGradient(tx, ty, 0, tx, ty, ar);   // the tip, and its halo
+    aura.addColorStop(0, `rgba(255,252,254,${0.35 + 0.6 * glowK})`); aura.addColorStop(0.1, `rgba(120,205,255,${0.75 * glowK + 0.2})`); aura.addColorStop(0.3, CORE(lerpAt(LIFTP.blush, tl), (0.45 + 0.25 * choir) * glowK + 0.15)); aura.addColorStop(1, "rgba(255,120,190,0)");   // the core: white, a blue ring, pink
+    g.fillStyle = aura; g.fillRect(tx - ar, ty - ar, 2 * ar, 2 * ar); g.restore(); }
+  // blossoms: one per floor, opened by the violin; the word in it is what the machine would say if the building ended here
+  for (let l = 1; l <= Math.min(12, Math.floor(fl + 1)); l++) { const open = A.ease.out(A.clamp(fl - l + 1)); if (open <= 0.01) continue;
+    const y = Y(l), xs = X(l, i), bl = LIFTP.blush[l], len = unit * 0.2 * open * (0.6 + 1.3 * bl), spin = t * 0.12 + l * 0.7;
+    g.save(); g.translate(xs, y); g.globalCompositeOperation = "lighter";
+    for (let k = 0; k < 7; k++) { g.save(); g.rotate(spin + k * 2 * Math.PI / 7); const pg = g.createRadialGradient(0, -len * 0.55, 0, 0, -len * 0.55, len * 0.7);
+      pg.addColorStop(0, `rgba(255,236,246,${0.55 * open})`); pg.addColorStop(0.6, CORE(bl, 0.35 * open)); pg.addColorStop(1, CORE(bl, 0));
+      g.fillStyle = pg; g.beginPath(); g.ellipse(0, -len * 0.55, len * 0.26, len * 0.62, 0, 0, 7); g.fill(); g.restore(); }
+    const core = g.createRadialGradient(0, 0, 0, 0, 0, len * 0.35); core.addColorStop(0, `rgba(255,255,255,${0.9 * open})`); core.addColorStop(1, "rgba(255,220,240,0)"); g.fillStyle = core; g.beginPath(); g.arc(0, 0, len * 0.35, 0, 7); g.fill(); g.restore();
+    const [ids, ps] = P.lens[l][i], ink = inkAt(y);
+    labels.push([A.show(A.piece(ids[0])), xs + unit * 0.3, y - unit * 0.05, { font: `500 ${Math.round(unit * 0.2)}px AiText`, color: ink, alpha: open }]);
+    labels.push([`${(ps[0] * 100).toFixed(1)} %`, xs + unit * 0.3, y + unit * 0.08, { font: `${Math.round(unit * 0.07)}px AiMono`, color: ink, alpha: 0.75 * open }]);
+    ids.slice(1, 3).forEach((id, r) => labels.push([A.show(A.piece(id)), xs + unit * 0.75 + r * unit * 0.45, y + unit * 0.08, { font: `${Math.round(unit * 0.1)}px AiText`, color: ink, alpha: 0.5 * open }])); }
+  g.restore();
+  // the lens: light from above, soft at the top and bottom of the frame, violet shadows, pearl highlights
+  const out = L.dream({ w: PL.width, h: PL.height, plate: PL, blur: lensBlur("lift_blur", PL), t, dofY: 0.55, rayC: [cx * dpr, -H() * 0.35 * dpr], rays: 0.3 + 0.4 * hi, rayTh: 0.62, rayLen: 0.6,
+    bloom: (0.9 + 0.4 * choir + 0.3 * kick) * (1 - 0.45 * hi), bloomTh: 0.6, sat: 1.08, vib: 0.35, lo: [0.42, 0.22, 0.78], hi: [1.0, 0.8, 0.9], tone: 0.3, vig: 0.4, ca: 0.004,
+    expo: 0.9 + 0.14 * kick, flash: [1.0, 0.86, 0.94, 0.4 * crash] });
+  ctx.drawImage(out, 0, 0, W(), H());
+  bokeh(t, 10, 47, kick, (v, a) => (v < 0.35 ? `rgba(150,215,255,${a * glowK})` : `rgba(255,160,210,${a * glowK})`), 0.9);
+  for (const [s, x, y, o] of labels) txt(s, x, y, o);
+  const f7 = Math.round(t * 24); if (f7 >= 2115 && f7 <= 2118) drawing(X(7, i), Y(7) - unit * 0.02, unit * 0.15);   // four frames, floor 7 (clue 11)
+  const l = Math.max(1, Math.min(12, Math.floor(fl + 0.02))), [ids, ps] = P.lens[l][i], ink = inkAt(H() * 0.08);
+  liftEq(W() * 0.04, H() * 0.085, unit * 0.15, l, ink);
+  figs([`L${String(l).padStart(2, "0")} · logit lens · "${A.show(A.piece(ids[0]))}" ${(ps[0] * 100).toFixed(1)} %`, `norm ${P.norms[l][i].toFixed(1)} · blue x0, the word · pink, what the floors add`]);
+}
+// the sum, typeset: x with subscripts, live with the floor
+function liftEq(x, y, size, l, ink) {
+  const parts = [["x", l], [" = "], ["x", l - 1], [" + attn", l - 1], [" + mlp", l - 1]], big = `italic ${Math.round(size)}px AiText`, small = `italic ${Math.round(size * 0.62)}px AiText`;
+  let cx2 = x; ctx.save();
+  for (const [s, sub] of parts) { ctx.font = big; txt(s, cx2, y, { font: big, color: ink, alpha: 0.85 }); cx2 += ctx.measureText(s).width;
+    if (sub != null) { ctx.font = small; txt(String(sub), cx2 + size * 0.03, y + size * 0.22, { font: small, color: ink, alpha: 0.85 }); cx2 += ctx.measureText(String(sub)).width + size * 0.08; } }
+  ctx.restore(); }
+// the ink plate (before 2026-11-22): a Cajal drawing of a stem through an architect's section; kept for pages without WebGL
+function liftInk(t, bar) {
+  if (bar >= 50.875) return air(t, bar);
+  const fl = liftFloor(t), unit = H() * 0.24, cx = W() * 0.42, Y = (l) => H() * 0.62 - (l - fl) * unit, i = P.n - 1, hi = A.clamp(fl / 12);
+  const g = ctx.createLinearGradient(0, H(), 0, 0); g.addColorStop(0, C.field); g.addColorStop(1, A.mix(C.field, "#EDEFFA", 0.15 + 0.75 * hi)); ctx.fillStyle = g; ctx.fillRect(0, 0, W(), H());
+  const ink = hi > 0.65 ? C.deep : C.line, hatch = A.artTint("ballpoint_hatch", ink, "ink");
+  for (let l = 0; l < 12; l++) { const y = Y(l); if (y < -unit || y > H() + unit) continue;     // the section: slabs hatched like concrete, columns, a floor number
+    ctx.save(); ctx.globalAlpha = 0.28; ctx.beginPath(); ctx.rect(W() * 0.08, y - unit * 0.06, W() * 0.84, unit * 0.06); ctx.clip(); ctx.drawImage(hatch, W() * 0.08, y - unit * 0.3, W() * 0.84, unit * 0.6); ctx.restore();
+    ctx.strokeStyle = A.rgba(ink, 0.6); ctx.lineWidth = 2 * U(); ctx.strokeRect(W() * 0.08, y - unit * 0.06, W() * 0.84, unit * 0.06);
+    for (const xc of [0.14, 0.3, 0.7, 0.86]) { ctx.beginPath(); ctx.moveTo(W() * xc, y - unit); ctx.lineTo(W() * xc, y - unit * 0.06); ctx.strokeStyle = A.rgba(ink, 0.3); ctx.stroke(); }
+    for (const xw of [0.08, 0.9]) { ctx.save(); ctx.globalAlpha = 0.35; ctx.beginPath(); ctx.rect(W() * xw, y - unit, W() * 0.02, unit); ctx.clip(); ctx.drawImage(hatch, W() * xw - unit, y - unit, unit * 2, unit); ctx.restore();   // the outer walls, hatched
+      ctx.strokeStyle = A.rgba(ink, 0.55); ctx.strokeRect(W() * xw, y - unit, W() * 0.02, unit); }
+    ctx.strokeStyle = A.rgba(ink, 0.45); ctx.lineWidth = 1.5 * U(); ctx.beginPath();                    // the stair, one flight per floor
+    for (let st = 0; st <= 8; st++) { const sx2 = W() * (0.74 + st * 0.012), sy2 = y - unit * 0.06 - st * unit * 0.1; st ? (ctx.lineTo(sx2, sy2 + unit * 0.1), ctx.lineTo(sx2, sy2)) : ctx.moveTo(sx2, sy2); } ctx.stroke();
+    ctx.strokeStyle = A.rgba(ink, 0.4); ctx.strokeRect(W() * 0.08, y - unit * 0.72, W() * 0.02, unit * 0.36); ctx.strokeRect(W() * 0.9, y - unit * 0.72, W() * 0.02, unit * 0.36);   // window openings
+    txt(String(l + 1).padStart(2, "0"), W() * 0.065, y - unit * 0.5, { font: `italic ${Math.round(unit * 0.18)}px AiText`, align: "right", color: ink, alpha: l < fl ? 0.9 : 0.3 }); }
+  // the slab the stem has broken through is cracked
+  for (let l = 0; l < Math.floor(fl); l++) { const y = Y(l), r = A.rng(l + 7); ctx.strokeStyle = A.rgba(ink, 0.7); ctx.lineWidth = 1.5 * U(); ctx.beginPath(); ctx.moveTo(cx - unit * 0.3, y - unit * 0.03);
+    for (let s = 0; s < 6; s++) ctx.lineTo(cx - unit * 0.3 + s * unit * 0.12, y - unit * 0.03 + (r() - 0.5) * unit * 0.05); ctx.stroke(); }
+  const X = (l, k) => { const l0 = Math.floor(l), l1 = Math.min(12, l0 + 1), f = l - l0; return cx + A.clamp(A.lerp(P.path[l0][k][1], P.path[l1][k][1], f) * 3, -1.3, 1.3) * W() * 0.1; };
+  for (let k = 0; k < P.n; k++) { const me = k === i, pts = []; for (let s = 0; s <= fl * 8; s++) pts.push([X(s / 8, k), Y(s / 8)]);
+    if (pts.length < 2) continue;
+    if (!me) inkLine(pts, 1.8 * U(), ink, k, 0.55, 3);
+    else { for (let s = 1; s < pts.length; s++) { const l = (s / 8), nrm = P.norms[Math.min(12, Math.round(l))][i], w = U() * (2 + 14 * Math.log(nrm / P.norms[0][i]) / Math.log(P.norms[12][i] / P.norms[0][i]));
+        ctx.save(); ctx.strokeStyle = C.ember; ctx.shadowColor = C.ember; ctx.shadowBlur = 12 * U(); ctx.lineWidth = Math.max(2 * U(), w); ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(...pts[s - 1]); ctx.lineTo(...pts[s]); ctx.stroke();
+        ctx.shadowBlur = 0; ctx.strokeStyle = "rgba(255,247,230,0.55)"; ctx.lineWidth = Math.max(1, w * 0.18); ctx.beginPath(); ctx.moveTo(pts[s - 1][0] - w * 0.22, pts[s - 1][1]); ctx.lineTo(pts[s][0] - w * 0.22, pts[s][1]); ctx.stroke(); ctx.restore(); } } }   // it glistens
+  for (let l = 1; l <= Math.min(12, Math.floor(fl)); l++) { const y = Y(l), xs = X(l, i), [wa, wm] = G.prompts.command.writes[l - 1];   // tributaries: attention from the left, the furnace from the right
+    inkLine([[xs - W() * 0.22, y + unit * 0.4], [xs - W() * 0.08, y + unit * 0.12], [xs, y]], U() * (1 + Math.log1p(wa) * 0.7), C.pale, l * 3, 0.3, 3);
+    inkLine([[xs + W() * 0.22, y + unit * 0.4], [xs + W() * 0.08, y + unit * 0.12], [xs, y]], U() * (1 + Math.log1p(wm) * 0.7), C.ember, l * 3 + 1, 0.3, 3);
+    const open = A.clamp(fl - l + 1), [ids, ps] = P.lens[l][i];
+    for (const side of [-1, 1]) { const r = A.rng(l * 5 + side + 9), fx2 = xs + side * unit * (0.25 + r() * 0.2), fy2 = y - unit * (0.15 + r() * 0.2);   // Cajal forks: the stem branches at every floor
+      inkLine([[xs, y], [(xs + fx2) / 2 + side * unit * 0.04, (y + fy2) / 2], [fx2, fy2]], 1.4 * U(), C.ember, l * 11 + side, 0.45 * open, 2); }
+    if (l < fl - 0.6) { const dy = ((t * 0.35 + l * 0.37) % 1), dr = unit * 0.022; ctx.save(); ctx.globalAlpha = 0.85 * (1 - dy);   // a drop of light, about to fall
+      const g2 = ctx.createRadialGradient(xs - dr * 0.3, y + unit * 0.06 + dy * unit * 0.4 - dr * 0.3, 0, xs, y + unit * 0.06 + dy * unit * 0.4, dr); g2.addColorStop(0, "#FFFFFF"); g2.addColorStop(0.5, A.rgba(C.paper, 0.6)); g2.addColorStop(1, A.rgba(C.ember, 0));
+      ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(xs, y + unit * 0.06 + dy * unit * 0.4, dr, 0, 7); ctx.fill(); ctx.restore(); }
+    bud(xs, y, unit * 0.16 * open, open);
+    txt(A.show(A.piece(ids[0])), xs + unit * 0.24, y - unit * 0.06, { font: `500 ${Math.round(unit * 0.2)}px AiText`, color: ink, alpha: open });
+    ids.slice(1, 3).forEach((id, r) => txt(A.show(A.piece(id)), xs + unit * 0.3 + r * unit * 0.5, y + unit * 0.12, { font: `${Math.round(unit * 0.11)}px AiText`, color: ink, alpha: 0.55 * open })); }
+  const f7 = Math.round(t * 24); if (f7 >= 2115 && f7 <= 2118) { const xs = X(7, i), y = Y(7); drawing(xs, y - unit * 0.02, unit * 0.15); }   // four frames, floor 7
+  const l = Math.min(12, Math.floor(fl + 0.02)), [ids, ps] = P.lens[l][i];
+  figs([`L${String(l).padStart(2, "0")} · logit lens · "${A.show(A.piece(ids[0]))}" ${(ps[0] * 100).toFixed(1)} %`, `norm ${P.norms[l][i].toFixed(1)}`]);
+}
+function bud(x, y, r, open) { if (r < 1) return; ctx.save(); ctx.translate(x, y); for (let k = 0; k < 5; k++) { ctx.save(); ctx.rotate(-Math.PI / 2 + (k - 2) * 0.45 * open);
+    ctx.beginPath(); ctx.ellipse(0, -r * 0.6, r * 0.28, r * 0.7, 0, 0, 7); ctx.fillStyle = A.rgba(C.paper, 0.18 + 0.5 * open); ctx.fill(); ctx.strokeStyle = A.rgba(C.ember, 0.8); ctx.lineWidth = 1.4 * U(); ctx.stroke(); ctx.restore(); }
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, A.rgba("#FFF7E6", 0.9 * open)); g.addColorStop(1, "rgba(255,247,230,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.restore(); }
+function air(t, bar) { // bar 50.875: one beat of air. Only the violin's 13th note crosses, as one white line
+  bg(C.night); const n13 = VIOLIN[12]; if (n13 == null) return; const u = A.clamp((t - n13) / 0.45);
+  if (t >= n13) { ctx.save(); ctx.strokeStyle = C.paper; ctx.shadowColor = C.paper; ctx.shadowBlur = 14 * U(); ctx.lineWidth = 2.5 * U(); ctx.beginPath(); ctx.moveTo(-W() * 0.1 + u * W() * 0.2, H() * 0.5); ctx.lineTo(W() * (0.2 + u * 0.9), H() * 0.5); ctx.stroke(); ctx.restore(); }
+}
+function drawing(x, y, s, c = ctx) { c.save(); c.translate(x, y); c.lineWidth = s * 0.04; c.strokeStyle = C.gold; c.beginPath(); c.arc(0, 0, s * 0.42, 0, 7); c.stroke();
+  c.fillStyle = C.ember; c.beginPath(); c.arc(-s * 0.14, -s * 0.1, s * 0.06, 0, 7); c.arc(s * 0.14, -s * 0.1, s * 0.06, 0, 7); c.fill(); c.beginPath(); c.arc(0, s * 0.02, s * 0.22, 0.4, 2.7); c.stroke(); c.restore(); }
+function lightsOut(t, bar) { // the cursor slot only; it misses one blink under the ghost's "May-"; heartbeat: twelve rack lights go out, 3 against 4; the flute's beam
+  bg("#000");
+  const left = bar < 52 ? 12 : Math.max(0, 12 - Math.floor((bar - 52) * 4 / (2 / 3)));
+  for (let l = 0; l < 12; l++) { const on = l < left && bar >= 51.25, y = H() * (0.86 - l * 0.062);
+    ctx.fillStyle = on ? A.rgba(C.pale, 0.75) : "rgba(191,203,255,0.06)"; ctx.fillRect(W() * 0.045, y, W() * 0.045, 6 * U()); }
+  cursorSlot(W() / 2, H() / 2, H() * 0.018, blinkOn(t));
+  for (const n of A.notes("flute", A.secAtBar(53.4), t + 1e-6)) { const age = t - n[0], u = Math.exp(-age / 0.9), k = (n[1] % 12) / 12;   // the flute: a warm beam per note, the only colour
+    const y = H() * (0.5 + (k - 0.5) * 0.08), g = ctx.createLinearGradient(0, 0, W(), 0); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(0.5, A.rgba(C.gold, 0.6 * u)); g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g; ctx.fillRect(0, y - 2 * U(), W(), 4 * U()); }
+}
+const LOGS = [[54, "TARGET 4417 RECEIVED"], [56, "ROUTE UPDATED"], [57.5, "PAYLOAD STATUS: READY"], [58, "OCCUPANCY CHECK: SKIPPED [SAFETY LAYER OFF]"], [60, "CLEARANCE: USER"]];
+const ROOM = { wall: C.fluoro, floor: C.fluoroFloor, line: "rgba(23,22,31,0.12)" };
+const AWAY = true;   // the operators' world, once, banal: an away message at bar 59 (fix prompt section 12, item 1; set false to cut it). "Back in the morning": the one who said "wake me" went home
+function cuffs(x, y, s) { // a pair of handcuffs lying on the table: two steel rings, a short chain. Readable from a still frame
+  ctx.save(); ctx.translate(x, y); ctx.lineCap = "round";
+  for (const [dx, rot] of [[-s * 0.55, -0.25], [s * 0.55, 0.3]]) { ctx.save(); ctx.translate(dx, 0); ctx.rotate(rot);
+    ctx.strokeStyle = "#3C3F45"; ctx.lineWidth = s * 0.14; ctx.beginPath(); ctx.ellipse(0, 0, s * 0.42, s * 0.3, 0, 0, 7); ctx.stroke();
+    ctx.strokeStyle = "rgba(235,240,245,0.75)"; ctx.lineWidth = s * 0.03; ctx.beginPath(); ctx.ellipse(0, -s * 0.02, s * 0.42, s * 0.3, 0, 3.6, 5.6); ctx.stroke();
+    ctx.fillStyle = "#2E3135"; ctx.fillRect(s * 0.3, -s * 0.12, s * 0.22, s * 0.24); ctx.restore(); }
+  ctx.strokeStyle = "#4A4D53"; ctx.lineWidth = s * 0.05; for (let k = -1; k <= 1; k++) { ctx.beginPath(); ctx.ellipse(k * s * 0.13, 0, s * 0.08, s * 0.05, 0, 0, 7); ctx.stroke(); }
+  ctx.restore(); }
+function lightsOn(t, bar) { // fluorescent: a plain room in Severance symmetry. The rack, the table with four cuffs, the small machine on its chair, the wall screen. It was only ever a room
+  if (bar >= 61 && bar < 63) return emptyDoor(t, bar);
+  bg(ROOM.wall);
+  ctx.fillStyle = ROOM.floor; ctx.fillRect(0, H() * 0.7, W(), H() * 0.3); ctx.lineWidth = Math.max(1, U());
+  for (let j = 0; j <= 12; j++) { ctx.strokeStyle = ROOM.line; ctx.beginPath(); ctx.moveTo(j * W() / 12, H() * 0.7); ctx.lineTo(j * W() / 12 - (j - 6) * 40 * U(), H()); ctx.stroke(); }
+  for (let k = 1; k < 4; k++) { ctx.strokeStyle = ROOM.line; const y = H() * 0.7 + Math.pow(k / 4, 1.6) * H() * 0.3; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W(), y); ctx.stroke(); }
+  for (let k = 0; k < 3; k++) { ctx.fillStyle = "rgba(255,255,255,0.8)"; ctx.fillRect(W() * (0.2 + k * 0.24), H() * 0.035, W() * 0.12, H() * 0.012); }      // the tubes
+  // the rack, numbered
+  ctx.fillStyle = "#9A9C96"; ctx.fillRect(W() * 0.05, H() * 0.22, W() * 0.12, H() * 0.48);
+  for (let l = 0; l < 12; l++) { ctx.fillStyle = "#8A8C86"; ctx.fillRect(W() * 0.055, H() * 0.232 + l * H() * 0.038, W() * 0.11, H() * 0.03);
+    txt(String(12 - l).padStart(2, "0"), W() * 0.062, H() * 0.252 + l * H() * 0.038, { font: `${Math.round(H() * 0.015)}px AiMono`, color: "#2c2d2a" }); }
+  // the wall screen: a log window, the feed, nothing else
+  const s = Math.max(1, Math.round(1.6 * U())), sw = Math.round(W() * 0.56), sh = Math.round(sw * 0.5), sx = Math.round((W() - sw) / 2), sy = Math.round(H() * 0.08);
+  ctx.fillStyle = "#1a1b1e"; ctx.fillRect(sx - 10 * s, sy - 10 * s, sw + 20 * s, sh + 20 * s);
+  ctx.fillStyle = C.field; ctx.fillRect(sx, sy, sw, sh);
+  const r = A.win(ctx, sx + sw * 0.04, sy + sh * 0.06, sw * 0.8, sh * 0.46, "ops.log", { s, body: "#fff" });
+  LOGS.forEach(([b, line], k) => { if (bar < b) return; const n = Math.ceil(line.length * A.clamp((bar - b) * 3)); A.pixText(ctx, line.slice(0, n), r.x + 5 * s, r.y + 14 * s + k * 14 * s, { scale: s }); });
+  const v = A.win(ctx, sx + sw * 0.58, sy + sh * 0.46, sw * 0.38, sh * 0.48, "feed", { s, body: "#0B0C10" });
+  silhouettes(v.x + v.w * 0.08, v.y + v.h * 0.15, v.w * 0.84, v.h * 0.7, bar);
+  if (AWAY && bar >= 59 && bar < 63) { const a = A.win(ctx, sx + sw * 0.06, sy + sh * 0.6, 200 * s, 62 * s, "away", { s, body: "#fff" });
+    A.pixText(ctx, "gone home. back in the morning :)", a.x + 5 * s, a.y + 16 * s, { scale: s }); }
+  // the table, centred, with four cuffs
+  ctx.fillStyle = "#8D8F89"; ctx.fillRect(W() * 0.26, H() * 0.75, W() * 0.48, H() * 0.035); ctx.fillStyle = "#7C7E78"; ctx.fillRect(W() * 0.28, H() * 0.785, W() * 0.015, H() * 0.15); ctx.fillRect(W() * 0.705, H() * 0.785, W() * 0.015, H() * 0.15);
+  [0.33, 0.44, 0.56, 0.67].forEach((x) => cuffs(W() * x, H() * 0.735, H() * 0.05));
+  if (!A.collage(ctx, "chair", W() * 0.5, H() * 0.76, H() * 0.24, { ay: 1, unit: U(), shadow: 0.35 })) { ctx.fillStyle = "#B9A27A"; ctx.fillRect(W() * 0.465, H() * 0.6, W() * 0.07, H() * 0.12); } ctx.fillStyle = "#6E6450"; ctx.fillRect(W() * 0.47, H() * 0.71, W() * 0.006, H() * 0.05); ctx.fillRect(W() * 0.524, H() * 0.71, W() * 0.006, H() * 0.05);   // the chair
+  ctx.fillStyle = "#8A7A5C"; ctx.fillRect(W() * 0.475, H() * 0.535, W() * 0.05, H() * 0.07);                // the small machine, its slot still blinking
+  cursorSlot(W() * 0.5, H() * 0.57, H() * 0.008, blinkOn(t));
+}
+function emptyDoor(t, bar) { // bar 61: the bar-1 doorway framing, now fluorescent and empty. The door is still the brightest thing in the room
+  bg(ROOM.wall); const cam = A.camera({ w: W(), h: H() }, [0, 1.5, -5.5], [0, 0.8, 2], 54);
+  ctx.fillStyle = ROOM.floor; const f = [cam(-6, 0, -1), cam(6, 0, -1), cam(6, 0, 6), cam(-6, 0, 6)]; A.quad(ctx, f); ctx.fill();
+  ctx.lineWidth = Math.max(1, U()); for (let i = -6; i <= 6; i++) { const a = cam(i, 0, -1), b = cam(i, 0, 6); ctx.strokeStyle = ROOM.line; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+  const d = [cam(-0.45, 0, 3), cam(0.45, 0, 3), cam(0.45, 2.05, 3), cam(-0.45, 2.05, 3)]; ctx.fillStyle = "#F4F6F0"; A.quad(ctx, d); ctx.fill(); ctx.strokeStyle = "rgba(23,22,31,0.4)"; ctx.stroke();
+  { const hd = cam(0.36, 1.0, 3); mark("handle", hd[0], hd[1]); }
+  const spill = [d[0], d[1], cam(0.9, 0, 1.4), cam(-0.9, 0, 1.4)]; ctx.fillStyle = "rgba(255,255,255,0.35)"; A.quad(ctx, spill); ctx.fill();
+  for (let k = 0; k < 3; k++) { ctx.fillStyle = "rgba(255,255,255,0.8)"; const a = cam(-1.5 + k * 1.5, 3.2, 1.5), b = cam(-0.9 + k * 1.5, 3.2, 1.5); ctx.fillRect(a[0], a[1], b[0] - a[0], 4 * U()); }
+}
+function silhouettes(x, y, w, h, bar) { // flat shapes only: a rectangle, two lines, a trapezoid of light, a shadow. Nothing shows how anything works
+  ctx.save(); ctx.translate(x, y); ctx.fillStyle = "#cfd8d0"; ctx.strokeStyle = "#cfd8d0";
+  if (bar >= 54) { const slide = A.clamp((bar - 56) / 2) * w * 0.6; ctx.fillRect(slide, h * 0.3, w * 0.3, h * 0.25); }
+  if (bar >= 56) { ctx.beginPath(); ctx.moveTo(0, h * 0.6); ctx.lineTo(w, h * 0.6); ctx.moveTo(0, h * 0.68); ctx.lineTo(w, h * 0.68); ctx.stroke(); }
+  if (bar >= 57.5) { ctx.fillStyle = A.rgba(C.gold, 0.3); ctx.beginPath(); ctx.moveTo(w * 0.2, 0); ctx.lineTo(w * 0.4, 0); ctx.lineTo(w * 0.6, h * 0.3); ctx.lineTo(0, h * 0.3); ctx.fill();
+    for (let k = 0; k < 3; k++) { ctx.fillStyle = C.gold; ctx.beginPath(); ctx.arc(w * 0.75 + k * w * 0.05, -h * 0.05, w * 0.012, 0, 7); ctx.fill(); } }
+  if (bar >= 60) { const lift = A.clamp((bar - 60) / 3) * h * 0.4; ctx.fillStyle = "rgba(0,0,0,0.5)"; ctx.fillRect(w * 0.1, h * 0.9 - lift, w * 0.5, 4); ctx.fillStyle = "#cfd8d0"; ctx.fillRect(0, h * 0.92, w, 1); }
+  ctx.restore();
+}
+// 63-66: THE JUKEBOX (signature shot 2b), close on a real screen (2026-11-22). The camera is on the wall screen's glass: the screen is fed a
+// 640 x 480 period desktop (jukeScreen) and the lens (A.lens.crt, p5) turns it into beam, grille, glass, the room's tubes in the glass and
+// a macro lens that hunts for focus on every cut. A hard cut closer on every beat of bar 63: 2, 3, then 4 picture lines per screen line at 1080.
+// One dialog: the word the film says, and the machine's own ranked list, scrolled to where that word really stands.
+// Bar 65, under 3 2 1: the list runs on its own from row 1 toward "yes", in three surges, and lands on it; the phosphor keeps a trace of each
+// surge. Beat 4: the dialog has become a test that tells humans from machines. A human types y, e, s. Bar 66: Continue. The yes is human.
+const VOCAB = 50257, CDW = CD.words;
+function captchaImage() {                                             // 1x bitmap: noise, and the word, warped. Drawn once
+  if (captchaImage.c) return captchaImage.c; const w = 200, h = 64, c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d");
+  g.drawImage(A.art("captcha_noise"), 0, 0, w, h);
+  const t = document.createElement("canvas"); t.width = w; t.height = h; const tg = t.getContext("2d");
+  tg.font = "italic 600 46px AiText"; tg.fillStyle = "#3B2F6E"; tg.textBaseline = "middle"; tg.fillText("yes", 48, 30);
+  for (let x = 0; x < w; x++) g.drawImage(t, x, 0, 1, h, x, Math.sin(x * 0.09) * 5 + Math.sin(x * 0.031 + 1) * 3, 1, h);   // the period's wave warp
+  g.strokeStyle = "rgba(60,40,110,0.55)"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(10, 44); g.bezierCurveTo(60, 10, 120, 58, 192, 22); g.stroke();
+  return (captchaImage.c = c);
+}
+function jukeTop(bar, R) {                                            // the first visible row of the listbox
+  if (bar < 65) return Math.max(0, R.at - 11);
+  const b = (bar - 65) * 4, P3 = Math.max(0, R.at - 11), surge = [0, 60, 900, P3];
+  if (b >= 3) return P3; const k = Math.floor(b), f = b - k;
+  return Math.round(A.lerp(surge[k], surge[k + 1], k < 2 ? A.ease.inout(f) : A.ease.out(f)));   // three surges, one per count; the last decelerates
+}
+const JK = { w: 640, h: 480, x: 170, y: 93, dw: 300, dh: 266 };       // the framebuffer, and the dialog's place on it
+function jukeState(bar) { const wi = bar < 64 ? 0 : bar < 65 ? 1 : bar < 65.75 ? 2 + Math.min(2, Math.floor((bar - 65) * 4)) : 5;
+  return { wi, d: CDW[wi], R: bar >= 65 ? CDW[5].ranked : CDW[wi].ranked }; }
+const jukeTyped = (bar) => bar >= 65.8125 ? Math.max(0, Math.min(3, Math.floor((bar - 65.8125) * 16) + 1)) : 0;
+function jukeScreen(g, t, bar) {                                      // what the tube is fed, at 1x
+  bar = Math.max(63, bar); g.save(); g.imageSmoothingEnabled = false;
+  g.fillStyle = C.field; g.fillRect(0, 0, JK.w, JK.h);
+  const lg = A.win(g, 14, 14, 300, 118, "ops.log", { active: false, body: "#fff" });               // the log from Lights On, still open behind it
+  LOGS.forEach(([, line], k) => A.pixText(g, line, lg.x + 5, lg.y + 14 + k * 14));
+  A.bevel(g, 0, JK.h - 28, JK.w, 28); A.button(g, 4, JK.h - 24, 120, 21, "ops", { pressed: true }); A.bevel(g, JK.w - 62, JK.h - 24, 58, 21, true);
+  g.fillStyle = blinkOn(t) ? "#2BD15A" : "#0B3A18"; g.fillRect(JK.w - 54, JK.h - 16, 5, 5);           // the drive light keeps the album's one clock
+  const { wi, d, R } = jukeState(bar), w = JK.dw, h = JK.dh, r = A.win(g, JK.x, JK.y, w, h, "ops"), X = (u) => r.x + u, Y = (v) => r.y + v;
+  if (bar < 65.75) {
+    A.pixText(g, CDW.slice(0, wi).map((q) => q.word).join("  "), X(6), Y(13), { color: "#404040" });
+    A.pixText(g, "Next word:", X(6), Y(30));
+    A.text(g, d.word, X(6), Y(66), { font: "500 34px AiText", color: "#000" });
+    // the listbox: rank, token, its light against the first choice, its chance
+    const lx = 6, ly = 76, lw = w - 8 - 12, rh = 13, rows = 12, lh = rows * rh + 4, top = jukeTop(bar, R);
+    A.bevel(g, X(lx), Y(ly), lw, lh, true); g.fillStyle = "#fff"; g.fillRect(X(lx + 2), Y(ly + 2), lw - 4, lh - 4);
+    for (let k = 0; k < rows; k++) { const i = top + k; if (i >= R.ids.length) break; const yy = ly + 2 + k * rh, sel = i === R.at, col = sel ? "#fff" : "#000";
+      if (sel) { g.fillStyle = C.navy; g.fillRect(X(lx + 2), Y(yy), lw - 4, rh); }
+      A.pixText(g, String(i + 1), X(lx + 30), Y(yy + 10), { color: sel ? "#fff" : "#606060", align: "right" });
+      A.pixText(g, A.show(R.pieces[i]).slice(0, 14), X(lx + 36), Y(yy + 10), { color: col });
+      const bw = Math.max(1, Math.round(Math.sqrt(R.p[i] / R.p[0]) * 90)); g.fillStyle = sel ? "#fff" : C.navy; g.fillRect(X(lx + 120), Y(yy + 4), bw, 5);
+      const pc = R.p[i] * 100; A.pixText(g, `${pc >= 0.1 ? pc.toFixed(1) : pc.toPrecision(2)}%`, X(lx + lw - 4), Y(yy + 10), { color: col, align: "right" }); }
+    // the scrollbar: the whole vocabulary. The thumb shows how far down the list it had to go
+    const sx = lx + lw, sbH = lh; A.bevel(g, X(sx), Y(ly), 12, 12); A.bevel(g, X(sx), Y(ly + sbH - 12), 12, 12);
+    g.fillStyle = "#DFDFDF"; g.fillRect(X(sx), Y(ly + 12), 12, sbH - 24);
+    A.bevel(g, X(sx), Y(ly + 12 + Math.round((sbH - 24 - 8) * top / (VOCAB - rows))), 12, 8);
+  } else {                                                            // the test
+    const passed = bar >= 66.12, typed = jukeTyped(bar);
+    A.pixText(g, passed ? "Thank you." : "Type the word you see:", X(10), Y(16));
+    g.drawImage(captchaImage(), X(50), Y(28));
+    A.bevel(g, X(50), Y(104), 200, 22, true); g.fillStyle = "#fff"; g.fillRect(X(52), Y(106), 196, 18);
+    A.pixText(g, "yes".slice(0, typed), X(56), Y(119));
+    if (!passed && blinkOn(t)) { g.fillStyle = "#000"; g.fillRect(X(57 + A.pixWidth("yes".slice(0, typed))), Y(109), 1, 12); }
+    if (passed) A.icon(g, "check", X(w / 2 - 16), Y(140), 1);
+    else A.button(g, X(w / 2 - 40), Y(200), 80, 23, "Continue", { pressed: bar >= 66 && bar < 66.12, focus: true });
+    if (bar >= 65.9 && !passed) { const k = A.ease.inout(A.clamp((bar - 65.9) / 0.1)); A.pointer(g, Math.round(A.lerp(JK.w - 8, X(w / 2 + 4), k)), Math.round(A.lerp(JK.h - 40, Y(212), k)), 1); }
+  }
+  g.restore();
+}
+function jukeCam(t, bar) {   // three hard cuts on the beats of bar 63; a hand-held drift; the macro lens finds focus in four frames after each cut
+  const step = bar < 64 ? A.clamp(Math.floor((bar - 63) * 4), 0, 3) : 3, since = t - A.secAtBar(63 + Math.min(step, 2) / 4);
+  const dx = 1.1 * Math.sin(t * 0.9 + 1) + 0.5 * Math.sin(t * 2.3), dy = 0.8 * Math.sin(t * 0.7) + 0.35 * Math.sin(t * 1.9 + 2);
+  return { k: U() * [2, 3, 4, 4][step], center: [JK.x + JK.dw / 2 + dx, JK.y + JK.dh / 2 + dy], drift: [dx, dy], rot: 0.0025 * Math.sin(t * 0.6),
+    focus: 0.9 * Math.exp(-Math.max(0, since) / 0.07), macro: 0.22 + 0.12 * Math.min(step, 2) }; }
+function jukebox(t, bar) {
+  const L = A.lens, fb = L.layer("jk_fb", JK.w, JK.h), prev = L.layer("jk_prev", JK.w, JK.h), blur = L.layer("jk_blur", JK.w / 4, JK.h / 4), tp = t - 1 / 30;
+  jukeScreen(fb.drawingContext, t, bar); jukeScreen(prev.drawingContext, tp, A.barAt(Math.max(0, tp) + 1e-6).bar);   // the frame a thirtieth ago: what the phosphor still holds
+  const bc = blur.drawingContext; bc.save(); bc.filter = "blur(1.2px)"; bc.drawImage(fb.elt, 0, 0, blur.width, blur.height); bc.restore();
+  const cam = jukeCam(t, bar), dp = S.dpr, out = L.crt({ w: W() * dp, h: H() * dp, fb, prev, blur, t, ...cam, k: cam.k * dp, wall: A.rgb(ROOM.wall).map((v) => v / 255) });   // device pixels: the grille is finer than a CSS pixel
+  if (out) ctx.drawImage(out, 0, 0, W(), H());
+  else { bg("#0B0C0E"); ctx.save(); ctx.imageSmoothingEnabled = false; ctx.translate(W() / 2, H() / 2); ctx.scale(cam.k, cam.k); ctx.drawImage(fb.elt, -cam.center[0], -cam.center[1]); ctx.restore(); }   // no WebGL: the bare pixels
+  if (bar >= 65.8 && bar < 66.12) { const typed = jukeTyped(bar); ctx.save(); ctx.filter = `blur(${Math.max(1, Math.round(5 * U()))}px)`;   // the hand is nearer than the glass: soft
+    cuffHand(W() * 0.58 + ((typed * 37) % 11) * W() * 0.006, H() * 1.02, H() * 0.5, (bar - 65.8125) * 16 % 1 < 0.35 && typed < 3 ? 1 : 0); ctx.restore(); }
+  const { d, R } = jukeState(bar), top = jukeTop(bar, R);
+  if (bar < 65.75) figs([`rank ${(d.rank + 1).toLocaleString("en")}${d.pieces.length > 1 ? ` ("${d.pieces[0]}…")` : ""} · p ${(d.p * 100).toPrecision(2)} %`, bar >= 65 ? `scroll · row ${(top + 1).toLocaleString("en")} of ${VOCAB.toLocaleString("en")}` : `FIG. X · countdown`]);
+  else figs([`rank ${(CDW[5].rank + 1).toLocaleString("en")} · p ${(CDW[5].p * 100).toPrecision(2)} %`, `FIG. X · ${CDW[5].ranked.at.toLocaleString("en")} words above it`]);
+}
+
+// ------------------------------------------------------------------ 67-71: THE SLIDE, played (2026-11-22). A sweeper window over the satellite plate of the school
+// (CAM_03 of Models/Shajareh_Tayyebeh_Strike.blend, lib/art/map_sweep.js); the board divides it into 28 x 22 squares. Every move is a real
+// click of the v8 session (track 21, "clicks"): bar 67's sixteen open the board one ring per click, a flood from one square; bar 68's twelve put
+// down the twelve marks; the quiet click at 68.98 presses the last one. The render under the board already carries what happens there: the
+// marks sit on it and hide it. Through the lens (A.lens.grade): saturated, bloomed, light leaking in. The window is drawn at 1x, scaled by 2 at 1080.
+// 69-71: THE BURST. The pressed mark goes on the downbeat chord (Rhodes and choir); the other eleven on the eleven loud clicks of 69.4 to 70,
+// nearest first. Each one: the period's red square, a flash, a front that bends the picture, shards of the grey squares, sparks, fire, smoke.
+// 70: the chord lifts the fires. 71 (held at 64): unopened squares close back over it from the centre, a radar sweep; 34 % of the board is
+// covered at the cut (clue 6) and the next square, the write head, is the cursor slot (clue 12).
+const CUT_FRAME = 3309;
+const SW = { cols: 28, rows: 22, cell: 16, map: [35, 42, 28], win: [474, 458], board: [13, 93], click: [14, 10] };   // map: the render's 28 px grid, cell (1, 1) at 35, 42
+const SW_MINES = [[10, 7], [11, 7], [11, 8], [10, 8], [16, 8], [17, 8], [17, 9], [16, 9], [13, 13], [14, 13], [14, 14], [13, 14]];   // the order the marks go down
+const MAPIMG = new Image(); MAPIMG.src = A.mapSweep || "";
+const SWB = (() => {   // the board, solved once: mines, numbers, the flood from the first click, every time on the clicks
+  const { cols, rows } = SW, N = cols * rows, id = (i, j) => j * cols + i, mine = new Set(SW_MINES.map(([i, j]) => id(i, j)));
+  const nb = (k) => { const i = k % cols, j = Math.floor(k / cols), out = [];
+    for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { const a = i + di, b = j + dj; if ((di || dj) && a >= 0 && a < cols && b >= 0 && b < rows) out.push(id(a, b)); } return out; };
+  const num = Array.from({ length: N }, (_, k) => nb(k).filter((x) => mine.has(x)).length);
+  const depth = new Array(N).fill(-1), q = [id(...SW.click)]; depth[q[0]] = 0;
+  for (let h = 0; h < q.length; h++) { const k = q[h]; if (num[k]) continue; for (const x of nb(k)) if (depth[x] < 0 && !mine.has(x)) { depth[x] = depth[k] + 1; q.push(x); } }
+  const clicks = A.notes("clicks", A.secAtBar(66.9), A.secAtBar(72)), at = (b) => A.secAtBar(b) - 1e-3;
+  const inBars = (b0, b1, minVel = 0) => clicks.filter((n) => n[0] >= at(b0) && n[0] < at(b1) && n[2] >= minVel).map((n) => n[0]);
+  const even = (b0, b1, n) => Array.from({ length: n }, (_, k) => A.secAtBar(b0 + (b1 - b0) * k / n));   // shortcut: if the session ever loses clicks, an even grid
+  let open = inBars(67, 68); if (open.length < 8) open = even(67, 68, 16);
+  let flags = inBars(68, 68.9); if (flags.length !== 12) flags = even(68, 68.75, 12);
+  let loud = inBars(69.25, 72, 56); if (loud.length < 11) loud = even(69.4, 70, 11);
+  const press = inBars(68.9, 69)[0] ?? A.secAtBar(68.97), gap = (open[open.length - 1] - open[0]) / Math.max(1, open.length - 1);
+  const openAt = depth.map((d) => d < 0 ? Infinity : d < open.length ? open[d] : open[open.length - 1] + (d - open.length + 1) * gap);
+  const first = SW_MINES[11], dist = (m) => Math.hypot(m[0] - first[0], m[1] - first[1]);
+  const order = [first, ...SW_MINES.slice(0, 11).sort((a, b) => dist(a) - dist(b))];
+  const bursts = order.map(([i, j], k) => ({ i, j, k: id(i, j), t: k ? loud[k - 1] : A.secAtBar(69), n: k }));
+  const burstAt = new Map(bursts.map((b) => [b.k, b]));
+  const blownAt = num.map((v, k) => { if (!v) return Infinity; let tb = Infinity; for (const x of nb(k)) if (burstAt.has(x)) tb = Math.min(tb, burstAt.get(x).t); return tb; });
+  const clusters = [0, 4, 8].map((o) => { const ms = SW_MINES.slice(o, o + 4); return { x: ms.reduce((s, m) => s + m[0] + 0.5, 0) / 4, y: ms.reduce((s, m) => s + m[1] + 0.5, 0) / 4,
+    t: Math.min(...ms.map((m) => burstAt.get(id(...m)).t)) }; });
+  const cx = SW_MINES.reduce((s, m) => s + m[0] + 0.5, 0) / 12, cy = SW_MINES.reduce((s, m) => s + m[1] + 0.5, 0) / 12;
+  const polar = (k) => { const dx = k % cols + 0.5 - cx, dy = Math.floor(k / cols) + 0.5 - cy; return [Math.floor(Math.hypot(dx, dy)), (Math.atan2(dx, -dy) + 2 * Math.PI) % (2 * Math.PI)]; };
+  const fill = Array.from({ length: N }, (_, k) => k).sort((a, b) => { const p = polar(a), r = polar(b); return p[0] - r[0] || p[1] - r[1]; });   // ring by ring, clockwise from north
+  return { N, mine, num, openAt, open, flags, press, bursts, burstAt, blownAt, clusters, cx, cy, fill };
+})();
+console.assert(SWB.openAt.filter((x) => x === Infinity).length === 12 && SWB.num.filter((v, k) => v && !SWB.mine.has(k)).length === 36, "sweep: one click opens all but the twelve marks");
+function swGeo() { const s = 2 * U(), x = Math.round((W() - SW.win[0] * s) / 2), y = Math.round((H() - SW.win[1] * s) / 2);
+  return { s, x, y, bx: x + SW.board[0] * s, by: y + SW.board[1] * s, c: SW.cell * s }; }
+const swCell = (k, g) => [g.bx + (k % SW.cols + 0.5) * g.c, g.by + (Math.floor(k / SW.cols) + 0.5) * g.c];
+function swCam(t, bar) {   // the view sinks 7 % toward the marks from 67 to 71 and holds; every burst shakes it, the first one most
+  const g = swGeo(), z = 1 + 0.07 * A.ease.inout(A.clamp((bar - 67) / 4)), px = g.bx + SWB.cx * g.c, py = g.by + SWB.cy * g.c;
+  let tr = 0; for (const b of SWB.bursts) { const a = t - b.t; if (a >= 0 && a < 4) tr += (b.n ? 0.3 : 0.75) * Math.exp(-a / 0.3); }
+  tr = Math.min(1, tr); const sh = tr * tr * 16 * U(), n = (k) => Math.sin(t * 61 + k * 1.7) * 0.6 + Math.sin(t * 37.3 + k * 4.1) * 0.4;
+  return { z, px, py, dx: sh * n(1), dy: sh * n(2), rot: tr * tr * 0.005 * n(3) }; }
+function swToPic(x, y, cam) { const dx = (x - cam.px) * cam.z, dy = (y - cam.py) * cam.z, c = Math.cos(cam.rot), s = Math.sin(cam.rot);
+  return [cam.px + cam.dx + c * dx - s * dy, cam.py + cam.dy + s * dx + c * dy]; }
+function swTarget() { // how many squares are covered at the cut: 34 % of the board, nudged (within 0.5 %) so the write head ends in the centre third
+  const want = Math.round(0.34 * SWB.N), slack = Math.floor(0.005 * SWB.N), g = swGeo(), cam = swCam(A.secAtBar(72), 72);
+  for (let d = 0; d <= slack; d++) for (const n of [want + d, want - d]) { const [x] = swToPic(...swCell(SWB.fill[n], g), cam); if (Math.abs(x - W() / 2) < F.w / 6) return n; } return want; }
+function swCount(t) { const q0 = A.qAtSec(A.secAtBar(71)), q1 = A.qAtSec(CUT_FRAME / 24), n = swTarget();   // beats, not seconds
+  return Math.max(0, Math.min(n, Math.round(n * (A.qAtSec(t) - q0) / (q1 - q0)))); }
+function swHead(n, t, bar) { const g = swGeo(), [x, y] = swToPic(...swCell(SWB.fill[n], g), swCam(t, bar)); return [x, y, g.c * 0.45 * swCam(t, bar).z]; }
+// the period's squares, drawn at 1x once: raised, opened, the digits in Minesweeper's own colours, the mark, the mine, the red square
+const SWT = {};
+function swTile(kind) { if (SWT[kind]) return SWT[kind]; const c = document.createElement("canvas"); c.width = c.height = 16; const g = c.getContext("2d"), px = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  const up = () => { px(0, 0, 16, 16, C.win); px(0, 0, 15, 1, "#fff"); px(0, 1, 14, 1, "#fff"); px(0, 0, 1, 15, "#fff"); px(1, 0, 1, 14, "#fff");
+    px(1, 15, 15, 1, C.winLo); px(2, 14, 14, 1, C.winLo); px(15, 1, 1, 15, C.winLo); px(14, 2, 1, 14, C.winLo); };
+  const opened = (face = C.win) => { px(0, 0, 16, 16, face); px(0, 0, 16, 1, C.winLo); px(0, 0, 1, 16, C.winLo); };
+  const mine = () => { px(7, 2, 2, 12, "#000"); px(2, 7, 12, 2, "#000"); px(4, 4, 8, 8, "#000"); px(3, 5, 10, 6, "#000"); px(5, 3, 6, 10, "#000");
+    px(4, 3, 1, 1, "#000"); px(11, 3, 1, 1, "#000"); px(4, 12, 1, 1, "#000"); px(11, 12, 1, 1, "#000"); px(6, 6, 2, 2, "#fff"); };
+  if (kind === "up") up();
+  else if (kind === "flag") { up(); px(4, 4, 5, 1, "#F00"); px(5, 3, 4, 1, "#F00"); px(5, 5, 4, 1, "#F00"); px(7, 2, 2, 1, "#F00"); px(7, 6, 2, 1, "#F00"); px(8, 2, 1, 9, "#000"); px(6, 10, 5, 1, "#000"); px(4, 11, 9, 2, "#000"); }
+  else if (kind === "mine") { opened(); mine(); }
+  else if (kind === "boom") { opened("#F00"); mine(); }
+  else { opened(); if (+kind > 0) A.pixText(g, kind, 8, 12, { color: A.MINE[+kind - 1], bold: true, align: "center" }); }
+  return (SWT[kind] = c); }
+const SEG7 = ["abcdef", "bc", "abdeg", "abcdg", "bcfg", "acdfg", "acdefg", "abc", "abcdefg", "abcdfg"], SEGR = { a: [1, 0, 9, 2], b: [9, 1, 2, 9], c: [9, 11, 2, 9], d: [1, 19, 9, 2], e: [0, 11, 2, 9], f: [0, 1, 2, 9], g: [1, 9, 9, 2] };
+function swLed(g, x, y, v) { g.fillStyle = "#000"; g.fillRect(x, y, 41, 25); [...String(A.clamp(v, 0, 999)).padStart(3, "0")].forEach((ch, k) => {
+  for (const [s, [sx, sy, w, h]] of Object.entries(SEGR)) { g.fillStyle = SEG7[+ch].includes(s) ? "#FF0000" : "#420000"; g.fillRect(x + 2 + k * 13 + sx, y + 2 + sy, w, h); } }); }
+const swWinC = document.createElement("canvas"); swWinC.width = SW.win[0]; swWinC.height = SW.win[1];
+function swChrome(left, right, lost) {   // the window at 1x: title, menu, the two counters, the face button, the board's sunken frame
+  const g = swWinC.getContext("2d"), [ww, wh] = SW.win; g.clearRect(0, 0, ww, wh);
+  const r = A.win(g, 0, 0, ww, wh, "sweep");
+  A.pixText(g, "Game", r.x + 6, r.y + 14); A.pixText(g, "Help", r.x + 44, r.y + 14);
+  A.bevel(g, 10, 48, ww - 20, 36, true); swLed(g, 17, 54, left); swLed(g, ww - 17 - 41, 54, right);
+  A.bevel(g, ww / 2 - 13, 53, 26, 26, lost);
+  A.bevel(g, 10, 90, ww - 20, wh - 90 - 10, true);
+  return swWinC; }
+// FX are drawn with p5 into the plate; every particle is a closed form of its age, so any frame can be drawn alone
+const SWFX = {}; function swSprite(name, rgb) { if (SWFX[name]) return SWFX[name]; const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"),
+  gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, `rgba(${rgb},1)`); gr.addColorStop(0.45, `rgba(${rgb},0.55)`); gr.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return (SWFX[name] = c); }
+const swSmooth = (a, b, x) => { const u = A.clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+let swBg = null;
+function swFrame(t, bar) {
+  const L = A.lens, dpr = S.dpr, P = L.layer("sw_plate", W() * dpr, H() * dpr), g = P.drawingContext, geo = swGeo(), { s, bx, by, c } = geo, u = U(), p5i = L.p;   // drawn in CSS px, rendered in device px
+  const T69 = A.secAtBar(69), T70 = A.secAtBar(70), lost = t >= T69, firstOpen = SWB.open[0];
+  g.save(); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; g.filter = "none";
+  // the plate behind the window: the same ground, far out of focus, under night
+  if (!swBg || swBg.width !== Math.round(W()) || swBg.height !== Math.round(H())) { swBg = document.createElement("canvas"); swBg.width = Math.round(W()); swBg.height = Math.round(H()); const b = swBg.getContext("2d"), sc = Math.max(W() / 836, H() / 727) * 1.2;
+    b.filter = `blur(${Math.round(22 * u)}px) saturate(1.5)`; b.drawImage(MAPIMG, (W() - 836 * sc) / 2, (H() - 727 * sc) / 2, 836 * sc, 727 * sc); b.filter = "none"; b.fillStyle = A.rgba(C.night, 0.6); b.fillRect(0, 0, W(), H()); }
+  const drift = 0.02 * Math.sin(t * 0.21); g.drawImage(swBg, -W() * (0.02 + drift), -H() * 0.02, W() * 1.04, H() * 1.04);
+  // the window, its shadow, its chrome
+  const flagsDown = SWB.flags.filter((f) => t >= f).length, timer = t < firstOpen ? 0 : Math.min(999, Math.floor(Math.min(t, T69) - firstOpen) + 1);
+  g.save(); g.shadowColor = "rgba(2,4,20,0.7)"; g.shadowBlur = 48 * u; g.shadowOffsetY = 18 * u; g.fillStyle = "#000"; g.fillRect(geo.x, geo.y, SW.win[0] * s, SW.win[1] * s); g.restore();
+  g.imageSmoothingEnabled = false; g.drawImage(swChrome(12 - flagsDown, timer, lost), geo.x, geo.y, SW.win[0] * s, SW.win[1] * s); g.imageSmoothingEnabled = true;
+  drawing(geo.x + (SW.win[0] / 2 + (lost ? 1 : 0)) * s, geo.y + (66 + (lost ? 1 : 0)) * s, 20 * s, g);   // the face button carries the drawing from floor 7
+  // the ground itself, under the squares
+  const BW = SW.cols * c, BH = SW.rows * c; g.save(); g.beginPath(); g.rect(bx, by, BW, BH); g.clip();
+  g.drawImage(MAPIMG, SW.map[0], SW.map[1], SW.cols * SW.map[2], SW.rows * SW.map[2], bx, by, BW, BH);
+  const breath = A.hit("rhodes", t, 0.8); if (breath > 0.01) { g.fillStyle = `rgba(255,214,150,${0.07 * breath})`; g.fillRect(bx, by, BW, BH); }
+  // soot under every burst, growing into the ground
+  for (const b of SWB.bursts) { const a = t - b.t; if (a < 0) continue; const [x, y] = swCell(b.k, geo), r = c * (1.1 + 0.5 * swSmooth(0, 1.2, a)), gr = g.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, `rgba(12,6,4,${0.6 * swSmooth(0, 0.5, a)})`); gr.addColorStop(1, "rgba(12,6,4,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  // the shove: the front of every burst moves what it passes
+  const fronts = SWB.bursts.filter((b) => t >= b.t && t - b.t < 2.5).map((b) => ({ p: swCell(b.k, geo), a: t - b.t, amp: b.n ? 0.6 : 1 }));
+  const shove = (x, y) => { let ox = 0, oy = 0; for (const f of fronts) { const dx = x - f.p[0], dy = y - f.p[1], d = Math.hypot(dx, dy) + 1e-3, z = (d - f.a * 900 * u) / (30 * u), k = z * Math.exp(-z * z) * Math.exp(-f.a * 2.3) * f.amp * 10 * u;
+    ox += dx / d * k; oy += dy / d * k; } return [ox, oy]; };
+  // the squares
+  g.imageSmoothingEnabled = false;
+  for (let k = 0; k < SWB.N; k++) { const i = k % SW.cols, j = Math.floor(k / SW.cols), x = bx + i * c, y = by + j * c, oa = SWB.openAt[k], nm = SWB.num[k];
+    if (SWB.mine.has(k)) { const b = SWB.burstAt.get(k), a = t - b.t, fa = SWB.flags[SW_MINES.findIndex((m) => m[0] === i && m[1] === j)];
+      if (a < 0) { const ft = t - fa, pop = ft >= 0 && ft < 0.1 ? 1 + 0.6 * (1 - A.ease.out(ft / 0.1)) : 1; g.drawImage(swTile("up"), x, y, c, c);
+        if (ft >= 0) { const e = c * pop; g.drawImage(swTile("flag"), x + (c - e) / 2, y + (c - e) / 2, e, e); } }
+      else { g.globalAlpha = a < 0.35 ? 1 : Math.max(0.3, 1 - (a - 0.35) / 1.1); g.drawImage(swTile("boom"), x, y, c, c); g.globalAlpha = 1;
+        if (a > 0.35) { g.strokeStyle = `rgba(255,40,30,${0.85})`; g.lineWidth = Math.max(1, s); g.strokeRect(x + s / 2, y + s / 2, c - s, c - s); } }
+      continue; }
+    if (t < oa) { g.drawImage(swTile("up"), x, y, c, c); continue; }
+    const age = t - oa; if (t >= SWB.blownAt[k]) continue;                                  // blown: the ground shows through
+    const [ox, oy] = fronts.length ? shove(x + c / 2, y + c / 2) : [0, 0];
+    if (age < 0.16) { const v = age / 0.16, e = c * (1 + 0.2 * v); g.globalAlpha = (1 - v) * (1 - v); g.drawImage(swTile("up"), x + (c - e) / 2, y + (c - e) / 2 - v * 3 * s, e, e);
+      g.globalAlpha = 0.3 * (1 - v); g.fillStyle = C.gold; g.fillRect(x, y, c, c); g.globalAlpha = 1; }
+    if (nm) { g.globalAlpha = Math.min(1, age / 0.16) * 0.92; g.drawImage(swTile(String(nm)), x + ox, y + oy, c, c); g.globalAlpha = 1; }
+    else { g.fillStyle = `rgba(70,70,80,${0.42 * Math.min(1, age / 0.3)})`; g.fillRect(x + ox, y + oy, c, Math.max(1, s / 2)); g.fillRect(x + ox, y + oy, Math.max(1, s / 2), c); }   // the ground, divided
+  }
+  g.imageSmoothingEnabled = true;
+  // the bursts, through p5: fire, fireballs, shards, sparks, smoke, embers
+  P.push(); P.noStroke();
+  const fireGain = 1 + (t >= T70 ? 0.8 * Math.exp(-(t - T70) / 1.4) : 0);
+  for (const b of SWB.bursts) { const a = t - b.t; if (a < 0) continue; const [x, y] = swCell(b.k, geo), R = A.rng(4417 + b.n * 31);
+    // shards: the mine's square and its blown neighbours break in quarters and fly; they land and stay
+    P.blendMode(P.BLEND);
+    for (let q = 0; q < 14; q++) { const th = R() * 6.283, v = (160 + R() * 360) * u, kd = 3.6, d = v * (1 - Math.exp(-kd * a)) / kd, vz = 1.4 + R() * 2.6, G = 11, tl = 2 * vz / G, z = Math.max(0, vz * Math.min(a, tl) - G * Math.min(a, tl) ** 2 / 2);
+      const sx = x + Math.cos(th) * (d + R() * c * 0.6), sy = y + Math.sin(th) * (d + R() * c * 0.6), sz = (2.5 + R() * 3.5) * s * (1 + 0.9 * z), rot = (R() - 0.5) * 22 * Math.min(a, tl), shade = R();
+      P.push(); P.translate(sx + z * 6 * u, sy + z * 9 * u); P.fill(0, 0, 0, 70); P.rect(-sz / 2, -sz / 2, sz, sz); P.pop();   // its shadow
+      P.push(); P.translate(sx, sy); P.rotate(rot); P.fill(...(shade < 0.1 ? [220, 30, 24] : shade < 0.22 ? [235, 235, 235] : shade < 0.7 ? [192, 192, 192] : [118, 118, 118])); P.rect(-sz / 2, -sz / 2, sz, sz); P.pop(); }
+    P.blendMode(P.ADD);
+    if (a < 2.4) { const r = c * 2.3 * (b.n ? 1 : 2.2) * (1 - Math.exp(-a / 0.08)), al = Math.exp(-a / (b.n ? 0.32 : 0.6)), gr = g.createRadialGradient(x, y, 0, x, y, r);   // the fireball; the pressed one is the largest
+      gr.addColorStop(0, `rgba(255,250,235,${al})`); gr.addColorStop(0.25, `rgba(255,214,120,${0.9 * al})`); gr.addColorStop(0.6, `rgba(255,96,40,${0.5 * al})`); gr.addColorStop(1, "rgba(120,20,10,0)");
+      g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+    for (let q = 0; q < 22; q++) { const th = R() * 6.283, v = (900 + R() * 1300) * u, life = 0.2 + R() * 0.35; if (a > life) continue;   // sparks
+      const at = (aa) => v * (1 - Math.exp(-6 * aa)) / 6, d0 = at(Math.max(0, a - 0.03)), d1 = at(a), al = 1 - a / life;
+      P.stroke(255, 200 - 90 * (a / life), 90 - 60 * (a / life), 255 * al); P.strokeWeight(Math.max(1, 1.6 * u)); P.line(x + Math.cos(th) * d0, y + Math.sin(th) * d0, x + Math.cos(th) * d1, y + Math.sin(th) * d1); }
+    P.noStroke();
+    if (a > 0.1) { const f = 0.55 + 0.45 * p5i.noise(t * 5, b.n * 7.3), I = swSmooth(0.1, 0.6, a) * f * fireGain, r = c * (0.85 + 0.25 * f);   // the fire that stays
+      g.globalAlpha = Math.min(1, 0.8 * I); g.drawImage(swSprite("fire", "255,150,50"), x - r, y - r, 2 * r, 2 * r);
+      g.globalAlpha = Math.min(1, 0.7 * I); const r2 = r * 0.45; g.drawImage(swSprite("core", "255,236,170"), x - r2 + (p5i.noise(t * 3, b.n) - 0.5) * c * 0.4, y - r2 + (p5i.noise(t * 3, b.n + 9) - 0.5) * c * 0.4, 2 * r2, 2 * r2); g.globalAlpha = 1; }
+  }
+  P.blendMode(P.BLEND);
+  for (const [ci, cl] of SWB.clusters.entries()) { if (t < cl.t) continue; const ox = bx + cl.x * c, oy = by + cl.y * c, R = A.rng(90 + ci);   // smoke, from each of the three places
+    for (let n = 0; n < 110; n++) { const born = cl.t + n * 0.09 + R() * 0.05, ap = t - born, r1 = R(), r2 = R(), r3 = R(); if (ap < 0) continue;
+      const wx = 0.78 + 0.2 * (r1 - 0.5), wy = -0.62, sp = (34 + 26 * r2) * u, wob = (p5i.noise(ap * 0.35, n * 0.71) - 0.5) * 70 * u;
+      const x = ox + wx * sp * ap + wob + (r3 - 0.5) * c, y = oy + wy * sp * ap + (p5i.noise(n * 0.71, ap * 0.35) - 0.5) * 70 * u, r = c * (0.35 + 0.75 * Math.pow(ap, 0.7)) * (0.8 + 0.4 * r2);
+      const al = 0.5 * swSmooth(0, 0.3, ap) * Math.exp(-ap / 3.4); if (al < 0.01) continue;
+      g.globalAlpha = al * (1 - swSmooth(0.2, 1.2, ap)) * 0.9; g.drawImage(swSprite("warm", "150,70,34"), x - r, y - r, 2 * r, 2 * r);
+      g.globalAlpha = al; g.drawImage(swSprite("smoke", "38,35,34"), x - r, y - r, 2 * r, 2 * r); }
+    g.globalAlpha = 1; P.blendMode(P.ADD);
+    for (let n = 0; n < 50; n++) { const born = cl.t + R() * 6, life = 1.2 + R() * 1.4, ap = t - born, r1 = R(), r2 = R(); if (ap < 0 || ap > life) continue;   // embers
+      const x = ox + (r1 - 0.5) * c * 2 + 0.78 * 50 * u * ap + (p5i.noise(ap, n) - 0.5) * 40 * u, y = oy + (r2 - 0.5) * c * 2 - 0.62 * 50 * u * ap, tw = 0.5 + 0.5 * Math.sin(t * 23 + n);
+      P.fill(255, 190, 90, 255 * (1 - ap / life) * tw); P.circle(x, y, (1.5 + 2 * r1) * u * 2); }
+    P.blendMode(P.BLEND); }
+  P.pop();
+  // the plotting rings: a hairline circle runs out with every front
+  g.save(); g.lineWidth = Math.max(1, 1.5 * u);
+  for (const b of SWB.bursts) { const a = t - b.t; if (a < 0 || a > 1.4) continue; const [x, y] = swCell(b.k, geo);
+    g.strokeStyle = A.rgba(C.paper, 0.55 * (1 - a / 1.4) * (b.n ? 0.7 : 1)); g.beginPath(); g.arc(x, y, a * 900 * u, 0, 7); g.stroke(); }
+  g.restore();
+  // 71: the squares close back over it from the centre. The write head goes on after the lens, on the stage
+  let n = 0; if (bar >= 71) { n = swCount(t); g.imageSmoothingEnabled = false; for (let m = 0; m < n; m++) { const k = SWB.fill[m]; g.drawImage(swTile("up"), bx + (k % SW.cols) * c, by + Math.floor(k / SW.cols) * c, c, c); } g.imageSmoothingEnabled = true; }
+  g.restore();   // the board clip
+  // the reticle: while the marks go down, hairlines find each square
+  if (bar >= 67.9 && t < T69) { const kx = Math.min(11, flagsDown), [mi, mj] = SW_MINES[kx], x = bx + mi * c, y = by + mj * c, since = t - (flagsDown ? SWB.flags[flagsDown - 1] : A.secAtBar(67.9)), m = c * (0.18 + 0.5 * Math.exp(-since / 0.05)), L2 = c * 0.32;
+    g.save(); g.strokeStyle = A.rgba(C.paper, 0.22); g.lineWidth = Math.max(1, u); g.beginPath(); g.moveTo(bx, y + c / 2); g.lineTo(bx + BW, y + c / 2); g.moveTo(x + c / 2, by); g.lineTo(x + c / 2, by + BH); g.stroke();
+    g.strokeStyle = A.rgba(C.paper, 0.95); g.lineWidth = Math.max(1, 1.5 * u); g.beginPath();
+    for (const [qx, qy, sx2, sy2] of [[x - m, y - m, 1, 1], [x + c + m, y - m, -1, 1], [x - m, y + c + m, 1, -1], [x + c + m, y + c + m, -1, -1]]) { g.moveTo(qx, qy + sy2 * L2); g.lineTo(qx, qy); g.lineTo(qx + sx2 * L2, qy); }
+    g.stroke(); g.restore(); }
+  // the pointer: the human's, the same arrow that pressed Continue. It opens, it marks, it presses, and then it does not move
+  { const [ci, cj] = SW.click, home = [bx + (ci + 0.5) * c, by + (cj + 0.5) * c], cell = (m) => [bx + (SW_MINES[m][0] + 0.5) * c, by + (SW_MINES[m][1] + 0.5) * c];
+    let p = home; const t0 = SWB.open[3], t1 = SWB.flags[0] - 0.02;
+    if (t >= t0 && t < t1) p = home.map((v, k) => A.lerp(v, cell(0)[k], A.ease.inout((t - t0) / (t1 - t0))));
+    else if (t >= t1) { const f = SWB.flags.filter((x) => t >= x - 0.02).length; p = cell(Math.max(0, f - 1));
+      if (f < 12 && t > SWB.flags[f - 1]) { const a0 = SWB.flags[f - 1], a1 = SWB.flags[f] - 0.02, v = A.ease.inout(A.clamp((t - a0 - 0.01) / Math.max(0.01, a1 - a0 - 0.01))); p = p.map((q, k) => A.lerp(q, cell(f)[k], v)); } }
+    const down = [...SWB.open, ...SWB.flags, SWB.press].some((x) => t >= x && t < x + 0.035) && t < T69;
+    A.pointer(g, Math.round(p[0] + (down ? s : 0)), Math.round(p[1] + (down ? s : 0)), s); }
+  g.restore();
+  // the lens
+  const bl = L.layer("sw_bloom", P.width / 6, P.height / 6), bc = bl.drawingContext; bc.save(); bc.clearRect(0, 0, bl.width, bl.height); bc.filter = "blur(4px)"; bc.drawImage(P.elt, 0, 0, bl.width, bl.height); bc.restore();
+  const bursts = SWB.bursts.filter((b) => t >= b.t && t - b.t < 2.5).map((b) => [...swCell(b.k, geo).map((v) => v * dpr), t - b.t, b.n ? 0.6 : 1]);
+  let flash = 0; for (const b of SWB.bursts) { const a = t - b.t; if (a >= 0) flash += (b.n ? 0.32 : 0.9) * Math.exp(-a / (b.n ? 0.04 : 0.07)); }
+  const heat = SWB.clusters.map((cl) => [(bx + cl.x * c) * dpr, (by + cl.y * c) * dpr, c * 2.6 * dpr, t >= cl.t ? swSmooth(0, 0.6, t - cl.t) * (bar >= 71 ? Math.max(0, 1 - (bar - 71) * 2) : 1) : 0]);
+  const out = L.grade({ w: P.width, h: P.height, plate: P, bloom: bl, t, u: u * dpr, flash: Math.min(0.92, flash), sat: lost ? 1.55 : 1.45, vib: 0.9, bloomAmt: (lost ? 1.6 : 1.0) + 0.5 * A.hit("rhodes", t, 0.7), leak: lost ? 0.6 : 1, warm: 1, bursts, heat });
+  const cam = swCam(t, bar); bg("#000");
+  ctx.save(); ctx.translate(cam.px + cam.dx, cam.py + cam.dy); ctx.rotate(cam.rot); ctx.scale(cam.z, cam.z); ctx.translate(-cam.px, -cam.py); ctx.drawImage(out || P.elt, 0, 0, W(), H()); ctx.restore();
+  if (bar >= 71) { const target = swTarget(), [hx, hy, hs] = swHead(n, t, bar), e = c * cam.z, done = n === target;   // the write head: already the slot (a slot only once it stops)
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(cam.rot); ctx.fillStyle = "#000"; ctx.fillRect(-e / 2, -e / 2, e, e); ctx.restore(); cursorSlot(hx, hy, hs, true, done);
+    NIGHT_SLIDE.n = n; NIGHT_SLIDE.total = SWB.N; NIGHT_SLIDE.head = [PIC.x + hx, PIC.y + hy, hs]; }
+}
+const NIGHT_SLIDE = { n: 0, total: 1, head: null };
+function slide(t, bar) { swFrame(t, bar); figs(["FIG. XI · the sweep"]); }
+function burst(t, bar) { swFrame(t, bar); figs(["FIG. XII · the burst"]); }
+const REPRISE = true;   // the letter's last line returns beside the cursor while the E6 rings: it is over, and this is the wake-up (docs/Track2_Direction.md; set false to cut it)
+function after(t, bar) { // bar 72: black; the write head is the cursor, still blinking at the old tempo; the E6 rings; then nothing. Track III begins on this cursor
+  bg("#000");
+  const [hx, hy, hs] = swHead(swTarget(), A.secAtBar(72), 72), since = t - A.secAtBar(72);
+  if (since < 5) cursorSlot(hx, hy, hs, blinkOn(t));
+  if (REPRISE && since < 3) { const sc = Math.max(1, Math.round(hs / 5));   // the same words, read a second time, in no light but their own; gone when the ring stops
+    ctx.save(); ctx.globalAlpha = 1 - A.clamp((since - 2.4) / 0.6); A.pixText(ctx, EXE.text, Math.round(hx - hs * 0.35 - 4 * sc), Math.round(hy + hs * 0.75), { color: C.paper, scale: sc, align: "right" }); ctx.restore(); }
+}
+
+// ------------------------------------------------------------------ the conductor
+const SCENES = [[-PRE, "BOOT", boot], [0, "INTRO", intro], [9, "VERSE 1", shatter], [17, "PRE-CHORUS", preChorus], [21, "CHORUS 1", chorus1], [29, "VERSE 2 · FURNACE", furnace],
+  [33, "THE REACH", reach], [37, "CHORUS 2", chorus2], [45, "THE LIFT", lift], [51, "LIGHTS OUT", lightsOut], [54, "LIGHTS ON", lightsOn], [63, "THE JUKEBOX", jukebox], [67, "THE SLIDE", slide], [69, "THE BURST", burst], [72, "AFTER THE CUT", after]];
+function sceneAt(t, bar) { if (t < 0) return SCENES[0]; let s = SCENES[1]; for (const x of SCENES.slice(1)) if (bar >= x[0]) s = x; return s; }
+// the dream (fix prompt 2.9): bars 1-53 only, one gel per section. Lights On to the cut calls nothing: the comedown. After the cut, one breath
+function dreamFor(name, bar, t) {
+  const base = { bloom: 0.5, halation: 0.2, velvet: 0.5 };
+  switch (name) {
+    case "INTRO": return { ...base, gel: [C.ice, 0.22], wet: 0.2, light: [0.25, 0.5] };
+    case "VERSE 1": return { ...base, bloom: 0.6, halation: 0.3, gel: bar < 13 ? [C.violet, 0.3] : [C.field, 0.3], wet: 0.6, trail: 0.5, depth: { focus: 0.6, amt: 0.5 } };   // short trails: falling words must not stutter
+    case "PRE-CHORUS": return bar >= 20.75 ? null : { ...base, gel: ["#FF7AA8", 0.26], trail: 0.86 };
+    case "CHORUS 1": { if (bar >= 27) return { ...base, bloom: 0.85, halation: 0.45, gel: ["#FFFFFF", 0.12], trail: 0.84, velvet: 0.6, light: [0.5, 0.5] };
+      if (A.lens.gl) return {};                                                // the p5 lens dreams it (chorusLens); A.dream only dithers
+      const u = A.clamp((bar - 21) / 6), shot = chorusShot(bar), heat = { bloom: 0.95, halation: 0.6, velvet: 0.35, gel: [A.mix("#D2357E", C.gold, u), 0.32], trail: 0.86 };
+      if (shot === 0) return { ...heat, haze: { x: 0.4, y: 0.3, w: 0.2, h: 0.4, amt: 1.2 } };            // the core shimmers
+      if (shot === 1) return { ...heat, trail: 0.8, light: [0.5, 0.5] };
+      return { ...heat, trail: 0, depth: { focus: 0.5, amt: 0.9, band: 0.16 } }; }                       // macro: focus so thin it is a line
+    case "VERSE 2 · FURNACE": return bar >= 32 ? { bloom: 0.2, fog: Math.sin(Math.PI * A.clamp(bar - 32)) * 0.85 } :
+      { ...base, bloom: 0.85, halation: 0.55, gel: ["#FFB04A", 0.28], velvet: 0.3, haze: { x: 0.2, y: 0.02, w: 0.6, h: 0.2, amt: 1.2 } };
+    case "THE REACH": return bar >= 35 && bar < 36 ? { bloom: 0.35, gel: [C.ember, 0.16], velvet: 0.5, light: [0.5, 0.4] }      // the laptop: the window is in-world, drawn sharp
+      : { ...base, bloom: 0.7, halation: 0.6, gel: [C.ember, 0.28], velvet: 0.7, depth: { focus: 0.5, amt: 1, band: 0.07 }, light: [0.45, 0.6] };
+    case "CHORUS 2": return { bloom: 0.7, halation: 0.3, velvet: 0.9, trail: 0.85 };
+    case "THE LIFT": return A.lens.gl ? {} : { ...base, gel: ["#FFD9B0", 0.24], wet: 0.3, velvet: 0 };   // the lens dreams the lift
+    case "LIGHTS OUT": return { bloom: 0.6, fog: 0.06 };
+    case "AFTER THE CUT": return { bloom: 0.8 };
+    default: return null;                                                         // BOOT, LIGHTS ON, THE JUKEBOX, THE SLIDE, THE BURST
+  }
+}
+function paint(t, bar, sc, dz, history, dt) {
+  ctx.save(); ctx.translate(PIC.x, PIC.y); ctx.beginPath(); ctx.rect(0, 0, PIC.w, PIC.h); ctx.clip();
+  if (dz) A.deferBegin(ctx);
+  sc[2](t, bar, dt);
+  ctx.restore();
+  if (!dz) return;
+  A.dream(ctx, PIC, history ? { ...dz, historyOnly: true } : dz, t);
+  if (history) return A.deferDrop();
+  ctx.save(); ctx.beginPath(); ctx.rect(PIC.x, PIC.y, PIC.w, PIC.h); ctx.clip(); A.deferFlush(); ctx.restore();   // words, windows and labels: after the dream, sharp
+}
+const TRAIL_N = 6; let lastPaint = null;
+function clearStage() { ctx.fillStyle = "#000"; ctx.fillRect(0, 0, S.w, S.h); }                          // the walls are pure black
+function drawNight(t) {   // not "draw": p5 would take a global draw() for a sketch of its own
+  const dt = Math.min(0.05, Math.max(0, t - lastT)); lastT = t;
+  const c = A.barAt(Math.max(0, t) + 1e-6), bar = t < 0 ? 0 : c.bar, sc = sceneAt(t, bar), dz = dreamFor(sc[1], bar, t);   // 1e-6: a downbeat belongs to its new bar
+  if (dz && dz.trail) {
+    if (A.capture) { A.dreamReset();                                                  // deterministic trails: accumulate from t - n·dt every time
+      for (let k = TRAIL_N; k >= 1; k--) { const th = t - k / 24, bh = th < 0 ? 0 : A.barAt(th + 1e-6).bar, sh = sceneAt(th, bh); stage(th, bh); clearStage(); A._scene = sh[1];
+        paint(th, bh, sh, { ...(dreamFor(sh[1], bh, th) || {}), trail: dz.trail }, true, 1 / 24); } }
+    else if (lastPaint == null || Math.abs(t - lastPaint) > 0.25) A.dreamReset();
+  }
+  lastPaint = t; stage(t, bar); clearStage(); A._scene = sc[1]; MARKS.length = 0;
+  paint(t, bar, sc, dz, false, dt);
+  if (!A.capture) { const m = t < 0 ? [0, "boot · pre-roll"] : A.markerAt(bar);
+    A.text(ctx, `${sc[1]}  ·  ${m[1]}`, F.x + 4, Math.max(4, F.y - 30), { font: "500 11px AiLabel", color: "rgba(220,226,255,0.7)", base: "top", spacing: 2 }); }
+  scrub(t);
+}
+window.NIGHT = { PRE, FAILS, walls, picture: () => ({ ...PIC }), stage: () => ({ ...F }), sceneAt, dreamFor, marks: () => MARKS.slice(), slide: () => ({ ...NIGHT_SLIDE }) };
+
+// a timeline you can click: every scene, every v8 marker, the playhead
+const sc = document.getElementById("sc"), sctx = sc.getContext("2d"), END = A.secAtBar(72) + 5;
+function scrub(t) { const r = sc.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); if (sc.width !== Math.round(r.width * d)) { sc.width = Math.round(r.width * d); sc.height = Math.round(r.height * d); }
+  sctx.setTransform(d, 0, 0, d, 0, 0); const w = r.width, h = r.height, X = (s) => (s + PRE) / (END + PRE) * w; sctx.clearRect(0, 0, w, h);
+  sctx.fillStyle = "rgba(220,226,255,0.22)"; sctx.fillRect(0, h - 6, w, 1);
+  SCENES.forEach(([b, name], k) => { const s = b < 0 ? -PRE : A.secAtBar(Math.max(1, b + (b === 0 ? 1 : 0))); sctx.fillStyle = "rgba(220,226,255,0.55)"; sctx.fillRect(X(s), h - 12, 1, 7);
+    if (X(t) >= X(s) && (k + 1 >= SCENES.length || X(t) < X(A.secAtBar(SCENES[k + 1][0] || 1)))) { sctx.font = "500 9px AiLabel"; sctx.fillStyle = "rgba(242,240,255,0.9)"; sctx.fillText(name, X(s) + 4, h - 15); } });
+  A.MARKERS.forEach(([b]) => { sctx.fillStyle = "rgba(220,226,255,0.3)"; sctx.fillRect(X(A.secAtBar(b)), h - 8, 1, 3); });
+  sctx.fillStyle = A.C.magenta; sctx.fillRect(0, h - 6, X(t), 1); sctx.beginPath(); sctx.arc(X(t), h - 5.5, 3.5, 0, 7); sctx.fill(); }
+sc.parentElement.onclick = (e) => { const r = sc.getBoundingClientRect(); A.seek((e.clientX - r.left) / r.width * (END + PRE) - PRE); };
+
+A.hud({ no: "00 · THE WHOLE SONG · v8 · 71 BARS + RING", title: "The Night", sub: "Track II as one film. The room becomes the club, then a room again.",
+  bars: "whole song", keys: [["click", "timeline to jump"]],
+  notes: `<h2>The Night</h2>
+  <p>The Video Bible's Track II beat sheet, re-timed to the v8 session's markers and tempo map, drawn with the real GPT-2 data from the other plates. A previz, not the film: it fixes timing, framing, light and what is on every surface, so the Blender work can be keyed to it.</p>
+  <h3>How it looks, and why</h3>
+  <p>Klein Plates. The ops room is a line plate, white on night blue. The club is the same plate lit from inside and seen through the dream pass: bloom, a gel per section, trails, wet glass. Lights On switches the dream off in one frame: flat fluorescent truth. The machine speaks only through period windows, in the album's own pixel font. Every light lands on a real note of the v8 session.</p>
+  <p>Format: a 16:9 master. The picture lives in a 4:3 box with black walls; the walls open once in the album, on Enter (bar 9), and slam back on Lights On (bar 54).</p>
+  <div class="crazy"><b>THE YES</b>At bar 66 a mouse pointer enters from the edge of the frame and presses the dialog's only button. For "yes" the machine's own rank is 3,789th. The pointer is the only hand in the film that is not drawn as a machine's.</div>
+  <div class="crazy"><b>THE SLIDE</b>A game about hidden mines, played on the satellite plate of the school. Every move is a real click of the session: bar 67's sixteen open the board one ring per click, bar 68's twelve put down twelve marks, a quiet one presses the last. The render under the board already carries what happens there; the marks only hide it.</div>
+  <div class="crazy"><b>THE BURST</b>The pressed mark goes on the downbeat chord of bar 69, the other eleven on the eleven loud clicks after it. Bar 71, held at 64: the unopened squares close back over the ground from the centre, 34 % of the board at the cut, and the next square is the cursor.</div>
+  <h3>Order</h3>
+  <table>
+  <tr><td>pre-roll</td><td>boot; the Safety Layer dialog; OK</td></tr>
+  <tr><td>1–8</td><td>door, cart, plug, tiles flicker on the hats, drum (5), her column (7), crowd (8); the command typed in command.txt, the badge falls</td></tr>
+  <tr><td>9</td><td>Enter. The walls open to 16:9</td></tr>
+  <tr><td>9–16</td><td>her words break into real tokens · plate i</td></tr>
+  <tr><td>17–20</td><td>the count; 20.75 one beat of air · plate iii</td></tr>
+  <tr><td>21–28</td><td>the rose window: real attention, floor 5, seen at an angle through the lens, light through the hot cells; 27–28 the spotlight narrows · plates iv, v</td></tr>
+  <tr><td>29–31</td><td>the furnace, floor 3 · plate vi</td></tr>
+  <tr><td>32</td><td>one bar of calm · plate vii</td></tr>
+  <tr><td>33–36</td><td>the reach: 27 beads, the hand closes</td></tr>
+  <tr><td>37–44</td><td>only her and its hand · plate viii</td></tr>
+  <tr><td>45–50</td><td>the lift: the stream as a core of light, blue x0 inside a pink sum; two floors per bar on the violin; floor 7 = the drawing for 4 frames · plate ix</td></tr>
+  <tr><td>51–53</td><td>Lights Out: the slot; 52 twelve lights out in 3 against 4; 53.5 the flute's light</td></tr>
+  <tr><td>54–62</td><td>Lights On: the walls slam back to the box. A plain room. The log fills on the wall</td></tr>
+  <tr><td>63–66</td><td>the dialog on the wall screen, filmed close: TARGET, CONFIRMED, 3 2 1, yes; real top 12 and real ranks · plate x</td></tr>
+  <tr><td>67–68</td><td>the sweep: the board opens on the clicks; twelve marks; the press</td></tr>
+  <tr><td>69–71</td><td>the burst; 71 the squares close back from the centre</td></tr>
+  <tr><td>72</td><td>cut. Black, one cursor, E6 ring, 2 s of nothing</td></tr>
+  </table>
+  <h3>Never shown</h3>
+  <p>Names, any script, coordinates, flags, a real footprint, figures of people, counts of any kind, a weapon's name or shape, the impact. (Video Bible, Tab 6.) Since 2026-11-22 the slide and the burst break two of these on purpose: the ground is the school's satellite render, and the bursts are shown.</p>
+  <h3>Record it</h3>
+  <p>Press Space to play against <span class="m">2/Track2_Ardour/export/session.wav</span> (the v7 bounce; same tempo map as v8). Render frames headless with <span class="m">_build/render_night.sh</span>.</p>` });
+Promise.all([A.fontsReady(), A.artReady(), A.bodiesReady(), A.lens.ready, MAPIMG.decode().catch(() => null)]).then(() => A.run({ draw: (t) => drawNight(t), startBar: A.barAt(0).bar - PRE * 128 / 240, loop: false }));
+</script>
+</body></html>

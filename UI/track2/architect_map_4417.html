@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACT II · Room 4417 Architect's Plan &amp; 16px Pixelation Collapse Simulation</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  .map-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #0B1437;
+    overflow: hidden;
+    user-select: none;
+  }
+  .map-stage canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+</style>
+</head>
+<body>
+  <header class="studio-bar">
+    <div class="left">
+      <a class="studio-brand" href="../index.html">Unit 4417 studio</a>
+      <span class="studio-tag act2">Act II · bars 69–72 collapse</span>
+      <span style="color:var(--muted)">Room 4417 architect plan · softmax reticle · 16px pixelation wave</span>
+    </div>
+    <div class="right">
+      <button class="btn accent-m" id="btnRunCollapse">Run 14s drop + E6 ring</button>
+      <button class="btn" id="btnReset">Reset plan</button>
+      <button class="btn" id="btnReels">9:16 guide</button>
+      <button class="btn" id="btnCapture">OBS capture (C)</button>
+      <button class="btn" id="btnExportSVG">Export architect SVG</button>
+      <button class="btn" id="btnExportPNG">Save PNG</button>
+    </div>
+  </header>
+
+  <div class="transport-dock">
+    <label style="color:var(--muted);flex:1;display:flex;align-items:center;gap:10px">
+      DROP TIMELINE (0.0s SPOTLIGHT -> 7.0s 16px COLLAPSE -> 9.0s CUT/E6 RING -> 12.0s SILENCE -> 14.0s CURSOR):
+      <input type="range" id="scrub" min="0" max="14" step="0.02" value="4.6" style="flex:1">
+    </label>
+    <label style="color:var(--muted)">
+      <input type="checkbox" id="chkE6" checked> E6 RING (1318.5Hz)
+    </label>
+    <span class="tc-readout" id="tcReadout">00:04:14 · SPOTLIGHT LOCK</span>
+  </div>
+
+  <main class="stage-shell">
+    <div class="stage-viewport" id="stage">
+      <div class="map-stage">
+        <canvas id="mapCanvas" width="1440" height="1080"></canvas>
+      </div>
+      <div class="reels-overlay"></div>
+    </div>
+  </main>
+
+  <section class="studio-panels">
+    <div class="panel-card">
+      <h3>VIDEO BIBLE TAB 6 · ARCHITECT'S PLAN &amp; SAFETY SPECIFICATION</h3>
+      <div class="kv-grid">
+        <div class="kv"><div class="k">Line / Ground</div><div class="v" style="font-size:12px">1px #A9D6E5 on #0B1437 · Rooms #F2EFE4 @ 6%</div></div>
+        <div class="kv"><div class="k">Room 4417 Cue</div><div class="v" style="font-size:12px">12 desks (3×4) + 1 front desk + projector dot + door window</div></div>
+        <div class="kv"><div class="k">Pixelation Law</div><div class="v" style="font-size:12px">16px blocks @ 1080 lines — identical to Track I face eyesight</div></div>
+        <div class="kv"><div class="k">Strict Omissions</div><div class="v" style="font-size:12px">No names · no coordinates · no script · no figures · no impact</div></div>
+      </div>
+    </div>
+  </section>
+
+<script src="../data/t2_transformer_sim.js"></script>
+<script src="../shared/studio.js"></script>
+<script>
+(function () {
+  "use strict";
+  const S = window.AIAYNStudio;
+  const TF = window.AIAYN_T2_TRANSFORMER;
+  const params = S.qs();
+  const stage = document.getElementById("stage");
+  const canvas = document.getElementById("mapCanvas");
+  const ctx = canvas.getContext("2d");
+  const scrub = document.getElementById("scrub");
+  const tcReadout = document.getElementById("tcReadout");
+  const chkE6 = document.getElementById("chkE6");
+  const chrome = S.initStudioChrome({ stageEl: stage });
+  const synth = new S.SynthVoice();
+
+  // Offscreen clean blueprint buffer (so 16px block collapse reads directly from crisp plan!)
+  const planBuf = document.createElement("canvas");
+  planBuf.width = 1440;
+  planBuf.height = 1080;
+  const pctx = planBuf.getContext("2d");
+
+  let t = 4.6;
+  let playing = false;
+  let e6Started = false;
+  let lastPerf = performance.now();
+
+  /* Draw crisp Video Bible Fig. 3 Fictional School U-Plan */
+  function drawCleanBlueprint(c, W, H, sinkScale, spotRadius, spotAlpha) {
+    c.save();
+    c.fillStyle = "#1630C8";                                  // Klein field: one plan, the Night's plan() (2/Simulations/00_the_night.html, fix prompt E10)
+    c.fillRect(0, 0, W, H);
+    c.translate(W * 0.5, H * 0.48); c.scale(sinkScale, sinkScale); c.translate(-W * 0.5, -H * 0.48);
+    const g = Math.min(W, H) / 14, ox = (W - 12 * g) / 2, oy = (H - 12 * g) / 2, ink = (a) => `rgba(242,240,255,${a})`;
+    c.strokeStyle = ink(0.12); c.lineWidth = 1;
+    for (let k = 0; k <= 24; k++) { c.beginPath(); c.moveTo(ox + k * g / 2, oy); c.lineTo(ox + k * g / 2, oy + 12 * g); c.moveTo(ox, oy + k * g / 2); c.lineTo(ox + 12 * g, oy + k * g / 2); c.stroke(); }
+    const rooms = [[1, 1, 2.5, 3, 4410], [1, 4, 2.5, 3, 4411], [1, 7, 2.5, 3, 4412], [3.5, 1, 2.5, 2.2, 4413], [6, 1, 2.5, 2.2, 4414], [8.5, 1, 2.5, 3, 4415], [8.5, 4, 2.5, 3, 4416], [8.5, 7, 2.5, 4, 4417]];
+    c.strokeStyle = ink(0.9); c.lineWidth = 2; c.font = `${Math.round(g * 0.26)}px 'IBM Plex Mono', monospace`; c.fillStyle = "#F2F0FF";
+    rooms.forEach(([x, y, rw, rh, num]) => { c.strokeRect(ox + x * g, oy + y * g, rw * g, rh * g);
+      const s2 = String(num), tx = ox + (x + 0.15) * g, ty = oy + (y + 0.4) * g;
+      if (num === 4417) { c.fillText("44", tx, ty); c.fillText("17", tx + c.measureText("44").width + 0.08 * g * 0.26, ty); } else c.fillText(s2, tx, ty); });   // the seam (clue 1)
+    c.lineWidth = 1; c.strokeRect(ox + 3.5 * g, oy + 3.5 * g, 5 * g, 7.5 * g);                     // the walled yard
+    [[4.3, 5], [7.6, 5], [4.3, 9], [7.6, 9]].forEach(([x, y]) => { c.beginPath(); c.arc(ox + x * g, oy + y * g, g * 0.3, 0, 7); c.stroke(); });
+    c.strokeRect(ox + 5.6 * g, oy + 6.6 * g, 0.8 * g, 0.8 * g);
+    c.fillStyle = "#1630C8"; c.fillRect(ox + 5.5 * g, oy + 10.9 * g, g, 0.25 * g);                 // an entrance without a sign
+    const R = [8.5, 7, 2.5, 4], r4x = ox + R[0] * g, r4y = oy + R[1] * g, r4w = R[2] * g, r4h = R[3] * g;
+    c.strokeStyle = ink(0.7); for (let a = 0; a < 3; a++) for (let b = 0; b < 4; b++) c.strokeRect(ox + (R[0] + 0.35 + a * 0.65) * g, oy + (R[1] + 1.2 + b * 0.62) * g, 0.4 * g, 0.3 * g);
+    c.strokeRect(ox + (R[0] + 0.8) * g, oy + (R[1] + 0.65) * g, 0.8 * g, 0.3 * g);
+    c.fillStyle = "#F2F0FF"; c.beginPath(); c.arc(ox + (R[0] + 1.25) * g, oy + (R[1] + 3.75) * g, g * 0.06, 0, 7); c.fill();
+    c.fillStyle = "#1630C8"; c.fillRect(ox + R[0] * g - 2, oy + (R[1] + 0.3) * g, 4, 0.5 * g);   // the door tick
+
+    // The followspot from chorus 1 settling onto Room 4417
+    const cx = r4x + r4w * 0.5, cy = r4y + r4h * 0.52;
+    const grd = c.createRadialGradient(cx, cy, spotRadius * 0.15, cx, cy, spotRadius);
+    grd.addColorStop(0, `rgba(255, 201, 74, ${(0.22 * spotAlpha).toFixed(2)})`);
+    grd.addColorStop(0.82, `rgba(169, 214, 229, ${(0.08 * spotAlpha).toFixed(2)})`);
+    grd.addColorStop(1, "rgba(11, 20, 55, 0)");
+    c.fillStyle = grd;
+    c.beginPath(); c.arc(cx, cy, spotRadius, 0, Math.PI * 2); c.fill();
+
+    c.strokeStyle = `rgba(242, 239, 228, ${(0.88 * spotAlpha).toFixed(2)})`;
+    c.lineWidth = 2;
+    c.beginPath(); c.arc(cx, cy, spotRadius, 0, Math.PI * 2); c.stroke();
+
+    // Subtle reticle crosshair ticks
+    c.strokeStyle = `rgba(255, 201, 74, ${(0.8 * spotAlpha).toFixed(2)})`;
+    c.beginPath();
+    c.moveTo(cx - spotRadius - 14, cy); c.lineTo(cx - spotRadius + 10, cy);
+    c.moveTo(cx + spotRadius - 10, cy); c.lineTo(cx + spotRadius + 14, cy);
+    c.moveTo(cx, cy - spotRadius - 14); c.lineTo(cx, cy - spotRadius + 10);
+    c.moveTo(cx, cy + spotRadius - 10); c.lineTo(cx, cy + spotRadius + 14);
+    c.stroke();
+
+    c.restore();
+
+    // Fixed HUD overlay: Neutral daytime clock + softmax(attention) ledger (no names/coords/script!)
+    c.fillStyle = "rgba(169, 214, 229, 0.85)";
+    c.font = "18px 'IBM Plex Mono', monospace";
+    c.fillText("10:40  ·  SESSION: ACTIVE", 52, 58);
+
+    // (the softmax readout is gone: its per-room probabilities were invented, and nothing synthetic ships. Fix prompt E10, E11)
+  }
+
+  function renderAt(sec) {
+    t = Math.max(0, Math.min(14, sec));
+    scrub.value = t.toFixed(2);
+    const W = canvas.width, H = canvas.height;
+
+    // Phase 3: Hard cut at 9.0s -> 3s E6 ring -> 2s silence -> cursor hand-off into Track III
+    if (t >= 9.0) {
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, 0, W, H);
+      const phaseLabel = t < 12.0 ? "CUT · E6 RING (1318.5Hz · 3s)" : "SILENCE (2s) · CURSOR HAND-OFF TO TRACK III";
+      tcReadout.textContent = `${S.formatTC(t)} · ${phaseLabel}`;
+      if (t >= 12.0) {
+        // Single 0.9375s blinking cursor — exact first thing on Track III's laptop!
+        if (Math.floor(t / 0.9375) % 2 === 0) {
+          ctx.fillStyle = "#F2EFE4";
+          ctx.fillRect(W * 0.5 - 10, H * 0.5 - 22, 20, 44);
+        }
+      }
+      if (playing && chkE6.checked && t < 12.0 && !e6Started) {
+        e6Started = true;
+        synth.beep(1318.51, 2.85, 0.045, "sine"); // Exact E6 ghost ring!
+      }
+      return;
+    }
+
+    // Phase 1 (0..5s): Spotlight settles onto Room 4417 + 10% orthographic sink
+    const lockP = Math.min(1, t / 4.5);
+    const sinkScale = 1.0 + 0.10 * Math.min(1, t / 9.0);
+    const spotRadius = 380 - lockP * 245; // tightens to 135px around 4417
+    drawCleanBlueprint(pctx, W, H, sinkScale, spotRadius, 1.0);
+    ctx.drawImage(planBuf, 0, 0);
+
+    // Phase 2 (5.0s..9.0s): 16px block pixelation wave spreads outward from Room 4417 center!
+    if (t > 5.0) {
+      const waveP = (t - 5.0) / 4.0;
+      const cx = 1110, cy = 295; // Room 4417 center on 1440x1080
+      const maxR = 1480 * waveP;
+      const blk = 16; // Exact trilogy 16px block size at 1080 lines!
+      const srcData = pctx.getImageData(0, 0, W, H).data;
+
+      for (let by = 0; by < H; by += blk) {
+        for (let bx = 0; bx < W; bx += blk) {
+          const dist = Math.hypot(bx + 8 - cx, by + 8 - cy);
+          // Deterministic ragged wave front
+          const jitter = ((Math.sin(bx * 0.13 + by * 0.29) + 1) * 44);
+          if (dist < maxR + jitter) {
+            const idx = ((by + 8) * W + (bx + 8)) * 4;
+            const luma = (0.2126 * srcData[idx] + 0.7152 * srcData[idx + 1] + 0.0722 * srcData[idx + 2]) / 255;
+            // Collapses into cold ash #8C8F91 blocks on void black
+            const ashMix = Math.min(1, (maxR - dist + 140) / 260);
+            const r = Math.round(srcData[idx] * (1 - ashMix) + (140 * (0.22 + luma * 1.15)) * ashMix);
+            const g = Math.round(srcData[idx + 1] * (1 - ashMix) + (143 * (0.22 + luma * 1.15)) * ashMix);
+            const b = Math.round(srcData[idx + 2] * (1 - ashMix) + (145 * (0.22 + luma * 1.15)) * ashMix);
+            ctx.fillStyle = `rgb(${r},${g},${b})`;
+            ctx.fillRect(bx, by, blk - 1, blk - 1);
+          }
+        }
+      }
+      tcReadout.textContent = `${S.formatTC(t)} · 16px COLLAPSE (${Math.round(waveP * 100)}%)`;
+    } else {
+      tcReadout.textContent = `${S.formatTC(t)} · SPOTLIGHT LOCK ON 4417`;
+    }
+  }
+
+  /* Export clean vector Architect Plan SVG for Inkscape / Blender T2_PRP_WallScreen */
+  function buildArchitectSVG() {
+    let desks = "";
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 3; c++) {
+        desks += `<rect x="${1034 + c * 58}" y="${252 + r * 30}" width="34" height="17" fill="#5E8F8A" opacity="0.85"/>`;
+      }
+    }
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1080" width="1440" height="1080">
+  <rect width="1440" height="1080" fill="#0B1437"/>
+  <path d="M160 180 H1220 V740 H1000 V410 H380 V740 H160 Z" fill="#F2EFE4" fill-opacity="0.06" stroke="#A9D6E5" stroke-width="1.5"/>
+  <path d="M380 180 V410 M590 180 V410 M800 180 V410 M1000 180 V410 M160 575 H380 M1000 575 H1220 M380 740 H648 M732 740 H1000" stroke="#A9D6E5" stroke-width="1.5" fill="none"/>
+  <rect x="1003" y="183" width="214" height="224" fill="#A8483F" fill-opacity="0.14" stroke="#A8483F" stroke-width="2"/>
+  ${desks}
+  <rect x="1084" y="214" width="52" height="22" fill="#A8483F"/>
+  <circle cx="1110" cy="392" r="5" fill="#FFB000"/>
+  <circle cx="1110" cy="300" r="135" fill="none" stroke="#F2EFE4" stroke-width="2"/>
+  <g fill="#A9D6E5" font-family="monospace" font-size="18">
+    <text x="176" y="208">4411</text><text x="396" y="208">4412</text><text x="606" y="208">4413</text><text x="816" y="208">4416</text><text x="1014" y="208" fill="#F2EFE4">4417</text>
+    <text x="176" y="438">4410</text><text x="176" y="605">4414</text><text x="1016" y="605">4415</text>
+    <text x="52" y="58">10:40 · SESSION: ACTIVE</text>
+    <text x="52" y="1036" opacity="0.6">no names · no coordinates · no script</text>
+  </g>
+</svg>`;
+  }
+
+  document.getElementById("btnRunCollapse").onclick = (e) => {
+    playing = !playing;
+    if (playing && t >= 13.8) { t = 0; e6Started = false; }
+    e.target.textContent = playing ? "Pause" : "Run 14s drop + E6 ring";
+  };
+  document.getElementById("btnReset").onclick = () => { playing = false; t = 0; e6Started = false; renderAt(0); };
+  scrub.oninput = () => { playing = false; e6Started = false; renderAt(Number(scrub.value)); };
+  document.getElementById("btnReels").onclick = (e) => { const on = stage.classList.toggle("show-reels"); e.target.classList.toggle("active", on); };
+  document.getElementById("btnCapture").onclick = () => chrome.setCapture(true, true);
+  document.getElementById("btnExportSVG").onclick = () => S.downloadText("room_4417_architect_plan.svg", buildArchitectSVG(), "image/svg+xml");
+  document.getElementById("btnExportPNG").onclick = () => S.downloadCanvasPNG(canvas, `room_4417_map_t${t.toFixed(1)}s.png`);
+
+  if (params.get("autostart") === "1") { t = 0; playing = true; }
+
+  function loop(now) {
+    const dt = Math.min(0.08, (now - lastPerf) / 1000);
+    lastPerf = now;
+    if (playing) {
+      t += dt;
+      if (t >= 14.0) { t = 14.0; playing = false; document.getElementById("btnRunCollapse").textContent = "Run 14s drop + E6 ring"; }
+    }
+    renderAt(t);
+    requestAnimationFrame(loop);
+  }
+  renderAt(t);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

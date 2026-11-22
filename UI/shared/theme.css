@@ -1,0 +1,395 @@
+/* ==========================================================================
+   ATTENTION IS ALL YOU NEED — UI studio design system
+   World: Klein Plates (docs/Klein_Plates_Fix_Prompt.md, section 2): white hand-inked lines
+   on Klein blue, period windows for the machine's voice, heat only where the numbers are high.
+   Type: EB Garamond (titles, prose, her words), IBM Plex Mono (numbers, file names, URLs, keys).
+   Fonts are self-hosted in shared/fonts/ (SIL OFL) so file:// works offline.
+   Bodoni Moda and Atkinson Hyperlegible are retired (fix prompt 2.4, E10).
+   ========================================================================== */
+
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("fonts/EBGaramond-normal-400-800-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "EB Garamond"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("fonts/EBGaramond-normal-400-800-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02AF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "EB Garamond"; font-style: italic; font-weight: 400 800; font-display: swap; src: url("fonts/EBGaramond-italic-400-800-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/IBMPlexMono-normal-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/IBMPlexMono-normal-500-latin.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/IBMPlexMono-italic-400-latin.woff2") format("woff2"); }
+
+:root {
+  /* Trilogy palette (Models/_spec.json), Track II moved into Klein Plates */
+  --boot-blue: #1630C8;
+  --boot-deep: #070C3F;
+  --paper: #F5F1E6;
+
+  /* Act I — Training Data: its room keeps the Bible's light (projector ice, red pen) */
+  --t1-ice: #A9D6E5;
+  --t1-white: #F4F7F7;
+  --t1-red: #A8483F;
+  --t1-night: #0F1A24;
+
+  /* Act II — Klein Plates: the Video Bible's magenta, amber and cyan are retired */
+  --t2-magenta: #FF5A2E;   /* her: ember */
+  --t2-amber: #FFC94A;     /* heat: gold */
+  --t2-cyan: #BFCBFF;      /* the pale line */
+  --t2-ash: #8C8F91;
+  --t2-black: #070C3F;     /* the club at night */
+
+  /* Act III — Yours Truly, AI: its room keeps the Bible's light (lamp, teal) */
+  --t3-teal: #5E8F8A;
+  --t3-grey: #8A9094;
+  --t3-paper: #F2EFE4;
+  --t3-lamp: #F0B46A;
+  --t3-ply: #C9A877;
+  --t3-green: #3CFF8A;
+  --t3-led-red: #FF2A1E;
+
+  /* The plate (studio shell) */
+  --setup: #1630C8;        /* the field: Klein blue */
+  --setup-hi: #2442F0;
+  --setup-deep: #0C1A86;
+  --setup-night: #070C3F;  /* stage surround: dark enough to judge footage */
+  --ink: #F2F0FF;
+  --ink-2: #BFCBFF;
+  --ink-3: #8D9CF2;
+  --hair: rgba(242, 240, 255, 0.34);
+  --bg: var(--setup-night);
+  --panel: var(--setup-deep);
+  --panel-hi: var(--setup);
+  --rule: var(--hair);
+  --fg: var(--ink);
+  --muted: var(--ink-2);
+
+  /* Font stacks */
+  --f-display: "EB Garamond", Garamond, serif;
+  --f-sans: "EB Garamond", Garamond, serif;
+  --f-data: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  /* legacy names used inside the screens */
+  --f-mon: var(--f-data);
+  --f-room: var(--f-data);
+  --f-club: var(--f-display);
+  --f-dove: var(--f-data);
+  --f-sub: var(--f-sans);
+  --f-crayon: var(--f-display);
+
+  /* Exact 128 BPM 2-beat heartbeat = 0.9375 s */
+  --blink: 0.9375s;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+::selection { background: var(--ink); color: var(--setup); }
+html { scrollbar-color: var(--ink-3) var(--setup-deep); }
+:focus-visible { outline: 1px dotted var(--ink); outline-offset: 2px; }
+code, kbd { font-family: var(--f-data); font-size: 0.92em; }
+
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* Cursor Heartbeat: 2 beats at 128 BPM = 0.9375 s */
+.aiayn-cursor {
+  display: inline-block;
+  width: 0.56em;
+  height: 0.96em;
+  background: currentColor;
+  vertical-align: -0.1em;
+  animation: aiayn-blink var(--blink) steps(1) infinite;
+}
+.aiayn-cursor.solid { animation: none; opacity: 1; }
+.aiayn-cursor.off { animation: none; opacity: 0; }
+@keyframes aiayn-blink { 50% { opacity: 0; } }
+
+/* Studio top bar: an installer title strip */
+.studio-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 10px 18px;
+  background: linear-gradient(180deg, var(--setup-hi), var(--setup));
+  border-bottom: 1px solid var(--setup-deep);
+  font-size: 13px;
+}
+.studio-bar .left, .studio-bar .right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.studio-bar .left > span:not([class]) { color: var(--ink-2); }
+.studio-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--ink);
+  font-family: var(--f-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.45);
+}
+.studio-brand:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.studio-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+.studio-tag::before { content: ""; width: 8px; height: 8px; background: var(--ink); }
+.studio-tag.act1::before { background: var(--t1-ice); }
+.studio-tag.act2::before { background: var(--t2-magenta); }
+.studio-tag.act3::before { background: var(--t3-teal); }
+
+/* Controls: dialog buttons on the blue field */
+.btn, select, input[type="number"], input[type="text"] {
+  font-family: var(--f-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  padding: 6px 12px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+select option { background: var(--setup-deep); color: var(--ink); }
+input[type="number"], input[type="text"] { font-family: var(--f-data); cursor: text; }
+.btn:hover, select:hover { background: rgba(255, 255, 255, 0.14); text-decoration: none; }
+.btn:active { background: rgba(255, 255, 255, 0.24); }
+.btn.active { background: var(--ink); color: var(--setup); }
+.btn.active:hover { background: var(--ink-2); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.42; cursor: default; background: transparent; }
+.btn.danger { border-color: #FFB4AA; color: #FFD9D4; }
+/* act colour lives only in .studio-tag; every active state is the inverted white row */
+
+input[type="range"] {
+  accent-color: var(--ink);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+/* Transport dock */
+.transport-dock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 8px 18px;
+  background: var(--setup-deep);
+  border-bottom: 1px solid var(--hair);
+  font-size: 13px;
+}
+.transport-dock .scrub-wrap {
+  flex: 1 1 240px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 200px;
+}
+.transport-dock input[type="range"] { flex: 1; }
+.tc-readout {
+  font-family: var(--f-data);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.audio-pill {
+  font-size: 12px;
+  padding: 2px 8px;
+  border: 1px solid var(--hair);
+  color: var(--ink-2);
+}
+.audio-pill.live { border-color: var(--ink); color: var(--ink); }
+.audio-pill.synth { border-style: dashed; border-color: var(--ink-2); color: var(--ink-2); }
+
+/* Stage frame + aspect / safe-zone guides */
+.stage-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 18px;
+  background: var(--setup-night);
+  overflow: hidden;
+}
+.stage-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 1152px;
+  aspect-ratio: 4 / 3;
+  background: #000;
+  outline: 1px solid var(--hair);
+  outline-offset: 6px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+.stage-viewport.ar-16x9 { aspect-ratio: 16 / 9; max-width: 1280px; }
+.stage-viewport.ar-scope { aspect-ratio: 2.39 / 1; max-width: 1280px; }
+
+/* Letterbox bars when a 4:3 master opens/closes to 2.39:1 */
+.scope-matte {
+  position: absolute;
+  left: 0; right: 0;
+  height: 0;
+  background: #000;
+  z-index: 40;
+  pointer-events: none;
+  transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.scope-matte.top { top: 0; }
+.scope-matte.bot { bottom: 0; }
+.stage-viewport.letterbox-scope .scope-matte { height: 22.08%; }
+
+/* 9:16 Reels center safe zone inside 4:3 */
+.reels-overlay {
+  display: none;
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 42.1875%;
+  transform: translateX(-50%);
+  border-left: 1px dashed rgba(255, 255, 255, 0.8);
+  border-right: 1px dashed rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+  z-index: 50;
+}
+.reels-overlay::after {
+  content: "9:16 safe zone";
+  position: absolute;
+  top: 8px; left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--f-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--setup);
+  background: var(--ink);
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.show-reels .reels-overlay { display: block; }
+
+/* CRT / monitor optics overlay */
+.crt-fx {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0px, rgba(0, 0, 0, 0.14) 1px, transparent 1px, transparent 3px),
+    radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.42) 100%);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.crt-on .crt-fx { opacity: 1; }
+
+/* Panels below the stage: setup dialogs */
+.studio-panels {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 22px 18px 44px;
+  display: grid;
+  gap: 18px;
+}
+.panel-card {
+  background: var(--setup);
+  border: 1px solid var(--ink);
+  padding: 0 16px 16px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+}
+.panel-card h3 {
+  margin: 0 -16px 14px;
+  padding: 5px 16px;
+  background: var(--ink);
+  color: var(--setup);
+  font-family: var(--f-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 4px 18px;
+}
+.kv {
+  border-top: 1px solid var(--hair);
+  padding: 8px 0 6px;
+}
+.kv .k {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.kv .v {
+  font-family: var(--f-data);
+  font-size: 15px;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+/* OBS clean capture mode (?capture=1): 100% viewport, zero chrome */
+body.capture-mode {
+  background: #000;
+  overflow: hidden;
+}
+body.capture-mode .studio-bar,
+body.capture-mode .transport-dock,
+body.capture-mode .studio-panels,
+body.capture-mode .hide-in-capture {
+  display: none !important;
+}
+body.capture-mode .stage-shell {
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+}
+body.capture-mode .stage-viewport {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Escape hint when capture mode is entered by hand */
+.capture-exit-hint {
+  display: none;
+  position: fixed;
+  top: 10px; right: 10px;
+  z-index: 9999;
+  font-family: var(--f-sans);
+  font-size: 12px;
+  background: var(--setup);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 4px 10px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  cursor: pointer;
+}
+body.capture-mode.interactive-capture .capture-exit-hint { display: block; }
+body.capture-mode.interactive-capture .capture-exit-hint:hover { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aiayn-cursor { animation: none; }
+  .scope-matte, .crt-fx { transition: none; }
+}

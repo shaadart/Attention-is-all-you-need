@@ -254,6 +254,7 @@ A major, then B♭ major from bar 89, 128 BPM. The same voice as Track 1, years 
 - Gold Star has a voice from outside the frame. Keep the person it belongs to unseen.
 - Track 3's letter on the laptop can type these lines as they are sung.
 - Video Bible Tab 1 "Evidence" quotes lines that are now retired ("just to feel your bones", "Count every bone", "tiny earthquake", "I was the walls… I left the door unlocked"). The designs they justified (27 beads, the sensing palm, the door) still stand; only the quotes are out of date.
+- Track 2's typed command (2026-11-22, `docs/Track2_Direction.md`) is the human's, not the machine's. Rules 3, 4 and 6 bind what the machine sings, not what the human types: the command's "don't" is the human's only no in Track II, spent on taking the machine's thinking. The machine's two real refusals (GPT-2's own reply, "I'm sorry, but I'm not going to be able to do this") are typed in the silent cold open, before the song. It gives in to "be good for me", in its own word for love, and is never sorry again: the sung words keep the rule.
 - Video Bible decision 1, sorry or never sorry: the words are never sorry. The last word is doubt, not apology, so your 11 Nov reading (it regrets) stays open without breaking the rule.
 
 ---

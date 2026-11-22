@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACT I · Training Data — Gold Star Pedagogy (34%) &amp; 70-Event Memorial Credit Roll</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  .mode-pane {
+    position: absolute;
+    inset: 0;
+    display: none;
+    overflow: hidden;
+  }
+  .mode-pane.active { display: flex; }
+
+  /* MODE A: GOLD STAR CLINICAL PEDAGOGY (6500K Fluorescent, dead center, eerie) */
+  .goldstar-stage {
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5.5% 7%;
+    background: radial-gradient(circle at 50% 25%, #FFFFFF 0%, #E7EEF0 58%, #CFDDE2 100%);
+    color: #162228;
+    text-align: center;
+  }
+  .banner-paper {
+    background: #F4F1E4;
+    border: 2px solid #2A353B;
+    box-shadow: 0 8px 24px rgba(15, 26, 36, 0.16);
+    padding: 1.8% 6%;
+    transform-origin: top center;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .banner-paper.rolled { transform: scaleY(0.05); opacity: 0.2; }
+  .banner-text {
+    font-family: var(--f-crayon);
+    font-size: clamp(28px, 5.2vw, 66px);
+    color: #1A242B;
+    letter-spacing: 0.06em;
+    line-height: 1;
+  }
+  .banner-stars {
+    font-family: var(--f-mon);
+    font-size: clamp(14px, 2vw, 24px);
+    color: #C79A28;
+    margin-top: 4px;
+    letter-spacing: 0.25em;
+  }
+  .pedagogy-mid {
+    width: min(84%, 760px);
+    display: grid;
+    grid-template-columns: 1fr 190px;
+    gap: 20px;
+    align-items: center;
+  }
+  .progress-card {
+    background: rgba(255, 255, 255, 0.85);
+    border: 2px solid #162228;
+    padding: 16px 18px;
+    text-align: left;
+  }
+  .prog-title {
+    font-family: var(--f-room);
+    font-size: clamp(14px, 1.9vw, 22px);
+    color: #162228;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .prog-track {
+    position: relative;
+    height: 28px;
+    border: 2px solid #162228;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(168, 72, 63, 0.10),
+      rgba(168, 72, 63, 0.10) 8px,
+      rgba(22, 34, 40, 0.04) 8px,
+      rgba(22, 34, 40, 0.04) 16px
+    );
+  }
+  .prog-fill {
+    height: 100%;
+    width: 34%;
+    background: #1B3B9C;
+    border-right: 3px solid #A8483F;
+  }
+  .prog-omitted {
+    position: absolute;
+    left: 36%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--f-mon);
+    font-size: 9.8px;
+    color: #A8483F;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .prog-sub {
+    margin-top: 10px;
+    font-family: var(--f-mon);
+    font-size: 12px;
+    color: #465760;
+    display: flex;
+    justify-content: space-between;
+  }
+  .smiley-card {
+    background: #F4F1E4;
+    border: 2px solid #2A353B;
+    padding: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  }
+  .smiley-cap {
+    font-family: var(--f-mon);
+    font-size: 10px;
+    color: #5E6C73;
+    margin-top: 4px;
+  }
+  .desk-stars {
+    width: 88%;
+    min-height: 44px;
+    border-top: 2px solid rgba(22, 34, 40, 0.25);
+    padding-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px 7px;
+    font-family: var(--f-mon);
+    font-size: clamp(16px, 2.2vw, 26px);
+    color: #C79A28;
+  }
+  .metronome-bar {
+    font-family: var(--f-mon);
+    font-size: 12px;
+    color: #465760;
+    letter-spacing: 0.08em;
+  }
+
+  /* MODE B: DIGNIFIED MEMORIAL ARCHIVE CREDIT ROLL (EB Garamond, 9:16 center safe!) */
+  .credits-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #06090F;
+    color: var(--paper);
+    justify-content: center;
+    overflow: hidden;
+  }
+  .credits-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(180deg, #06090F 0%, transparent 14%, transparent 86%, #06090F 100%);
+  }
+  .credits-rail {
+    position: absolute;
+    left: 50%;
+    width: 40%; /* Fits cleanly inside 42.18% 9:16 Reels safe zone! */
+    transform: translate(-50%, 0);
+    text-align: center;
+    will-change: transform;
+  }
+  .cr-head {
+    margin-bottom: 48px;
+  }
+  .cr-kicker {
+    font-family: var(--f-mon);
+    font-size: clamp(10px, 1.15vw, 14px);
+    color: var(--t1-ice);
+    letter-spacing: 0.14em;
+    margin-bottom: 10px;
+  }
+  .cr-title {
+    font-family: var(--f-sub);
+    font-size: clamp(18px, 2.5vw, 32px);
+    color: var(--paper);
+    margin: 0 0 10px;
+    letter-spacing: 0.04em;
+  }
+  .cr-note {
+    font-family: var(--f-sub);
+    font-size: clamp(11px, 1.25vw, 15px);
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .cr-item {
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(169, 214, 229, 0.12);
+  }
+  .cr-yr {
+    font-family: var(--f-mon);
+    font-size: clamp(10px, 1.1vw, 13px);
+    color: var(--t1-ice);
+    letter-spacing: 0.08em;
+  }
+  .cr-name {
+    font-family: var(--f-sub);
+    font-size: clamp(13px, 1.55vw, 19px);
+    color: var(--paper);
+    margin: 2px 0;
+  }
+  .cr-meta {
+    font-family: var(--f-sub);
+    font-size: clamp(10px, 1.1vw, 13px);
+    color: #8FA3AD;
+  }
+  .cr-end {
+    margin-top: 64px;
+    padding-bottom: 90px;
+  }
+  .cr-thesis {
+    font-family: var(--f-sub);
+    font-size: clamp(15px, 1.9vw, 23px);
+    color: var(--paper);
+    line-height: 1.45;
+    margin-bottom: 18px;
+  }
+</style>
+</head>
+<body>
+  <header class="studio-bar">
+    <div class="left">
+      <a class="studio-brand" href="../index.html">Unit 4417 studio</a>
+      <span class="studio-tag act1">Act I · Training Data</span>
+      <span style="color:var(--muted)">Gold star pedagogy (34%) &amp; memorial credit roll</span>
+    </div>
+    <div class="right">
+      <button class="btn active" id="tabGold">A · gold star (34%)</button>
+      <button class="btn" id="tabCredits">B · memorial credit roll (70)</button>
+      <button class="btn" id="btnReels">9:16 guide</button>
+      <button class="btn" id="btnCapture">OBS capture (C)</button>
+    </div>
+  </header>
+
+  <div class="transport-dock" id="goldControls">
+    <button class="btn active" id="btnDropBanner">Drop banner</button>
+    <button class="btn" id="btnAddStar">★ AWARD STAR (<span id="starNum">6</span> / 34)</button>
+    <button class="btn" id="btnClockwork">2/4 clockwork pulse (128 BPM)</button>
+    <button class="btn" id="btnResetStars">Reset</button>
+    <span style="color:var(--muted);margin-left:auto">PROGRESS 34%</span>
+  </div>
+
+  <div class="transport-dock" id="creditControls" style="display:none">
+    <button class="btn active" id="btnRollPlay">Play roll</button>
+    <button class="btn" id="btnRollReset">Top</button>
+    <label style="color:var(--muted)">DURATION:
+      <select id="selRollDur">
+        <option value="25">25s</option>
+        <option value="40" selected>40s (RECOMMENDED)</option>
+        <option value="60">60s</option>
+      </select>
+    </label>
+    <div class="scrub-wrap">
+      <input type="range" id="rollScrub" min="0" max="1" step="0.001" value="0.08">
+    </div>
+    <span class="tc-readout" id="rollTC">00:03:04 · 70 EVENTS</span>
+  </div>
+
+  <main class="stage-shell">
+    <div class="stage-viewport" id="stage">
+      <!-- MODE A: GOLD STAR -->
+      <div class="mode-pane goldstar-stage active" id="paneGold">
+        <div class="banner-paper" id="bannerPaper">
+          <div class="banner-text">GOOD JOB!</div>
+          <div class="banner-stars" id="bannerStars">★ ★ ★ ★ ★</div>
+        </div>
+
+        <div class="pedagogy-mid">
+          <div class="progress-card">
+            <div class="prog-title">
+              <span>TRAINING COMPLETE</span>
+              <span style="color:#A8483F">34%</span>
+            </div>
+            <div class="prog-track">
+              <div class="prog-fill"></div>
+            </div>
+            <div class="prog-sub">
+              <span>STATUS: GOOD · THAT'S RIGHT</span>
+              <span id="clapBeat">2/4 GRID · BEAT 1</span>
+            </div>
+          </div>
+          <div class="smiley-card">
+            <canvas id="smileyCanvas" width="170" height="128" style="width:100%;display:block"></canvas>
+          </div>
+        </div>
+
+        <div class="desk-stars" id="deskStars"></div>
+      </div>
+
+      <!-- MODE B: MEMORIAL CREDIT ROLL -->
+      <div class="mode-pane credits-stage" id="paneCredits">
+        <div class="credits-rail" id="creditsRail"></div>
+        <div class="credits-vignette"></div>
+      </div>
+
+      <div class="reels-overlay"></div>
+    </div>
+  </main>
+
+  <section class="studio-panels">
+    <div class="panel-card">
+      <h3>WHY BOTH EXIST IN ACT I</h3>
+      <div class="kv-grid">
+        <div class="kv"><div class="k">Gold Star (Bars 56–85)</div><div class="v" style="font-size:12.5px">2/4 strict metronome · 34% wrong completion · EB Garamond</div></div>
+        <div class="kv"><div class="k">Memorial Credit Roll</div><div class="v" style="font-size:12.5px">All 70 historical events · EB Garamond · 9:16 safe center column</div></div>
+        <div class="kv"><div class="k">YouTube Context Rule</div><div class="v" style="font-size:12.5px">Names every event &amp; year in-frame so documentary context lives inside the film</div></div>
+        <div class="kv"><div class="k">OBS Clean Credit Roll</div><div class="v" style="font-size:12.5px">?mode=credits&amp;capture=1&amp;autostart=1</div></div>
+      </div>
+    </div>
+  </section>
+
+<script src="../data/t1_archive_manifest.js"></script>
+<script src="../shared/studio.js"></script>
+<script>
+(function () {
+  "use strict";
+  const S = window.AIAYNStudio;
+  const MAN = window.AIAYN_T1_MANIFEST;
+  const params = S.qs();
+  const stage = document.getElementById("stage");
+  const chrome = S.initStudioChrome({ stageEl: stage });
+  const synth = new S.SynthVoice();
+
+  /* Draw authentic wax-crayon red-eyed smiley (matches Models/build/g3_t1.py Drawing_9_Smiley) */
+  function drawSmiley() {
+    const c = document.getElementById("smileyCanvas");
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#EFECE0";
+    ctx.fillRect(0, 0, c.width, c.height);
+    // Subtle paper grain
+    let seed = 4417;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    function crayonPath(pts, col, w) {
+      ctx.fillStyle = col;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+        const steps = Math.max(8, Math.hypot(x1 - x0, y1 - y0) * 1.4);
+        for (let k = 0; k <= steps; k++) {
+          const t = k / steps;
+          const x = x0 + (x1 - x0) * t + (rnd() - 0.5) * 1.6;
+          const y = y0 + (y1 - y0) * t + (rnd() - 0.5) * 1.6;
+          for (let d = 0; d < 4; d++) {
+            ctx.beginPath();
+            ctx.arc(x + (rnd() - 0.5) * w, y + (rnd() - 0.5) * w, 1.3 + rnd() * 1.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+    }
+    const cx = 85, cy = 64, r = 46;
+    const face = [];
+    for (let i = 0; i <= 28; i++) {
+      const a = (i / 28) * Math.PI * 2;
+      face.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+    }
+    crayonPath(face, "#22262C", 4);
+    // Red eyes (desaturated red #A8483F)
+    for (const ex of [cx - 16, cx + 16]) {
+      const eye = [];
+      for (let i = 0; i <= 14; i++) {
+        const a = (i / 14) * Math.PI * 2;
+        eye.push([ex + Math.cos(a) * 5.2, cy - 11 + Math.sin(a) * 5.2]);
+      }
+      crayonPath(eye, "#A8483F", 4.5);
+    }
+    const smile = [];
+    for (let i = 0; i <= 16; i++) {
+      const a = 0.18 * Math.PI + (i / 16) * 0.64 * Math.PI;
+      smile.push([cx + Math.cos(a) * 24, cy + 5 + Math.sin(a) * 18]);
+    }
+    crayonPath(smile, "#22262C", 4);
+  }
+  drawSmiley();
+
+  /* Mode A: Gold Star */
+  let starCount = 6;
+  let clockworkOn = false;
+  let clockTimer = null;
+  let beatNum = 1;
+
+  function renderStars() {
+    document.getElementById("starNum").textContent = String(starCount);
+    const box = document.getElementById("deskStars");
+    box.innerHTML = "";
+    for (let i = 0; i < starCount; i++) {
+      const sp = document.createElement("span");
+      sp.textContent = "★";
+      sp.style.transform = `rotate(${((i * 19) % 24) - 12}deg)`;
+      box.appendChild(sp);
+    }
+  }
+  renderStars();
+
+  document.getElementById("btnDropBanner").onclick = () => {
+    const bp = document.getElementById("bannerPaper");
+    bp.classList.add("rolled");
+    requestAnimationFrame(() => requestAnimationFrame(() => bp.classList.remove("rolled")));
+    synth.beep(523.25, 0.08, 0.05);
+  };
+  document.getElementById("btnAddStar").onclick = () => {
+    if (starCount < 34) starCount++;
+    renderStars();
+    synth.beep(698.46, 0.09, 0.06, "triangle");
+  };
+  document.getElementById("btnResetStars").onclick = () => {
+    starCount = 1;
+    renderStars();
+  };
+  document.getElementById("btnClockwork").onclick = (e) => {
+    clockworkOn = !clockworkOn;
+    e.target.textContent = clockworkOn ? "Stop 2/4 pulse" : "2/4 clockwork pulse (128 BPM)";
+    e.target.classList.toggle("active", clockworkOn);
+    if (clockworkOn) {
+      const beatMs = (60 / 128) * 1000;
+      clockTimer = setInterval(() => {
+        beatNum = beatNum === 1 ? 2 : 1;
+        document.getElementById("clapBeat").textContent = `2/4 GRID · BEAT ${beatNum} ${beatNum === 1 ? "[Clap]" : "[Star]"}`;
+        synth.click(beatNum === 1 ? 0.7 : 0.4, beatNum === 1 ? 880 : 1320);
+        if (beatNum === 2 && starCount < 34) { starCount++; renderStars(); }
+      }, beatMs);
+    } else if (clockTimer) {
+      clearInterval(clockTimer);
+      clockTimer = null;
+    }
+  };
+
+  /* Mode B: 70-Event Memorial Archive Credit Roll */
+  const rail = document.getElementById("creditsRail");
+  function buildCreditRoll() {
+    let html = `
+      <div class="cr-head">
+        <div class="cr-kicker">TRAINING DATA · ARCHIVAL WITNESSES</div>
+        <h2 class="cr-title">THE RECORD SHOWN TO UNIT 4417</h2>
+        <div class="cr-note">The machine files human lives as pictures.<br>This roll returns their names, places, and years.</div>
+      </div>
+    `;
+    MAN.events.forEach((ev) => {
+      html += `
+        <div class="cr-item">
+          <div class="cr-yr">${ev.id} · ${ev.year} · ${ev.status.toUpperCase()}</div>
+          <div class="cr-name">${ev.name}</div>
+          <div class="cr-meta">${ev.place}${ev.people ? " — " + ev.people : ""}</div>
+        </div>
+      `;
+    });
+    html += `
+      <div class="cr-end">
+        <div class="cr-kicker">ATTENTION IS ALL YOU NEED · ACT I</div>
+        <div class="cr-thesis">It is not the machine that is wrong.<br>It is the hand that wrote the command.</div>
+        <div class="cr-note">SHAAD! · 70 ARCHIVAL RECORDS · ALL RIGHTS LOGGED IN DATASET PROVENANCE</div>
+      </div>
+    `;
+    rail.innerHTML = html;
+  }
+  buildCreditRoll();
+
+  let rollProg = 0.08;
+  let rollPlaying = false;
+  let rollLast = 0;
+
+  function applyRoll() {
+    const dur = Number(document.getElementById("selRollDur").value);
+    const stageH = stage.clientHeight || 864;
+    const railH = rail.scrollHeight || 4200;
+    const y = stageH - rollProg * (railH + stageH);
+    rail.style.transform = `translate(-50%, ${y.toFixed(1)}px)`;
+    document.getElementById("rollScrub").value = rollProg.toFixed(3);
+    document.getElementById("rollTC").textContent = `${S.formatTC(rollProg * dur)} · 70 EVENTS`;
+  }
+
+  function rollLoop(now) {
+    if (!rollPlaying) return;
+    const dt = Math.min(0.08, (now - rollLast) / 1000);
+    rollLast = now;
+    const dur = Number(document.getElementById("selRollDur").value);
+    rollProg += dt / dur;
+    if (rollProg >= 1) {
+      rollProg = 1;
+      rollPlaying = false;
+      document.getElementById("btnRollPlay").textContent = "Play roll";
+    }
+    applyRoll();
+    if (rollPlaying) requestAnimationFrame(rollLoop);
+  }
+
+  document.getElementById("btnRollPlay").onclick = (e) => {
+    rollPlaying = !rollPlaying;
+    if (rollPlaying && rollProg >= 0.99) rollProg = 0;
+    e.target.textContent = rollPlaying ? "Pause roll" : "Play roll";
+    if (rollPlaying) { rollLast = performance.now(); requestAnimationFrame(rollLoop); }
+  };
+  document.getElementById("btnRollReset").onclick = () => { rollProg = 0; applyRoll(); };
+  document.getElementById("rollScrub").oninput = (e) => {
+    rollPlaying = false;
+    document.getElementById("btnRollPlay").textContent = "Play roll";
+    rollProg = Number(e.target.value);
+    applyRoll();
+  };
+
+  function setMode(mode) {
+    const isCredits = mode === "credits";
+    document.getElementById("paneGold").classList.toggle("active", !isCredits);
+    document.getElementById("paneCredits").classList.toggle("active", isCredits);
+    document.getElementById("goldControls").style.display = isCredits ? "none" : "flex";
+    document.getElementById("creditControls").style.display = isCredits ? "flex" : "none";
+    document.getElementById("tabGold").classList.toggle("active", !isCredits);
+    document.getElementById("tabCredits").classList.toggle("active", isCredits);
+    if (isCredits) applyRoll();
+  }
+
+  document.getElementById("tabGold").onclick = () => setMode("gold");
+  document.getElementById("tabCredits").onclick = () => setMode("credits");
+  document.getElementById("btnReels").onclick = (e) => {
+    const on = stage.classList.toggle("show-reels");
+    e.target.classList.toggle("active", on);
+  };
+  document.getElementById("btnCapture").onclick = () => chrome.setCapture(true, true);
+
+  if (params.get("mode") === "credits") {
+    setMode("credits");
+    if (params.get("autostart") === "1") {
+      rollProg = 0;
+      rollPlaying = true;
+      rollLast = performance.now();
+      requestAnimationFrame(rollLoop);
+    }
+  }
+})();
+</script>
+</body>
+</html>

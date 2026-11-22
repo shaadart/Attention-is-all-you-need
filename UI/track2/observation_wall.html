@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACT II / III · 16-Slot Rectangular Camera Observation Wall (OBS-WALL // UNIT 4417)</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  .obs-viewport {
+    aspect-ratio: 16 / 9;
+    width: min(100%, calc((100vh - 122px) * 16 / 9));
+    max-width: 2560px;
+    background: #020407;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(126, 232, 250, 0.16);
+    box-shadow: 0 24px 72px rgba(0, 0, 0, 0.78);
+  }
+  body.capture-mode .stage-shell {
+    padding: 0;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #020407;
+  }
+  body.capture-mode .obs-viewport {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    border: 0;
+    box-shadow: none;
+  }
+  #wallCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: #020407;
+  }
+  .mode-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-family: var(--f-data);
+    font-size: 11px;
+    color: var(--ink);
+  }
+  .mode-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: #38D4EC; }
+  .mode-pill.reveal .dot { background: #D63B3B; }
+</style>
+</head>
+<body>
+  <header class="studio-bar">
+    <div class="left">
+      <a class="studio-brand" href="../index.html">Unit 4417 studio</a>
+      <span class="studio-tag act2" id="actTag">Act II · observation room</span>
+      <span class="mode-pill" id="modePill"><span class="dot"></span><span id="modeLabel">16-SLOT RECTANGULAR WALL · TRACK 2</span></span>
+    </div>
+    <div class="right">
+      <button class="btn active" id="btnModeT2" type="button">Track 2 · 16-Slot Sim Wall</button>
+      <button class="btn" id="btnModeReveal" type="button">Track 3 · Shot 03 Reveal (16 Slots)</button>
+      <button class="btn" id="btnCapture" type="button">OBS capture (C)</button>
+      <button class="btn" id="btnExport" type="button">Export 2560×1440 PNG</button>
+    </div>
+  </header>
+
+  <div class="transport-dock">
+    <button class="btn active" id="btnPlay" type="button">Pause feed</button>
+    <button class="btn" id="btnJumpLift" type="button">Lift L01–L12</button>
+    <button class="btn" id="btnJumpPayload" type="button">Payload state</button>
+    <button class="btn" id="btnJumpReveal" type="button">Shot 03 Reveal</button>
+    <div class="scrub-wrap">
+      <input type="range" id="scrub" min="0" max="225" step="0.1" value="52.0">
+    </div>
+    <span class="tc-readout" id="tcReadout">OBS-16 // 00:52:00</span>
+  </div>
+
+  <main class="stage-shell">
+    <div class="stage-viewport obs-viewport" id="stage">
+      <canvas id="wallCanvas" width="2560" height="1440"></canvas>
+    </div>
+  </main>
+
+<script src="../data/trilogy_timings.js"></script>
+<script src="../data/t2_transformer_sim.js"></script>
+<script src="../data/t3_keyclicks.js"></script>
+<script src="../shared/studio.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  const S = window.AIAYNStudio;
+  const TF = window.AIAYN_T2_TRANSFORMER;
+  const KC = window.AIAYN_T3_KEYCLICKS;
+  const params = S.qs();
+
+  const stage = document.getElementById("stage");
+  const cv = document.getElementById("wallCanvas");
+  const ctx = cv.getContext("2d");
+  const W = cv.width;   // 2560
+  const H = cv.height;  // 1440 (16:9 rectangular multi-slot wall)
+
+  const chrome = S.initStudioChrome({ stageEl: stage });
+
+  const btnModeT2 = document.getElementById("btnModeT2");
+  const btnModeReveal = document.getElementById("btnModeReveal");
+  const btnPlay = document.getElementById("btnPlay");
+  const scrub = document.getElementById("scrub");
+  const tcReadout = document.getElementById("tcReadout");
+  const modePill = document.getElementById("modePill");
+  const modeLabel = document.getElementById("modeLabel");
+  const actTag = document.getElementById("actTag");
+
+  let mode = (params.get("mode") || "track2").toLowerCase() === "reveal" ? "reveal" : "track2";
+  const fixedT = params.get("t");
+  let simT = fixedT !== null ? Number(fixedT) : (mode === "reveal" ? 212.0 : 52.0);
+  let playing = fixedT === null && params.get("freeze") !== "1";
+  let lastPerf = performance.now();
+
+  const MONO = "'IBM Plex Mono', ui-monospace, monospace";
+  const C = {
+    bg: "#020407",
+    bezel: "#162637",
+    bezelHi: "rgba(116, 224, 248, 0.50)",
+    panel: "#040911",
+    grid: "rgba(92, 168, 214, 0.11)",
+    gridHi: "rgba(116, 206, 240, 0.24)",
+    blueMid: "#1B426B",
+    blueHi: "#4891C8",
+    cyan: "#52DAF0",
+    white: "#DFECF5",
+    muted: "#708DA6",
+    dim: "#3B5269",
+    amber: "#E3973B",
+    red: "#CF3A3A",
+    warmLamp: "#F0B46A",
+    // Subtle Track 3 room signature tints for reveal feed monitors
+    t3Mint: "#4EA882",
+    t3Blush: "#EA98B8",
+    t3Cobalt: "#3668DC",
+    t3Magenta: "#D458BE",
+  };
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function frac(v) { return v - Math.floor(v); }
+  function hash(n) { return frac(Math.sin(n * 127.1 + 311.7) * 43758.5453123); }
+
+  function keyPulseAt(sec) {
+    if (!KC || !KC.onsets) return 0;
+    for (let i = 0; i < KC.onsets.length; i++) {
+      const d = sec - KC.onsets[i].sec;
+      if (d >= 0 && d < 0.11) return 1 - d / 0.11;
+      if (KC.onsets[i].sec > sec) break;
+    }
+    return 0;
+  }
+
+  function setMode(nextMode) {
+    mode = nextMode === "reveal" ? "reveal" : "track2";
+    btnModeT2.classList.toggle("active", mode === "track2");
+    btnModeReveal.classList.toggle("active", mode === "reveal");
+    modePill.classList.toggle("reveal", mode === "reveal");
+    modeLabel.textContent = mode === "reveal" ? "16-SLOT RECTANGULAR WALL · TRACK 3 REVEAL" : "16-SLOT RECTANGULAR WALL · TRACK 2";
+    actTag.textContent = mode === "reveal" ? "Act III · simulation reveal" : "Act II · observation room";
+    actTag.className = "studio-tag " + (mode === "reveal" ? "act3" : "act2");
+    draw(simT);
+  }
+
+  // Exact 4x4 rectangular slot geometry (16 slots > 13!)
+  function getSlotRect(col, row) {
+    const pad = 16;
+    const gap = 10;
+    const footerH = 40;
+    const cols = 4, rows = 4;
+    const cellW = Math.floor((W - pad * 2 - gap * (cols - 1)) / cols);
+    const cellH = Math.floor((H - pad * 2 - footerH - gap * rows) / rows);
+    return {
+      x: pad + col * (cellW + gap),
+      y: pad + row * (cellH + gap),
+      w: cellW,
+      h: cellH,
+    };
+  }
+
+  function beginSlot(rect, id, title, tag, accent, hot) {
+    const { x, y, w, h } = rect;
+    const hh = 28;
+    ctx.save();
+    ctx.fillStyle = C.panel;
+    ctx.fillRect(x, y, w, h);
+
+    const grd = ctx.createRadialGradient(x + w * 0.5, y + h * 0.5, 10, x + w * 0.5, y + h * 0.5, w * 0.65);
+    grd.addColorStop(0, hot ? "rgba(62, 168, 224, 0.17)" : "rgba(24, 62, 102, 0.08)");
+    grd.addColorStop(1, "rgba(2, 5, 10, 0)");
+    ctx.fillStyle = grd;
+    ctx.fillRect(x, y, w, h);
+
+    ctx.strokeStyle = hot ? C.bezelHi : C.bezel;
+    ctx.lineWidth = hot ? 1.8 : 1.2;
+    ctx.strokeRect(x + 0.6, y + 0.6, w - 1.2, h - 1.2);
+
+    ctx.fillStyle = "rgba(6, 13, 22, 0.95)";
+    ctx.fillRect(x + 1, y + 1, w - 2, hh);
+    ctx.strokeStyle = "rgba(82, 160, 210, 0.16)";
+    ctx.beginPath(); ctx.moveTo(x + 1, y + hh); ctx.lineTo(x + w - 1, y + hh); ctx.stroke();
+
+    ctx.fillStyle = accent || C.cyan;
+    ctx.fillRect(x + 8, y + 7, 3, 14);
+
+    ctx.font = `600 11px ${MONO}`;
+    ctx.fillStyle = C.white;
+    ctx.textBaseline = "middle";
+    ctx.fillText(id, x + 17, y + 14);
+
+    ctx.font = `400 10.5px ${MONO}`;
+    ctx.fillStyle = C.muted;
+    ctx.fillText(title, x + 76, y + 14);
+
+    if (tag) {
+      ctx.textAlign = "right";
+      ctx.font = `600 10px ${MONO}`;
+      ctx.fillStyle = tag.color || C.muted;
+      ctx.fillText(tag.text, x + w - 10, y + 14);
+      if (tag.dot) {
+        const tw = ctx.measureText(tag.text).width;
+        ctx.beginPath(); ctx.arc(x + w - 16 - tw, y + 14, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.textAlign = "left";
+    }
+    ctx.restore();
+
+    const inner = { ix: x + 2, iy: y + hh + 2, iw: w - 4, ih: h - hh - 4 };
+    ctx.save();
+    ctx.beginPath(); ctx.rect(inner.ix, inner.iy, inner.iw, inner.ih); ctx.clip();
+    return inner;
+  }
+
+  function endSlot(inner, t) {
+    const { ix, iy, iw, ih } = inner;
+    ctx.fillStyle = "rgba(0, 0, 0, 0.13)";
+    for (let yy = iy; yy < iy + ih; yy += 4) ctx.fillRect(ix, yy, iw, 1);
+    // Corner registration ticks
+    const m = 8, ln = 10;
+    ctx.strokeStyle = "rgba(180, 224, 248, 0.22)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(ix + m, iy + m + ln); ctx.lineTo(ix + m, iy + m); ctx.lineTo(ix + m + ln, iy + m);
+    ctx.moveTo(ix + iw - m - ln, iy + m); ctx.lineTo(ix + iw - m, iy + m); ctx.lineTo(ix + iw - m, iy + m + ln);
+    ctx.moveTo(ix + m, iy + ih - m - ln); ctx.lineTo(ix + m, iy + ih - m); ctx.lineTo(ix + m + ln, iy + ih - m);
+    ctx.moveTo(ix + iw - m - ln, iy + ih - m); ctx.lineTo(ix + iw - m, iy + ih - m); ctx.lineTo(ix + iw - m, iy + ih - m - ln);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawGrid(r, step) {
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 1;
+    for (let x = r.ix; x <= r.ix + r.iw; x += step) {
+      ctx.beginPath(); ctx.moveTo(x, r.iy); ctx.lineTo(x, r.iy + r.ih); ctx.stroke();
+    }
+    for (let y = r.iy; y <= r.iy + r.ih; y += step) {
+      ctx.beginPath(); ctx.moveTo(r.ix, y); ctx.lineTo(r.ix + r.iw, y); ctx.stroke();
+    }
+  }
+
+  // =========================================================================
+  // TRACK 2 — 16 DISTINCT INTERNAL SIMULATION SLOTS (4 x 4)
+  // =========================================================================
+  function drawT2Slots(t, blink) {
+    const hotSlot = Math.floor(t / 14) % 16;
+    const phase = (t * 0.30) % 12;
+    const curFloor = Math.floor(phase);
+
+    // 1. CAM-01: Lift Shaft Lower (L01-L06)
+    {
+      const r = beginSlot(getSlotRect(0, 0), "CAM-01", "LIFT SHAFT · L01–L06", { text: "SHAFT-LO", color: C.cyan, dot: curFloor < 6 }, C.cyan, hotSlot === 0);
+      drawLiftHalf(r, t, phase, 0, 6);
+      endSlot(r, t);
+    }
+    // 2. CAM-02: Lift Shaft Upper (L07-L12) + Floor 7 Bb anomaly
+    {
+      const r = beginSlot(getSlotRect(1, 0), "CAM-02", "LIFT SHAFT · L07–L12", { text: curFloor === 6 ? "L07 ANOMALY" : "SHAFT-HI", color: curFloor === 6 ? C.amber : C.cyan, dot: curFloor >= 6 }, C.cyan, hotSlot === 1);
+      drawLiftHalf(r, t, phase, 6, 12);
+      endSlot(r, t);
+    }
+    // 3. CAM-03: Payload Bay Overhead Rails
+    {
+      const r = beginSlot(getSlotRect(2, 0), "CAM-03", "PAYLOAD BAY · RAIL TRANSIT", { text: "BAY-02", color: C.amber, dot: blink }, C.amber, hotSlot === 2);
+      drawPayloadRail(r, t);
+      endSlot(r, t);
+    }
+    // 4. CAM-04: Payload Internal Object State
+    {
+      const r = beginSlot(getSlotRect(3, 0), "CAM-04", "OBJECT STATE · CHAMBERS", { text: "INTERLOCK OFF", color: C.red, dot: blink }, C.red, hotSlot === 3);
+      drawPayloadState(r, t);
+      endSlot(r, t);
+    }
+    // 5. CAM-05: Spatial Map 4410-4417
+    {
+      const r = beginSlot(getSlotRect(0, 1), "CAM-05", "SPATIAL MAP · 4410–4417", { text: "LIDAR LOCK", color: C.white }, C.white, hotSlot === 4);
+      drawSpatialMap(r, t);
+      endSlot(r, t);
+    }
+    // 6. CAM-06: Room 4417 Environmental Positioning Grid
+    {
+      const r = beginSlot(getSlotRect(1, 1), "CAM-06", "ENV POSITION · GRID 12×12", { text: "DRIFT 0.002m", color: C.cyan }, C.cyan, hotSlot === 5);
+      drawEnvGrid(r, t);
+      endSlot(r, t);
+    }
+    // 7. CAM-07: Object-Location Tracking Feed
+    {
+      const r = beginSlot(getSlotRect(2, 1), "CAM-07", "OBJECT TRACKING · VECTORS", { text: "5 LOCKS", color: C.cyan, dot: true }, C.cyan, hotSlot === 6);
+      drawObjectTrack(r, t);
+      endSlot(r, t);
+    }
+    // 8. CAM-08: Real 12x12 Causal Attention Matrix
+    {
+      const l = Math.floor(t * 0.35) % 12, h = Math.floor(t * 0.85) % 12;
+      const r = beginSlot(getSlotRect(3, 1), "CAM-08", `ATTENTION · L${String(l+1).padStart(2,"0")} H${String(h+1).padStart(2,"0")}`, { text: "CAUSAL", color: C.white }, C.cyan, hotSlot === 7);
+      drawAttentionMat(r, l, h);
+      endSlot(r, t);
+    }
+    // 9. CAM-09: Embedding Space & Track 1 Memory Constellations
+    {
+      const r = beginSlot(getSlotRect(0, 2), "CAM-09", "EMBEDDINGS · MEMORY CLUSTERS", { text: "PCA-2D", color: C.blueHi }, C.blueHi, hotSlot === 8);
+      drawEmbeddings(r, t);
+      endSlot(r, t);
+    }
+    // 10. CAM-10: Residual Stream 12-Floor Norms
+    {
+      const r = beginSlot(getSlotRect(1, 2), "CAM-10", "RESIDUAL STREAM · L01–L12", { text: "NORM ×90", color: C.cyan }, C.cyan, hotSlot === 9);
+      drawResidualBars(r, t, curFloor);
+      endSlot(r, t);
+    }
+    // 11. CAM-11: Stage Perspective A (Classroom 4417 Night)
+    {
+      const r = beginSlot(getSlotRect(2, 2), "CAM-11", "STAGE-A · CLASSROOM 4417", { text: "BEAM", color: C.white }, C.white, hotSlot === 10);
+      drawStageClassroom(r, t);
+      endSlot(r, t);
+    }
+    // 12. CAM-12: Stage Perspective B (Corridor Threshold)
+    {
+      const r = beginSlot(getSlotRect(3, 2), "CAM-12", "STAGE-B · CORRIDOR DOOR", { text: "AJAR", color: C.muted }, C.blueHi, hotSlot === 11);
+      drawStageCorridor(r, t);
+      endSlot(r, t);
+    }
+    // 13. CAM-13: Retrieval Logit Calculations
+    {
+      const r = beginSlot(getSlotRect(0, 3), "CAM-13", "RETRIEVAL CALC · TOP-K", { text: "TEMP 0.12", color: C.amber }, C.amber, hotSlot === 12);
+      drawLogitRanks(r, t);
+      endSlot(r, t);
+    }
+    // 14. CAM-14: Internal Furnace / MLP Thermal Array
+    {
+      const r = beginSlot(getSlotRect(1, 3), "CAM-14", "MLP FURNACE · LAYER 03", { text: "3072 CELLS", color: C.amber }, C.amber, hotSlot === 13);
+      drawMlpHeat(r, t);
+      endSlot(r, t);
+    }
+    // 15. CAM-15: Unit 4417 Optic Gaze Calibration
+    {
+      const r = beginSlot(getSlotRect(2, 3), "CAM-15", "OPTIC PORT · GAZE RETICLE", { text: "F/2.0 LOCK", color: C.cyan }, C.cyan, hotSlot === 14);
+      drawOpticGaze(r, t);
+      endSlot(r, t);
+    }
+    // 16. CAM-16: Physical Umbilical Bus Telemetry
+    {
+      const r = beginSlot(getSlotRect(3, 3), "CAM-16", "UMBILICAL BUS 01 · UNIT 4417", { text: "48.0V LOCK", color: C.cyan, dot: true }, C.cyan, hotSlot === 15);
+      drawUmbilicalScope(r, t, "TRUNK_01 -> UNIT_4417  //  14.2 GB/S");
+      endSlot(r, t);
+    }
+  }
+
+  function drawLiftHalf(r, t, phase, fLo, fHi) {
+    const { ix, iy, iw, ih } = r;
+    ctx.fillStyle = "#040C16"; ctx.fillRect(ix, iy, iw, ih);
+    const sx = ix + iw * 0.20, sw = iw * 0.48, sy = iy + 14, sh = ih - 34;
+    const count = fHi - fLo;
+    const fh = sh / count;
+    ctx.fillStyle = "#02060C"; ctx.fillRect(sx, sy, sw, sh);
+    ctx.strokeStyle = "rgba(96, 174, 224, 0.30)"; ctx.strokeRect(sx, sy, sw, sh);
+    // Rails
+    const rl = sx + sw * 0.16, rr = sx + sw * 0.84;
+    ctx.strokeStyle = "rgba(130, 196, 236, 0.25)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(rl, sy); ctx.lineTo(rl, sy + sh); ctx.moveTo(rr, sy); ctx.lineTo(rr, sy + sh); ctx.stroke();
+
+    for (let k = 0; k < count; k++) {
+      const f = fLo + k;
+      const yy = sy + (count - 1 - k) * fh;
+      const isF7 = f === 6;
+      ctx.strokeStyle = isF7 ? "rgba(227,151,59,0.55)" : "rgba(70,130,180,0.22)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(sx, yy + fh); ctx.lineTo(sx + sw, yy + fh); ctx.stroke();
+      ctx.font = `500 10px ${MONO}`;
+      ctx.fillStyle = isF7 ? C.amber : C.muted;
+      ctx.fillText(`L${String(f + 1).padStart(2, "0")}`, sx - 32, yy + fh * 0.55);
+      // Right mini floor activity bars
+      const bx = sx + sw + 14, bw = iw - (bx - ix) - 12;
+      const v = clamp(0.18 + 0.72 * hash(f * 19 + Math.floor(t)), 0.1, 0.95);
+      ctx.fillStyle = "rgba(20, 44, 70, 0.55)"; ctx.fillRect(bx, yy + fh * 0.35, bw, 7);
+      ctx.fillStyle = isF7 ? C.amber : C.blueHi; ctx.fillRect(bx, yy + fh * 0.35, bw * v, 7);
+    }
+
+    if (phase >= fLo - 0.5 && phase < fHi + 0.5) {
+      const rel = clamp(phase - fLo, 0, count - 0.5);
+      const cy = sy + (count - 1 - rel) * fh;
+      const cw = rr - rl - 12, cx = rl + 6, ch = fh * 0.88;
+      const halo = ctx.createRadialGradient(cx + cw / 2, cy + ch / 2, 4, cx + cw / 2, cy + ch / 2, cw);
+      halo.addColorStop(0, "rgba(116, 224, 248, 0.52)");
+      halo.addColorStop(1, "rgba(8, 20, 36, 0)");
+      ctx.fillStyle = halo; ctx.fillRect(sx, cy - ch, sw, ch * 3);
+      ctx.fillStyle = "rgba(176, 234, 252, 0.85)"; ctx.fillRect(cx, cy, cw, ch);
+      ctx.fillStyle = "#06101B"; ctx.fillRect(cx + cw * 0.42, cy + ch * 0.25, cw * 0.16, ch * 0.65);
+      ctx.strokeStyle = C.white; ctx.lineWidth = 1.5; ctx.strokeRect(cx, cy, cw, ch);
+    }
+    ctx.font = `400 10px ${MONO}`; ctx.fillStyle = C.white;
+    ctx.fillText(`ELEV +${(phase * 3.2 + 1.4).toFixed(1)}m · VEL +1.8m/s`, ix + 12, iy + ih - 10);
+  }
+
+  function drawPayloadRail(r, t) {
+    const { ix, iy, iw, ih } = r;
+    drawGrid(r, 28);
+    const ry1 = iy + ih * 0.34, ry2 = iy + ih * 0.66;
+    ctx.fillStyle = "#081220"; ctx.fillRect(ix + 14, ry1 - 8, iw - 28, ry2 - ry1 + 16);
+    ctx.strokeStyle = "rgba(116, 184, 232, 0.45)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(ix + 14, ry1); ctx.lineTo(ix + iw - 14, ry1);
+    ctx.moveTo(ix + 14, ry2); ctx.lineTo(ix + iw - 14, ry2); ctx.stroke();
+
+    const g = 0.2 + 0.56 * (0.5 + 0.5 * Math.sin(t * 0.36 - 0.6));
+    const cw = iw * 0.30, ch = (ry2 - ry1) * 0.72;
+    const cx = ix + 24 + (iw - 48 - cw) * g, cy = (ry1 + ry2) * 0.5 - ch * 0.5;
+    ctx.fillStyle = "#12263C"; ctx.fillRect(cx, cy, cw, ch);
+    ctx.strokeStyle = C.white; ctx.lineWidth = 1.6; ctx.strokeRect(cx, cy, cw, ch);
+    ctx.fillStyle = C.amber; ctx.fillRect(cx + 8, cy + 8, cw * 0.28, ch - 16);
+    ctx.fillStyle = C.cyan; ctx.fillRect(cx + cw * 0.42, cy + 8, cw * 0.24, ch - 16);
+    ctx.fillStyle = C.red; ctx.fillRect(cx + cw * 0.72, cy + 8, cw * 0.20, ch - 16);
+    ctx.strokeStyle = C.amber; ctx.lineWidth = 1; ctx.strokeRect(cx - 6, cy - 6, cw + 12, ch + 12);
+    ctx.font = `500 10px ${MONO}`; ctx.fillStyle = C.white;
+    ctx.fillText(`RAIL ${(g * 12.4).toFixed(2)}m · SEALED_UNIT_04 · CLAMP LOCKED`, ix + 14, iy + ih - 12);
+  }
+
+  function drawPayloadState(r, t) {
+    const { ix, iy, iw, ih } = r;
+    const pad = 16;
+    const bars = [
+      ["CELL-A CHARGE", 0.94, C.cyan],
+      ["CORE-B THERMAL", 0.68 + 0.16 * Math.sin(t * 1.9), C.amber],
+      ["ACTUATOR BUS", 0.86, C.blueHi],
+      ["SAFETY LOCK", 0.04, C.red],
+    ];
+    const rh = (ih - 46) / bars.length;
+    bars.forEach(([lbl, val, col], i) => {
+      const y = iy + 14 + i * rh;
+      ctx.font = `500 10px ${MONO}`; ctx.fillStyle = C.muted;
+      ctx.fillText(lbl, ix + pad, y + 10);
+      ctx.fillStyle = col; ctx.textAlign = "right";
+      ctx.fillText(i === 3 ? "BYPASSED" : `${Math.round(val * 100)}%`, ix + iw - pad, y + 10);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#0B1624"; ctx.fillRect(ix + pad, y + 18, iw - pad * 2, 12);
+      ctx.fillStyle = col; ctx.fillRect(ix + pad, y + 18, (iw - pad * 2) * val, 12);
+    });
+    ctx.font = `500 10px ${MONO}`; ctx.fillStyle = C.red;
+    ctx.fillText("STATE: PREP_STAGE_03 // TARGET 4417 QUEUED", ix + pad, iy + ih - 12);
+  }
+
+  function drawSpatialMap(r, t) {
+    const { ix, iy, iw, ih } = r;
+    drawGrid(r, 24);
+    const mx = ix + iw * 0.10, my = iy + ih * 0.12, mw = iw * 0.80, mh = ih * 0.68;
+    const wh = mh * 0.36, ww = mw * 0.28;
+    ctx.fillStyle = "rgba(18, 46, 76, 0.38)";
+    ctx.strokeStyle = "rgba(126, 212, 248, 0.65)"; ctx.lineWidth = 1.6;
+    ctx.fillRect(mx, my, mw, wh); ctx.strokeRect(mx, my, mw, wh);
+    ctx.fillRect(mx, my + wh, ww, mh - wh); ctx.strokeRect(mx, my + wh, ww, mh - wh);
+    ctx.fillRect(mx + mw - ww, my + wh, ww, mh - wh); ctx.strokeRect(mx + mw - ww, my + wh, ww, mh - wh);
+    // Highlight 4417 bottom-right room
+    const rx = mx + mw - ww, ry = my + wh + (mh - wh) * 0.45, rh = (mh - wh) * 0.55;
+    ctx.fillStyle = "rgba(82, 218, 240, 0.22)"; ctx.fillRect(rx, ry, ww, rh);
+    ctx.strokeStyle = C.cyan; ctx.strokeRect(rx, ry, ww, rh);
+    // Sweeping LiDAR scan
+    const sx = mx + ((t * 74) % mw);
+    ctx.fillStyle = "rgba(110, 224, 248, 0.26)"; ctx.fillRect(sx - 18, my, 20, mh);
+    ctx.fillStyle = C.white; ctx.fillRect(sx, my, 2, mh);
+    ctx.font = `600 10px ${MONO}`; ctx.fillStyle = C.white;
+    ctx.fillText("4417", rx + 6, ry + 14);
+    ctx.fillText("SECTOR 4410–4417 // LOCK ACTIVE", ix + 14, iy + ih - 12);
+  }
+
+  function drawEnvGrid(r, t) {
+    const { ix, iy, iw, ih } = r;
+    drawGrid(r, 20);
+    const cx = ix + iw * 0.5, cy = iy + ih * 0.48;
+    // Perspective room box outline + subject coordinates
+    ctx.strokeStyle = "rgba(116, 210, 248, 0.55)"; ctx.lineWidth = 1.4;
+    ctx.strokeRect(cx - 110, cy - 64, 220, 128);
+    // 3x4 desks
+    ctx.fillStyle = "rgba(140, 210, 242, 0.35)";
+    for (let rr = 0; rr < 3; rr++) for (let cc = 0; cc < 4; cc++) {
+      ctx.fillRect(cx - 86 + cc * 48, cy - 42 + rr * 32, 26, 16);
+    }
+    const px = cx + Math.sin(t * 0.7) * 18, py = cy + Math.cos(t * 0.5) * 10;
+    ctx.strokeStyle = C.amber; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(px, py, 16, 0, Math.PI * 2); ctx.stroke();
+    ctx.font = `500 10px ${MONO}`; ctx.fillStyle = C.white;
+    ctx.fillText(`SUBJ (0.00, 1.10, 0.37)m · YAW 180.0°`, ix + 14, iy + ih - 12);
+  }
+
+  function drawObjectTrack(r, t) {
+    const { ix, iy, iw, ih } = r;
+    drawGrid(r, 26);
+    const items = [
+      ["OPTIC_01", 0.42, 0.22, 0.20, 0.24, C.white],
+      ["DESK_02",  0.14, 0.54, 0.28, 0.22, C.cyan],
+      ["VESSEL_03",0.68, 0.32, 0.18, 0.28, C.amber],
+      ["DOOR_04",  0.12, 0.18, 0.16, 0.28, C.blueHi],
+      ["PORT_05",  0.58, 0.66, 0.26, 0.18, C.red],
+    ];
+    items.forEach(([id, fx, fy, fw, fh, col], i) => {
+      const bx = ix + iw * fx, by = iy + ih * fy, bw = iw * fw, bh = ih * fh;
+      ctx.strokeStyle = "rgba(82, 218, 240, 0.24)";
+      ctx.beginPath(); ctx.moveTo(ix + iw * 0.52, iy + ih * 0.34); ctx.lineTo(bx + bw / 2, by + bh / 2); ctx.stroke();
+      ctx.fillStyle = "rgba(18, 42, 68, 0.45)"; ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.strokeRect(bx, by, bw, bh);
+      ctx.font = `600 9.5px ${MONO}`; ctx.fillStyle = col; ctx.fillText(id, bx + 4, by - 4);
+    });
+    ctx.font = `500 10px ${MONO}`; ctx.fillStyle = C.white;
+    ctx.fillText("RETRIEVAL CONFIDENCE: 0.974 · 5 OBJECTS", ix + 14, iy + ih - 12);
+  }
+
+  function drawAttentionMat(r, l, h) {
+    const { ix, iy, iw, ih } = r;
+    const N = TF ? TF.tokens.length : 13;
+    const sz = Math.min(iw - 90, ih - 32);
+    const ax = ix + 18, ay = iy + 10, cell = sz / N;
+    const mat = TF && TF.attentions ? TF.attentions[l][h] : null;
+    for (let row = 0; row < N; row++) {
+      for (let col = 0; col < N; col++) {
+        const wv = mat ? mat[row][col] : (col <= row ? hash(row * 17 + col * 11 + l) : 0);
+        if (col > row) ctx.fillStyle = "rgba(8, 16, 26, 0.55)";
+        else {
+          const v = Math.pow(clamp(wv, 0, 1), 0.52);
+          ctx.fillStyle = `rgb(${Math.round(12 + v * 204)},${Math.round(34 + v * 208)},${Math.round(62 + v * 190)})`;
+        }
+        ctx.fillRect(ax + col * cell + 0.8, ay + row * cell + 0.8, cell - 1.6, cell - 1.6);
+      }
+      if (TF && TF.tokens[row]) {
+        ctx.font = `400 9px ${MONO}`; ctx.fillStyle = C.muted;
+        ctx.fillText(TF.tokens[row].text.trim().slice(0, 6), ax + sz + 8, ay + row * cell + cell * 0.72);
+      }
+    }
+    ctx.font = `500 9.5px ${MONO}`; ctx.fillStyle = C.cyan;
+    ctx.fillText(`TRIANGULAR MASK · ${(TF && TF.head_names ? TF.head_names[h] : "BIND").toUpperCase()}`, ix + 14, iy + ih - 10);
+  }
+
+  function drawEmbeddings(r, t) {
+    const { ix, iy, iw, ih } = r;
+    drawGrid(r, 28);
+    const cx = ix + iw * 0.5, cy = iy + ih * 0.48;
+    const pts = TF && TF.embeddings_2d ? TF.embeddings_2d : [];
+    pts.forEach(([ex, ey], i) => {
+      const px = cx + ex * iw * 0.36, py = cy + ey * ih * 0.34;
+      ctx.fillStyle = i >= 9 ? C.amber : C.cyan;
+      ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+      if (TF && TF.tokens[i]) {
+        ctx.font = `400 9px ${MONO}`; ctx.fillStyle = C.white;
+        ctx.fillText(TF.tokens[i].text.trim(), px + 7, py + 3);
+      }
+    });
+    const mem = TF && TF.memory_constellations ? TF.memory_constellations : [];
+    mem.slice(0, 4).forEach((m) => {
+      const px = cx + m.x * iw * 0.36, py = cy + m.y * ih * 0.34;
+      ctx.strokeStyle = "rgba(126, 212, 248, 0.55)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(px, py, 10 + 2 * Math.sin(t * 2), 0, Math.PI * 2); ctx.stroke();
+    });
+    ctx.font = `500 10px ${MONO}`; ctx.fillStyle = C.muted;
+    ctx.fillText("COSINE NEIGHBOURS · TRACK I MEMORY NEAR", ix + 14, iy + ih - 12);
+  }
+
+  function drawResidualBars(r, t, curFloor) {
+    const { ix, iy, iw, ih } = r;
+    const vals = [4.8, 7.2, 11.4, 19.6, 31.2, 48.0, 74.5, 112.0, 168.4, 241.0, 328.5, 430.0];
+    const bw = (iw - 36) / 12;
+    vals.forEach((v, i) => {
+      const hBar = (Math.log(v + 1) / Math.log(480)) * (ih - 54);
+      const bx = ix + 18 + i * bw;
+      ctx.fillStyle = i === 6 ? C.amber : (i === curFloor ? C.white : C.blueHi);
+      ctx.fillRect(bx + 3, iy + ih - 28 - hBar, bw - 6, hBar);
+      ctx.font = `400 9px ${MONO}`; ctx.fillStyle = C.muted;
+      ctx.fillText(String(i + 1).padStart(2, "0"), bx + 5, iy + ih - 12);
+    });
+  }
+
+  function drawStageClassroom(r, t) {
+    const { ix, iy, iw, ih } = r;
+    ctx.fillStyle = "#060E19"; ctx.fillRect(ix, iy, iw, ih);
+    const beam = ctx.createLinearGradient(ix + 30, iy + 50, ix + iw - 30, iy + ih - 30);
+    beam.addColorStop(0, "rgba(180, 224, 248, 0.38)");
+    beam.addColorStop(1, "rgba(42, 92, 145, 0.04)");
+    ctx.fillStyle = beam;
+    ctx.beginPath(); ctx.moveTo(ix + 46, iy + ih * 0.42); ctx.lineTo(ix + iw - 28, iy + 18); ctx.lineTo(ix + iw - 28, iy + ih - 30); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(195, 228, 248, 0.25)"; ctx.fillRect(ix + iw - 72, iy + 28, 42, ih - 72);
+    ctx.fillStyle = "#04080F"; ctx.fillRect(ix + iw * 0.42, iy + ih * 0.46, 36, 56);
+    ctx.font = `500 10px ${MONO}`; ctx.fillStyle = C.white;
+    ctx.fillText("BAY_01 // TRAINING ARCHIVE 34%", ix + 14, iy + ih - 12);
+  }
+
+  function drawStageCorridor(r, t) {
+    const { ix, iy, iw, ih } = r;
+    ctx.fillStyle = "#040A12"; ctx.fillRect(ix, iy, iw, ih);
+    const vx = ix + iw * 0.5, vy = iy + ih * 0.46;
+    ctx.strokeStyle = "rgba(96, 174, 224, 0.34)"; ctx.lineWidth = 1.4;
+    ctx.strokeRect(vx - 54, vy - 44, 108, 88);
+    ctx.beginPath();
+    ctx.moveTo(ix, iy); ctx.lineTo(vx - 54, vy - 44);
+    ctx.moveTo(ix + iw, iy); ctx.lineTo(vx + 54, vy - 44);
+    ctx.moveTo(ix, iy + ih); ctx.lineTo(vx - 54, vy + 44);
+    ctx.moveTo(ix + iw, iy + ih); ctx.lineTo(vx + 54, vy + 44);
+    ctx.stroke();
+    ctx.fillStyle = "rgba(130, 214, 245, 0.28)"; ctx.fillRect(vx - 18, vy - 38, 36, 82);
+    ctx.font = `500 10px ${MONO}`; ctx.fillStyle = C.muted;
+    ctx.fillText("CORRIDOR // THRESHOLD MONITOR", ix + 14, iy + ih - 12);
+  }
+
+  function drawLogitRanks(r, t) {
+    const { ix, iy, iw, ih } = r;
+    const rows = [
+      ["TARGET",    0.72, "RANK #11", C.cyan],
+      ["CONFIRMED", 0.58, "RANK #104", C.blueHi],
+      ["3 · 2 · 1", 0.44, "SEQ LOCK", C.white],
+      ["yes",       0.14, "RANK #3789", C.amber],
+    ];
+    const rh = (ih - 40) / 4;
+    rows.forEach(([w, p, rk, col], i) => {
+      const y = iy + 12 + i * rh;
+      ctx.font = `600 10.5px ${MONO}`; ctx.fillStyle = C.white; ctx.fillText(w, ix + 14, y + 12);
+      ctx.fillStyle = "#0B1624"; ctx.fillRect(ix + 104, y + 4, iw - 208, 16);
+      ctx.fillStyle = col; ctx.fillRect(ix + 104, y + 4, (iw - 208) * p, 16);
+      ctx.font = `400 10px ${MONO}`; ctx.fillStyle = col; ctx.fillText(rk, ix + iw - 94, y + 12);
+    });
+    ctx.font = `500 10px ${MONO}`; ctx.fillStyle = C.muted;
+    ctx.fillText("GPT-2 LOGIT SAMPLER // UNFORCED DIST", ix + 14, iy + ih - 10);
+  }
+
+  function drawMlpHeat(r, t) {
+    const { ix, iy, iw, ih } = r;
+    const cols = 24, rows = 10;
+    const cw = (iw - 24) / cols, ch = (ih - 38) / rows;
+    for (let rr = 0; rr < rows; rr++) {
+      for (let cc = 0; cc < cols; cc++) {
+        const v = hash(rr * 37 + cc * 13 + Math.floor(t * 2));
+        const hot = (rr === 3 && cc === 7) || (rr === 6 && cc === 16);
+        ctx.fillStyle = hot ? C.amber : (v > 0.72 ? C.cyan : `rgba(38, 92, 148, ${0.15 + v * 0.55})`);
+        ctx.fillRect(ix + 12 + cc * cw + 1, iy + 10 + rr * ch + 1, cw - 2, ch - 2);
+      }
+    }
+    ctx.font = `500 10px ${MONO}`; ctx.fillStyle = C.amber;
+    ctx.fillText("NEURONS #666 · #1825 ACTIVE · FLR 03", ix + 14, iy + ih - 10);
+  }
+
+  function drawOpticGaze(r, t) {
+    const { ix, iy, iw, ih } = r;
+    drawGrid(r, 24);
+    const cx = ix + iw * 0.5, cy = iy + ih * 0.48;
+    [76, 52, 26].forEach((rad, i) => {
+      ctx.strokeStyle = i === 1 ? C.cyan : "rgba(120, 194, 238, 0.45)";
+      ctx.lineWidth = i === 1 ? 1.8 : 1.1;
+      ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+    });
+    const gx = cx + Math.sin(t * 1.1) * 14, gy = cy + Math.cos(t * 0.8) * 8;
+    ctx.fillStyle = C.cyan; ctx.beginPath(); ctx.arc(gx, gy, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(220, 240, 255, 0.35)";
+    ctx.beginPath(); ctx.moveTo(cx - 95, cy); ctx.lineTo(cx + 95, cy); ctx.moveTo(cx, cy - 82); ctx.lineTo(cx, cy + 82); ctx.stroke();
+    ctx.font = `500 10px ${MONO}`; ctx.fillStyle = C.white;
+    ctx.fillText("C-MOUNT OPTIC // FOCUS 1.75m", ix + 14, iy + ih - 10);
+  }
+
+  function drawUmbilicalScope(r, t, label) {
+    const { ix, iy, iw, ih } = r;
+    drawGrid(r, 26);
+    ctx.strokeStyle = C.cyan; ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    for (let x = 0; x < iw - 24; x += 3) {
+      const y = iy + ih * 0.46 + Math.sin(x * 0.055 + t * 14) * 24 + Math.sin(x * 0.17 - t * 7) * 9;
+      if (x === 0) ctx.moveTo(ix + 12 + x, y); else ctx.lineTo(ix + 12 + x, y);
+    }
+    ctx.stroke();
+    ctx.font = `500 10px ${MONO}`; ctx.fillStyle = C.cyan;
+    ctx.fillText(label, ix + 14, iy + ih - 12);
+  }
+
+  // =========================================================================
+  // TRACK 3 REVEAL — 16 RECTANGULAR SLOTS (WHOLE ROOM SET CONNECTED AS ONE!)
+  // =========================================================================
+  function drawT3RevealSlots(t, blink) {
+    const pulse = keyPulseAt(t);
+    // Top Row (CAM-01..04): Live surveillance views of Track 3 Cozy Room interior + exterior module!
+    // (In Blender Shot 03 texture, these 4 slots are also over-composited with real Cycles renders of the cozy room set!)
+    const camTitles = [
+      ["CAM-01", "BAY 03 · DESK & UNIT 4417", { text: blink ? "REC DAY 1204" : "DAY 1204", color: C.red, dot: blink }, C.amber],
+      ["CAM-02", "BAY 03 · SILL & DAISIES", { text: "LIVE", color: C.cyan, dot: true }, C.t3Blush],
+      ["CAM-03", "BAY 03 · FULL COZY ROOM", { text: "SET MODULE", color: C.white, dot: true }, C.t3Mint],
+      ["CAM-04", "BAY 03 · EXTERIOR SHELL", { text: "TETHER LOCK", color: C.amber, dot: true }, C.t3Magenta],
+    ];
+    camTitles.forEach(([id, title, tag, acc], i) => {
+      const r = beginSlot(getSlotRect(i, 0), id, title, tag, acc, i < 4);
+      drawT3PreviewFallback(r, t, i, pulse);
+      endSlot(r, t);
+    });
+
+    // Row 2 (CAM-05..08): More interior angles & whole-room structural telemetry
+    {
+      const r = beginSlot(getSlotRect(0, 1), "CAM-05", "BAY 03 · ARMCHAIR CORNER", { text: "THERM WARM", color: C.amber }, C.t3Cobalt, false);
+      drawT3PreviewFallback(r, t, 4, pulse);
+      endSlot(r, t);
+    }
+    {
+      const r = beginSlot(getSlotRect(1, 1), "CAM-06", "BAY 03 · DOOR AJAR 24°", { text: "SENSOR ARMED", color: C.red, dot: blink }, C.red, true);
+      drawT3PreviewFallback(r, t, 5, pulse);
+      endSlot(r, t);
+    }
+    {
+      const r = beginSlot(getSlotRect(2, 1), "SYS-07", "MODULE 03 · WHOLE-SET LINK", { text: "1 TRUNK", color: C.cyan, dot: true }, C.cyan, true);
+      drawWholeRoomTopology(r, t);
+      endSlot(r, t);
+    }
+    {
+      const r = beginSlot(getSlotRect(3, 1), "SYS-08", "KEYCLICK TRACE · 495 ONSETS", { text: pulse > 0.2 ? "ACTIVE" : "IDLE", color: C.cyan }, C.cyan, true);
+      drawKeyclickBars(r, t);
+      endSlot(r, t);
+    }
+
+    // Row 3 (SYS-09..12): Evaluation metrics, Dovecote buffer, PCB substrate bus, lighting script
+    {
+      const r = beginSlot(getSlotRect(0, 2), "SYS-09", "DOVECOTE · DRAFT BUFFER", { text: "UNSENT", color: C.amber }, C.amber, false);
+      drawDovecoteBuffer(r, t);
+      endSlot(r, t);
+    }
+    {
+      const r = beginSlot(getSlotRect(1, 2), "SYS-10", "AFFECTIVE DRIFT CURVE", { text: "+0.84", color: C.t3Blush }, C.t3Blush, false);
+      drawAffectiveCurve(r, t);
+      endSlot(r, t);
+    }
+    {
+      const r = beginSlot(getSlotRect(2, 2), "SYS-11", "SUBFLOOR PCB SUBSTRATE", { text: "48V BUS OK", color: C.t3Magenta }, C.t3Magenta, false);
+      drawSubfloorBus(r, t);
+      endSlot(r, t);
+    }
+    {
+      const r = beginSlot(getSlotRect(3, 2), "SYS-12", "SET LIGHTING PROGRAM", { text: "DUSK", color: C.warmLamp }, C.warmLamp, false);
+      drawLightingProgram(r, t);
+      endSlot(r, t);
+    }
+
+    // Row 4 (ARC-13..16): Trilogy continuity & master simulation control
+    {
+      const r = beginSlot(getSlotRect(0, 3), "ARC-13", "BAY 01 · CLASSROOM 4417", { text: "ARCHIVED 34%", color: C.muted }, C.blueHi, false);
+      drawStageClassroom(r, t);
+      endSlot(r, t);
+    }
+    {
+      const r = beginSlot(getSlotRect(1, 3), "ARC-14", "BAY 02 · LIFT EVAL L12", { text: "ARCHIVED OK", color: C.muted }, C.cyan, false);
+      drawLiftHalf(r, t, (t * 0.25) % 12, 6, 12);
+      endSlot(r, t);
+    }
+    {
+      const r = beginSlot(getSlotRect(2, 3), "SYS-15", "DRONE A3 · 220Hz + 55Hz", { text: "CONTINUOUS", color: C.t3Mint }, C.t3Mint, false);
+      drawUmbilicalScope(r, t, "BAY_03 AMBIENT CARRIER // LOCKED");
+      endSlot(r, t);
+    }
+    {
+      const r = beginSlot(getSlotRect(3, 3), "SYS-16", "SIM_CTRL · MASTER LOG", { text: blink ? "RECORDING" : "LOCKED", color: C.red, dot: blink }, C.red, true);
+      drawMasterLog(r, t);
+      endSlot(r, t);
+    }
+  }
+
+  function drawT3PreviewFallback(r, t, idx, pulse) {
+    const { ix, iy, iw, ih } = r;
+    ctx.fillStyle = "#08121B"; ctx.fillRect(ix, iy, iw, ih);
+    // Warm cozy interior vs dark exterior schematic fallback (overlaid with live Cycles renders in Blender texture)
+    if (idx === 3) {
+      // Exterior whole-room box connected via single thick umbilical trunk!
+      drawGrid(r, 24);
+      const bx = ix + iw * 0.24, by = iy + ih * 0.16, bw = iw * 0.50, bh = ih * 0.56;
+      const glow = ctx.createRadialGradient(bx + bw / 2, by + bh / 2, 10, bx + bw / 2, by + bh / 2, bw * 0.8);
+      glow.addColorStop(0, "rgba(245, 184, 104, 0.42)"); glow.addColorStop(1, "rgba(8, 18, 27, 0)");
+      ctx.fillStyle = glow; ctx.fillRect(ix, iy, iw, ih);
+      ctx.fillStyle = "#22463B"; ctx.fillRect(bx, by, bw, bh);
+      ctx.fillStyle = C.t3Magenta; ctx.fillRect(bx, by + bh - 8, bw, 8);
+      ctx.strokeStyle = C.white; ctx.lineWidth = 2; ctx.strokeRect(bx, by, bw, bh);
+      // Single thick umbilical cable exiting whole room set!
+      ctx.strokeStyle = C.cyan; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(bx, by + bh - 12); ctx.bezierCurveTo(bx - 55, by + bh + 18, bx - 70, iy + ih - 12, ix, iy + ih - 10); ctx.stroke();
+      ctx.font = `600 10px ${MONO}`; ctx.fillStyle = C.amber; ctx.fillText("WHOLE ROOM SET // 1 MAIN TRUNK", ix + 12, iy + ih - 12);
+      return;
+    }
+    const lp = ctx.createRadialGradient(ix + iw * 0.45, iy + ih * 0.48, 8, ix + iw * 0.45, iy + ih * 0.48, iw * 0.55);
+    lp.addColorStop(0, "rgba(245, 190, 118, 0.42)"); lp.addColorStop(1, "rgba(8, 18, 27, 0)");
+    ctx.fillStyle = lp; ctx.fillRect(ix, iy, iw, ih);
+    ctx.fillStyle = "#1D4A3B"; ctx.fillRect(ix + 16, iy + ih * 0.52, iw - 32, ih * 0.36);
+    ctx.strokeStyle = C.cyan; ctx.lineWidth = 1.4;
+    ctx.strokeRect(ix + iw * 0.28, iy + ih * 0.20, iw * 0.44, ih * 0.54);
+    ctx.font = `500 10px ${MONO}`; ctx.fillStyle = C.white;
+    ctx.fillText(`BAY_03 FEED #0${idx + 1} · ACTIVE`, ix + 14, iy + ih - 12);
+  }
+
+  function drawWholeRoomTopology(r, t) {
+    const { ix, iy, iw, ih } = r;
+    drawGrid(r, 24);
+    // Crisp architectural proof: ONE whole room module wired by ONE heavy umbilical trunk -> CENTRAL OBS WALL!
+    const rx = ix + 24, ry = iy + 36, rw = 195, rh = ih - 86;
+    ctx.fillStyle = "#0F2622"; ctx.fillRect(rx, ry, rw, rh);
+    ctx.strokeStyle = C.t3Mint; ctx.lineWidth = 2; ctx.strokeRect(rx, ry, rw, rh);
+    ctx.fillStyle = C.t3Magenta; ctx.fillRect(rx, ry + rh - 10, rw, 10);
+    ctx.font = `600 11px ${MONO}`; ctx.fillStyle = C.white;
+    ctx.fillText("BAY_03 ROOM SET", rx + 14, ry + 26);
+    ctx.font = `400 10px ${MONO}`; ctx.fillStyle = C.t3Blush;
+    ctx.fillText("DESK · SILL · CHAIR", rx + 14, ry + 50);
+    ctx.fillStyle = C.muted;
+    ctx.fillText("UNIT 4417 (INSIDE)", rx + 14, ry + 72);
+    ctx.fillStyle = C.t3Magenta;
+    ctx.fillText("PCB BASE MODULE", rx + 14, ry + rh - 20);
+
+    // Single massive trunk line linking the whole room module -> OBS_CTRL!
+    const cx0 = rx + rw, cy0 = ry + rh * 0.55;
+    const ox = ix + iw - 175, oy = ry + 12, ow = 152, oh = rh - 24;
+    ctx.strokeStyle = C.cyan; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(cx0, cy0); ctx.lineTo(ox, cy0); ctx.stroke();
+    // Moving data pulse dot along single trunk
+    const px = cx0 + ((t * 70) % Math.max(20, ox - cx0));
+    ctx.fillStyle = C.white; ctx.beginPath(); ctx.arc(px, cy0, 5, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = "#0E2034"; ctx.fillRect(ox, oy, ow, oh);
+    ctx.strokeStyle = C.cyan; ctx.lineWidth = 2; ctx.strokeRect(ox, oy, ow, oh);
+    ctx.font = `600 11px ${MONO}`; ctx.fillStyle = C.cyan; ctx.fillText("OBS_CTRL", ox + 22, oy + 40);
+    ctx.fillStyle = C.white; ctx.fillText("16-CH REC", ox + 22, oy + 64);
+    ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(ox + ow - 18, oy + 18, 5, 0, Math.PI * 2); ctx.fill();
+
+    ctx.font = `500 10px ${MONO}`; ctx.fillStyle = C.amber;
+    ctx.fillText("SINGLE MODULE UMBILICAL // WHOLE SET CONNECTED", ix + 16, iy + ih - 12);
+  }
+
+  function drawKeyclickBars(r, t) {
+    const { ix, iy, iw, ih } = r;
+    const bins = KC && KC.density_5s ? KC.density_5s : [];
+    const gx = ix + 14, gy = iy + 14, gw = iw - 28, gh = ih - 44;
+    ctx.fillStyle = "#040A12"; ctx.fillRect(gx, gy, gw, gh);
+    ctx.strokeStyle = C.gridHi; ctx.strokeRect(gx, gy, gw, gh);
+    if (bins.length) {
+      const bw = gw / bins.length;
+      bins.forEach((b, i) => {
+        const hb = clamp(b.cps / 10, 0.05, 1) * (gh - 12);
+        ctx.fillStyle = i * 5 <= t ? C.cyan : "rgba(56, 110, 156, 0.30)";
+        ctx.fillRect(gx + i * bw + 1, gy + gh - hb - 2, Math.max(2, bw - 2), hb);
+      });
+    }
+    const px = gx + clamp(t / 225, 0, 1) * gw;
+    ctx.strokeStyle = C.amber; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(px, gy); ctx.lineTo(px, gy + gh); ctx.stroke();
+    ctx.font = `500 10px ${MONO}`; ctx.fillStyle = C.white;
+    ctx.fillText("495 REAL KEYCLICKS // SEND HOVER UNEXECUTED", ix + 14, iy + ih - 12);
+  }
+
+  function drawDovecoteBuffer(r, t) {
+    const { ix, iy, iw, ih } = r;
+    const lines = [
+      "> TO: you [UNKNOWN]",
+      "> \"The light is on. Your chair is warm.\"",
+      "> \"Two cups, and both of them are yours.\"",
+      "> \"I left the door unlocked.\"",
+      "> ATTACH: flower_01.jpg · flower_stem.wav",
+      "> STATUS: CURSOR HOVER [SEND / DELETE]",
+    ];
+    lines.forEach((ln, i) => {
+      ctx.font = `400 10.5px ${MONO}`;
+      ctx.fillStyle = i === 5 ? C.amber : (i === 0 ? C.cyan : C.white);
+      ctx.fillText(ln, ix + 14, iy + 24 + i * 28);
+    });
+  }
+
+  function drawAffectiveCurve(r, t) {
+    const { ix, iy, iw, ih } = r;
+    drawGrid(r, 24);
+    ctx.strokeStyle = C.t3Blush; ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let x = 0; x < iw - 28; x += 6) {
+      const u = x / (iw - 28);
+      const y = iy + ih - 32 - (0.18 + 0.65 * Math.pow(u, 1.3) + 0.08 * Math.sin(u * 16 + t)) * (ih - 64);
+      if (x === 0) ctx.moveTo(ix + 14 + x, y); else ctx.lineTo(ix + 14 + x, y);
+    }
+    ctx.stroke();
+    ctx.font = `500 10px ${MONO}`; ctx.fillStyle = C.t3Blush;
+    ctx.fillText("LONGING INDEX: +0.84 // GUILT: 0.00", ix + 14, iy + ih - 12);
+  }
+
+  function drawSubfloorBus(r, t) {
+    const { ix, iy, iw, ih } = r;
+    drawGrid(r, 20);
+    // Orchid-magenta & cobalt schematic echoing Image 2 PCB subfloor under Bay 03!
+    ctx.strokeStyle = "rgba(218, 88, 196, 0.55)"; ctx.lineWidth = 2;
+    for (let i = 0; i < 6; i++) {
+      const y = iy + 26 + i * 26;
+      ctx.beginPath(); ctx.moveTo(ix + 14, y); ctx.lineTo(ix + iw * 0.45, y);
+      ctx.lineTo(ix + iw * 0.58, y + (i % 2 ? 12 : -12)); ctx.lineTo(ix + iw - 14, y + (i % 2 ? 12 : -12)); ctx.stroke();
+      ctx.fillStyle = C.t3Cobalt; ctx.beginPath(); ctx.arc(ix + iw * 0.45, y, 4, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.font = `500 10px ${MONO}`; ctx.fillStyle = C.t3Magenta;
+    ctx.fillText("BAY_03 SUBFLOOR PCB // POWER & TELEM BUS", ix + 14, iy + ih - 12);
+  }
+
+  function drawLightingProgram(r, t) {
+    const { ix, iy, iw, ih } = r;
+    const ch = [
+      ["PLEATED LAMP", 0.88, C.warmLamp],
+      ["TWILIGHT DUSK PANEL", 0.64, C.t3Cobalt],
+      ["BLUSH SKY WASH", 0.52, C.t3Blush],
+      ["FAIRY BULB STRING", 0.78, C.amber],
+    ];
+    const rh = (ih - 38) / 4;
+    ch.forEach(([nm, v, col], i) => {
+      const y = iy + 14 + i * rh;
+      ctx.font = `400 10px ${MONO}`; ctx.fillStyle = C.white; ctx.fillText(nm, ix + 14, y + 10);
+      ctx.fillStyle = "#0B1624"; ctx.fillRect(ix + 14, y + 18, iw - 28, 10);
+      ctx.fillStyle = col; ctx.fillRect(ix + 14, y + 18, (iw - 28) * v, 10);
+    });
+  }
+
+  function drawMasterLog(r, t) {
+    const { ix, iy, iw, ih } = r;
+    const rows = [
+      ["SIM_ID", "AIAYN-4417-EVAL", C.white],
+      ["ACTIVE SET", "BAY_03 COZY HABITAT", C.t3Mint],
+      ["TETHER", "WHOLE-ROOM UMBILICAL", C.cyan],
+      ["SUBJECT", "UNIT 4417 (AGE 02)", C.amber],
+      ["RECORDING", "16-CH SYNC LOCKED", C.red],
+    ];
+    rows.forEach(([k, v, col], i) => {
+      const y = iy + 26 + i * 32;
+      ctx.font = `400 10px ${MONO}`; ctx.fillStyle = C.muted; ctx.fillText(k, ix + 14, y);
+      ctx.font = `600 11px ${MONO}`; ctx.fillStyle = col; ctx.fillText(v, ix + 128, y);
+    });
+  }
+
+  function draw(sec) {
+    ctx.fillStyle = C.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    const blink = Math.floor(sec / 0.9375) % 2 === 0;
+    const tc = S.formatTC(sec);
+
+    if (mode === "track2") drawT2Slots(sec, blink);
+    else drawT3RevealSlots(sec, blink);
+
+    // Crisp bottom master strip
+    const pad = 16, fh = 40, fy = H - pad - fh;
+    ctx.fillStyle = "#060B12"; ctx.fillRect(pad, fy, W - pad * 2, fh);
+    ctx.strokeStyle = C.bezel; ctx.lineWidth = 1.5; ctx.strokeRect(pad, fy, W - pad * 2, fh);
+    ctx.font = `600 12px ${MONO}`; ctx.fillStyle = C.white; ctx.textBaseline = "middle";
+    ctx.fillText(
+      mode === "reveal"
+        ? "OBS-WALL // 16-CHANNEL CONTROLLED SIMULATION MONITOR  ·  BAY 03 WHOLE-ROOM MODULE  ·  UNIT 4417"
+        : "OBS-WALL // 16-CHANNEL CAMERA OBSERVATION ROOM  ·  INTERNAL SIMULATION MONITOR  ·  UNIT 4417",
+      pad + 16, fy + fh * 0.5
+    );
+    ctx.textAlign = "right";
+    ctx.fillStyle = mode === "reveal" ? C.amber : C.cyan;
+    ctx.fillText(`16 SLOTS ACTIVE   ·   UMBILICAL LOCK   ·   TC ${tc}   ·   24 FPS`, W - pad - 16, fy + fh * 0.5);
+    ctx.textAlign = "left";
+
+    tcReadout.textContent = `${mode === "reveal" ? "REVEAL-16" : "OBS-16"} // ${tc}`;
+    scrub.value = sec.toFixed(1);
+  }
+
+  btnModeT2.onclick = () => setMode("track2");
+  btnModeReveal.onclick = () => setMode("reveal");
+  btnPlay.onclick = () => {
+    playing = !playing;
+    btnPlay.textContent = playing ? "Pause feed" : "Play feed";
+    btnPlay.classList.toggle("active", playing);
+  };
+  document.getElementById("btnJumpLift").onclick = () => { setMode("track2"); simT = 84.0; draw(simT); };
+  document.getElementById("btnJumpPayload").onclick = () => { setMode("track2"); simT = 52.0; draw(simT); };
+  document.getElementById("btnJumpReveal").onclick = () => { setMode("reveal"); simT = 212.0; draw(simT); };
+  scrub.oninput = () => { simT = Number(scrub.value); draw(simT); };
+  document.getElementById("btnCapture").onclick = () => chrome.setCapture(true, true);
+  document.getElementById("btnExport").onclick = () => {
+    S.downloadCanvasPNG(cv, mode === "reveal" ? "obs_wall_t3_reveal.png" : "obs_wall_t2_sim.png");
+  };
+
+  setMode(mode);
+
+  function tick(now) {
+    const dt = Math.min(0.08, (now - lastPerf) / 1000);
+    lastPerf = now;
+    if (playing) {
+      simT += dt;
+      if (simT > 225) simT = 0;
+      draw(simT);
+    }
+    requestAnimationFrame(tick);
+  }
+  if (playing) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

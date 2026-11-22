@@ -7,6 +7,7 @@ opt = {'--res': 960, '--spp': 96, '--out': os.path.join(ROOT, 'previews')}
 while a and a[0] in opt:
     opt[a[0]] = type(opt[a[0]])(a[1]); a = a[2:]
 sc = bpy.data.scenes[a[0]]
+bpy.context.window.scene = sc
 shots = a[1:] or [o.name for o in sc.collection.all_objects if o is not None and o.type == 'CAMERA' and 'CCTV' not in o.name]
 for s in shots:
     name, _, fr = s.partition('@'); c = bpy.data.objects[name]

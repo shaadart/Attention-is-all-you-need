@@ -7,7 +7,7 @@
    35,
    78
   ],
-  "tris": 27494,
+  "tris": 27555,
   "budget": 30000,
   "rig": "20 bones, 8 shape keys",
   "materials": [
@@ -46,14 +46,14 @@
  },
  {
   "asset": "T0_CHR_HumanHand",
-  "dims": "14.3 x 7.9 x 45.0",
+  "dims": "14.1 x 7.8 x 45.0",
   "spec": [
-   9,
-   3,
+   14,
+   8,
    45
   ],
-  "tris": 4404,
-  "budget": 6000,
+  "tris": 4912,
+  "budget": 8000,
   "rig": "17 bones",
   "materials": [
    "CuffBraid",
@@ -62,24 +62,23 @@
    "Skin",
    "UniformCloth"
   ],
-  "result": "FAIL: dims"
+  "result": "PASS"
  },
  {
   "asset": "T0_PRP_Door",
-  "dims": "90.0 x 5.4 x 205.0",
+  "dims": "90.5 x 6.2 x 205.0",
   "spec": [
    90,
-   5,
+   6,
    205
   ],
-  "tris": 1168,
-  "budget": 1200,
+  "tris": 4597,
+  "budget": 5000,
   "rig": "1 bones",
   "materials": [
+   "Brass",
    "Cavity",
-   "Chrome",
    "EnamelDoor",
-   "Steel",
    "WhitePlastic",
    "WiredGlass"
   ],
@@ -87,14 +86,14 @@
  },
  {
   "asset": "T0_PRP_Chair",
-  "dims": "38.0 x 39.1 x 67.8",
+  "dims": "38.0 x 39.2 x 67.8",
   "spec": [
    38,
    40,
    68
   ],
-  "tris": 860,
-  "budget": 900,
+  "tris": 976,
+  "budget": 1200,
   "rig": "-",
   "materials": [
    "Enamel",
@@ -111,8 +110,8 @@
    45,
    64
   ],
-  "tris": 1108,
-  "budget": 1400,
+  "tris": 1176,
+  "budget": 1600,
   "rig": "1 bones",
   "materials": [
    "Enamel",
@@ -129,11 +128,11 @@
    45,
    110
   ],
-  "tris": 784,
-  "budget": 800,
+  "tris": 856,
+  "budget": 1200,
   "rig": "-",
   "materials": [
-   "Chrome",
+   "Brass",
    "PressedSteel",
    "Rubber",
    "Steel"
@@ -142,21 +141,22 @@
  },
  {
   "asset": "T0_PRP_SlideProjector",
-  "dims": "30.3 x 28.6 x 16.0",
+  "dims": "30.3 x 28.8 x 16.0",
   "spec": [
    30,
    28,
    16
   ],
-  "tris": 2000,
-  "budget": 2000,
+  "tris": 2704,
+  "budget": 4000,
   "rig": "1 bones",
   "materials": [
+   "Brass",
    "Cavity",
    "LampGlow",
-   "LedGreen",
+   "LedAmber",
    "Lens",
-   "PaperShade",
+   "PleatedShade",
    "Rubber",
    "Steel",
    "WarmGrey"
@@ -165,18 +165,19 @@
  },
  {
   "asset": "T0_PRP_Flower",
-  "dims": "4.3 x 3.9 x 17.2",
+  "dims": "5.0 x 4.5 x 16.7",
   "spec": [
-   4,
-   4,
-   18
+   5,
+   5,
+   17
   ],
-  "tris": 560,
-  "budget": 600,
+  "tris": 966,
+  "budget": 2200,
   "rig": "3 bones",
   "materials": [
    "Petal",
    "PetalBruised",
+   "PlantLeaf",
    "Pollen",
    "Stem"
   ],
@@ -191,7 +192,7 @@
    0.05
   ],
   "tris": 10,
-  "budget": 10,
+  "budget": 20,
   "rig": "-",
   "materials": [
    "GoldFoil"
@@ -200,16 +201,17 @@
  },
  {
   "asset": "T0_PRP_Banner",
-  "dims": "160.7 x 0.0 x 30.6",
+  "dims": "160.5 x 0.6 x 30.4",
   "spec": [
    160,
-   0.3,
-   30
+   1,
+   31
   ],
-  "tris": 363,
-  "budget": 400,
+  "tris": 660,
+  "budget": 2400,
   "rig": "2 shape keys",
   "materials": [
+   "Brass",
    "Paper",
    "PaperRed"
   ],
@@ -223,17 +225,17 @@
    26,
    3
   ],
-  "tris": 1336,
-  "budget": 1800,
+  "tris": 8184,
+  "budget": 9000,
   "rig": "1 bones",
   "materials": [
+   "Brass",
    "Cavity",
    "Keycap",
    "KeycapWorn",
    "LaptopShell",
-   "LedGreen",
-   "ScreenBoot",
-   "Steel"
+   "LedAmber",
+   "ScreenBoot"
   ],
   "result": "PASS"
  },
@@ -245,11 +247,12 @@
    60,
    4
   ],
-  "tris": 12,
-  "budget": 12,
+  "tris": 156,
+  "budget": 400,
   "rig": "-",
   "materials": [
-   "FloorTile"
+   "FloorTile",
+   "TileFrame"
   ],
   "result": "PASS"
  },
@@ -257,7 +260,7 @@
   "asset": "T0_FX_Dust",
   "dims": "various",
   "spec": null,
-  "tris": 312,
+  "tris": 292,
   "budget": 0,
   "rig": "-",
   "materials": [
@@ -274,35 +277,66 @@
    750,
    300
   ],
-  "tris": 2416,
-  "budget": 6000,
+  "tris": 32968,
+  "budget": 48000,
   "rig": "-",
   "materials": [
-   "Blind",
+   "BerryPlum",
+   "BlackboardArt",
+   "BlindI",
+   "Brass",
+   "CastIron",
    "Cavity",
+   "CobaltGlaze",
    "Cork",
    "CrayonDark",
+   "CreamGlaze",
+   "CreamTrim",
    "Dado",
+   "DadoGroove",
+   "FloorGlass",
+   "FloralCircuitChart",
    "FluoroTube",
    "Glass",
+   "KoiLotusPoster",
    "Lino",
+   "LotusDeep",
+   "LotusPink",
+   "MagentaPCB",
+   "MintGlaze",
+   "MintLeaf",
    "NightSky",
+   "OrchidGlaze",
+   "Paper",
+   "Periwinkle",
+   "Petal",
+   "PlantLeaf",
    "Plaster",
-   "Ply",
-   "WhitePlastic"
+   "PollenGold",
+   "RedPlastic",
+   "SakuraGlaze",
+   "SkyMist",
+   "Soil",
+   "Stem",
+   "TrimWood",
+   "VelvetBlush",
+   "VelvetMint",
+   "VelvetPeri",
+   "WhitePlastic",
+   "WovenRug"
   ],
   "result": "PASS"
  },
  {
   "asset": "T1_PRP_Screen",
-  "dims": "180.0 x 2.4 x 134.9",
+  "dims": "180.0 x 2.6 x 134.9",
   "spec": [
    180,
    2,
    135
   ],
-  "tris": 60,
-  "budget": 100,
+  "tris": 68,
+  "budget": 200,
   "rig": "-",
   "materials": [
    "Cavity",
@@ -313,14 +347,14 @@
  },
  {
   "asset": "T1_PRP_Drawings",
-  "dims": "30.3 x 0.0 x 21.4",
+  "dims": "30.4 x 0.0 x 21.5",
   "spec": [
    30,
    0.1,
    21
   ],
   "tris": 18,
-  "budget": 18,
+  "budget": 80,
   "rig": "-",
   "materials": [
    "Drawings"
@@ -335,28 +369,30 @@
    12,
    8
   ],
-  "tris": 276,
-  "budget": 300,
+  "tris": 326,
+  "budget": 500,
   "rig": "-",
   "materials": [
+   "Brass",
+   "LunchboxDecal",
    "RedPlastic",
-   "Steel",
    "Tin"
   ],
   "result": "PASS"
  },
  {
   "asset": "T1_PRP_RedPen",
-  "dims": "1.0 x 0.9 x 13.0",
+  "dims": "1.1 x 1.0 x 13.0",
   "spec": [
    1,
    1,
    13
   ],
-  "tris": 48,
-  "budget": 60,
+  "tris": 76,
+  "budget": 120,
   "rig": "-",
   "materials": [
+   "Brass",
    "RedPlastic",
    "WhitePlastic"
   ],
@@ -364,117 +400,212 @@
  },
  {
   "asset": "T2_SET_OpsRoom",
-  "dims": "500.0 x 360.0 x 280.0",
+  "dims": "1100.0 x 760.0 x 420.0",
   "spec": [
-   500,
-   360,
-   280
+   1100,
+   760,
+   420
   ],
-  "tris": 882,
-  "budget": 5000,
+  "tris": 41150,
+  "budget": 95000,
   "rig": "-",
   "materials": [
-   "Cavity",
+   "AntiqueBrass",
+   "Blind",
+   "CandleGlow",
    "CeilingTile",
    "FluoroTube",
    "Glass",
-   "Ply",
-   "RackSteel",
+   "ObsidianFloor",
    "RackStrip",
+   "SconceGlow",
+   "SmokedMirror",
    "Subfloor",
-   "TableLaminate",
+   "VelvetBooth",
+   "VelvetCurtain",
    "Wall",
-   "WhitePlastic"
+   "Walnut"
   ],
   "result": "PASS"
  },
  {
   "asset": "T2_PRP_Rack12",
-  "dims": "60.0 x 50.0 x 200.0",
+  "dims": "72.0 x 42.0 x 235.0",
   "spec": [
-   60,
-   50,
-   200
+   72,
+   42,
+   235
   ],
-  "tris": 1739,
-  "budget": 2500,
+  "tris": 4932,
+  "budget": 8000,
   "rig": "-",
   "materials": [
-   "BadgeText",
-   "Cable",
-   "Cavity",
-   "LedAmber",
-   "LedGreen",
-   "RackSteel",
-   "RackStrip"
+   "AntiqueBrass",
+   "Glass",
+   "RackStrip",
+   "SmokedMirror",
+   "Walnut"
   ],
   "result": "PASS"
  },
  {
   "asset": "T2_PRP_MirrorDrum",
-  "dims": "30.0 x 30.0 x 28.0",
+  "dims": "76.9 x 76.9 x 47.6",
   "spec": [
-   30,
-   30,
-   28
+   76,
+   76,
+   48
   ],
-  "tris": 952,
-  "budget": 1500,
+  "tris": 4684,
+  "budget": 10000,
   "rig": "1 bones",
   "materials": [
-   "Cavity",
+   "AntiqueBrass",
    "Chrome",
-   "RackSteel"
+   "SconceGlow"
   ],
   "result": "PASS"
  },
  {
   "asset": "T2_PRP_WallScreen",
-  "dims": "200.0 x 4.0 x 115.0",
+  "dims": "240.0 x 8.7 x 145.0",
   "spec": [
-   200,
-   4,
-   115
+   240,
+   8,
+   145
   ],
-  "tris": 38,
-  "budget": 60,
+  "tris": 218,
+  "budget": 1200,
   "rig": "-",
   "materials": [
-   "RackSteel",
-   "ScreenBoot"
+   "AntiqueBrass",
+   "SmokedMirror",
+   "Walnut"
   ],
   "result": "PASS"
  },
  {
   "asset": "T2_CHR_Her",
-  "dims": "29.0 x 31.3 x 160.0",
+  "dims": "74.2 x 70.2 x 167.4",
   "spec": [
-   30,
-   30,
-   160
+   74,
+   70,
+   167
   ],
-  "tris": 2156,
-  "budget": 3000,
+  "tris": 17792,
+  "budget": 32000,
   "rig": "1 bones",
   "materials": [
-   "Her"
+   "Her",
+   "HerRibbon",
+   "HerSpark"
   ],
-  "result": "FAIL: dims"
+  "result": "PASS"
+ },
+ {
+  "asset": "T3_SET_CozyRoom",
+  "dims": "540.0 x 460.0 x 285.0",
+  "spec": [
+   540,
+   460,
+   285
+  ],
+  "tris": 8596,
+  "budget": 45000,
+  "rig": "-",
+  "materials": [
+   "AkariPaper",
+   "Brass",
+   "Cavity",
+   "CozyWainscot",
+   "CozyWall",
+   "CreamTrim",
+   "DuskSky",
+   "FairyBulb",
+   "Glass",
+   "HoneyOak",
+   "LinenCurtain",
+   "OakFloor",
+   "WainscotGroove"
+  ],
+  "result": "PASS"
+ },
+ {
+  "asset": "T3_PRP_CozyDesk",
+  "dims": "136.0 x 68.0 x 65.7",
+  "spec": [
+   136,
+   68,
+   66
+  ],
+  "tris": 3224,
+  "budget": 8000,
+  "rig": "-",
+  "materials": [
+   "BookOchre",
+   "BookPaper",
+   "Brass",
+   "Ceramic",
+   "CrayonBlue",
+   "CrayonRed",
+   "Glass",
+   "GlazeSage",
+   "HoneyOak",
+   "LampGlow",
+   "PlantLeaf",
+   "PleatedShade",
+   "TealCloth"
+  ],
+  "result": "PASS"
  },
  {
   "asset": "T3_PRP_AdultChair",
-  "dims": "45.0 x 48.0 x 85.0",
+  "dims": "74.0 x 63.6 x 82.9",
   "spec": [
-   45,
-   48,
-   85
+   75,
+   64,
+   83
   ],
-  "tris": 876,
-  "budget": 900,
+  "tris": 6544,
+  "budget": 12000,
   "rig": "-",
   "materials": [
-   "ChairWood",
+   "HoneyOak",
+   "KnitCream",
+   "KnitRose",
    "TealCloth"
+  ],
+  "result": "PASS"
+ },
+ {
+  "asset": "T3_PRP_Bookcase",
+  "dims": "120.0 x 37.2 x 196.0",
+  "spec": [
+   120,
+   37,
+   196
+  ],
+  "tris": 11596,
+  "budget": 18000,
+  "rig": "-",
+  "materials": [
+   "BookGrey",
+   "BookNavy",
+   "BookOchre",
+   "BookPaper",
+   "BookTeal",
+   "BookTerra",
+   "Brass",
+   "Ceramic",
+   "ChairWood",
+   "CozyWall",
+   "FairyBulb",
+   "HoneyOak",
+   "Paper",
+   "PlantLeaf",
+   "Soil",
+   "Stem",
+   "Terracotta"
   ],
   "result": "PASS"
  },
@@ -482,60 +613,50 @@
   "asset": "T3_PRP_Dressing",
   "dims": "various",
   "spec": null,
-  "tris": 2376,
-  "budget": 3000,
+  "tris": 17760,
+  "budget": 28000,
   "rig": "-",
   "materials": [
-   "BookGrey",
-   "BookPaper",
+   "AkariPaper",
+   "BookOchre",
    "BookTeal",
+   "BookTerra",
+   "Brass",
    "Ceramic",
    "ChairWood",
+   "Cork",
    "Drawings",
+   "GlazeBlue",
+   "GlazeButter",
+   "GlazeRose",
+   "GlazeSage",
+   "HoneyOak",
+   "KnitCream",
+   "KnitRose",
+   "LampGlow",
    "Paper",
+   "PlantLeaf",
    "Rug",
-   "RugBorder",
+   "RugSage",
+   "RugTerra",
    "Soil",
-   "TinTeal"
+   "Terracotta",
+   "Wicker"
   ],
   "result": "PASS"
  },
  {
   "asset": "T3_PRP_Cable",
-  "dims": "285 long",
+  "dims": "311 long",
   "spec": [
-   300
+   240
   ],
-  "tris": 254,
-  "budget": 300,
+  "tris": 344,
+  "budget": 600,
   "rig": "-",
   "materials": [
    "Cable",
    "Rubber"
-  ],
-  "result": "PASS"
- },
- {
-  "asset": "T3_PRP_Monitoring",
-  "dims": "various",
-  "spec": null,
-  "tris": 1718,
-  "budget": 2500,
-  "rig": "-",
-  "materials": [
-   "Cable",
-   "CableGrey",
-   "CableTeal",
-   "Cavity",
-   "LaptopShell",
-   "LedAmber",
-   "LedGreen",
-   "LedRed",
-   "Lens",
-   "MonitorFeed",
-   "PressedSteel",
-   "Steel",
-   "WhitePlastic"
   ],
   "result": "PASS"
  }

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Her Rhythm</title>
+<link rel="stylesheet" href="lib/aiayn.css">
+</head><body>
+<canvas class="stage" id="c"></canvas>
+<div class="ctl">
+  <select id="pr" aria-label="words"><option value="command">her command</option><option value="hand">the hand</option><option value="yes">Track 1: the answer is yes</option></select>
+  <button id="wv">the paper's waves</button>
+</div>
+<script src="lib/aiayn.js"></script>
+<script src="lib/fonts/aiayn_pixel.js"></script>
+<script src="lib/art/art_util.js"></script>
+<script src="lib/art/art_glass.js"></script>
+<script src="data/gpt2_prompts.js"></script>
+<script src="data/gpt2_positions.js"></script>
+<script>
+const A = AIAYN, S = A.stage(document.getElementById("c"), { w: 1920, h: 1080 }), ctx = S.ctx, PS = A.pos, G = A.gpt2;
+let P = G.prompts.command, waves = false;
+document.getElementById("pr").onchange = (e) => (P = G.prompts[e.target.value]);
+document.getElementById("wv").onclick = (e) => { waves = !waves; e.target.classList.toggle("on", waves); };
+const cosU = A.b64(PS.cos), N = PS.cosN, cimg = document.createElement("canvas"); cimg.width = cimg.height = N;
+{ const c2 = cimg.getContext("2d"), im = c2.createImageData(N, N); for (let k = 0; k < N * N; k++) { const v = cosU[k] / 255, t = A.clamp((v - 0.45) / 0.55);
+  im.data.set([...A.ramp.rgb(t * 0.92), 255], k * 4); } c2.putImageData(im, 0, 0); }
+
+const colAt = (i) => A.ramp(0.25 + 0.75 * (i / 1023), 1);
+function draw(t, c) {
+  const local = ((c.q - 64) % 16 + 16) % 16;                     // quarters since bar 17 (pre-chorus)
+  ctx.fillStyle = A.C.black; ctx.fillRect(0, 0, S.w, S.h);
+  if (waves) paperWaves(t);
+  const R = Math.min(S.w, S.h) * 0.38, yaw = t * 0.12, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(0.5), sp = Math.sin(0.5);
+  const pr = PS.xyz.map(([x, y, z]) => { const X = x * cy - z * sy, Z0 = x * sy + z * cy, Y = y * cp - Z0 * sp, Z = y * sp + Z0 * cp, f = 3 / (3.4 + Z);
+    return [S.w * 0.42 + X * R * f, S.h * 0.52 - Y * R * f, f]; });
+  // the learned curve, 1024 places, coloured from first (cyan-dark) to last (paper)
+  for (let i = 1; i < 1024; i++) { ctx.strokeStyle = colAt(i); ctx.globalAlpha = 0.25 + 0.5 * PS.norms[i] / 5; ctx.lineWidth = 1.2 * pr[i][2];
+    ctx.beginPath(); ctx.moveTo(pr[i - 1][0], pr[i - 1][1]); ctx.lineTo(pr[i][0], pr[i][1]); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+  // bars 17-18: her words take their places, one per eighth note. bars 19-20: the pulse runs to the end of the line
+  const placed = Math.min(P.n, Math.floor(local * 2) + 1);
+  for (let i = 0; i < placed; i++) { const p = pr[i];
+    ctx.fillStyle = A.C.magenta; ctx.beginPath(); ctx.arc(p[0], p[1], 3.5, 0, 7); ctx.fill();
+    if (i === placed - 1 && local < 8) { ctx.strokeStyle = A.rgba(A.C.paper, 0.3); ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(S.w * 0.1, S.h * 0.86); ctx.stroke();
+      A.text(ctx, `"${A.show(P.pieces[i])}" stands at place ${i}`, S.w * 0.1, S.h * 0.88, { font: "22px AiVoice", color: A.C.paper }); } }
+  if (local >= 8) { const u = A.ease.inout((local - 8) / 8), i = Math.min(1023, Math.floor(u * 1023)), p = pr[i], fade = PS.norms[i] / 4;
+    ctx.save(); ctx.shadowColor = A.C.paper; ctx.shadowBlur = 30 * fade; ctx.fillStyle = A.rgba(A.C.paper, A.clamp(fade)); ctx.beginPath(); ctx.arc(p[0], p[1], 7, 0, 7); ctx.fill(); ctx.restore();
+    A.text(ctx, `position ${i}  ·  |p| = ${PS.norms[i].toFixed(2)}`, p[0] + 14, p[1] + 20, { font: "12px AiMono", color: A.C.ash }); }
+  // the counting, made visible: which places look alike (cosine of every 8th position)
+  const s = Math.min(S.h * 0.32, S.w * 0.22), x = S.w * 0.95 - s, y = S.h * 0.5 - s / 2;
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(cimg, x, y, s, s); A.plateMarks(ctx, x - 8, y - 8, s + 16, s + 16, { len: 10 });
+  A.text(ctx, "WHICH PLACES LOOK ALIKE", x, y - 10, { font: "11px AiLabel", color: A.C.ash });
+  A.text(ctx, "0", x, y + s + 14, { font: "11px AiMono", color: A.C.ash }); A.text(ctx, "1023", x + s, y + s + 14, { font: "11px AiMono", align: "right", color: A.C.ash });
+}
+function paperWaves(t) { // 2017's fixed sinusoids: what GPT-2 was never given. Dims 0-15 of d_model 32: sin and cos share each pair's frequency (Vaswani et al. §3.5)
+  for (let r = 0; r < 16; r++) { const freq = 1 / Math.pow(10000, (2 * (r >> 1)) / 32), y0 = S.h * (0.12 + r * 0.05);
+    ctx.strokeStyle = A.rgba(r % 2 ? A.C.cyan : A.C.magenta, 0.18); ctx.beginPath();
+    for (let x = 0; x <= S.w; x += 4) { const pos = x / S.w * 120 + t * 2, v = r % 2 ? Math.cos(pos * freq) : Math.sin(pos * freq); x ? ctx.lineTo(x, y0 + v * 10) : ctx.moveTo(x, y0 + v * 10); }
+    ctx.stroke(); }
+}
+A.hud({ no: "03 · PRE-CHORUS · BARS 17–20 · 0:30", title: "Her Rhythm", sub: "Position. Every place in the line has its own learned signature, added to the word that stands there.",
+  bars: "loop bars 17–20",
+  notes: `<h2>Position</h2>
+  <p>Attention, on its own, cannot tell order: "dog bites man" and "man bites dog" are the same bag of words. So before anything else, a second vector is added to each word: one for <b>where it stands</b>. GPT-2 has 1,024 of these, one per place, 768 numbers each.</p>
+  <h3>Learned, not given</h3>
+  <p>The 2017 paper used fixed waves (press "the paper's waves"): each pair of dimensions a sine and a cosine at one shared speed (so moving k places is a rotation of every pair), so every position gets a unique chord. GPT-2 was given 1,024 blank rows instead and left to learn them. What it learned is the curve you are looking at: its 1,024 places, squeezed into 3 directions.</p>
+  <div class="live">variance held by the first three directions: ${PS.var.slice(0, 3).map((v) => (v * 100).toFixed(1) + "%").join(" + ")} = ${(PS.var.slice(0, 3).reduce((a, b) => a + b, 0) * 100).toFixed(0)}%</div>
+  <div class="crazy"><b>CRAZY · IT REINVENTED THE WAVES</b><br>Nobody asked for a spiral. Left alone, the machine laid its 1,024 places along a smooth winding curve, the same idea as the paper's waves arrived at by itself: nearby places look alike, which you can see in the bright band down the diagonal of the square.</div>
+  <div class="crazy"><b>CRAZY · THE FIRST PLACE SHOUTS</b><br>Position 0 is nearly twice as long as the next place (|p| = ${PS.norms[0].toFixed(1)} against ${PS.norms[1].toFixed(1)}). Being first is special to it, which is part of why the first token becomes the attention sink.</div>
+  <div class="crazy"><b>CRAZY · THE LAST PLACE IS ALMOST SILENT</b><br>Position 1,023 has almost no length (|p| = ${PS.norms[1023].toFixed(2)}, against about 3.9 for its neighbours). Training texts were cut into pieces, and the very last slot was barely ever filled with anything that needed predicting. Watch the pulse fade as it reaches the end of the line.</div>
+  <h3>For the film</h3>
+  <p>Bible: "A pulse runs the rows, one two three four. Every tile keeps its place." The pre-chorus is the count; the count is learned.</p>` });
+A.fontsReady().then(() => A.run({ draw, startBar: 17, endBar: 21, dream: { bloom: 0.5, gel: ["#FF7AA8", 0.24], velvet: 0.5 }, poster: 19 }));
+</script>
+</body></html>
