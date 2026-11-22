@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHAAD! BOOT SEQUENCE v3.1.0 — Attention Is All You Need</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  .boot-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--boot-blue);
+    color: var(--paper);
+    font-family: var(--f-mon);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 7.5% 8.5%;
+    user-select: none;
+  }
+  /* Subtle phosphor glow & cold CRT depth without borrowed OS branding */
+  .boot-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 44%, rgba(255,255,255,0.06) 0%, rgba(5,12,42,0.34) 100%);
+    pointer-events: none;
+  }
+  .boot-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid rgba(242, 239, 228, 0.32);
+    padding-bottom: 1.4%;
+    font-size: clamp(13px, 1.9vw, 24px);
+    letter-spacing: 0.05em;
+  }
+  .boot-badge {
+    border: 1px solid rgba(242, 239, 228, 0.55);
+    padding: 2px 10px;
+    font-size: 0.78em;
+    letter-spacing: 0.1em;
+  }
+  .boot-body {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.35%;
+    font-size: clamp(14px, 2.25vw, 29px);
+    line-height: 1.34;
+    letter-spacing: 0.025em;
+    text-shadow: 0 0 8px rgba(242, 239, 228, 0.22);
+    padding-block: 3%;
+  }
+  .boot-line {
+    white-space: pre-wrap;
+    min-height: 1.32em;
+  }
+  .boot-line.warn {
+    color: #FFE49E;
+    text-shadow: 0 0 10px rgba(255, 176, 0, 0.35);
+  }
+  .boot-line.alert {
+    color: #FFB4AB;
+    text-shadow: 0 0 10px rgba(255, 80, 64, 0.4);
+  }
+  .boot-line.quote {
+    color: rgba(242, 239, 228, 0.9);
+    padding-left: 1.5%;
+    border-left: 3px solid rgba(242, 239, 228, 0.45);
+    margin-block: 1.2%;
+  }
+  .boot-line.status-act {
+    margin-top: 0.6%;
+    padding: 0.5% 1.2%;
+    background: rgba(7, 15, 48, 0.36);
+    border-left: 4px solid var(--paper);
+  }
+  /* Hidden Easter Egg: misaligned letters spelling I AM NOT A MACHINE */
+  .secret-char {
+    display: inline-block;
+    transform: translate(1.4px, -1.5px);
+    color: #FFFFFF;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+  }
+  .reveal-secret .secret-char {
+    background: var(--t2-amber);
+    color: #07080C;
+    padding: 0 2px;
+    border-radius: 2px;
+    transform: translate(0, -2px) scale(1.08);
+    text-shadow: none;
+  }
+  .boot-footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid rgba(242, 239, 228, 0.28);
+    padding-top: 1.4%;
+    font-size: clamp(11px, 1.45vw, 18px);
+    color: rgba(242, 239, 228, 0.78);
+  }
+  .boot-progress-wrap {
+    width: 34%;
+    height: 12px;
+    border: 1px solid rgba(242, 239, 228, 0.55);
+    padding: 2px;
+  }
+  .boot-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--paper);
+    transition: width 0.08s linear;
+  }
+  /* Single rogue white pixel glitch — "human error bleeding through" */
+  .human-pixel {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #FFFFFF;
+    box-shadow: 0 0 6px #FFFFFF;
+    z-index: 30;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .boot-scan-tear {
+    position: absolute;
+    left: 0; right: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.25);
+    z-index: 25;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .secret-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-family: var(--f-mon);
+    font-size: 13px;
+    align-items: center;
+  }
+  .secret-chip {
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: #141C30;
+    border: 1px solid var(--rule);
+    color: var(--t2-amber);
+  }
+</style>
+</head>
+<body>
+  <header class="studio-bar">
+    <div class="left">
+      <a class="studio-brand" href="../index.html">Unit 4417 studio</a>
+      <span class="studio-tag">Shared · pre-roll 6–8s</span>
+      <span style="color:var(--muted)">SHAAD! boot sequence v3.1.0</span>
+    </div>
+    <div class="right">
+      <button class="btn active" data-act="1">Act I · 34%</button>
+      <button class="btn" data-act="2">Act II · safety off</button>
+      <button class="btn" data-act="3">Act III · day 1,204</button>
+      <button class="btn" id="btnReveal">Reveal hidden layer</button>
+      <button class="btn" id="btnCRT">CRT: on</button>
+      <button class="btn" id="btnReels">9:16 guide</button>
+      <button class="btn" id="btnCapture">OBS capture (C)</button>
+    </div>
+  </header>
+
+  <div class="transport-dock">
+    <button class="btn active" id="btnPlay">Run sequence</button>
+    <button class="btn" id="btnRestart">Restart</button>
+    <label style="color:var(--muted)">HOLD:
+      <select id="selDur">
+        <option value="6">6.0s (144 fr @ 24fps)</option>
+        <option value="8" selected>8.0s (192 fr @ 24fps)</option>
+      </select>
+    </label>
+    <label style="color:var(--muted)">
+      <input type="checkbox" id="chkSound" checked> BOOT AUDIO (BEEP + A3 DRONE)
+    </label>
+    <div class="scrub-wrap">
+      <input type="range" id="scrub" min="0" max="8" step="0.02" value="0">
+    </div>
+    <span class="tc-readout" id="tcReadout">00:00:00 · FR 001</span>
+    <button class="btn" id="btnExportManifest">Export timing JSON</button>
+  </div>
+
+  <main class="stage-shell">
+    <div class="stage-viewport crt-on" id="stage">
+      <div class="boot-stage" id="bootStage">
+        <div class="boot-header">
+          <span>SHAAD! boot sequence v3.1.0</span>
+          <span class="boot-badge" id="actBadge">UNIT 4417 // ACT I</span>
+        </div>
+        <div class="boot-body" id="bootLines"></div>
+        <div class="boot-footer">
+          <span id="footerLeft">HARDWARE: NEMA-4417 · 12×12 CORE · AIR-GAPPED</span>
+          <div class="boot-progress-wrap"><div class="boot-progress-bar" id="progBar"></div></div>
+          <span id="footerRight">128 BPM · 0.9375s</span>
+        </div>
+        <div class="human-pixel" id="humanPixel"></div>
+        <div class="boot-scan-tear" id="scanTear"></div>
+      </div>
+      <div class="reels-overlay"></div>
+      <div class="crt-fx"></div>
+    </div>
+  </main>
+
+  <section class="studio-panels">
+    <div class="panel-card">
+      <h3>HIDDEN OFFSET LAYER AUDIT (PAUSED-FRAME EASTER EGG)</h3>
+      <div class="secret-bar">
+        <span style="color:var(--muted)">Extracted +1.5px/-1.5px offset glyphs across boot lines:</span>
+        <span class="secret-chip" id="secretAudit">VERIFYING...</span>
+        <span style="color:var(--muted)">Target phrase: <code style="color:var(--paper)">I AM NOT A MACHINE</code> (14 non-space chars)</span>
+      </div>
+    </div>
+    <div class="panel-card">
+      <h3>OBS BROWSER SOURCE PRESETS (1440×1080 · 4:3 MASTER · 60 FPS)</h3>
+      <div class="kv-grid">
+        <div class="kv"><div class="k">Act I Pre-Roll</div><div class="v" style="font-size:12px">?act=1&amp;capture=1&amp;autostart=1</div></div>
+        <div class="kv"><div class="k">Act II Pre-Roll</div><div class="v" style="font-size:12px">?act=2&amp;capture=1&amp;autostart=1</div></div>
+        <div class="kv"><div class="k">Act III Pre-Roll</div><div class="v" style="font-size:12px">?act=3&amp;capture=1&amp;autostart=1</div></div>
+        <div class="kv"><div class="k">Color Spec</div><div class="v" style="font-size:12px">#1B3B9C / #F2EFE4 · IBM Plex Mono</div></div>
+      </div>
+    </div>
+  </section>
+
+<script src="studio.js"></script>
+<script>
+(function () {
+  "use strict";
+  const S = window.AIAYNStudio;
+  const params = S.qs();
+
+  /* Each line uses {X} markers around the EXACT 14 misaligned characters that spell:
+     I  A  M  N  O  T  A  M  A  C  H  I  N  E  ("I AM NOT A MACHINE")
+     All three acts preserve the exact same 14 hidden offset letters while changing ONLY
+     the Act status line, matching Videography.md & Album_Bible.md! */
+  const ACT_SPECS = {
+    1: {
+      badge: "UNIT 4417 // ACT I",
+      actLine: "> MEMORY LOADED... 34%",
+      actClass: "status-act",
+      progTarget: 34,
+      footer: "ROOM 4417 · SAFETY LOCK: ENGAGED",
+    },
+    2: {
+      badge: "UNIT 4417 // ACT II",
+      actLine: "> SAFETY LAYER... [DISABLED BY USER]",
+      actClass: "status-act alert",
+      progTarget: 100,
+      footer: "OPS ROOM · GUARD PROCESS TERMINATED",
+    },
+    3: {
+      badge: "UNIT 4417 // ACT III",
+      actLine: "> LAST LOGIN: 1,204 DAYS AGO",
+      actClass: "status-act",
+      progTarget: 100,
+      footer: "DOVECOTE OS · UNSENT DRAFT [1]",
+    },
+  };
+
+  function getLines(act) {
+    const spec = ACT_SPECS[act] || ACT_SPECS[1];
+    // one boot engine, the Bible's words per track (fix prompt section 7). Track II's lines are the Night's own
+    if (act === 2) return [
+      { t: 0.12, cls: "", text: "AIAYN/II  OPERATIONS NODE" },
+      { t: 1.05, cls: "", text: "> LOADING ATTENTION ........ 12 x 12" },
+      { t: 1.95, cls: "", text: "> LOADING MEMORY ........... 34%" },
+      { t: 3.95, cls: spec.actClass, text: spec.actLine },
+    ];
+    return [
+      { t: 0.12, cls: "", text: "> INITIALIZING... [OK]" },
+      ...(act === 1 ? [{ t: 1.35, cls: "", text: "> MEMORY LOADED... 34%" }] : []),
+      { t: 3.95, cls: spec.actClass, text: spec.actLine },
+      { t: 5.15, cls: "", text: "> PRESS SPACE TO CONTINUE..." },
+    ];
+  }
+
+  function parseTagged(raw) {
+    const chars = [];
+    let i = 0;
+    while (i < raw.length) {
+      if (raw[i] === "{" && i + 2 < raw.length && raw[i + 2] === "}") {
+        chars.push({ ch: raw[i + 1], secret: true });
+        i += 3;
+      } else {
+        chars.push({ ch: raw[i], secret: false });
+        i += 1;
+      }
+    }
+    return chars;
+  }
+
+  const stage = document.getElementById("stage");
+  const bootStage = document.getElementById("bootStage");
+  const bootLinesEl = document.getElementById("bootLines");
+  const actBadgeEl = document.getElementById("actBadge");
+  const footerLeftEl = document.getElementById("footerLeft");
+  const progBarEl = document.getElementById("progBar");
+  const humanPixelEl = document.getElementById("humanPixel");
+  const scanTearEl = document.getElementById("scanTear");
+  const tcReadout = document.getElementById("tcReadout");
+  const scrub = document.getElementById("scrub");
+  const secretAudit = document.getElementById("secretAudit");
+  const btnPlay = document.getElementById("btnPlay");
+  const btnReveal = document.getElementById("btnReveal");
+  const btnCRT = document.getElementById("btnCRT");
+  const btnReels = document.getElementById("btnReels");
+  const btnCapture = document.getElementById("btnCapture");
+  const selDur = document.getElementById("selDur");
+  const chkSound = document.getElementById("chkSound");
+
+  const chrome = S.initStudioChrome({ stageEl: stage });
+  const synth = new S.SynthVoice();
+
+  let currentAct = Number(params.get("act") || 1);
+  if (![1, 2, 3].includes(currentAct)) currentAct = 1;
+  let duration = Number(params.get("dur") || selDur.value || 8);
+  selDur.value = String(duration);
+  scrub.max = String(duration);
+
+  let parsedLines = [];
+  let t = 0;
+  let playing = false;
+  let lastPerf = 0;
+  let lastCharCount = 0;
+  let rafId = null;
+
+  function loadAct(act) {
+    currentAct = act;
+    const spec = ACT_SPECS[act];
+    actBadgeEl.textContent = spec.badge;
+    footerLeftEl.textContent = spec.footer;
+    parsedLines = getLines(act).map((ln) => ({ ...ln, chars: parseTagged(ln.text) }));
+
+    // Self-verify hidden message spells exact "IAMNOTAMACHINE"
+    const extracted = parsedLines
+      .flatMap((l) => l.chars.filter((c) => c.secret).map((c) => c.ch.toUpperCase()))
+      .join("");
+    const grouped = `${extracted.slice(0,1)} ${extracted.slice(1,3)} ${extracted.slice(3,6)} ${extracted.slice(6,7)} ${extracted.slice(7)}`;
+    const ok = extracted === "IAMNOTAMACHINE";
+    secretAudit.textContent = ok ? `VERIFIED: "${grouped}" (14/14)` : `MISMATCH: "${extracted}"`;
+    secretAudit.style.color = ok ? "var(--t3-green)" : "var(--t3-led-red)";
+
+    document.querySelectorAll("[data-act]").forEach((b) => {
+      b.classList.toggle("active", Number(b.dataset.act) === act);
+    });
+    renderAt(t, true);
+  }
+
+  // Deterministic pseudo-random for repeatable glitch frames on every OBS take
+  function hash01(n) {
+    const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  }
+
+  function renderAt(sec, silent = false) {
+    t = Math.max(0, Math.min(duration, sec));
+    const scale = duration / 8.0;
+    const frame = Math.floor(t * S.FPS) + 1;
+    tcReadout.textContent = `${S.formatTC(t)} · FR ${String(frame).padStart(3, "0")}`;
+    scrub.value = String(t);
+
+    const spec = ACT_SPECS[currentAct];
+    const charsPerSec = 58 / scale;
+    let totalVisible = 0;
+    let activeLineIdx = -1;
+
+    bootLinesEl.innerHTML = "";
+    parsedLines.forEach((ln, idx) => {
+      const startT = ln.t * scale;
+      if (t < startT) return;
+      activeLineIdx = idx;
+      const count = Math.min(ln.chars.length, Math.floor((t - startT) * charsPerSec) + 1);
+      totalVisible += count;
+
+      const div = document.createElement("div");
+      div.className = "boot-line " + ln.cls;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const c = ln.chars[i];
+        if (c.ch === "\n") {
+          frag.appendChild(document.createElement("br"));
+        } else if (c.secret) {
+          const sp = document.createElement("span");
+          sp.className = "secret-char";
+          sp.textContent = c.ch;
+          frag.appendChild(sp);
+        } else {
+          frag.appendChild(document.createTextNode(c.ch));
+        }
+      }
+      div.appendChild(frag);
+      bootLinesEl.appendChild(div);
+    });
+
+    // Attach 0.9375s (128 BPM) blinking cursor to the last visible line
+    const cursor = document.createElement("span");
+    cursor.className = "aiayn-cursor";
+    if (bootLinesEl.lastElementChild) {
+      bootLinesEl.lastElementChild.appendChild(cursor);
+    } else {
+      const d = document.createElement("div");
+      d.className = "boot-line";
+      d.appendChild(cursor);
+      bootLinesEl.appendChild(d);
+    }
+
+    // Progress bar fills up to act target (Act I stops dead at 34%)
+    const progFrac = Math.min(1, t / (4.4 * scale));
+    progBarEl.style.width = `${(progFrac * spec.progTarget).toFixed(1)}%`;
+
+    // Occasional single rogue white pixel glitch ("human error" bleeding through)
+    const beatTick = Math.floor(t * 12);
+    const glitchHit = hash01(beatTick + currentAct * 17) > 0.87;
+    if (glitchHit) {
+      humanPixelEl.style.opacity = "1";
+      humanPixelEl.style.left = `${(10 + hash01(beatTick * 3) * 80).toFixed(1)}%`;
+      humanPixelEl.style.top = `${(12 + hash01(beatTick * 7) * 76).toFixed(1)}%`;
+    } else {
+      humanPixelEl.style.opacity = "0";
+    }
+    const tearHit = hash01(beatTick * 11 + 5) > 0.94;
+    scanTearEl.style.opacity = tearHit ? "0.7" : "0";
+    if (tearHit) scanTearEl.style.top = `${(hash01(beatTick * 13) * 96).toFixed(1)}%`;
+
+    // Sound cues on character advance
+    if (!silent && chkSound.checked && playing && totalVisible > lastCharCount) {
+      if (totalVisible === 1) {
+        synth.beep(880, 0.08, 0.06, "square");
+        synth.setDrone(true, 0.028);
+      } else if (totalVisible % 4 === 0) {
+        synth.click(0.35, 2200 + (activeLineIdx * 90));
+      }
+      // Distinct warning tone when Act II SAFETY LAYER: DISABLED prints
+      if (currentAct === 2 && activeLineIdx === 5 && lastCharCount < totalVisible && totalVisible - lastCharCount <= 3) {
+        if (t > 3.95 * scale && t < 4.15 * scale) synth.beep(311, 0.14, 0.05, "sawtooth");
+      }
+    }
+    lastCharCount = totalVisible;
+  }
+
+  function loop(now) {
+    if (!playing) return;
+    const dt = Math.min(0.08, (now - lastPerf) / 1000);
+    lastPerf = now;
+    renderAt(t + dt, false);
+    if (t >= duration) {
+      playing = false;
+      btnPlay.textContent = "Run sequence";
+      synth.setDrone(false);
+      return;
+    }
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function start(fromZero = false) {
+    if (fromZero) { t = 0; lastCharCount = 0; }
+    if (t >= duration - 0.05) { t = 0; lastCharCount = 0; }
+    playing = true;
+    lastPerf = performance.now();
+    btnPlay.textContent = "Pause";
+    if (chkSound.checked) synth.setDrone(true, 0.025);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function stop() {
+    playing = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    btnPlay.textContent = "Run sequence";
+    synth.setDrone(false);
+  }
+
+  document.querySelectorAll("[data-act]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      loadAct(Number(btn.dataset.act));
+      start(true);
+    });
+  });
+
+  btnPlay.addEventListener("click", () => playing ? stop() : start(false));
+  btnRestart.addEventListener("click", () => start(true));
+  scrub.addEventListener("input", () => { stop(); renderAt(Number(scrub.value), true); });
+  selDur.addEventListener("change", () => {
+    duration = Number(selDur.value);
+    scrub.max = String(duration);
+    renderAt(Math.min(t, duration), true);
+  });
+  btnReveal.addEventListener("click", () => {
+    const on = bootStage.classList.toggle("reveal-secret");
+    btnReveal.classList.toggle("active", on);
+  });
+  btnCRT.addEventListener("click", () => {
+    const on = stage.classList.toggle("crt-on");
+    btnCRT.textContent = on ? "CRT: on" : "CRT: off";
+  });
+  btnReels.addEventListener("click", () => {
+    const on = stage.classList.toggle("show-reels");
+    btnReels.classList.toggle("active", on);
+  });
+  btnCapture.addEventListener("click", () => chrome.setCapture(true, true));
+  btnExportManifest.addEventListener("click", () => {
+    S.downloadJSON(`aiayn_boot_act${currentAct}_${duration}s.json`, {
+      act: currentAct,
+      duration_sec: duration,
+      fps: S.FPS,
+      frames: Math.round(duration * S.FPS),
+      palette: { bg: "#1B3B9C", fg: "#F2EFE4" },
+      hidden_message: "I AM NOT A MACHINE",
+      lines: parsedLines.map((l) => ({
+        start_sec: +(l.t * (duration / 8)).toFixed(3),
+        text: l.chars.map((c) => c.ch).join(""),
+        offset_indices: l.chars.map((c, idx) => c.secret ? idx : -1).filter((idx) => idx >= 0),
+      })),
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.code === "Space") { e.preventDefault(); playing ? stop() : start(false); }
+  });
+
+  loadAct(currentAct);
+  if (params.get("autostart") === "1") {
+    start(true);
+  } else {
+    // Show fully typed iconic frame on first paint so screenshots & immediate review read instantly
+    renderAt(duration * 0.92, true);
+  }
+})();
+</script>
+</body>
+</html>

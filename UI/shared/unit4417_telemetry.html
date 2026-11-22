@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNIT 4417 — Clean-Room Hardware Telemetry &amp; 27-Bead Kinematics Simulation</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  .bench-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1.25fr;
+    gap: 14px;
+    padding: 16px 18px 28px;
+    max-width: 1460px;
+    margin: 0 auto;
+  }
+  @media (max-width: 980px) { .bench-grid { grid-template-columns: 1fr; } }
+  .rig-card {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .rig-card h2 {
+    margin: 0;
+    font-family: var(--f-room);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    color: var(--t2-amber);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 8px;
+  }
+  canvas.sim-canvas {
+    width: 100%;
+    display: block;
+    background: #060910;
+    border: 1px solid #1E2942;
+    border-radius: 4px;
+  }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    font-family: var(--f-mon);
+    font-size: 12px;
+  }
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .stat-box {
+    background: #090E18;
+    border: 1px solid #1C263E;
+    border-radius: 4px;
+    padding: 7px 9px;
+    font-family: var(--f-mon);
+  }
+  .stat-box .lbl { font-size: 10px; color: var(--muted); letter-spacing: 0.06em; }
+  .stat-box .val { font-size: 14px; color: var(--paper); margin-top: 2px; }
+  .pill-status {
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-family: var(--f-mon);
+    font-size: 11px;
+    border: 1px solid var(--t1-red);
+    color: #F2B5AF;
+    background: rgba(168, 72, 63, 0.22);
+  }
+  .pill-status.off {
+    border-color: var(--t2-amber);
+    color: var(--t2-amber);
+    background: rgba(255, 176, 0, 0.14);
+  }
+  .gaze-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .bead-legend {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--f-mon);
+    font-size: 11px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+  <header class="studio-bar">
+    <div class="left">
+      <a class="studio-brand" href="../index.html">Unit 4417 studio</a>
+      <span class="studio-tag">Shared · hardware rig &amp; kinematics</span>
+      <span style="color:var(--muted)">Hero D clean-room telemetry rig</span>
+    </div>
+    <div class="right">
+      <button class="btn active" data-age="0">Age 0 · Act I (new)</button>
+      <button class="btn" data-age="1">Age 1 · Act II (scorch)</button>
+      <button class="btn" data-age="2">Age 2 · Act III (day 1,204)</button>
+      <button class="btn" id="btnExport">Export Blender curves JSON</button>
+    </div>
+  </header>
+
+  <main class="bench-grid">
+    <!-- LEFT: UNIT 4417 FULL CHASSIS TELEMETRY & SAFETY INTERLOCK -->
+    <section class="rig-card">
+      <h2>
+        <span>01 · CHASSIS TELEMETRY &amp; 12-BLADE COMPUTE CORE</span>
+        <span class="pill-status" id="badgePill">MONITOR LOCK: ENGAGED</span>
+      </h2>
+      <canvas id="chassisCanvas" class="sim-canvas" width="640" height="540"></canvas>
+      <div class="ctrl-row">
+        <button class="btn danger" id="btnToggleLock">Unclip red safety lock</button>
+        <label style="color:var(--muted)">CORE HEAT (0–8):
+          <input type="range" id="heatSlider" min="0" max="8" step="0.1" value="1.2">
+          <span id="heatVal" style="color:var(--t2-amber)">1.2</span>
+        </label>
+        <label style="color:var(--muted)">NECK TILT:
+          <input type="range" id="tiltSlider" min="-15" max="15" step="1" value="-15">
+          <span id="tiltVal">-15°</span>
+        </label>
+      </div>
+      <div>
+        <div style="font-family:var(--f-mon);font-size:11px;color:var(--muted);margin-bottom:6px">
+          OPTICAL GAZE SLIT SHAPE KEYS (Models/build/g0_robot.py):
+        </div>
+        <div class="gaze-grid" id="gazeButtons"></div>
+      </div>
+      <div class="stat-strip">
+        <div class="stat-box"><div class="lbl">MASS / BAIL</div><div class="val">28 KG · PLACED</div></div>
+        <div class="stat-box"><div class="lbl">COMPUTE CORE</div><div class="val" id="statBlades">12 BLADES · 34%</div></div>
+        <div class="stat-box"><div class="lbl">MOTOR / DRONE</div><div class="val">E4 330Hz · A3 220Hz</div></div>
+        <div class="stat-box"><div class="lbl">LOCOMOTION</div><div class="val" style="color:var(--t1-red)">SLED · NO WALK</div></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: 27-BEAD HAND & WHITE FLOWER CLOSING CURVE SIMULATION -->
+    <section class="rig-card">
+      <h2>
+        <span>02 · 27-BEAD TACTILE HAND &amp; 3.75s CLOSING CURVE</span>
+        <span style="font-family:var(--f-mon);font-size:12px;color:var(--t1-ice)" id="handPhase">HOLDING · 35% (4mm GAP)</span>
+      </h2>
+      <canvas id="handCanvas" class="sim-canvas" width="760" height="360"></canvas>
+      <canvas id="curveCanvas" class="sim-canvas" width="760" height="190"></canvas>
+
+      <div class="ctrl-row">
+        <button class="btn active" id="btnRunHand">Run 3.75s flower grip test</button>
+        <button class="btn" id="btnResetHand">Reset open</button>
+        <label style="color:var(--muted);flex:1;display:flex;align-items:center;gap:8px">
+          CLOSURE TIME (0.00–3.75s):
+          <input type="range" id="handScrub" min="0" max="3.75" step="0.01" value="0.50" style="flex:1">
+        </label>
+        <label style="color:var(--muted)">
+          <input type="checkbox" id="chkBeadSfx" checked> BEAD CLICKS
+        </label>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-box"><div class="lbl">CLOSURE</div><div class="val" id="stClosure">35.0%</div></div>
+        <div class="stat-box"><div class="lbl">BEADS COUNTED</div><div class="val" id="stBeads">9 / 27</div></div>
+        <div class="stat-box"><div class="lbl">STEM STATE</div><div class="val" id="stStem">INTACT (4mm GAP)</div></div>
+        <div class="stat-box"><div class="lbl">PALM TREMOR</div><div class="val" id="stTremor">0.12 G</div></div>
+      </div>
+      <div class="bead-legend">
+        <span>INDEX: 7 · MIDDLE: 7 · RING: 7 · THUMB: 6 = 27 BONES OF A HUMAN HAND</span>
+        <span>NO EASE-OUT: STOPS ONLY WHEN BEADS MEET</span>
+      </div>
+    </section>
+  </main>
+
+<script src="studio.js"></script>
+<script>
+(function () {
+  "use strict";
+  const S = window.AIAYNStudio;
+  const synth = new S.SynthVoice();
+
+  /* Exact spec from Models/_spec.json + Video Bible Tab 3 */
+  const HAND_SPEC = {
+    dur_s: 3.75,      // 2 bars @ 128 BPM
+    fast_to: 0.35,    // reaches 35% in first 0.50s
+    fast_s: 0.50,
+    stem_bend: 0.55,
+    stem_snap: 0.70,
+    digits: [
+      { name: "THUMB", beads: 6, angleBase: -0.58, len: 108 },
+      { name: "INDEX", beads: 7, angleBase: -0.22, len: 136 },
+      { name: "MIDDLE", beads: 7, angleBase: 0.04, len: 146 },
+      { name: "RING", beads: 7, angleBase: 0.30, len: 132 },
+    ],
+  };
+
+  function closureAt(t) {
+    if (t <= 0) return 0;
+    if (t <= HAND_SPEC.fast_s) return (t / HAND_SPEC.fast_s) * HAND_SPEC.fast_to;
+    if (t >= HAND_SPEC.dur_s) return 1.0;
+    const rem = (t - HAND_SPEC.fast_s) / (HAND_SPEC.dur_s - HAND_SPEC.fast_s);
+    return HAND_SPEC.fast_to + rem * (1.0 - HAND_SPEC.fast_to);
+  }
+
+  const AGE_PAL = [
+    { name: "ACT I · NEW", shell: "#C8CDD0", ply: "#C9A877", palm: "#D9B26A", bead: "#E9E4D4", scorch: 0, dust: 0, lock: true, blades: "12 BLADES · 34%" },
+    { name: "ACT II · SCORCH", shell: "#AEB4B8", ply: "#B89768", palm: "#C59C52", bead: "#E3DCBF", scorch: 0.85, dust: 0.15, lock: false, blades: "12 BLADES · FULL LOAD" },
+    { name: "ACT III · DAY 1,204", shell: "#9DA09A", ply: "#B8925A", palm: "#A9782F", bead: "#D9CDA3", scorch: 0.55, dust: 0.88, lock: false, blades: "12 BLADES · STANDBY A3" },
+  ];
+
+  const GAZE_STATES = ["point", "wide", "squint", "soft", "lift", "tilt", "gaze_L", "gaze_R"];
+
+  const state = {
+    age: 0,
+    locked: true,
+    heat: 1.2,
+    tiltDeg: -15,
+    gaze: "point",
+    handT: 0.50,
+    handRunning: false,
+    lastBeadCount: 9,
+    snappedPlayed: false,
+    smokeParticles: Array.from({ length: 28 }, (_, i) => ({
+      x: (i % 7) * 14 - 42,
+      y: Math.random() * 110,
+      r: 4 + Math.random() * 10,
+      vy: 14 + Math.random() * 24,
+      vx: (Math.random() - 0.5) * 10,
+      a: Math.random(),
+    })),
+  };
+
+  const cChassis = document.getElementById("chassisCanvas");
+  const ctxC = cChassis.getContext("2d");
+  const cHand = document.getElementById("handCanvas");
+  const ctxH = cHand.getContext("2d");
+  const cCurve = document.getElementById("curveCanvas");
+  const ctxK = cCurve.getContext("2d");
+
+  const badgePill = document.getElementById("badgePill");
+  const btnToggleLock = document.getElementById("btnToggleLock");
+  const heatSlider = document.getElementById("heatSlider");
+  const heatVal = document.getElementById("heatVal");
+  const tiltSlider = document.getElementById("tiltSlider");
+  const tiltVal = document.getElementById("tiltVal");
+  const statBlades = document.getElementById("statBlades");
+  const gazeButtons = document.getElementById("gazeButtons");
+
+  const handPhase = document.getElementById("handPhase");
+  const handScrub = document.getElementById("handScrub");
+  const btnRunHand = document.getElementById("btnRunHand");
+  const btnResetHand = document.getElementById("btnResetHand");
+  const chkBeadSfx = document.getElementById("chkBeadSfx");
+  const stClosure = document.getElementById("stClosure");
+  const stBeads = document.getElementById("stBeads");
+  const stStem = document.getElementById("stStem");
+  const stTremor = document.getElementById("stTremor");
+
+  GAZE_STATES.forEach((g) => {
+    const b = document.createElement("button");
+    b.className = "btn" + (g === state.gaze ? " active" : "");
+    b.textContent = g.toUpperCase();
+    b.onclick = () => {
+      state.gaze = g;
+      gazeButtons.querySelectorAll("button").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+    };
+    gazeButtons.appendChild(b);
+  });
+
+  function syncLockUI() {
+    badgePill.textContent = state.locked ? "Monitor lock: engaged" : "Safety lock: unclipped by user";
+    badgePill.classList.toggle("off", !state.locked);
+    btnToggleLock.textContent = state.locked ? "Unclip red safety lock" : "Re-clip red safety lock";
+  }
+
+  document.querySelectorAll("[data-age]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.age = Number(btn.dataset.age);
+      const pal = AGE_PAL[state.age];
+      state.locked = pal.lock;
+      state.heat = state.age === 1 ? 6.8 : state.age === 2 ? 0.8 : 1.2;
+      heatSlider.value = String(state.heat);
+      heatVal.textContent = state.heat.toFixed(1);
+      statBlades.textContent = pal.blades;
+      syncLockUI();
+      document.querySelectorAll("[data-age]").forEach((x) => x.classList.toggle("active", Number(x.dataset.age) === state.age));
+    });
+  });
+
+  btnToggleLock.addEventListener("click", () => {
+    state.locked = !state.locked;
+    syncLockUI();
+    synth.beep(state.locked ? 660 : 280, 0.08, 0.05);
+  });
+  heatSlider.addEventListener("input", () => {
+    state.heat = Number(heatSlider.value);
+    heatVal.textContent = state.heat.toFixed(1);
+  });
+  tiltSlider.addEventListener("input", () => {
+    state.tiltDeg = Number(tiltSlider.value);
+    tiltVal.textContent = `${state.tiltDeg}°`;
+  });
+
+  btnRunHand.addEventListener("click", () => {
+    if (state.handRunning) {
+      state.handRunning = false;
+      btnRunHand.textContent = "Run 3.75s flower grip test";
+    } else {
+      if (state.handT >= HAND_SPEC.dur_s - 0.02) {
+        state.handT = 0;
+        state.lastBeadCount = 0;
+        state.snappedPlayed = false;
+      }
+      state.handRunning = true;
+      btnRunHand.textContent = "Pause grip";
+    }
+  });
+  btnResetHand.addEventListener("click", () => {
+    state.handRunning = false;
+    state.handT = 0;
+    state.lastBeadCount = 0;
+    state.snappedPlayed = false;
+    handScrub.value = "0";
+    btnRunHand.textContent = "Run 3.75s flower grip test";
+  });
+  handScrub.addEventListener("input", () => {
+    state.handRunning = false;
+    btnRunHand.textContent = "Run 3.75s flower grip test";
+    state.handT = Number(handScrub.value);
+  });
+
+  document.getElementById("btnExport").addEventListener("click", () => {
+    const frames = [];
+    const totalFrames = Math.round(HAND_SPEC.dur_s * S.FPS);
+    for (let f = 0; f <= totalFrames; f++) {
+      const sec = f / S.FPS;
+      const c = closureAt(sec);
+      frames.push({
+        frame: f + 1,
+        sec: +sec.toFixed(4),
+        closure: +c.toFixed(4),
+        beads_engaged: Math.round(c * 27),
+        stem_state: c >= HAND_SPEC.stem_snap ? "snapped" : c >= HAND_SPEC.stem_bend ? "bending" : c >= 0.30 ? "held" : "open",
+      });
+    }
+    S.downloadJSON("unit4417_hand_curve_24fps.json", {
+      asset: "T0_CHR_Robot",
+      spec: HAND_SPEC,
+      age_variant: state.age,
+      safety_lock_engaged: state.locked,
+      heat: state.heat,
+      frames,
+    });
+  });
+
+  /* Draw UNIT 4417 Clean-Room Telemetry Rig Schematic (Front View, faithful to Hero D) */
+  function drawChassis(nowSec, dt) {
+    const W = cChassis.width, H = cChassis.height;
+    const pal = AGE_PAL[state.age];
+    ctxC.clearRect(0, 0, W, H);
+
+    // Architectural grid
+    ctxC.strokeStyle = "rgba(169,214,229,0.06)";
+    ctxC.lineWidth = 1;
+    for (let x = 0; x < W; x += 32) { ctxC.beginPath(); ctxC.moveTo(x, 0); ctxC.lineTo(x, H); ctxC.stroke(); }
+    for (let y = 0; y < H; y += 32) { ctxC.beginPath(); ctxC.moveTo(0, y); ctxC.lineTo(W, y); ctxC.stroke(); }
+
+    // Reference heights: Desk top 64cm, Seat 38cm
+    ctxC.strokeStyle = "rgba(169,214,229,0.28)";
+    ctxC.setLineDash([5, 5]);
+    ctxC.beginPath(); ctxC.moveTo(20, 326); ctxC.lineTo(W - 20, 326); ctxC.stroke();
+    ctxC.beginPath(); ctxC.moveTo(20, 444); ctxC.lineTo(W - 20, 444); ctxC.stroke();
+    ctxC.setLineDash([]);
+    ctxC.fillStyle = "#8FA3AD";
+    ctxC.font = "11px 'IBM Plex Mono', monospace";
+    ctxC.fillText("DESK TOP · 64 cm", 24, 320);
+    ctxC.fillText("CHAIR SEAT · 38 cm", 24, 438);
+    ctxC.fillText(`AGE ${state.age} // ${pal.name}`, 24, 24);
+
+    const cx = W * 0.5;
+
+    // Vent Smoke when heat > 2.5
+    if (state.heat > 2.2) {
+      const intensity = Math.min(1, (state.heat - 2.2) / 5.5);
+      state.smokeParticles.forEach((p) => {
+        p.y -= p.vy * dt * (0.6 + intensity);
+        p.x += p.vx * dt;
+        if (p.y < -120) { p.y = 20; p.x = (Math.random() - 0.5) * 90; }
+        ctxC.fillStyle = `rgba(140,143,145,${(0.18 * intensity * (1 - Math.abs(p.y) / 140)).toFixed(3)})`;
+        ctxC.beginPath();
+        ctxC.arc(cx + p.x, 260 + p.y, p.r * (1 + intensity * 0.6), 0, Math.PI * 2);
+        ctxC.fill();
+      });
+    }
+
+    // Cantilever Sled Legs (cannot walk)
+    ctxC.strokeStyle = "#232830";
+    ctxC.lineWidth = 10;
+    ctxC.lineJoin = "round";
+    for (const sx of [-1, 1]) {
+      ctxC.beginPath();
+      ctxC.moveTo(cx + sx * 42, 396);
+      ctxC.lineTo(cx + sx * 42, 488);
+      ctxC.lineTo(cx + sx * 18, 488);
+      ctxC.stroke();
+    }
+    ctxC.strokeStyle = "#8FA3AD";
+    ctxC.lineWidth = 3;
+    for (const sx of [-1, 1]) {
+      ctxC.beginPath();
+      ctxC.moveTo(cx + sx * 42, 396);
+      ctxC.lineTo(cx + sx * 42, 488);
+      ctxC.stroke();
+    }
+
+    // Orthopedic Truss Arms (Left mitt + Right 27-bead manipulator arm)
+    // Left arm (sage/ochre linkage + simple mitt)
+    ctxC.strokeStyle = "#6F7F72"; ctxC.lineWidth = 9;
+    ctxC.beginPath(); ctxC.moveTo(cx + 88, 226); ctxC.lineTo(cx + 108, 300); ctxC.lineTo(cx + 114, 372); ctxC.stroke();
+    ctxC.fillStyle = "#B87E2A"; ctxC.fillRect(cx + 104, 298, 12, 46);
+    ctxC.fillStyle = "#485058"; ctxC.fillRect(cx + 104, 372, 22, 32);
+
+    // Right arm (heavier adult-scale ISO wrist + 27-bead hand)
+    ctxC.strokeStyle = "#6F7F72"; ctxC.lineWidth = 10;
+    ctxC.beginPath(); ctxC.moveTo(cx - 88, 226); ctxC.lineTo(cx - 108, 300); ctxC.lineTo(cx - 112, 374); ctxC.stroke();
+    ctxC.fillStyle = "#B87E2A"; ctxC.fillRect(cx - 116, 240, 12, 48);
+    // ISO cyan coupler ring
+    ctxC.strokeStyle = "#19D3E6"; ctxC.lineWidth = 3;
+    ctxC.beginPath(); ctxC.moveTo(cx - 122, 372); ctxC.lineTo(cx - 102, 372); ctxC.stroke();
+    // Oversized right palm + bead rods
+    ctxC.fillStyle = pal.palm;
+    ctxC.fillRect(cx - 126, 376, 28, 34);
+    ctxC.fillStyle = pal.bead;
+    for (let f = 0; f < 4; f++) {
+      for (let b = 0; b < 5; b++) {
+        ctxC.beginPath();
+        ctxC.arc(cx - 124 + f * 7.5, 415 + b * 6, 2.3, 0, Math.PI * 2);
+        ctxC.fill();
+      }
+    }
+
+    // Abstract Orthopedic Torso Frame
+    ctxC.fillStyle = "#3E474C";
+    ctxC.fillRect(cx - 82, 212, 164, 184);
+    ctxC.strokeStyle = "#8FA3AD";
+    ctxC.lineWidth = 2;
+    ctxC.strokeRect(cx - 82, 212, 164, 184);
+
+    // Left Torso Flank: DRV / WEIGHTS Cartridge Bay + LEDs
+    ctxC.fillStyle = "#2A3138";
+    ctxC.fillRect(cx + 50, 244, 24, 64);
+    ctxC.fillStyle = "#D4A93A";
+    ctxC.fillRect(cx + 55, 250, 14, 40);
+    ctxC.fillStyle = "#3CFF8A";
+    ctxC.fillRect(cx + 55, 296, 5, 5);
+
+    // Right Torso Flank: Diagnostic Patch Panel (DB-25 / DIP switches)
+    ctxC.fillStyle = "#252B31";
+    ctxC.fillRect(cx - 74, 244, 24, 68);
+    ctxC.fillStyle = "#A8483F";
+    for (let d = 0; d < 4; d++) ctxC.fillRect(cx - 70 + d * 5, 294, 3, 7);
+
+    // Central Smoky Polycarbonate Bay: 12 Vertical Compute Blades
+    ctxC.fillStyle = "#0E131B";
+    ctxC.fillRect(cx - 42, 224, 84, 128);
+    const heatNorm = state.heat / 8.0;
+    for (let i = 0; i < 12; i++) {
+      const bx = cx - 37 + i * 6.4;
+      const pulse = 0.55 + 0.45 * Math.sin(nowSec * 3.5 + i * 0.6);
+      const isHot = heatNorm > 0.35;
+      ctxC.fillStyle = isHot
+        ? `rgba(255,${Math.round(176 - heatNorm * 95)},${Math.round(40 * (1 - heatNorm))},${0.35 + 0.65 * heatNorm * pulse})`
+        : `rgba(25,211,230,${0.25 + 0.55 * pulse})`;
+      ctxC.fillRect(bx, 228, 3.8, 120);
+    }
+    // Scorch halo along chest seams in Age 1 / 2
+    if (pal.scorch > 0 || heatNorm > 0.4) {
+      ctxC.strokeStyle = `rgba(255,176,0,${(heatNorm * 0.85).toFixed(2)})`;
+      ctxC.lineWidth = 2.5;
+      ctxC.strokeRect(cx - 42, 224, 84, 128);
+    }
+
+    // MONITOR Enamel Badge (or clean unfaded rectangle in Age 2)
+    if (state.locked) {
+      ctxC.fillStyle = "#A8483F";
+      ctxC.fillRect(cx - 26, 358, 52, 18);
+      ctxC.fillStyle = "#F2EFE4";
+      ctxC.font = "10px 'IBM Plex Mono', monospace";
+      ctxC.fillText("MONITOR", cx - 22, 371);
+    } else if (state.age === 2) {
+      ctxC.strokeStyle = "rgba(242,239,228,0.45)";
+      ctxC.strokeRect(cx - 26, 358, 52, 18);
+      ctxC.fillStyle = "rgba(242,239,228,0.35)";
+      ctxC.font = "9px 'IBM Plex Mono', monospace";
+      ctxC.fillText("UNFADED", cx - 22, 370);
+    }
+
+    // Gold Star on Left Shoulder (Age 0 crisp, Age 2 faded)
+    if (state.age !== 1) {
+      ctxC.fillStyle = state.age === 0 ? "#D4A93A" : "rgba(212,169,58,0.45)";
+      ctxC.font = "18px 'IBM Plex Mono', monospace";
+      ctxC.fillText("★", cx + 62, 222);
+    }
+
+    // Neck Bellows
+    ctxC.fillStyle = "#22252A";
+    ctxC.fillRect(cx - 18, 182, 36, 30);
+
+    // HEAD: Pale-Grey NEMA Junction Box with Tilt, C-Mount Camera Eye, Red Face Lock & Gaze Slit
+    ctxC.save();
+    ctxC.translate(cx, 178);
+    ctxC.rotate((state.tiltDeg * Math.PI) / 180);
+
+    // Box shell
+    ctxC.fillStyle = pal.shell;
+    ctxC.strokeStyle = "#485058";
+    ctxC.lineWidth = 2;
+    ctxC.beginPath();
+    ctxC.roundRect(-68, -112, 136, 108, 6);
+    ctxC.fill();
+    ctxC.stroke();
+
+    // Dust cap in Age 2
+    if (pal.dust > 0.2) {
+      ctxC.fillStyle = `rgba(181,174,159,${(pal.dust * 0.45).toFixed(2)})`;
+      ctxC.fillRect(-66, -112, 132, 10);
+    }
+
+    // 4 Corner Hex Bolts
+    ctxC.fillStyle = "#485058";
+    for (const [bx, by] of [[-58, -102], [58, -102], [-58, -14], [58, -14]]) {
+      ctxC.beginPath(); ctxC.arc(bx, by, 3.2, 0, Math.PI * 2); ctxC.fill();
+    }
+
+    // Recessed Dark Glass C-Mount Camera Eye (right side beside red lock)
+    ctxC.fillStyle = "#14161A";
+    ctxC.beginPath(); ctxC.arc(16, -64, 20, 0, Math.PI * 2); ctxC.fill();
+    ctxC.strokeStyle = "#5A616A"; ctxC.lineWidth = 2; ctxC.stroke();
+    ctxC.fillStyle = "#080C12";
+    ctxC.beginPath(); ctxC.arc(16, -64, 13, 0, Math.PI * 2); ctxC.fill();
+    // Subtle lens glint
+    ctxC.fillStyle = "rgba(169,214,229,0.55)";
+    ctxC.beginPath(); ctxC.arc(11, -69, 3.5, 0, Math.PI * 2); ctxC.fill();
+
+    // Red Anodized Face Safety Lockout Latch (adjacent to camera eye!)
+    ctxC.save();
+    ctxC.translate(48, -64);
+    if (!state.locked) ctxC.rotate(0.55); // hanging unclipped!
+    ctxC.fillStyle = "#C83B32";
+    ctxC.fillRect(-10, -22, 20, 44);
+    ctxC.fillStyle = "#22252A";
+    ctxC.fillRect(-4, -8, 8, 16);
+    ctxC.restore();
+
+    // Lower-left Optical Cursor Gaze Slit (expressive shape key preview + 0.9375s blink)
+    ctxC.fillStyle = "#0D1015";
+    ctxC.fillRect(-52, -34, 44, 13);
+    const blinkOn = Math.floor(nowSec / 0.9375) % 2 === 0 || state.gaze === "wide";
+    if (blinkOn) {
+      let sx = -30, sw = 18, sh = 4.5, sy = -27.5, rot = 0;
+      if (state.gaze === "point") { sw = 10; sh = 4; }
+      else if (state.gaze === "wide") { sw = 34; sh = 7; }
+      else if (state.gaze === "squint") { sw = 26; sh = 2; }
+      else if (state.gaze === "soft") { sw = 20; sh = 5; }
+      else if (state.gaze === "lift") { sy -= 2.5; sw = 22; }
+      else if (state.gaze === "tilt") { rot = -0.18; sw = 24; }
+      else if (state.gaze === "gaze_L") { sx -= 9; sw = 16; }
+      else if (state.gaze === "gaze_R") { sx += 9; sw = 16; }
+      ctxC.save();
+      ctxC.translate(sx, sy);
+      ctxC.rotate(rot);
+      ctxC.fillStyle = "#F2EFE4";
+      ctxC.shadowColor = "#F2EFE4";
+      ctxC.shadowBlur = 10;
+      ctxC.fillRect(-sw / 2, -sh / 2, sw, sh);
+      ctxC.restore();
+    }
+
+    ctxC.restore();
+
+    // Callout tags
+    ctxC.fillStyle = "#A9D6E5";
+    ctxC.font = "11px 'IBM Plex Mono', monospace";
+    ctxC.fillText("NEMA BOX + C-MOUNT EYE", cx + 82, 118);
+    ctxC.fillText(state.locked ? "RED LOCK: CLIPPED" : "RED LOCK: OPEN!", cx + 82, 134);
+    ctxC.fillText("12-BLADE CORE", cx + 96, 260);
+    ctxC.fillText("27-BEAD RIGHT HAND", 24, 400);
+  }
+
+  /* Draw 27-Bead Tactile Hand & White Daisy Stem Simulation */
+  function drawHand(nowSec) {
+    const W = cHand.width, H = cHand.height;
+    const pal = AGE_PAL[state.age];
+    const closure = closureAt(state.handT);
+    const beadsCount = Math.round(closure * 27);
+    const snapped = closure >= HAND_SPEC.stem_snap;
+    const bending = closure >= HAND_SPEC.stem_bend && !snapped;
+    const tremor = closure < 0.30 ? 0.04 : snapped ? 0.86 : 0.14 + (closure - 0.30) * 1.4;
+
+    stClosure.textContent = `${(closure * 100).toFixed(1)}%`;
+    stBeads.textContent = `${beadsCount} / 27`;
+    stStem.textContent = snapped ? "Snapped (70%)" : bending ? "Bending (55%+)" : closure >= 0.30 ? "HELD (4mm GAP)" : "Untouched";
+    stStem.style.color = snapped ? "var(--t3-led-red)" : bending ? "var(--t2-amber)" : "var(--t3-green)";
+    stTremor.textContent = `${tremor.toFixed(2)} G`;
+    handPhase.textContent = snapped
+      ? `CONTINUES CLOSING -> ${(closure * 100).toFixed(0)}% (NO STOP)`
+      : bending
+      ? `CONSTANT TORQUE · BENDING (${(closure * 100).toFixed(0)}%)`
+      : closure >= 0.30
+      ? `HOLDING · ${(closure * 100).toFixed(0)}% (4mm GAP)`
+      : `OPEN · WAITING PALM UP`;
+
+    if (state.handRunning && chkBeadSfx.checked) {
+      if (beadsCount > state.lastBeadCount && beadsCount % 3 === 0) {
+        synth.click(0.55, 1760 + beadsCount * 22); // counts in threes!
+      }
+      if (snapped && !state.snappedPlayed) {
+        state.snappedPlayed = true;
+        synth.beep(698.46, 0.28, 0.09, "triangle"); // off-beat F5 ding + stem snap
+        synth.click(1.0, 420);
+      }
+    }
+    state.lastBeadCount = beadsCount;
+
+    ctxH.clearRect(0, 0, W, H);
+    ctxH.strokeStyle = "rgba(169,214,229,0.06)";
+    for (let x = 0; x < W; x += 28) { ctxH.beginPath(); ctxH.moveTo(x, 0); ctxH.lineTo(x, H); ctxH.stroke(); }
+    for (let y = 0; y < H; y += 28) { ctxH.beginPath(); ctxH.moveTo(0, y); ctxH.lineTo(W, y); ctxH.stroke(); }
+
+    // Gum-Rubber Sensing Palm (Left side of canvas, horizontal manipulator view)
+    const palmX = 165, palmY = 205;
+    const vibX = (Math.sin(nowSec * 52) * tremor * 2.2);
+    const vibY = (Math.cos(nowSec * 61) * tremor * 2.2);
+
+    // ISO Wrist Coupler
+    ctxH.fillStyle = "#3A3A3C";
+    ctxH.fillRect(36, palmY - 30, 62, 60);
+    ctxH.fillStyle = "#19D3E6";
+    ctxH.fillRect(94, palmY - 32, 7, 64);
+
+    // Gum-Rubber Palm Plate + 7-Hole Acoustic Microphone Grille
+    ctxH.fillStyle = pal.palm;
+    ctxH.strokeStyle = "#3A3A3C";
+    ctxH.lineWidth = 3;
+    ctxH.beginPath();
+    ctxH.roundRect(102, palmY - 62, 118, 124, 10);
+    ctxH.fill();
+    ctxH.stroke();
+
+    ctxH.fillStyle = "#26272B";
+    const grillePts = [[0,0],[-18,0],[18,0],[-9,-15],[9,-15],[-9,15],[9,15]];
+    grillePts.forEach(([gx, gy]) => {
+      ctxH.beginPath();
+      ctxH.arc(palmX + gx, palmY + gy, 4.2, 0, Math.PI * 2);
+      ctxH.fill();
+    });
+
+    // White Flower resting in the groove between rods (at x=345)
+    const fx = 365 + vibX, fy = 195 + vibY;
+    ctxH.save();
+    ctxH.strokeStyle = "#5E8F8A";
+    ctxH.lineWidth = 4.5;
+    ctxH.lineCap = "round";
+    if (!snapped) {
+      const bendAmt = bending ? (closure - HAND_SPEC.stem_bend) / (HAND_SPEC.stem_snap - HAND_SPEC.stem_bend) * 26 : 0;
+      ctxH.beginPath();
+      ctxH.moveTo(fx, fy + 110);
+      ctxH.quadraticCurveTo(fx - bendAmt, fy + 30, fx + bendAmt * 0.5, fy - 76);
+      ctxH.stroke();
+      // White petals
+      drawFlowerHead(ctxH, fx + bendAmt * 0.5, fy - 80, bendAmt * 0.015);
+    } else {
+      // Lower snapped half
+      ctxH.beginPath();
+      ctxH.moveTo(fx, fy + 110);
+      ctxH.lineTo(fx - 12, fy + 12);
+      ctxH.stroke();
+      // Upper broken half tilted sharply away
+      const fall = Math.min(1, (closure - HAND_SPEC.stem_snap) / 0.30);
+      ctxH.save();
+      ctxH.translate(fx - 10, fy + 8);
+      ctxH.rotate(0.65 + fall * 0.72);
+      ctxH.beginPath();
+      ctxH.moveTo(0, 0);
+      ctxH.lineTo(0, -88);
+      ctxH.stroke();
+      drawFlowerHead(ctxH, 0, -92, 0);
+      ctxH.restore();
+      // Fracture flash marker
+      ctxH.fillStyle = "rgba(255,42,30,0.85)";
+      ctxH.font = "12px 'IBM Plex Mono', monospace";
+      ctxH.fillText("SNAP @ 70% [F5 DING]", fx + 24, fy + 16);
+    }
+    ctxH.restore();
+
+    // Draw 4 Articulated Steel Rods + 27 Bone-White Counting Beads
+    let globalBeadIdx = 0;
+    HAND_SPEC.digits.forEach((dg, di) => {
+      const isThumb = di === 0;
+      const baseX = isThumb ? 190 : 220;
+      const baseY = isThumb ? palmY - 62 : palmY - 46 + (di - 1) * 44;
+      const curl = closure * 1.18;
+      const a1 = isThumb ? (-0.65 + curl * 0.92) : (dg.angleBase * 0.35 - curl * 0.42);
+      const a2 = isThumb ? (a1 + curl * 0.65) : (a1 - curl * 0.78);
+      const L1 = dg.len * 0.56, L2 = dg.len * 0.44;
+      const jx = baseX + Math.cos(a1) * L1;
+      const jy = baseY + Math.sin(a1) * L1;
+      const tx = jx + Math.cos(a2) * L2;
+      const ty = jy + Math.sin(a2) * L2;
+
+      // Steel rod
+      ctxH.strokeStyle = "#8FA3AD";
+      ctxH.lineWidth = 4;
+      ctxH.beginPath(); ctxH.moveTo(baseX, baseY); ctxH.lineTo(jx, jy); ctxH.lineTo(tx, ty); ctxH.stroke();
+
+      // Beads distributed along segments, sliding smoothly with digit curl
+      for (let b = 0; b < dg.beads; b++) {
+        const frac = (b + 0.5) / dg.beads;
+        const segFrac = frac < 0.56 ? frac / 0.56 : (frac - 0.56) / 0.44;
+        const bx = frac < 0.56 ? baseX + (jx - baseX) * segFrac : jx + (tx - jx) * segFrac;
+        const by = frac < 0.56 ? baseY + (jy - baseY) * segFrac : jy + (ty - jy) * segFrac;
+        const active = globalBeadIdx < beadsCount;
+
+        ctxH.fillStyle = active ? "#FFB000" : pal.bead;
+        ctxH.strokeStyle = "#26272B";
+        ctxH.lineWidth = 1.5;
+        ctxH.beginPath();
+        ctxH.arc(bx, by, 6.2, 0, Math.PI * 2);
+        ctxH.fill();
+        ctxH.stroke();
+        globalBeadIdx++;
+      }
+
+      // Rubber ferrule fingertip (worn to steel on index in Age 2!)
+      const wornSteel = state.age === 2 && di === 1;
+      ctxH.fillStyle = wornSteel ? "#A8B0B6" : "#26272B";
+      ctxH.beginPath();
+      ctxH.arc(tx, ty, 7.5, 0, Math.PI * 2);
+      ctxH.fill();
+    });
+
+    // Right side HUD legend inside canvas
+    ctxH.fillStyle = "#8FA3AD";
+    ctxH.font = "11px 'IBM Plex Mono', monospace";
+    ctxH.fillText("TACTILE BEAD TELEMETRY (COUNT IN 3s)", 485, 32);
+    ctxH.fillStyle = "#F2EFE4";
+    ctxH.fillText(`TIME: ${state.handT.toFixed(2)}s / 3.75s`, 485, 52);
+    ctxH.fillText(`GAP:  ${Math.max(0, (1 - closure) * 18).toFixed(1)} mm`, 485, 70);
+    ctxH.fillStyle = snapped ? "#FF2A1E" : "#A9D6E5";
+    ctxH.fillText(snapped ? "\"Warm... shaking...\"" : "\"Hold my hand.\"", 485, 96);
+  }
+
+  function drawFlowerHead(ctx, x, y, rot) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.fillStyle = "#F4F7F7";
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.ellipse(Math.cos(a) * 11, Math.sin(a) * 11, 8, 4.5, a, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#D4A93A";
+    ctx.beginPath();
+    ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  /* Draw Exact Piecewise Linear Closure Curve + Threshold Markers */
+  function drawCurve() {
+    const W = cCurve.width, H = cCurve.height;
+    ctxK.clearRect(0, 0, W, H);
+    const padL = 54, padR = 24, padT = 22, padB = 30;
+    const pw = W - padL - padR, ph = H - padT - padB;
+
+    const tx = (s) => padL + (s / HAND_SPEC.dur_s) * pw;
+    const ty = (c) => padT + (1 - c) * ph;
+
+    // Grid & labels
+    ctxK.strokeStyle = "rgba(169,214,229,0.12)";
+    ctxK.lineWidth = 1;
+    [0, 0.35, 0.55, 0.70, 1.0].forEach((v) => {
+      const y = ty(v);
+      ctxK.beginPath(); ctxK.moveTo(padL, y); ctxK.lineTo(W - padR, y); ctxK.stroke();
+      ctxK.fillStyle = v === 0.70 ? "#FF2A1E" : v === 0.55 ? "#FFB000" : "#8FA3AD";
+      ctxK.font = "10px 'IBM Plex Mono', monospace";
+      ctxK.fillText(`${Math.round(v * 100)}%`, 12, y + 3);
+    });
+
+    // Exact closure polyline (sharp knee at 0.5s, straight linear line to 3.75s, zero ease-out)
+    ctxK.strokeStyle = "#19D3E6";
+    ctxK.lineWidth = 2.5;
+    ctxK.beginPath();
+    ctxK.moveTo(tx(0), ty(0));
+    ctxK.lineTo(tx(0.5), ty(0.35));
+    ctxK.lineTo(tx(3.75), ty(1.0));
+    ctxK.stroke();
+
+    // Key event vertical markers
+    const markers = [
+      { s: 0.50, c: 0.35, lbl: "HOLD 35% (0.50s)", col: "#3CFF8A" },
+      { s: 1.50, c: 0.55, lbl: "BEND 55%", col: "#FFB000" },
+      { s: 2.25, c: 0.70, lbl: "SNAP 70% (2.25s)", col: "#FF2A1E" },
+      { s: 3.75, c: 1.00, lbl: "100% BEADS MEET", col: "#F2EFE4" },
+    ];
+    markers.forEach((m) => {
+      const x = tx(m.s), y = ty(m.c);
+      ctxK.fillStyle = m.col;
+      ctxK.beginPath(); ctxK.arc(x, y, 4.5, 0, Math.PI * 2); ctxK.fill();
+      ctxK.font = "10px 'IBM Plex Mono', monospace";
+      ctxK.fillText(m.lbl, Math.min(x + 6, W - 125), y - 6);
+    });
+
+    // Live playhead
+    const curX = tx(state.handT), curY = ty(closureAt(state.handT));
+    ctxK.strokeStyle = "rgba(242,239,228,0.6)";
+    ctxK.setLineDash([3, 3]);
+    ctxK.beginPath(); ctxK.moveTo(curX, padT); ctxK.lineTo(curX, H - padB); ctxK.stroke();
+    ctxK.setLineDash([]);
+    ctxK.fillStyle = "#F2EFE4";
+    ctxK.beginPath(); ctxK.arc(curX, curY, 6, 0, Math.PI * 2); ctxK.fill();
+
+    ctxK.fillStyle = "#8FA3AD";
+    ctxK.font = "10px 'IBM Plex Mono', monospace";
+    ctxK.fillText("0.00s", padL, H - 10);
+    ctxK.fillText("1.875s (1 BAR @ 128 BPM)", tx(1.875) - 60, H - 10);
+    ctxK.fillText("3.75s (2 BARS)", W - padR - 86, H - 10);
+  }
+
+  let lastT = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.08, (now - lastT) / 1000);
+    lastT = now;
+    if (state.handRunning) {
+      state.handT += dt;
+      if (state.handT >= HAND_SPEC.dur_s) {
+        state.handT = HAND_SPEC.dur_s;
+        state.handRunning = false;
+        btnRunHand.textContent = "Run 3.75s flower grip test";
+      }
+      handScrub.value = state.handT.toFixed(2);
+    }
+    drawChassis(now / 1000, dt);
+    drawHand(now / 1000);
+    drawCurve();
+    requestAnimationFrame(frame);
+  }
+  syncLockUI();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

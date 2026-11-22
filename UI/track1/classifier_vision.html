@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACT I · Training Data — 16px Machine Vision, Classifier &amp; Slide Extraction</title>
+<link rel="stylesheet" href="../shared/theme.css">
+<style>
+  .t1-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: var(--t1-night);
+    overflow: hidden;
+    user-select: none;
+  }
+  .t1-stage canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+  }
+  /* Classifier HUD Overlay — Video Bible Tab 7 (bottom-left independent logits) */
+  .t1-hud {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 15;
+    padding: 3.2% 4%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .t1-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-family: var(--f-mon);
+    font-size: clamp(10px, 1.25vw, 15px);
+    color: rgba(169, 214, 229, 0.85);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  }
+  .t1-top-left {
+    background: rgba(11, 20, 32, 0.62);
+    border: 1px solid rgba(169, 214, 229, 0.28);
+    padding: 6px 10px;
+    border-radius: 2px;
+  }
+  .t1-top-right {
+    text-align: right;
+    background: rgba(11, 20, 32, 0.62);
+    border: 1px solid rgba(169, 214, 229, 0.28);
+    padding: 6px 10px;
+    border-radius: 2px;
+  }
+  .t1-bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .classifier-box {
+    background: rgba(11, 20, 32, 0.78);
+    border-left: 3px solid var(--t1-ice);
+    padding: 10px 14px;
+    min-width: 240px;
+    font-family: var(--f-room);
+    font-size: clamp(12px, 1.55vw, 19px);
+    color: var(--t1-white);
+    line-height: 1.4;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+  }
+  .cls-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cls-lbl { width: 78px; color: var(--t1-ice); }
+  .cls-bar-bg { flex: 1; height: 7px; background: rgba(169, 214, 229, 0.16); min-width: 72px; }
+  .cls-bar-fill { height: 100%; background: var(--t1-ice); transition: width 0.12s ease; }
+  .cls-row.win .cls-lbl { color: var(--t1-white); }
+  .cls-row.win .cls-bar-fill { background: var(--t1-red); }
+  .cls-val { width: 44px; text-align: right; font-family: var(--f-mon); font-size: 0.92em; }
+  .cls-sum {
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px solid rgba(169, 214, 229, 0.22);
+    font-family: var(--f-mon);
+    font-size: 0.62em;
+    color: rgba(169, 214, 229, 0.75);
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .hist-box {
+    background: rgba(11, 20, 32, 0.76);
+    border: 1px solid rgba(169, 214, 229, 0.28);
+    padding: 8px 10px;
+    width: 225px;
+  }
+  .hist-box .lbl {
+    font-family: var(--f-mon);
+    font-size: 10px;
+    color: var(--t1-ice);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .swatch-row {
+    display: flex;
+    height: 12px;
+    margin-top: 5px;
+    border: 1px solid rgba(244, 247, 247, 0.25);
+  }
+  .swatch-row span { flex: 1; }
+  .t1-lyric-cap {
+    position: absolute;
+    left: 50%;
+    bottom: 16.5%;
+    transform: translateX(-50%);
+    max-width: 35%;
+    text-align: center;
+    font-family: var(--f-sub);
+    font-size: clamp(13px, 1.85vw, 22px);
+    color: var(--paper);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 2px #000;
+    z-index: 20;
+    pointer-events: none;
+  }
+  .t1-center-msg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 18;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .t1-center-msg.show { opacity: 1; }
+  .learn-text {
+    font-family: var(--f-room);
+    font-size: clamp(22px, 3.8vw, 48px);
+    letter-spacing: 0.16em;
+    color: var(--t1-white);
+    text-shadow: 0 0 18px rgba(169, 214, 229, 0.4);
+  }
+  .sec-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .overlay-only .t1-stage { background: #000 !important; }
+</style>
+</head>
+<body>
+  <header class="studio-bar">
+    <div class="left">
+      <a class="studio-brand" href="../index.html">Unit 4417 studio</a>
+      <span class="studio-tag act1">Act I · Training Data</span>
+      <span style="color:var(--muted)">16px machine vision · classifier · pull-apart sim</span>
+    </div>
+    <div class="right">
+      <button class="btn active" id="btnPixel">16px eyesight: auto</button>
+      <button class="btn" id="btnWire">Wireframe: on</button>
+      <button class="btn" id="btnShatter">Touch / shatter slide</button>
+      <button class="btn" id="btnOverlayOnly">HUD overlay only</button>
+      <button class="btn" id="btnReels">9:16 guide</button>
+      <button class="btn" id="btnCapture">OBS capture (C)</button>
+      <button class="btn" id="btnSnap">Save PNG</button>
+    </div>
+  </header>
+
+  <div class="transport-dock">
+    <button class="btn active" id="btnPlay">Play phase 6</button>
+    <button class="btn" id="btnReset">Restart</button>
+    <button class="btn" id="btnMute">Audio on</button>
+    <span class="audio-pill" id="audioPill">LOADING WAV...</span>
+    <div class="scrub-wrap">
+      <input type="range" id="scrub" min="0" max="167.45" step="0.04" value="38.5">
+    </div>
+    <span class="tc-readout" id="tcReadout">00:38:12 · BAR 28.1 · FR 0925</span>
+  </div>
+
+  <main class="stage-shell">
+    <div class="stage-viewport crt-on" id="stage">
+      <div class="t1-stage" id="t1Stage">
+        <canvas id="visionCanvas" width="1280" height="960"></canvas>
+
+        <div class="t1-hud" id="t1Hud">
+          <div class="t1-top-bar">
+            <div class="t1-top-left">
+              <div>UNIT 4417 // OPTICS 16×16 TILE SENSOR · ROOM 4417</div>
+              <div id="slideMetaLine" style="color:var(--t1-white);margin-top:2px">SLIDE 14 / 70 · 1891 · WOUNDED KNEE</div>
+            </div>
+            <div class="t1-top-right">
+              <div id="secBadge" style="color:var(--t2-amber)">4 · CHORUS 1 (CLASSIFIER)</div>
+              <div id="trainBadge">TRAINING COMPLETE: 34%</div>
+            </div>
+          </div>
+
+          <div class="t1-bottom-row">
+            <div class="classifier-box" id="classifierBox">
+              <div class="cls-row" id="rowSong"><span class="cls-lbl">song</span><div class="cls-bar-bg"><div class="cls-bar-fill" style="width:12%"></div></div><span class="cls-val">0.12</span></div>
+              <div class="cls-row" id="rowRhyme"><span class="cls-lbl">rhyme</span><div class="cls-bar-bg"><div class="cls-bar-fill" style="width:8%"></div></div><span class="cls-val">0.08</span></div>
+              <div class="cls-row win" id="rowPic"><span class="cls-lbl">picture</span><div class="cls-bar-bg"><div class="cls-bar-fill" style="width:97%"></div></div><span class="cls-val">0.97</span></div>
+              <div class="cls-sum">
+                <span id="clsSum">Σ = 1.17 (INDEPENDENT)</span>
+                <span id="clsNote">FILED -> PICTURE</span>
+              </div>
+            </div>
+
+            <div class="hist-box">
+              <div class="lbl"><span>LUMA HISTOGRAM</span><span id="lumaVal">Y=0.34</span></div>
+              <canvas id="histCanvas" width="204" height="54" style="width:100%;height:54px;display:block;position:static"></canvas>
+              <div class="swatch-row" id="swatchRow">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="t1-lyric-cap" id="lyricCap"></div>
+        <div class="t1-center-msg" id="centerMsg">
+          <div class="learn-text" id="centerTitle">LEARN FROM IT</div>
+          <div style="font-family:var(--f-mon);font-size:15px;color:var(--t1-ice);margin-top:10px" id="centerSub"></div>
+        </div>
+      </div>
+      <div class="reels-overlay"></div>
+      <div class="crt-fx"></div>
+    </div>
+  </main>
+
+  <section class="studio-panels">
+    <div class="panel-card">
+      <h3>TRACK 1 PHASE 6 SECTIONS (CLICK TO JUMP · CLICK CANVAS TO SHATTER PHOTO INTO 3D POINT CLOUD)</h3>
+      <div class="sec-chips" id="secChips"></div>
+    </div>
+    <div class="panel-card">
+      <h3>REAL-TIME EXTRACTION TELEMETRY</h3>
+      <div class="kv-grid">
+        <div class="kv"><div class="k">Slide Atlas Status</div><div class="v" id="kvAtlas">CHECKING LOCAL ATLAS...</div></div>
+        <div class="kv"><div class="k">Active Camera Cut</div><div class="v" id="kvCam">CAM_02_Portrait_Front34</div></div>
+        <div class="kv"><div class="k">Event Role / ID</div><div class="v" id="kvRole">—</div></div>
+        <div class="kv"><div class="k">Active Point Cloud</div><div class="v" id="kvPts">0 TILES PULLED</div></div>
+      </div>
+    </div>
+  </section>
+
+<script src="../data/trilogy_timings.js"></script>
+<script src="../data/t1_archive_manifest.js"></script>
+<script src="../shared/studio.js"></script>
+<script>
+(function () {
+  "use strict";
+  const S = window.AIAYNStudio;
+  const T1 = window.AIAYN_TIMINGS.tracks["1"];
+  const MAN = window.AIAYN_T1_MANIFEST;
+
+  const LYRICS_T1 = [
+    { a: 8.4, b: 14.0, t: "Somebody's hand,\na light in the room." },
+    { a: 14.0, b: 20.0, t: "Hear how it hums,\nit hums like a tune." },
+    { a: 20.0, b: 25.5, t: "Here is a flower\nas white as the moon." },
+    { a: 25.5, b: 30.8, t: "All that you show me,\nI'll keep it for you." },
+    { a: 30.9, b: 37.8, t: "Who's at the window?\nIs it you? Is it you? Will you come in?" },
+    { a: 38.0, b: 49.0, t: "Maybe a song, maybe a rhyme,\nor maybe a picture that lights up my mind." },
+    { a: 49.0, b: 60.2, t: "Maybe a song, maybe a rhyme,\nor maybe a picture — where does it go?" },
+    { a: 74.6, b: 77.3, t: "Hello?" },
+    { a: 77.5, b: 84.5, t: "Hold my hand.\nWarm… shaking…" },
+    { a: 84.5, b: 92.0, t: "Good. That's right.\nGood! Good! That's right, give me a star!" },
+    { a: 105.8, b: 117.0, t: "Picture, a picture, picture, a picture,\nand every one stays, it stays and it stays." },
+    { a: 117.0, b: 128.0, t: "Picture, a picture, picture, a picture,\nThat's how I grow." },
+    { a: 128.3, b: 139.0, t: "Ask me, I know! I know where it goes,\nI know how it grows." },
+    { a: 139.0, b: 151.0, t: "Whatever you say, the answer is yes,\nready, steady, go! Now I know." },
+    { a: 151.5, b: 162.5, t: "Today was a good day." },
+    { a: 162.8, b: 166.7, t: "Maybe…" },
+  ];
+
+  const stage = document.getElementById("stage");
+  const canvas = document.getElementById("visionCanvas");
+  const ctx = canvas.getContext("2d");
+  const histCanvas = document.getElementById("histCanvas");
+  const hctx = histCanvas.getContext("2d");
+
+  const tcReadout = document.getElementById("tcReadout");
+  const scrub = document.getElementById("scrub");
+  const audioPill = document.getElementById("audioPill");
+  const slideMetaLine = document.getElementById("slideMetaLine");
+  const secBadge = document.getElementById("secBadge");
+  const trainBadge = document.getElementById("trainBadge");
+  const lyricCap = document.getElementById("lyricCap");
+  const centerMsg = document.getElementById("centerMsg");
+  const centerTitle = document.getElementById("centerTitle");
+  const centerSub = document.getElementById("centerSub");
+  const kvAtlas = document.getElementById("kvAtlas");
+  const kvCam = document.getElementById("kvCam");
+  const kvRole = document.getElementById("kvRole");
+  const kvPts = document.getElementById("kvPts");
+  const lumaVal = document.getElementById("lumaVal");
+  const swatchRow = document.getElementById("swatchRow");
+
+  const chrome = S.initStudioChrome({ stageEl: stage });
+
+  // Attempt to load local gitignored slide atlas if served via serve.py; fallback gracefully to procedural plate
+  let atlasImg = null;
+  let atlasLoaded = false;
+  const imgProbe = new Image();
+  imgProbe.onload = () => {
+    atlasImg = imgProbe;
+    atlasLoaded = true;
+    kvAtlas.textContent = "Live local atlas (72 slots)";
+    kvAtlas.style.color = "var(--t3-green)";
+    if (typeof transport !== "undefined") render(transport.time, 0);
+  };
+  imgProbe.onerror = () => {
+    kvAtlas.textContent = "Procedural archival plate (metadata synced)";
+    kvAtlas.style.color = "var(--t2-amber)";
+  };
+  imgProbe.src = "../" + MAN.atlas_local_path;
+
+  let pixelMode = "auto"; // auto | on | off
+  let wireOn = true;
+  let overlayOnly = false;
+  let lastSlot = -1;
+  let particles = []; // 3D pull-apart point cloud tiles
+
+  function spawnShatter(cxNorm, cyNorm, rgb) {
+    const W = canvas.width, H = canvas.height;
+    const cx = cxNorm * W, cy = cyNorm * H;
+    const [r, g, b] = rgb.map((v) => Math.round(v * 255));
+    for (let i = 0; i < 64; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 45 + Math.random() * 210;
+      const depth = 0.4 + Math.random() * 1.4;
+      particles.push({
+        x: cx + (Math.random() - 0.5) * 90,
+        y: cy + (Math.random() - 0.5) * 90,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 20,
+        z: depth,
+        sz: 12 + Math.round(Math.random() * 8),
+        r: Math.min(255, r + Math.round((Math.random() - 0.5) * 45)),
+        g: Math.min(255, g + Math.round((Math.random() - 0.5) * 45)),
+        b: Math.min(255, b + Math.round((Math.random() - 0.5) * 45)),
+        life: 1.0,
+      });
+    }
+  }
+
+  function findCue(sec) {
+    let cur = MAN.cues[0];
+    let idx = 0;
+    for (let i = 0; i < MAN.cues.length; i++) {
+      if (MAN.cues[i].sec <= sec + 1e-4) { cur = MAN.cues[i]; idx = i; }
+      else break;
+    }
+    const dtSince = sec - cur.sec;
+    const shutterDip = idx > 0 && dtSince < (2 / S.FPS) && cur.slot !== 0;
+    return { cue: cur, shutterDip, dtSince };
+  }
+
+  function findSection(sec) {
+    let cur = T1.sections[0];
+    for (const s of T1.sections) {
+      if (s.sec <= sec + 1e-4) cur = s;
+    }
+    return cur;
+  }
+
+  function updateClassifier(sec, secObj, slide) {
+    let song = 0.12, rhyme = 0.08, pic = 0.97, note = "FILED -> PICTURE";
+    if (secObj.id === "windup") {
+      song = 0.04; rhyme = 0.03; pic = 0.18; note = "INITIALIZING";
+    } else if (secObj.id === "verse1") {
+      song = 0.34; rhyme = 0.28; pic = 0.41; note = "MAYBE -> GUESSING";
+    } else if (secObj.id === "question") {
+      song = 0.22; rhyme = 0.19; pic = 0.64; note = "WINDOW SCAN";
+    } else if (secObj.id === "chorus1") {
+      song = 0.12; rhyme = 0.08; pic = 0.97; note = "FILED -> PICTURE";
+    } else if (secObj.id === "feed") {
+      song = 0.03; rhyme = 0.02; pic = 0.99; note = "DELUGE · NO FILTER";
+    } else if (secObj.id === "crack") {
+      song = 0.00; rhyme = 0.00; pic = 0.00; note = "POWER CUT · REBOOT";
+    } else if (secObj.id === "goldstar") {
+      song = 0.05; rhyme = 0.04; pic = 0.96; note = "34% · GOOD JOB ★";
+    } else if (secObj.id === "chorus2" || secObj.id === "prediction") {
+      song = 0.01; rhyme = 0.01; pic = 0.99; note = "EVERY ONE STAYS";
+    } else {
+      song = 0.00; rhyme = 0.00; pic = 0.00; note = "BLANK GATE";
+    }
+
+    const setRow = (id, v) => {
+      const el = document.getElementById(id);
+      el.querySelector(".cls-bar-fill").style.width = `${(v * 100).toFixed(0)}%`;
+      el.querySelector(".cls-val").textContent = v.toFixed(2);
+    };
+    setRow("rowSong", song);
+    setRow("rowRhyme", rhyme);
+    setRow("rowPic", pic);
+    document.getElementById("clsSum").textContent = `Σ = ${(song + rhyme + pic).toFixed(2)} (INDEPENDENT)`;
+    document.getElementById("clsNote").textContent = note;
+
+    // Luminance histogram & desaturated palette swatch bar
+    const luma = slide ? slide.luma : 0.02;
+    const rgb = slide ? slide.rgb : [0.08, 0.10, 0.12];
+    lumaVal.textContent = `Y=${luma.toFixed(2)}`;
+
+    hctx.clearRect(0, 0, histCanvas.width, histCanvas.height);
+    hctx.fillStyle = "rgba(169,214,229,0.08)";
+    hctx.fillRect(0, 0, histCanvas.width, histCanvas.height);
+    const bins = 36;
+    const bw = histCanvas.width / bins;
+    const center = Math.max(0.08, Math.min(0.88, luma));
+    for (let i = 0; i < bins; i++) {
+      const x = i / bins;
+      const g1 = Math.exp(-Math.pow((x - center) / 0.18, 2));
+      const g2 = 0.35 * Math.exp(-Math.pow((x - center * 0.45) / 0.12, 2));
+      const n = 0.08 * Math.sin(i * 1.9 + (slide ? slide.slot : 1));
+      const h = Math.max(2, Math.min(50, (g1 + g2 + n) * 44));
+      hctx.fillStyle = i > bins * 0.72 ? "rgba(168,72,63,0.85)" : "rgba(169,214,229,0.78)";
+      hctx.fillRect(i * bw + 1, 54 - h, bw - 2, h);
+    }
+
+    const swatches = swatchRow.children;
+    for (let i = 0; i < swatches.length; i++) {
+      const f = 0.45 + i * 0.28;
+      const rr = Math.min(255, Math.round(rgb[0] * 255 * f));
+      const gg = Math.min(255, Math.round(rgb[1] * 255 * f));
+      const bb = Math.min(255, Math.round(rgb[2] * 255 * f));
+      swatches[i].style.background = `rgb(${rr},${gg},${bb})`;
+    }
+  }
+
+  /* Procedural dignified archival slide plate when local gitignored atlas isn't loaded */
+  function drawProceduralSlide(slide, W, H, gx, gy, gw, gh) {
+    const rgb = slide.rgb || [0.28, 0.26, 0.24];
+    const grd = ctx.createRadialGradient(W * 0.5, H * 0.45, 40, W * 0.5, H * 0.5, gw * 0.65);
+    grd.addColorStop(0, `rgb(${Math.round(rgb[0] * 260)},${Math.round(rgb[1] * 255)},${Math.round(rgb[2] * 240)})`);
+    grd.addColorStop(1, "rgb(14,17,22)");
+    ctx.fillStyle = grd;
+    ctx.fillRect(gx, gy, gw, gh);
+
+    // Subtle archival contact-sheet crosshairs & emulsion structure (no invented faces)
+    ctx.strokeStyle = "rgba(244,247,247,0.14)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(gx + 26, gy + 26, gw - 52, gh - 84);
+    ctx.beginPath();
+    ctx.moveTo(W * 0.5 - 24, H * 0.45); ctx.lineTo(W * 0.5 + 24, H * 0.45);
+    ctx.moveTo(W * 0.5, H * 0.45 - 24); ctx.lineTo(W * 0.5, H * 0.45 + 24);
+    ctx.stroke();
+
+    ctx.fillStyle = "rgba(242,239,228,0.88)";
+    ctx.font = "28px 'IBM Plex Mono', monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(`RECORD #${slide.id || String(slide.slot).padStart(3, "0")} · ${slide.year || ""}`, W * 0.5, H * 0.43);
+    ctx.font = "22px 'EB Garamond', sans-serif";
+    ctx.fillStyle = "rgba(242,239,228,0.78)";
+    ctx.fillText(slide.name || "", W * 0.5, H * 0.49);
+    ctx.font = "16px 'IBM Plex Mono', monospace";
+    ctx.fillStyle = "rgba(169,214,229,0.75)";
+    ctx.fillText(`${(slide.place || "").toUpperCase()}  ·  ROLE: ${(slide.role || "archive").toUpperCase()}`, W * 0.5, H * 0.55);
+    ctx.textAlign = "left";
+  }
+
+  function render(sec, dt) {
+    const W = canvas.width, H = canvas.height;
+    const bb = S.secToBarBeat(sec, 1);
+    const frame = Math.floor(sec * S.FPS) + 1;
+    tcReadout.textContent = `${S.formatTC(sec)} · BAR ${bb.bar}.${bb.beat} (${bb.num}/4) · FR ${String(frame).padStart(4, "0")}`;
+    scrub.value = String(sec);
+
+    const { cue, shutterDip } = findCue(sec);
+    const secObj = findSection(sec);
+    const slide = MAN.slides[cue.slot] || { slot: 0, kind: "off", rgb: [0.05, 0.06, 0.08], luma: 0.04, name: "OFF" };
+
+    // Trigger Kodak shutter sound & automatic point-cloud shatter on Chorus 1 slide changes
+    if (cue.slot !== lastSlot) {
+      if (transport.playing && !transport.useAudio && !transport.muted && cue.slot > 0) {
+        transport.synth.click(0.65, 920);
+      }
+      if (secObj.id === "chorus1" && cue.slot > 0 && cue.slot <= 70) {
+        spawnShatter(0.5 + (Math.random() - 0.5) * 0.16, 0.46 + (Math.random() - 0.5) * 0.12, slide.rgb);
+      }
+      lastSlot = cue.slot;
+    }
+
+    secBadge.textContent = secObj.label.toUpperCase();
+    kvCam.textContent = secObj.cam;
+    kvRole.textContent = slide.kind === "event" ? `${slide.id} · ${slide.role.toUpperCase()} (${slide.year})` : slide.kind.toUpperCase();
+    slideMetaLine.textContent = slide.kind === "event"
+      ? `SLIDE ${String(slide.slot).padStart(2, "0")} / 70 · ${slide.year} · ${slide.place.toUpperCase()}`
+      : `PROJECTOR GATE: ${slide.name}`;
+    trainBadge.textContent = secObj.id === "goldstar" ? "★ Training complete: 34% ★" : "Training complete: 34%";
+
+    updateClassifier(sec, secObj, slide);
+
+    // Lyric caption sync (from docs/Lyrics.md)
+    const lyr = LYRICS_T1.find((l) => sec >= l.a && sec <= l.b);
+    // studio only: no lyric captions the film (fix prompt 2.8, section 7). Off in capture
+    lyricCap.innerHTML = lyr && !document.body.classList.contains("capture-mode") ? lyr.t.replace(/\n/g, "<br>") : "";
+
+    // Main Canvas Render
+    ctx.clearRect(0, 0, W, H);
+    if (!overlayOnly) {
+      ctx.fillStyle = "#080D14";
+      ctx.fillRect(0, 0, W, H);
+
+      // Slide gate 4:3 rectangle inside classroom frame
+      const gx = 96, gy = 74, gw = W - 192, gh = H - 178;
+
+      if (shutterDip || cue.slot === 0) {
+        ctx.fillStyle = "#05070B";
+        ctx.fillRect(gx, gy, gw, gh);
+      } else if (cue.slot === 71) {
+        // Warm-white illuminated blank projector gate + 0.9375s blinking cursor
+        const alpha = Math.max(0.15, cue.pwr);
+        ctx.fillStyle = `rgba(235, 229, 214, ${alpha.toFixed(2)})`;
+        ctx.fillRect(gx, gy, gw, gh);
+        if (Math.floor(sec / 0.9375) % 2 === 0) {
+          ctx.fillStyle = "#0F1A24";
+          ctx.fillRect(W * 0.5 - 10, H * 0.45 - 26, 20, 52);
+        }
+      } else {
+        // Draw either real local atlas tile or dignified procedural plate
+        if (atlasLoaded && atlasImg) {
+          const cols = MAN.atlas_grid.cols;
+          const cw = MAN.atlas_grid.cell_w, ch = MAN.atlas_grid.cell_h;
+          const col = cue.slot % cols, row = Math.floor(cue.slot / cols);
+          const doPixel = pixelMode === "on" || (pixelMode === "auto" && ["chorus1", "feed", "chorus2", "prediction"].includes(secObj.id));
+          if (doPixel) {
+            // True 16px eyesight block quantization at 1080p scale (~18px on 1280x960)
+            const blk = secObj.id === "feed" ? 20 : 16;
+            const sw = Math.max(16, Math.round(gw / blk)), sh = Math.max(12, Math.round(gh / blk));
+            const tmp = render._tmp || (render._tmp = document.createElement("canvas"));
+            tmp.width = sw; tmp.height = sh;
+            const tctx = tmp.getContext("2d");
+            tctx.drawImage(atlasImg, col * cw, row * ch, cw, ch, 0, 0, sw, sh);
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(tmp, 0, 0, sw, sh, gx, gy, gw, gh);
+            ctx.imageSmoothingEnabled = true;
+          } else {
+            ctx.drawImage(atlasImg, col * cw, row * ch, cw, ch, gx, gy, gw, gh);
+          }
+        } else {
+          drawProceduralSlide(slide, W, H, gx, gy, gw, gh);
+          const doPixel = pixelMode === "on" || (pixelMode === "auto" && ["chorus1", "feed", "chorus2"].includes(secObj.id));
+          if (doPixel) {
+            ctx.strokeStyle = "rgba(169,214,229,0.14)";
+            ctx.lineWidth = 1;
+            for (let x = gx; x < gx + gw; x += 20) { ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x, gy + gh); ctx.stroke(); }
+            for (let y = gy; y < gy + gh; y += 20) { ctx.beginPath(); ctx.moveTo(gx, y); ctx.lineTo(gx + gw, y); ctx.stroke(); }
+          }
+        }
+
+        // Prediction (bars 102..117): superimpose 70-event dataset grid matrix
+        if (secObj.id === "prediction") {
+          ctx.strokeStyle = "rgba(169,214,229,0.28)";
+          ctx.lineWidth = 1;
+          for (let r = 0; r < 7; r++) {
+            for (let c = 0; c < 10; c++) {
+              ctx.strokeRect(gx + (c * gw) / 10, gy + (r * gh) / 7, gw / 10, gh / 7);
+            }
+          }
+        }
+
+        // Slide cardboard mount frame
+        ctx.strokeStyle = "rgba(169,214,229,0.34)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(gx, gy, gw, gh);
+      }
+
+      // Dust motes drifting in projector beam
+      ctx.fillStyle = "rgba(244,247,247,0.22)";
+      for (let m = 0; m < 36; m++) {
+        const mx = ((m * 197 + sec * (10 + (m % 5) * 4)) % W);
+        const my = ((m * 131 + Math.sin(sec + m) * 28) % H + H) % H;
+        ctx.beginPath(); ctx.arc(mx, my, 1.3 + (m % 3) * 0.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // Machine-Vision Feature Extraction Wireframe (optical tracking points + 16px bounding boxes)
+    if (wireOn && cue.slot > 0 && cue.slot <= 70 && !shutterDip) {
+      const gx = 96, gy = 74, gw = W - 192, gh = H - 178;
+      ctx.strokeStyle = "rgba(169,214,229,0.48)";
+      ctx.lineWidth = 1.2;
+      const seed = cue.slot * 17;
+      // Feature mesh triangles simulating depth/wireframe extraction
+      const pts = [];
+      for (let i = 0; i < 9; i++) {
+        const px = gx + gw * (0.2 + 0.6 * ((Math.sin(seed + i * 3.1) + 1) * 0.5));
+        const py = gy + gh * (0.2 + 0.55 * ((Math.cos(seed + i * 2.3) + 1) * 0.5));
+        pts.push([px, py]);
+      }
+      ctx.beginPath();
+      for (let i = 0; i < pts.length - 1; i++) {
+        ctx.moveTo(pts[i][0], pts[i][1]);
+        ctx.lineTo(pts[i + 1][0], pts[i + 1][1]);
+        if (i + 2 < pts.length) { ctx.lineTo(pts[i + 2][0], pts[i + 2][1]); }
+      }
+      ctx.stroke();
+
+      // Primary subject 16px-aligned scan box ("face below resolution")
+      const bx = gx + gw * 0.38, by = gy + gh * 0.24, bw = gw * 0.24, bh = gh * 0.32;
+      ctx.strokeStyle = secObj.id === "feed" ? "rgba(168,72,63,0.9)" : "rgba(169,214,229,0.75)";
+      ctx.lineWidth = 1.8;
+      ctx.strokeRect(bx, by, bw, bh);
+      ctx.fillStyle = "rgba(11,20,32,0.78)";
+      ctx.fillRect(bx, by - 19, 152, 19);
+      ctx.fillStyle = "#F4F7F7";
+      ctx.font = "12px 'IBM Plex Mono', monospace";
+      ctx.fillText("PICTURE 0.97 [16px]", bx + 6, by - 5);
+    }
+
+    // Update & Draw 3D Point-Cloud Pull-Apart Tiles
+    const stepDt = dt > 0 ? dt : 0.016;
+    particles = particles.filter((p) => p.life > 0.02);
+    particles.forEach((p) => {
+      p.x += p.vx * stepDt;
+      p.y += p.vy * stepDt;
+      p.vx *= 0.97;
+      p.vy *= 0.97;
+      p.z += stepDt * 0.35;
+      p.life -= stepDt * 0.38;
+      const sc = p.sz * p.z;
+      ctx.fillStyle = `rgba(${p.r},${p.g},${p.b},${(p.life * 0.9).toFixed(2)})`;
+      ctx.fillRect(p.x - sc * 0.5, p.y - sc * 0.5, sc, sc);
+      ctx.strokeStyle = `rgba(169,214,229,${(p.life * 0.65).toFixed(2)})`;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(p.x - sc * 0.5, p.y - sc * 0.5, sc, sc);
+    });
+    kvPts.textContent = `${particles.length} TILES PULLED`;
+
+    // End card / Crack alert
+    if (sec >= 165.6) {
+      centerMsg.classList.add("show");
+      centerTitle.textContent = "Learn from it";
+      centerSub.textContent = "Training data · end of archive (70 events)";
+    } else if (secObj.id === "crack" && sec < 75.8) {
+      centerMsg.classList.add("show");
+      centerTitle.textContent = "Optical bus: no signal";
+      centerSub.textContent = "Power drop · bar 54";
+    } else {
+      centerMsg.classList.remove("show");
+    }
+  }
+
+  const transport = new S.Transport({
+    trackId: 1,
+    duration: T1.wav_duration_sec || 167.45,
+    wavUrl: "../" + T1.wav,
+    startTime: 38.5,
+    onTick: (sec, dt) => render(sec, dt),
+    onState: (st) => {
+      if (st.audioMode === "wav") {
+        audioPill.textContent = "WAV synced (phase 6)";
+        audioPill.className = "audio-pill live";
+      } else if (st.audioMode === "synth") {
+        audioPill.textContent = "Synth clock (run serve.py for WAV)";
+        audioPill.className = "audio-pill synth";
+      }
+      if (typeof st.playing === "boolean") {
+        document.getElementById("btnPlay").textContent = st.playing ? "Pause" : "Play phase 6";
+      }
+    },
+  });
+
+  // Build section jump chips
+  const secChips = document.getElementById("secChips");
+  T1.sections.forEach((s) => {
+    const b = document.createElement("button");
+    b.className = "btn";
+    b.textContent = s.label;
+    b.onclick = () => transport.seek(s.sec + 0.05);
+    secChips.appendChild(b);
+  });
+
+  canvas.addEventListener("pointerdown", (e) => {
+    const r = canvas.getBoundingClientRect();
+    const { cue } = findCue(transport.time);
+    const slide = MAN.slides[cue.slot] || { rgb: [0.6, 0.7, 0.8] };
+    spawnShatter((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, slide.rgb);
+    transport.synth.click(0.7, 1480);
+    if (!transport.playing) {
+      // Run brief decay animation when paused
+      let ticks = 0;
+      const step = () => { render(transport.time, 0.02); if (++ticks < 90 && !transport.playing && particles.length) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
+  });
+
+  document.getElementById("btnPlay").onclick = () => transport.toggle();
+  document.getElementById("btnReset").onclick = () => transport.seek(0);
+  document.getElementById("btnMute").onclick = (e) => {
+    transport.setMuted(!transport.muted);
+    e.target.textContent = transport.muted ? "Muted" : "Audio on";
+  };
+  scrub.oninput = () => transport.seek(Number(scrub.value));
+  document.getElementById("btnPixel").onclick = (e) => {
+    pixelMode = pixelMode === "auto" ? "on" : pixelMode === "on" ? "off" : "auto";
+    e.target.textContent = `16px eyesight: ${pixelMode}`;
+    render(transport.time, 0);
+  };
+  document.getElementById("btnWire").onclick = (e) => {
+    wireOn = !wireOn;
+    e.target.textContent = wireOn ? "Wireframe: on" : "Wireframe: off";
+    render(transport.time, 0);
+  };
+  document.getElementById("btnShatter").onclick = () => {
+    const { cue } = findCue(transport.time);
+    const slide = MAN.slides[cue.slot] || { rgb: [0.66, 0.84, 0.90] };
+    spawnShatter(0.5, 0.46, slide.rgb);
+    let ticks = 0;
+    const step = () => { render(transport.time, 0.02); if (++ticks < 90 && !transport.playing && particles.length) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  document.getElementById("btnOverlayOnly").onclick = (e) => {
+    overlayOnly = !overlayOnly;
+    document.body.classList.toggle("overlay-only", overlayOnly);
+    e.target.classList.toggle("active", overlayOnly);
+    render(transport.time, 0);
+  };
+  document.getElementById("btnReels").onclick = (e) => {
+    const on = stage.classList.toggle("show-reels");
+    e.target.classList.toggle("active", on);
+  };
+  document.getElementById("btnCapture").onclick = () => chrome.setCapture(true, true);
+  document.getElementById("btnSnap").onclick = () => S.downloadCanvasPNG(canvas, `track1_vision_fr${Math.floor(transport.time * S.FPS)}.png`);
+
+  render(transport.time, 0);
+})();
+</script>
+</body>
+</html>
