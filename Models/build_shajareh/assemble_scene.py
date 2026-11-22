@@ -42,7 +42,7 @@ from build_neighbourhood import (
 from build_launch import build_launch_scene
 from build_epic_shots import build_both_epic_scenes
 
-EXPORT_DIR = os.path.join(os.path.dirname(os.path.dirname(HERE)), '2', 'Shajareh_Camera_Shots')
+EXPORT_DIR = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'video', 'shajareh', 'camera_shots')
 
 
 def rocket_matrix(pos, fwd, roll_deg=0.0):

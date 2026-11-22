@@ -9,12 +9,14 @@ E major → F major lift, 128 BPM, the album centerpiece.
   - `AIAYN_Track2_v7.ardour` — **Last snapshot opened and saved in Ardour** (and listed in `instant.xml`).
   - `export/session.wav` — Bounced from **v7**.
   - [`Track2_Ardour/README_Track2_session.md`](Track2_Ardour/README_Track2_session.md) — Session-specific notes and quirks.
-- [`Track2_Videography.md`](Track2_Videography.md) — **The film plan for Track 2, re-timed to the v8 markers** (beat sheet, sync frames, light, what each surface shows, open decisions). Supersedes the Video Bible's Tab 6 beat sheet from bar 45 on.
-- [`Simulations/`](Simulations/) — **The Nerd Cut**: ten interactive rooms (one per section) built from GPT-2 small running on the command, plus `00_the_night.html`, a whole-song previz that plays against the bounce. Open `Simulations/index.html`. See [`Simulations/README.md`](Simulations/README.md) and [`Simulations/THOUGHTS.md`](Simulations/THOUGHTS.md).
-- [`../docs/Track2_Direction.md`](../docs/Track2_Direction.md) — *The letter, the night, the gap*: replaces the typed command everywhere it appears. Read it alongside `Track2_Videography.md`.
-- [`Shajareh_Camera_Shots/`](Shajareh_Camera_Shots/README.md) — 16 stills plus a contact sheet, rendered from `../Models/Shajareh_Tayyebeh_Strike.blend` by `../Models/build_shajareh/assemble_scene.py`. `Simulations/_build/map_sweep.py` reads `14_Ref1_Satellite_Aftermath.png` from here.
-- [`Shajareh_Video_Shots/`](Shajareh_Video_Shots/README.md) — 11 MP4s (`00_MASTER_REEL_Edited_Sequence.mp4` plus 10 shots), rendered from the same `.blend` by `../Models/build_shajareh/render_video_shots.py` and `render_epic_videos.py`.
 - [`Track2_Blueprint/`](Track2_Blueprint/) — Early arrangement blueprint (`STEP_B_music.md`, `STEP_C_lyrics.md`), MIDI parts (`midi/`), `mockup_GM_rough.wav`, and Lua/Python generators (`src/`). (`STEP_A_blueprint.md` lives in [`../_analysis/track2/`](../_analysis/track2/).)
+
+## Companion visual & direction folders
+
+- [`../docs/direction/Track2_Videography.md`](../docs/direction/Track2_Videography.md) — Film plan re-timed to v8 markers.
+- [`../docs/direction/Track2_Direction.md`](../docs/direction/Track2_Direction.md) — *The letter, the night, the gap*.
+- [`../screens/simulations/`](../screens/simulations/README.md) — **The Nerd Cut** (10 GPT-2 rooms + `00_the_night.html` previz).
+- [`../video/shajareh/`](../video/README.md) — Shajareh Tayyebeh stills (`camera_shots/`) and MP4s (`video_shots/`), rendered from [`../Models/Shajareh_Tayyebeh_Strike.blend`](../Models/Shajareh_Tayyebeh_Strike.blend).
 
 ## Warnings
 

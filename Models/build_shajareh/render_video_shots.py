@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Render all 8 clean 24fps H.264 cinema video shots (.mp4) from Models/Shajareh_Tayyebeh_Strike.blend
-directly into 2/Shajareh_Video_Shots/ using headless Blender 5.2 EEVEE + AgX + ffmpeg mastering.
+directly into video/shajareh/video_shots/ using headless Blender 5.2 EEVEE + AgX + ffmpeg mastering.
 
 Leaves Models/Shajareh_Tayyebeh_Strike.blend completely untouched (Cycles 2.5K master preset intact).
 """
@@ -17,7 +17,7 @@ from mathutils import Vector as V
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 BLEND = os.path.join(REPO, 'Models', 'Shajareh_Tayyebeh_Strike.blend')
-OUT_DIR = os.path.join(REPO, '2', 'Shajareh_Video_Shots')
+OUT_DIR = os.path.join(REPO, 'video', 'shajareh', 'video_shots')
 TMP_ROOT = '/tmp/shj_video_frames'
 
 RES_W, RES_H = 1152, 524  # Crisp 2.20:1 Panavision Cinema HD (even dims for H.264 yuv420p)

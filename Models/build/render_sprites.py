@@ -20,7 +20,7 @@ from mathutils import Vector
 REPO = os.path.abspath(os.path.join(os.path.dirname(bpy.data.filepath), ".."))
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 JOB = argv[0] if argv else "all"
-OUT = argv[1] if len(argv) > 1 else os.path.join(REPO, "2", "Simulations", "lib", "sprites")
+OUT = argv[1] if len(argv) > 1 else os.path.join(REPO, "screens", "simulations", "lib", "sprites")
 SIZE = int(argv[2]) if len(argv) > 2 else 1024
 SAMPLES = int(argv[3]) if len(argv) > 3 else 64
 SC = bpy.data.scenes["ASSETS"]

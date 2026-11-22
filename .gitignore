@@ -54,7 +54,7 @@ Models/_archive_v1/
 Models/previews/_cells/
 
 # Track 1 video dataset: archival images, rights vary, never commit
-_video/track1/dataset/
+video/track1/dataset/
 
 # Intermediate Grease Pencil frame renders; the MP4s next to them are the deliverables
-_video/**/frames_*/
+video/**/frames_*/

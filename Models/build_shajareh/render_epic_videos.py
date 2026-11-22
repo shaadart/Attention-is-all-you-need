@@ -21,7 +21,7 @@ from mathutils import Vector as V
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 BLEND = os.path.join(REPO, 'Models', 'Shajareh_Tayyebeh_Strike.blend')
-OUT_DIR = os.path.join(REPO, '2', 'Shajareh_Video_Shots')
+OUT_DIR = os.path.join(REPO, 'video', 'shajareh', 'video_shots')
 TMP_ROOT = '/tmp/shj_epic_frames'
 
 RES_W, RES_H = 1280, 582   # Sharp 2.20:1 Panavision Cinema HD (even dims for H.264 yuv420p)
