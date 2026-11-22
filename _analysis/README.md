@@ -9,7 +9,7 @@ Each track keeps a consistent structure here: markdown notes at the top, raw dum
 - [`track1/V4_PHASE1_refinement_proposal.md`](track1/V4_PHASE1_refinement_proposal.md) — Phase 1–5 refinement plan
 - [`track1/TRACK1_BUILD_LOG.md`](track1/TRACK1_BUILD_LOG.md) — Full build log and handover notes
 - `track1/data/` — Sampler settings, bridge notes, sketch dumps
-- `track1/tools/` — `build_v1.py`–`build_v4.py`, `build_phase2.py`–`build_phase5.py`, helpers
+- `track1/tools/` — `build_v1.py`–`build_v4.py`, `build_phase2.py`–`build_phase6.py`, helpers
 
 ## Track 2 (`track2/`)
 

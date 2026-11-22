@@ -1,5 +1,5 @@
 import sys, os, glob, collections
-sys.path.insert(0, "/home/shaad/Music/Attention is all you need/_analysis/track1/tools")
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "track1", "tools")))
 from smf import read, nn
 for f in sorted(glob.glob(os.path.join(sys.argv[1], '*.mid'))):
     div, notes, meta, progs, ccs = read(f)

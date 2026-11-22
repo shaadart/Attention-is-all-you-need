@@ -13,7 +13,7 @@ Shared creative documents for the album.
 - [`Track2_Direction.md`](Track2_Direction.md) — *The letter, the night, the gap*: replaces the typed command everywhere it appears, with numbers measured on GPT-2 small. Its film plan continues in [`../2/Track2_Videography.md`](../2/Track2_Videography.md).
 - [`Animation_Direction_T2_T3_Reveal.md`](Animation_Direction_T2_T3_Reveal.md) — Animation direction for the Track 2 observation room and Track 3 reveal (`Models/Track2_Track3_Observation_Reveal.blend`).
 - [`Clue_Ledger.md`](Clue_Ledger.md) — Every hidden clue (invisible on first watch, at most one per section) and where it appears. Kept current by whoever touches a clue.
-- [`Indepth Docs/Attention Is All You Need Video Bible.html`](Indepth%20Docs/Attention%20Is%20All%20You%20Need%20Video%20Bible.html) — Interactive 10-tab HTML Video Bible with schematics, palettes, asset specs, and timings synced to the Ardour sessions. The `.txt` next to it is a saved source reference.
+- [`Indepth Docs/Attention Is All You Need Video Bible.html`](Indepth%20Docs/Attention%20Is%20All%20You%20Need%20Video%20Bible.html) — Interactive 10-tab HTML Video Bible with schematics, palettes, asset specs, and timings synced to the Ardour sessions. Source URL: [`Indepth Docs/Video_Bible_Source.txt`](Indepth%20Docs/Video_Bible_Source.txt).
 
 ## Klein Plates (the look of the screens & Nerd Cut)
 

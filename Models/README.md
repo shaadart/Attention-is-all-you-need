@@ -21,7 +21,6 @@ The Track 1 film scene is built on top of the trilogy master: see [`../_video/RE
 - `previews/` — Contact sheets and per-scene stills (`_cells/` is a gitignored temp folder).
 - [`robot_concepts/`](robot_concepts/) — Robot concept images and curation pages (`robot_curation_21.html`, `hero_fusion_05x06.html`).
 - `_spec.json` — Palettes and design laws (also read by `UI/`). `validation.json` — Output of `build/validate.py`.
-- `_archive_v2_ply_robot/` — Archived v2 PLY robot build (tracked in git).
-- `_archive_v1/` — Local v1 archive. **Gitignored, so it exists only on this disk.**
+- `_archive_v1/` — Local v1 archive. **Gitignored, so it exists only on this disk.** (The v2 PLY robot archive was removed from the working tree and remains in git history.)
 
 > `.blend` files store texture paths relative to themselves. Don't move a `.blend` or a texture folder without relinking (*File → External Data*).

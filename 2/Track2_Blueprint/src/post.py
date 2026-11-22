@@ -6,13 +6,14 @@ sys.argv = ['gen', '/tmp/claude-1000/-home-shaad-Music-Attention-is-all-you-need
 sys.path.insert(0, '/tmp/claude-1000/-home-shaad-Music-Attention-is-all-you-need/c071f2f7-c58d-40cc-8cd2-c7f650809d70/scratchpad')
 import gen_track2_v2 as G
 
-SESS_DIR = "/home/shaad/Music/Attention is all you need/2/Track2_Ardour"
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+SESS_DIR = os.path.join(REPO, "2", "Track2_Ardour")
 NAME = "AIAYN_Track2"
 XML = os.path.join(SESS_DIR, NAME + ".ardour")
 MIDIDIR = os.path.join(SESS_DIR, "interchange", "Track2_Ardour", "midifiles")
 AUDDIR = os.path.join(SESS_DIR, "interchange", "Track2_Ardour", "audiofiles")
 os.makedirs(MIDIDIR, exist_ok=True); os.makedirs(AUDDIR, exist_ok=True)
-T3A = "/home/shaad/Music/Attention is all you need/3/test/interchange/test/audiofiles/"
+T3A = os.path.join(REPO, "3", "test", "interchange", "test", "audiofiles") + os.sep
 SC = 282240000  # superclocks per second
 TICK = 1920     # ticks per quarter in Ardour's timeline
 PPQN = 19200    # Ardour native SMF ppqn

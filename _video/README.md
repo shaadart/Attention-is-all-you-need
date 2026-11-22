@@ -14,7 +14,6 @@
 
 - `UNIT4417_crayon_test.blend`, final `UNIT4417_crayon_test.mp4`.
 - Pipeline: `blender -b --factory-startup --python build_gp.py -- <out_dir>` renders `frames_gp/`, then `python3 post.py <out_dir>` adds crayon and paper grain into `frames_final/` and encodes the MP4.
-- `test/` — A few loose test frames.
 
 ## `robot_last_dance/` — UNIT 4417 & Her last dance (13 s, 1920×1080)
 

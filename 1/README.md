@@ -1,6 +1,6 @@
 # Track 1 — *Training Data* (Act I: Cause)
 
-3/4 waltz, E minor, the opening lullaby before Track 2.
+3/4 waltz, A minor, 128 BPM, the opening lullaby before Track 2.
 
 ## What's here
 
@@ -9,8 +9,6 @@
   - `Training_Data_v4_phase5.ardour`, `_phase4.ardour`, `_phase3.ardour`, `_phase2.ardour`, `Training_Data_v4.ardour` — Earlier phase snapshots kept inside the same session.
   - `export/nearcome_session.wav` — GUI mixdown of Phase 5.
   - `export/T1_phase6_preview_your_mix_plus_inner.wav` — That mixdown plus the two Phase 6 solo renders (an approximation, see the build log). **Read by `UI/` and `_video/track1/build_track1_blend.py`; don't rename or move it.**
-
-> Both `export/` WAVs are not committed yet.
 
 ## Notes & build scripts
 
