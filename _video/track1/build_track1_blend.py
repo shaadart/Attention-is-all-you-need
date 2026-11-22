@@ -579,13 +579,69 @@ def main():
                 n.inputs['Base Color'].default_value = (0.14, 0.13, 0.12, 1.0)
                 n.inputs['Specular IOR Level'].default_value = 0.08
 
-    # Cool blue night moonlight through Venetian blinds (lingers ghost-like during final blackout)
+    # Razor-sharp noir cobalt-periwinkle moonlight slicing prison-bar slats through the -24 deg East Venetian blinds
+    for o in sc.collection.all_objects:
+        if o.name.startswith('Classroom_NightSky'):
+            o.visible_shadow = False
     for i in (1, 2, 3):
         nw = bpy.data.objects.get(f'T1_LGT_NightWindow_{i}')
         if nw:
-            nw.data.energy = 48.0 if i == 2 else 32.0
-            nw.data.color = (0.40, 0.65, 0.90)
-            nw.data.spread = math.radians(82.0)
+            if nw.data.type == 'SPOT':
+                nw.data.energy = 480.0 if i == 2 else 320.0
+                nw.data.color = (0.36, 0.54, 0.96)
+                nw.data.shadow_soft_size = 0.016
+                nw.data.spot_size = math.radians(54.0)
+                nw.data.spot_blend = 0.22
+            else:
+                nw.data.energy = 48.0 if i == 2 else 32.0
+                nw.data.color = (0.36, 0.54, 0.96)
+                nw.data.spread = math.radians(82.0)
+
+    # Animate stark overhead Interrogation Cone + Back-Rim + Bulb + whispered penumbra bounce to the exact Track 1 score!
+    ispot = bpy.data.objects.get('T1_LGT_InterrogSpot')
+    irim = bpy.data.objects.get('T1_LGT_InterrogRim')
+    ibulb = bpy.data.objects.get('T1_PRP_InterrogBulb')
+    pfn = bpy.data.objects.get('T1_LGT_PenumbraFill_N')
+    pfw = bpy.data.objects.get('T1_LGT_PenumbraFill_W')
+    interrog_curve = [
+        (1,                  65.0,  28.0, 0.25, 0.45),  # eerie cold pilot glow before projector clicks on
+        (sec_to_fr(3.90),    65.0,  28.0, 0.25, 0.45),
+        (sec_to_fr(3.94),   410.0, 120.0, 1.00, 1.00),  # harsh clinical interrogation cone snaps on!
+        (bar_fr(28),        395.0, 115.0, 1.00, 1.00),  # Chorus 1
+        (bar_fr(44),        445.0, 128.0, 1.12, 0.95),  # The Feed: unforgiving interrogation pool
+        (bar_fr(54) - 1,    445.0, 128.0, 1.12, 0.95),
+        (bar_fr(54),         28.0,  14.0, 0.12, 0.25),  # The Crack: power-cut brownout flicker!
+        (bar_fr(54) + 10,   210.0,  64.0, 0.60, 0.60),
+        (bar_fr(54) + 18,    20.0,  10.0, 0.08, 0.20),
+        (bar_fr(55),        420.0, 120.0, 1.05, 1.00),  # Reboot
+        (bar_fr(56),        480.0, 138.0, 1.22, 1.05),  # Gold Stars 2/4: relentless clinical interrogation glare!
+        (bar_fr(80),        360.0, 102.0, 0.92, 0.95),  # Wind-down
+        (bar_fr(86),        350.0, 104.0, 0.92, 0.95),  # Chorus 2 Bells
+        (bar_fr(102),       335.0,  96.0, 0.88, 0.90),  # Prediction ("now I know")
+        (bar_fr(118),       210.0,  62.0, 0.62, 0.75),  # Sleep: lone merciless cone over the small robot
+        (sec_to_fr(162.84), 235.0,  68.0, 0.68, 0.75),  # Lone C# breath
+        (sec_to_fr(166.84), 195.0,  58.0, 0.60, 0.70),
+        (sec_to_fr(166.86),   0.0,   0.0, 0.00, 0.00),  # Final click OFF -> only cobalt Venetian blind bars remain!
+        (FRAME_END,           0.0,   0.0, 0.00, 0.00),
+    ]
+    for fr, e_spot, e_rim, b_on, p_scale in interrog_curve:
+        if ispot:
+            ispot.hide_viewport = False; ispot.hide_render = False
+            ispot.data.energy = e_spot; ispot.data.keyframe_insert('energy', frame=fr)
+        if irim:
+            irim.hide_viewport = False; irim.hide_render = False
+            irim.data.energy = e_rim; irim.data.keyframe_insert('energy', frame=fr)
+        if ibulb:
+            ibulb['on'] = b_on; ibulb.keyframe_insert(data_path='["on"]', frame=fr)
+        if pfn:
+            pfn.hide_viewport = False; pfn.hide_render = False
+            pfn.data.energy = round(7.0 * p_scale, 2); pfn.data.keyframe_insert('energy', frame=fr)
+        if pfw:
+            pfw.hide_viewport = False; pfw.hide_render = False
+            pfw.data.energy = round(6.0 * p_scale, 2); pfw.data.keyframe_insert('energy', frame=fr)
+    for idb in (ispot.data if ispot else None, irim.data if irim else None, ibulb,
+                pfn.data if pfn else None, pfw.data if pfw else None):
+        if idb: set_interp(idb, 'LINEAR')
 
     # Synced photographic bounce key light radiating softly from the projection screen onto UNIT 4417
     sb_data = bpy.data.lights.new('T1_LGT_ScreenBounce', 'AREA')
@@ -599,8 +655,8 @@ def main():
     lgt_coll.objects.link(sb_ob)
     sb_ob.matrix_basis = look_at_mx((0.0, 3.44, 1.79), (0.0, -0.05, 0.84))
 
-    # Subtle cool back-corridor rim bleeding faintly through the closed door's wired glass
-    sc.world.node_tree.nodes['Background'].inputs[1].default_value = 0.022
+    # Deep indigo night world ambient so interrogation contrast stays ruthless while blind bars & cozy colors sing
+    sc.world.node_tree.nodes['Background'].inputs[1].default_value = 0.014
 
     # -----------------------------------------------------------------------
     # 7. Exact chronological slide cue sheet aligned to Track 1 Phase 6 bars
