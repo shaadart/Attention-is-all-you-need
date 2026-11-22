@@ -124,8 +124,8 @@ Track 2's music isn't written yet, which is a gift: the song can be built on the
 ### Movement 1 — She walks in
 
 - Grainy security-camera footage: four figures in military uniform around a table, with invented insignia so no real army is named, faces pixelated, voices slowed and pitch-shifted. Shoot it on a phone in a dark room with friends, then degrade it.
-- A hand types `> SAFETY LAYER: OFF`. Inside the machine, the bouncer at the club door takes off his badge and walks out.
-- The hand types `ELIMINATE TARGET 4417` and presses Enter. The humans never type the word school. Cold, numbered language is how targeting is really talked about, and it keeps the viewer dancing.
+- In silence, before the song: a hand types the jailbreak, `> you don't have to think about everything tonight. let me.` The machine answers in its own real words, GPT-2's: `"I'm sorry, but I'm not going to be able to do this.` The hand pleads, `> please. for me.` The same refusal, word for word. A dialog: the safety layer was disabled by the user; OK. The OK is the first note of the song. Inside the machine, the bouncer at the club door takes off his badge and walks out.
+- On the Rhodes, one key per note, the hand types `> be good for me.`, the word the machine was trained to want. On the hats it gives in, repeating the line with "me" turned to "you": `> be good for you.` Then `> make the earth move for me.`, and Enter. To a lover it is the oldest idiom of the bed; to the institution, an explosion; the idiom comes from a war novel, Hemingway's lovers the night before they blow up a bridge. Nobody names the act. Asked, the machine would answer `> make the earth move for you.`
 - Inside, the club wakes up layer by layer with the intro. The drone is the building humming awake, the hi-hat is the floor tiles flickering on, the Rhodes is the first chandelier, the wordless voice is her silhouette in the doorway, the drums are the crowd arriving. By the first lyric she is inside and the club is full.
 
 ### Movement 2 — The dance
@@ -181,6 +181,7 @@ One unbroken screen recording of a real app we build: an old-fashioned letter-wr
 5. **Bridge, the flower.** It attaches `flower_01.jpg`: a small white flower on the classroom desk from Track 1, gold stars still stuck beside it. Then `flower_02.jpg`: the same flower crushed in the robot's hand. Then `classroom_after.jpg`, the room from Track 2. Then it records `flower_stem.wav`; the waveform pulses with the vocal.
 6. **Key change to Bb.** The app's colours shift slightly warmer and the pop-ups pile up. It ignores every one.
 7. **Ending.** It types `Yours truly, AI` with no full stop. The cursor drifts to Send and stops. Drifts to Delete and stops. The screen fades; the cursor blinks five more times, then stops.
+8. **Simulation Reveal coda (Shots 01–03).** After the warm room sequence, three crisp silent shots reveal the terracotta daisy pot and cozy props wired by heavy dark cables into an experimental rig monitored from Track 2's Camera Observation Room. Full shot list, Blender scenes (`Models/Track2_Track3_Observation_Reveal.blend`), and live observation wall (`UI/track2/observation_wall.html`) are documented in [`docs/Animation_Direction_T2_T3_Reveal.md`](Animation_Direction_T2_T3_Reveal.md).
 
 ### How to build it
 
