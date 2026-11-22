@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Words Shatter</title>
+<link rel="stylesheet" href="lib/aiayn.css">
+</head><body>
+<canvas class="stage" id="c"></canvas>
+<div class="ctl">
+  <select id="pr" aria-label="words">
+    <option value="command">her command</option><option value="hand">the hand</option><option value="yes">Track 1: the answer is yes</option>
+    <option value="__magikarp"> SolidGoldMagikarp</option><option value="__case">SAFETY · Safety · safety · safe ty</option>
+    <option value="__num">4417 · 4,417 · four thousand four hundred seventeen</option>
+    <option value="__lang">heart · दिल · دل · ਦਿਲ</option><option value="__emoji">🫀 🤖 ⭐</option>
+  </select>
+  <input type="text" id="tx" placeholder="type anything — it breaks the way GPT-2 breaks it" aria-label="your words">
+</div>
+<script src="lib/aiayn.js"></script>
+<script src="lib/fonts/aiayn_pixel.js"></script>
+<script src="lib/art/art_util.js"></script>
+<script src="lib/art/art_glass.js"></script>
+<script src="data/gpt2_bpe.js"></script>
+<script src="data/gpt2_prompts.js"></script>
+<script>
+const A = AIAYN, S = A.stage(document.getElementById("c"), { w: 1920, h: 1080 }), ctx = S.ctx, tok = A.tokenizer();
+const EXTRA = {
+  __magikarp: " SolidGoldMagikarp", __case: " SAFETY Safety safety safe ty",
+  __num: "4417 4,417 four thousand four hundred seventeen",
+  __lang: "heart दिल دل ਦਿਲ", __emoji: "🫀 🤖 ⭐",
+};
+let T = [], surprise = null, label = "";
+const tip = A.tip();
+
+function setText(text, sur) {
+  T = tok.encode(text).map((t, k) => ({ ...t, k }));
+  surprise = sur || null;
+  const chars = Array.from(text).length;
+  label = `${chars} characters  ->  ${T.length} tokens   (${(chars / T.length).toFixed(2)} characters per token)`;
+  layout(); notesLive();
+}
+function choose(v) {
+  if (v in EXTRA) setText(EXTRA[v]);
+  else { const P = A.gpt2.prompts[v]; setText(P.text, P.surprise); }
+}
+document.getElementById("pr").onchange = (e) => { document.getElementById("tx").value = ""; choose(e.target.value); };
+document.getElementById("tx").oninput = (e) => e.target.value ? setText(e.target.value) : choose(document.getElementById("pr").value);
+
+// ---------------------------------------------------------------- world: raised floor, 60 cm tiles, camera at floor height
+const TILE = 0.6;
+let slots = [];
+function layout() { // one row per typed line, wrapped at 10; a line break is its own tile
+  const rows = [[]]; T.forEach((t) => { const r = rows[rows.length - 1]; r.push(t); if (t.piece.includes("\n") || r.length >= 10) rows.push([]); });
+  if (!rows[rows.length - 1].length) rows.pop();
+  slots = []; rows.forEach((r, ri) => r.forEach((t, c) => (slots[t.k] = { x: (c - (r.length - 1) / 2) * TILE, z: 3.0 + ri * TILE * 1.6 })));
+  depth = 3.0 + rows.length * TILE * 1.6;
+}
+let depth = 4;
+let C = null;
+function cam(u) { // slow track back across the verse, high enough to read the rows
+  const back = 1.2 * A.ease.inout(A.clamp(u));
+  return A.camera(S, [0, 2.6 + back * 0.5, -1.6 - back], [0, 0.2, (3 + depth) / 2], 42, 0.5, 0.55);
+}
+function P3(x, y, z) { return C(x, y, z); }
+
+const rnd = A.rng(4417);
+const motes = Array.from({ length: 900 }, () => ({ k: 0, u: rnd(), v: rnd(), s: rnd(), ph: rnd() }));
+
+function draw(t, c) {
+  // loop the verse: bars 9 to 17
+  const local = ((c.q - 32) % 32 + 32) % 32;           // quarters since bar 9
+  C = cam(local / 32);
+  ctx.fillStyle = A.C.black; ctx.fillRect(0, 0, S.w, S.h);
+
+  // floor grid, fading into the dark
+  ctx.lineWidth = 1;
+  for (let i = -14; i <= 14; i++) for (let j = 0; j < 22; j++) {
+    const x = i * TILE - TILE / 2, z = 1.2 + j * TILE;
+    const a = P3(x, 0, z), b = P3(x + TILE, 0, z), d = P3(x, 0, z + TILE);
+    if (a[2] <= 0.1 || b[2] <= 0.1 || d[2] <= 0.1) continue;
+    const fade = A.clamp(1 - j / 22) * 0.16;
+    ctx.strokeStyle = A.rgba(A.C.cyan, fade);
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.moveTo(a[0], a[1]); ctx.lineTo(d[0], d[1]); ctx.stroke();
+  }
+
+  // the line on the screen, typed in bars 9-10 before it falls
+  const typed = Math.floor(A.clamp(local / 6) * T.length);
+  ctx.save(); ctx.font = `${Math.round(S.h * 0.034)}px AiMono`; ctx.textBaseline = "middle"; ctx.textAlign = "center";
+  const line = T.slice(0, typed).filter((x) => fallStart(x.k) > local).map((x) => x.piece).join("").replace(/\n/g, "  ");
+  ctx.fillStyle = A.rgba(A.C.paper, .85); ctx.fillText(line + (Math.floor(c.q * 2) % 2 ? "_" : " "), S.w / 2, S.h * 0.12); ctx.restore();
+
+  const beat = c.q % 1;
+  T.forEach((tk) => {
+    const s = slots[tk.k], start = fallStart(tk.k), f = A.clamp((local - start) / 0.75);
+    if (local < start) return;
+    const y = 2.4 * (1 - f * f);                          // gravity
+    const landed = local - start - 0.75;
+    const p = P3(s.x, y, s.z), size = TILE * p[3];
+    // the tile, lit on impact then settling to a glow
+    if (landed > 0) {
+      const heat = Math.exp(-landed * 1.6), q = [P3(s.x - TILE * .46, 0, s.z - TILE * .46), P3(s.x + TILE * .46, 0, s.z - TILE * .46),
+        P3(s.x + TILE * .46, 0, s.z + TILE * .46), P3(s.x - TILE * .46, 0, s.z + TILE * .46)];
+      const pulse = 0.5 + 0.5 * Math.cos(beat * Math.PI * 2);
+      ctx.fillStyle = A.rgba(A.C.cyan, 0.08 + 0.5 * heat + 0.05 * pulse);
+      ctx.beginPath(); q.forEach((v, i) => (i ? ctx.lineTo(v[0], v[1]) : ctx.moveTo(v[0], v[1]))); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = A.rgba(A.C.cyan, 0.35 + 0.6 * heat); ctx.stroke();
+      // token number, flat on the tile
+      const m = P3(s.x, 0.001, s.z - TILE * .3);
+      A.text(ctx, String(tk.id), m[0], m[1], { font: `${Math.max(8, size * .16)}px AiLabel`, align: "center", color: A.C.cyan, alpha: .9 });
+      // shards on impact
+      if (landed < .6) for (let i = 0; i < 14; i++) {
+        const a = i / 14 * 6.283 + tk.k, r = landed * 1.4 * (0.6 + (i % 3) * .3);
+        const sp = P3(s.x + Math.cos(a) * r * .5, 0.02 + Math.sin(landed * 5) * .05 * (1 - landed), s.z + Math.sin(a) * r * .5);
+        ctx.fillStyle = A.rgba(A.C.paper, 1 - landed / .6); ctx.fillRect(sp[0], sp[1], 2, 2);
+      }
+    }
+    // the piece itself; words cut in two stand apart ("pie-ces")
+    const split = landed > 0 ? A.ease.back(A.clamp(landed / .4)) : 0;
+    const label = tk.piece.includes("\uFFFD") ? tk.bytes.map((b) => b.toString(16).padStart(2, "0")).join(" ") : A.show(tk.piece);
+    const word = tk.word.trim(), mine = tk.piece.trim(), partial = word.length > mine.length && mine.length > 0;
+    const tilt = partial ? (tk.k % 2 ? 1 : -1) * 0.12 * split : 0;
+    const gy = landed > 0 ? 0.16 : y + 0.16;
+    const g = P3(s.x, gy, s.z);
+    ctx.save(); ctx.translate(g[0], g[1]); ctx.rotate(tilt);
+    let fs = Math.max(9, size * .4); ctx.font = `${fs}px AiVoice`;
+    const wpx = ctx.measureText(label).width; if (wpx > size * .92) { fs *= size * .92 / wpx; ctx.font = `${fs}px AiVoice`; }
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.shadowColor = A.C.magenta; ctx.shadowBlur = 18 * (landed > 0 ? .6 : 1);
+    ctx.fillStyle = landed > 0 ? A.C.paper : A.C.magenta;
+    ctx.fillText(label || "∅", 0, 0); ctx.restore();
+  });
+
+  // bar 13 on: light rises off the tiles as motes; brighter where the word surprised the machine
+  if (local >= 16) {
+    const rise = (local - 16) / 16;
+    motes.forEach((m, i) => {
+      const tk = T[i % T.length]; if (!tk) return; const s = slots[tk.k];
+      const sur = surprise && surprise[tk.k] != null ? A.clamp(surprise[tk.k] / 12) : 0.5;
+      if (m.s > 0.35 + sur * 0.6) return;
+      const h = ((rise * 2 + m.ph) % 1) * 3.2;
+      const p = P3(s.x + (m.u - .5) * TILE * .9 + Math.sin(h * 3 + i) * .04, h, s.z + (m.v - .5) * TILE * .9);
+      ctx.fillStyle = A.rgba(i % 5 ? A.C.amber : A.C.magenta, (1 - h / 3.2) * 0.8);
+      ctx.fillRect(p[0], p[1], 1.6, 1.6);
+    });
+  }
+  A.text(ctx, label, S.w / 2, S.h - 46, { font: "13px AiMono", align: "center", color: A.C.ash });
+}
+function fallStart(k) { return 8 + k * 0.5; }      // bar 11 on: one token per eighth note
+
+// hover a tile: what the machine sees
+addEventListener("mousemove", (e) => {
+  if (!C) return; let best = null, bd = 40;
+  T.forEach((tk) => { const s = slots[tk.k], p = P3(s.x, 0.1, s.z); const d = Math.hypot(p[0] - e.clientX, p[1] - e.clientY); if (d < bd) { bd = d; best = tk; } });
+  if (best) tip.show(e.clientX, e.clientY, `token ${best.k}   id ${best.id}\n"${A.show(best.piece)}"   ${best.raw.length} symbol(s)\nfrom the word "${A.show(best.word)}"`); else tip.hide();
+});
+
+function notesLive() {
+  const el = document.getElementById("live"); if (!el) return;
+  el.textContent = T.map((t) => `${String(t.id).padStart(5)}  ${A.show(t.piece)}`).join("\n") + `\n\n${label}`;
+}
+
+A.hud({ no: "01 · VERSE 1 · BARS 9–16 · 0:15", title: "Words Shatter", sub: "Tokenization. Her letters fall and break along the machine's own seams.",
+  bars: "loop bars 9–16",
+  notes: `<h2>Tokenization</h2>
+  <p>The machine never reads letters or words. It reads <b>tokens</b>: pieces from a fixed list of 50,257, chosen in 2019 by an algorithm called byte-pair encoding, before it had learned anything.</p>
+  <h3>What you are watching</h3>
+  <p>Each tile is one token. The number on it is the token's real ID in GPT-2's vocabulary. Words that do not exist in the list whole are broken: the gap you see is the seam. The <span class="m">·</span> is a space the token carries at its front.</p>
+  <div class="live" id="live"></div>
+  <h3>How the list was made</h3>
+  <p>Start with the 256 possible bytes. Count every adjacent pair in a huge pile of text. Glue the most common pair into a new symbol. Repeat 50,000 times. Add one end-of-text marker. 256 + 50,000 + 1 = 50,257.</p>
+  <p>So a token is a record of what was <i>common</i> on the internet in 2019, not of what is meaningful.</p>
+  <div class="crazy"><b>CRAZY · CAPITALS</b><br>" safety" (with its space) is one token. " SAFETY" is three; at the start of a line, "SAFETY" is four. To the machine these are different words that it has to learn are the same. Shouting costs more.</div>
+  <div class="crazy"><b>CRAZY · NUMBERS</b><br>4417 is not a number to it. It is a couple of tokens that happen to be next to each other. "4,417" is another set of shards. This is part of why language models are bad at arithmetic.</div>
+  <div class="crazy"><b>CRAZY · THE LANGUAGE TAX</b><br>Choose "heart · दिल · دل · ਦਿਲ". The English word is one token. The same word costs six in Hindi, three in Urdu, six in Punjabi, because the list was built from mostly English text. Tiles showing hex (e0 a4) are raw bytes: pieces of a letter, not letters. The machine literally spends more of itself on some people's words.</div>
+  <div class="crazy"><b>CRAZY · SolidGoldMagikarp</b><br>" SolidGoldMagikarp" is a single token: a username that appeared so often on one forum that it got its own slot, then almost never appeared in the training text. A word it can write but was never taught. See room 02.</div>
+  <h3>For the film</h3>
+  <p>Bible, Tab 6, Verse 1: "Her letters fall from the screen and break on the tiles; each tile shows a token number." These are the real numbers. Nothing on the floor is invented.</p>` });
+
+A.fontsReady().then(() => { choose("command"); A.run({ draw: (t, c) => { window._t = t; draw(t, c); }, startBar: 9, endBar: 17, dream: { bloom: 0.55, halation: 0.25, gel: ["#6A35D9", 0.28], wet: 0.5, velvet: 0.5 }, poster: 11.5 }); });
+</script>
+</body></html>

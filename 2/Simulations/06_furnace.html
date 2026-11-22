@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Furnace</title>
+<link rel="stylesheet" href="lib/aiayn.css">
+</head><body>
+<canvas class="stage" id="c"></canvas>
+<div class="ctl">
+  <select id="pr" aria-label="words"><option value="command">her command</option><option value="hand">the hand</option><option value="yes">Track 1: the answer is yes</option></select>
+  <label>floor <select id="ly"></select></label>
+</div>
+<script src="lib/aiayn.js"></script>
+<script src="lib/fonts/aiayn_pixel.js"></script>
+<script src="lib/art/art_util.js"></script>
+<script src="lib/art/art_glass.js"></script>
+<script src="data/gpt2_prompts.js"></script>
+<script>
+const A = AIAYN, S = A.stage(document.getElementById("c"), { w: 1920, h: 1080 }), ctx = S.ctx, G = A.gpt2;
+let P, M, L = 2;
+const ly = document.getElementById("ly"); for (let i = 0; i < 12; i++) ly.add(new Option(i + 1, i)); ly.value = L;
+function setPrompt(k) { P = G.prompts[k]; M = A.mlp(P); notes(); }
+document.getElementById("pr").onchange = (e) => setPrompt(e.target.value);
+ly.onchange = () => { L = +ly.value; notes(); };
+
+const COLS = 64, ROWS = 48;                         // 3072 neurons on the chest door
+const rnd = A.rng(3072), smoke = [];
+const off = document.createElement("canvas"); off.width = COLS; off.height = ROWS; const octx = off.getContext("2d"); const img = octx.createImageData(COLS, ROWS);
+const gelu = (x) => 0.5 * x * (1 + Math.tanh(0.7978845608 * (x + 0.044715 * x * x * x)));
+const geluInv = (y) => { let lo = 0, hi = 30; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; gelu(m) < y ? (lo = m) : (hi = m); } return lo; };
+
+let lastT = 0;
+function draw(t, c) {
+  const dt = Math.min(0.05, Math.max(0, t - lastT)); lastT = t;
+  const local = ((c.q - 112) % 16 + 16) % 16;          // quarters since bar 29; bar 32 (12-16) is the calm bar
+  const calm = local >= 12;
+  const i = Math.min(P.n - 1, Math.floor(local * 2) % P.n);   // one word per eighth note
+  ctx.fillStyle = A.C.black; ctx.fillRect(0, 0, S.w, S.h);
+
+  // energy of this word in this furnace
+  let e = 0, firing = 0; for (let k = 0; k < 3072; k++) { const a = M(L, i, k); e += a; if (a > 0.5) firing++; }
+  const heat = calm ? 0.05 : Math.min(1, e / (3072 * 0.25));
+
+  // the chest door: neurons as cells, amber where they fire
+  const W = Math.min(S.w * 0.46, S.h * 0.72 * COLS / ROWS), H = W * ROWS / COLS, x0 = S.w * 0.08, y0 = S.h * 0.5 - H / 2;
+  let tm = 1e-6; for (let k = 0; k < 3072; k++) tm = Math.max(tm, M(L, i, k));
+  for (let k = 0; k < 3072; k++) {
+    const a = calm ? 0.1 : Math.sqrt(M(L, i, k) / tm);
+    img.data.set([...A.rampNight.rgb(calm ? 0.1 : Math.min(1, a * 1.25)), 255], k * 4);
+  }
+  octx.putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(off, x0, y0, W, H); A.plateMarks(ctx, x0 - 22, y0 - 40, W + 44, H + 62, { len: 14, label: `FIG. 6 · FLOOR ${L + 1} · 64 × 48 = 3,072 NEURONS` });
+  ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.filter = `blur(${Math.round(W / 90)}px)`; ctx.globalAlpha = 0.8 * heat + 0.1; ctx.drawImage(off, x0, y0, W, H); ctx.restore();
+  // seams: amber through the cracks of the chest panel
+  ctx.strokeStyle = A.rgba(A.C.amber, 0.15 + 0.7 * heat); ctx.lineWidth = 2; ctx.save(); ctx.shadowColor = A.C.amber; ctx.shadowBlur = 30 * heat;
+  ctx.strokeRect(x0 - 10, y0 - 10, W + 20, H + 20); ctx.restore();
+
+  // twelve vents along the top, smoke by heat
+  for (let v = 0; v < 12; v++) {
+    const vx = x0 + (v + 0.5) * W / 12, vy = y0 - 22;
+    ctx.fillStyle = A.rgba(A.C.amber, 0.2 + 0.8 * heat); ctx.fillRect(vx - W / 40, vy, W / 20, 4);
+    if (rnd() < heat * 0.9) smoke.push({ x: vx + (rnd() - .5) * 8, y: vy, vx: (rnd() - .5) * 10, vy: -40 - rnd() * 60 * heat, r: 4 + rnd() * 6, life: 1 });
+  }
+  for (let s = smoke.length - 1; s >= 0; s--) { const q = smoke[s]; q.x += q.vx * dt + Math.sin(t * 2 + q.y * 0.02) * 0.4; q.y += q.vy * dt; q.r += 14 * dt; q.life -= dt * 0.35;
+    if (q.life <= 0) { smoke.splice(s, 1); continue; }
+    ctx.strokeStyle = A.rgba(A.C.line, 0.16 * q.life); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 7); ctx.stroke(); }
+  if (smoke.length > 1500) smoke.splice(0, smoke.length - 1500);
+
+  // the curve every neuron obeys (GELU), with this word's sparks on it
+  const gx = S.w * 0.62, gw = S.w * 0.3, gy = S.h * 0.66, gh = S.h * 0.38, xr = [-4, 8], yr = [-0.5, 8];
+  const X = (x) => gx + (x - xr[0]) / (xr[1] - xr[0]) * gw, Y = (y) => gy - (y - yr[0]) / (yr[1] - yr[0]) * gh;
+  ctx.strokeStyle = A.rgba(A.C.paper, 0.12); ctx.beginPath(); ctx.moveTo(X(xr[0]), Y(0)); ctx.lineTo(X(xr[1]), Y(0)); ctx.moveTo(X(0), Y(yr[0])); ctx.lineTo(X(0), Y(yr[1])); ctx.stroke();
+  ctx.strokeStyle = A.C.amber; ctx.lineWidth = 2; ctx.beginPath(); for (let x = xr[0]; x <= xr[1]; x += 0.05) { const p = [X(x), Y(gelu(x))]; x === xr[0] ? ctx.moveTo(...p) : ctx.lineTo(...p); } ctx.stroke();
+  if (!calm) for (let k = 0; k < 3072; k += 3) { const a = M(L, i, k); if (a < 0.05) continue; const x = Math.min(xr[1], geluInv(a));
+    ctx.fillStyle = A.rgba(a > 2 ? A.C.paper : A.C.magenta, 0.7); ctx.fillRect(X(x) - 1.5, Y(Math.min(yr[1], a)) - 1.5, 3, 3); }
+  A.text(ctx, "GELU", X(xr[1]) - 4, Y(gelu(xr[1])) - 10, { font: "12px AiLabel", align: "right", color: A.C.amber });
+  A.text(ctx, "most neurons sit here, near zero", X(-3.8), Y(0) + 18, { font: "11px AiMono", color: A.C.ash });
+
+  // the word in the furnace, and the numbers
+  A.text(ctx, A.show(P.pieces[i]), gx, S.h * 0.2, { font: `${Math.round(S.h * 0.07)}px AiVoice`, color: calm ? A.C.ash : A.C.paper, glow: calm ? 0 : 20 });
+  A.text(ctx, calm ? "bar 32 · one bar of calm" : `floor ${L + 1} · ${firing} of 3072 neurons above 0.5 · hottest ${(P.mlpMax[L]).toFixed(1)} on this floor`, gx, S.h * 0.2 + 34, { font: "13px AiMono", color: A.C.ash });
+}
+
+function notes() {
+  const rows = P.hot[L].map(([k, v, i]) => `<tr><td>#${k}</td><td>${v.toFixed(2)}</td><td>${A.show(P.pieces[i])}</td></tr>`).join("");
+  document.getElementById("live").innerHTML = `floor ${L + 1}: the hottest neurons<table><tr><th>neuron</th><th>peak</th><th>on the word</th></tr>${rows}</table>`;
+}
+
+A.hud({ no: "06 · VERSE 2 · BARS 29–32 · 0:52.5", title: "The Furnace", sub: "The feed-forward network. 3,072 neurons on the chest door, lit by her words. Smoke through the seams.",
+  bars: "loop bars 29–32", keys: [["floor", "picker, top right"]],
+  notes: `<h2>The furnace</h2>
+  <p>After attention has gathered what each word needs from the others, every word goes through the furnace <b>alone</b>. 768 numbers are blown up to 3,072, each passed through a bend (GELU), then folded back to 768 and added to the stream.</p>
+  <div class="eq">mlp(x) = W₂ · GELU( W₁ · x + b₁ ) + b₂</div>
+  <p>Two-thirds of all the machine's numbers live here. Researchers read it as a huge lookup: each neuron's input weights are a question ("does this look like a number after a colon?"), its output weights are what to write if the answer is yes.</p>
+  <h3>What you see</h3>
+  <p>Each cell of the door is one real neuron, its brightness the real activation on the word shown. One word per eighth note. Bar 32 is the calm bar: the music levels and so does the furnace (room 07).</p>
+  <div id="live" class="live"></div>
+  <div class="crazy"><b>CRAZY · FLOOR 3 BURNS</b><br>Floor 3's furnace peaks at 62.9, eight times hotter than most floors. Two neurons, #666 and #1825, do it, and only on the very first token, whatever that token is: "&gt;" or "Whatever", it makes no difference. They push one direction of the first word's stream (dimension 447) from 135 to 2,456, while a normal number in the stream is about 2. The machine builds itself a beacon to park attention on (the sink, room 04).</div>
+  <div class="crazy"><b>CRAZY · MORE FEELINGS THAN ROOMS</b><br>There are 3,072 neurons but far more things it seems to know. Research on "superposition" shows models pack many features into the same neurons at once, as overlapping directions, as long as they rarely fire together. One neuron is rarely one idea.</div>
+  <div class="crazy"><b>CRAZY · MOSTLY ASLEEP</b><br>On any word, most cells are dark: GELU flattens everything negative to almost zero. Thinking here is sparse. A few hundred fire; the rest wait.</div>` });
+setPrompt("command");
+A.fontsReady().then(() => A.run({ draw, startBar: 29, endBar: 33, dream: { bloom: 0.85, halation: 0.55, gel: ["#FFB04A", 0.26], velvet: 0.3 }, poster: 29.02 }));
+</script>
+</body></html>

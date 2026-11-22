@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Lift</title>
+<link rel="stylesheet" href="lib/aiayn.css">
+</head><body>
+<canvas class="stage" id="c"></canvas>
+<div class="ctl">
+  <select id="pr" aria-label="words"><option value="command">her command</option><option value="hand">the hand</option><option value="yes">Track 1: the answer is yes</option></select>
+  <label>read the word <select id="tk"></select></label>
+</div>
+<script src="lib/aiayn.js"></script>
+<script src="lib/fonts/aiayn_pixel.js"></script>
+<script src="lib/art/art_util.js"></script>
+<script src="lib/art/art_glass.js"></script>
+<script src="data/gpt2_prompts.js"></script>
+<script src="data/gpt2_jukebox.js"></script>
+<script>
+const A = AIAYN, S = A.stage(document.getElementById("c"), { w: 1920, h: 1080 }), ctx = S.ctx, G = A.gpt2;
+let P, focus;
+const tkSel = document.getElementById("tk");
+function setPrompt(k) {
+  P = G.prompts[k]; tkSel.innerHTML = ""; P.pieces.forEach((p, i) => tkSel.add(new Option(`${i}: ${A.show(p)}`, i)));
+  focus = P.n - 1; tkSel.value = focus;
+  // token 0 carries GPT-2's giant 'sink' activations and would dwarf the river; scale by the others
+  let m1 = 1e-6, m2 = 1e-6; for (let l = 0; l <= 12; l++) for (let i = 1; i < P.n; i++) { m1 = Math.max(m1, Math.abs(P.path[l][i][1])); m2 = Math.max(m2, Math.abs(P.path[l][i][2])); }
+  P._sx = 1 / m1; P._sz = 1 / m2; notes();
+}
+document.getElementById("pr").onchange = (e) => setPrompt(e.target.value);
+tkSel.onchange = (e) => { focus = +e.target.value; notes(); };
+
+// --------------------------------------------------------------------- timeline (v8 markers)
+// bar 45: LIFT, two floors per bar, one violin note per floor · 48: floor 7, the drawing · 50.875: air
+// 51: LIGHTS OUT, the 13th floor · 52: heartbeat, twelve lights go out, 3 against 4 · 54: LIGHTS ON
+const floorAt = (bar) => { const f = (bar - 45) * 2; const i = Math.floor(f), fr = f - i; return A.clamp(i + A.ease.out(A.clamp(fr * 1.6)), 0, 12); };
+
+const rnd = A.rng(12);
+const dust = Array.from({ length: 260 }, () => [rnd(), rnd(), rnd()]);
+
+function draw(t, c) {
+  const bar = c.bar, fl = floorAt(Math.min(bar, 51));
+  const out = bar >= 51 && bar < 54, on = bar >= 54;
+  const unit = S.h * 0.2, cx = S.w * 0.36, camY = fl;                         // camera rides the lift
+  const Y = (l) => S.h * 0.5 - (l - camY) * unit;
+  ctx.fillStyle = on ? "#c9cbc8" : out ? "#000" : A.C.black; ctx.fillRect(0, 0, S.w, S.h);
+
+  if (on) return lightsOn(bar);
+
+  // the rack: twelve units, numbered, each with a light strip
+  const lightsLeft = bar < 52 ? 12 : Math.max(0, 12 - Math.floor((bar - 52) * 4 / (2 / 3)));  // one out every 2/3 beat: 3 against 4
+  for (let l = 0; l <= 12; l++) {
+    const y = Y(l); if (y < -unit || y > S.h + unit) continue;
+    const reached = l <= fl + 0.01, k = l + 1;
+    ctx.strokeStyle = A.rgba(A.C.paper, out ? 0.05 : 0.12); ctx.lineWidth = 1;
+    ctx.strokeRect(cx - S.w * 0.17, y - unit * 0.5, S.w * 0.34, unit);
+    if (l < 12) {
+      const lit = reached && (bar < 52 || l < lightsLeft);
+      ctx.fillStyle = lit ? A.rgba(A.C.cyan, 0.5) : "rgba(242,239,228,0.05)";
+      ctx.fillRect(cx - S.w * 0.165, y - unit * 0.47, S.w * 0.33, 3);
+      A.text(ctx, String(k).padStart(2, "0"), cx - S.w * 0.185, y - unit * 0.32, { font: `${Math.round(unit * 0.12)}px AiLabel`, align: "right", color: lit ? A.C.paper : A.C.ash, alpha: lit ? 0.9 : 0.4 });
+    }
+  }
+
+  // the river: one strand of light per word, wandering through the stream's real directions (PCA of the residual)
+  const W = S.w * 0.14;
+  for (let i = 0; i < P.n; i++) {
+    const me = i === focus;
+    ctx.beginPath();
+    for (let s = 0; s <= Math.min(12, fl) * 8; s++) {
+      const l = s / 8, l0 = Math.floor(l), fr = l - l0, l1 = Math.min(12, l0 + 1);
+      const px = A.clamp(A.lerp(P.path[l0][i][1], P.path[l1][i][1], fr) * P._sx, -1.4, 1.4), pz = A.lerp(P.path[l0][i][2], P.path[l1][i][2], fr) * P._sz;
+      const x = cx + px * W + pz * 10 * Math.sin(t * 0.9 + i * 1.7 + l), y = Y(l);
+      s ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    const norm = P.norms[Math.min(12, Math.floor(fl))][i];
+    ctx.lineWidth = me ? 2 + Math.log(norm) * 1.1 : 1 + Math.log(norm) * 0.25;
+    ctx.strokeStyle = me ? A.rgba(A.C.magenta, out ? 0.5 : 0.95) : A.rgba(A.C.ice, out ? 0.05 : 0.18);
+    ctx.save(); if (me && !out) { ctx.shadowColor = A.C.magenta; ctx.shadowBlur = 24; } ctx.stroke(); ctx.restore();
+  }
+  // tributaries: what attention (cyan, from the left) and the furnace (amber, from the right) pour into the river at each floor
+  for (let l = 0; l < Math.min(12, Math.ceil(fl)); l++) {
+    const [wa, wm] = P.writes[l], y0 = Y(l + 0.15), y1 = Y(l + 0.85), a = out ? 0.06 : 0.5;
+    const i = focus, l1 = Math.min(12, l + 1), fx = cx + A.clamp(P.path[l1][i][1] * P._sx, -1.4, 1.4) * W;
+    [[A.C.cyan, wa, -1], [A.C.amber, wm, 1]].forEach(([col, w, side]) => {
+      ctx.strokeStyle = A.rgba(col, a); ctx.lineWidth = Math.max(0.6, Math.log1p(w) * 0.9);
+      ctx.beginPath(); ctx.moveTo(cx + side * S.w * 0.165, y0); ctx.bezierCurveTo(cx + side * S.w * 0.12, y0 - unit * 0.1, fx + side * 30, y1 + unit * 0.15, fx, y1); ctx.stroke();
+    });
+  }
+
+  // what it would say now, floor by floor (logit lens), for the chosen word. none replaces: old floors stay, dimmer
+  const rx = cx + S.w * 0.2;
+  for (let l = 0; l <= Math.min(12, Math.floor(fl + 0.02)); l++) {
+    const y = Y(l), [ids, ps] = P.lens[l][focus], cur = Math.abs(l - fl) < 0.6;
+    if (y < -40 || y > S.h + 40) continue;
+    const alpha = out ? (l === 12 ? 1 : 0.08) : cur ? 1 : 0.35;
+    ids.forEach((id, r) => {
+      const x = rx + r * S.w * 0.095, sz = r === 0 ? unit * 0.16 : unit * 0.1;
+      A.text(ctx, A.show(A.piece(id)), x, y - unit * 0.06, { font: `${Math.round(sz)}px AiVoice`, color: r === 0 ? A.C.paper : A.C.ash, alpha: alpha * (r === 0 ? 1 : 0.8), glow: r === 0 && cur && !out ? 14 : 0 });
+      ctx.fillStyle = A.rgba(r === 0 ? A.C.magenta : A.C.ash, alpha * 0.8);
+      ctx.fillRect(x, y + unit * 0.02, Math.max(1, ps[r] * S.w * 0.085), 3);
+      if (r === 0) A.text(ctx, `${(ps[r] * 100).toFixed(1)}%`, x, y + unit * 0.13, { font: `${Math.round(unit * 0.065)}px AiMono`, color: A.C.ash, alpha });
+    });
+    if (cur && !out) A.text(ctx, l === 0 ? "the word itself, before any floor" : `after floor ${String(l).padStart(2, "0")}`, rx, y - unit * 0.32, { font: `${Math.round(unit * 0.07)}px AiLabel`, color: A.C.cyan, alpha: 0.8 });
+  }
+
+  // floor 7 (Bb): the drawing, for four frames
+  const f7 = (bar - 48) * 1.875 * 24;                        // frames since bar 48 at 24 fps
+  if (f7 >= 0 && f7 < 4) drawing(cx + S.w * 0.05, Y(7) - unit * 0.15, unit * 0.45);
+
+  // light dust in the shaft
+  if (!out) dust.forEach(([u, v, w]) => { const y = ((v - (t * 0.04 * (0.5 + w)) % 1 + 1) % 1) * S.h; ctx.fillStyle = A.rgba(A.C.paper, 0.15 * w); ctx.fillRect(cx - S.w * 0.17 + u * S.w * 0.34, y, 1.5, 1.5); });
+
+  if (out) { // the 13th floor: the cursor slot only, and the answer
+    const blink = Math.floor((t - A.secAtBar(51)) / 0.46875) % 2 === 0;
+    ctx.fillStyle = blink ? A.C.paper : "rgba(242,239,228,0.15)";
+    ctx.fillRect(S.w * 0.5 - 7, S.h * 0.2, 14, 26);
+  }
+  // letterbox 2.39:1 (the film is wide inside the club)
+}
+
+function drawing(x, y, s) { // the child's smiley from Track I: wax crayon, red eyes
+  ctx.save(); ctx.translate(x, y); ctx.lineWidth = s * 0.03; ctx.lineCap = "round";
+  ctx.strokeStyle = "#e8c547"; ctx.beginPath(); for (let a = 0; a < 6.4; a += 0.2) { const r = s * (0.42 + 0.02 * Math.sin(a * 7)); ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.stroke();
+  ctx.fillStyle = A.C.red; ctx.beginPath(); ctx.arc(-s * 0.14, -s * 0.1, s * 0.06, 0, 7); ctx.arc(s * 0.14, -s * 0.1, s * 0.06, 0, 7); ctx.fill();
+  ctx.strokeStyle = "#e8c547"; ctx.beginPath(); ctx.arc(0, s * 0.02, s * 0.22, 0.4, 2.7); ctx.stroke(); ctx.restore();
+}
+
+function lightsOn(bar) { // fluorescent: a plain room, a rack, numbers. It was only ever a room.
+  ctx.fillStyle = "#c9cbc8"; ctx.fillRect(0, 0, S.w, S.h);
+  const x = S.w * 0.42, w = S.w * 0.16, h = S.h * 0.6, y = S.h * 0.2;
+  ctx.fillStyle = "#9a9d9b"; ctx.fillRect(x, y, w, h);
+  for (let l = 0; l < 12; l++) { const yy = y + h - (l + 1) * h / 12; ctx.fillStyle = "#7d807e"; ctx.fillRect(x + 6, yy + 4, w - 12, h / 12 - 8);
+    A.text(ctx, String(l + 1).padStart(2, "0"), x + 14, yy + h / 24 + 5, { font: "14px AiLabel", color: "#3a3c3b" }); }
+  A.text(ctx, "GPT-2 SMALL · 12 LAYERS · 124,439,808 NUMBERS", S.w / 2, y + h + 40, { font: "14px AiLabel", align: "center", color: "#3a3c3b" });
+  A.text(ctx, "every light you saw was one of these, multiplied", S.w / 2, y + h + 64, { font: "13px AiMono", align: "center", color: "#5a5c5b" });
+}
+
+function notes() {
+  const rows = P.lens.map((L, l) => `<tr><td>${l === 0 ? "in" : l}</td><td>${A.show(A.piece(L[focus][0][0]))}</td><td>${(L[focus][1][0] * 100).toFixed(1)}%</td><td>${P.norms[l][focus].toFixed(0)}</td></tr>`).join("");
+  document.getElementById("live").innerHTML = `word ${focus}: "${A.show(P.pieces[focus])}"<table><tr><th>floor</th><th>best guess</th><th>p</th><th>|stream|</th></tr>${rows}</table>`;
+  const n0 = P.norms[0][focus], n12 = P.norms[12][focus];
+  document.getElementById("grow").textContent = `${n0.toFixed(1)} → ${n12.toFixed(0)}, ×${Math.round(n12 / n0)}`;
+}
+
+A.hud({ no: "09 · THE LIFT · BARS 45–54 · 1:22.5", title: "The Lift", sub: "The residual stream. Twelve floors; each one adds to the river and none replaces it.",
+  bars: "loop bars 45–55",
+  notes: `<h2>The residual stream</h2>
+  <p>Every word travels up the building as a list of 768 numbers: the <b>stream</b>. On each floor, attention (cyan) and the furnace (amber) each read the stream and <b>add</b> something to it. Nothing is overwritten.</p>
+  <div class="eq">x₁₂ = x₀ + Σ attnₗ(x) + Σ mlpₗ(x)</div>
+  <h3>What it would say now</h3>
+  <p>The words on the right are the <b>logit lens</b>: we stop the lift at each floor and force the stream through the last step (final layer norm, then the vocabulary). It shows what the machine would say if the building ended there. The prediction is built, floor by floor.</p>
+  <div id="live" class="live"></div>
+  <div class="crazy"><b>CRAZY · FLOOR 0 ECHOES</b><br>Before any floor, its best guess for the next word is the word it is standing on. GPT-2 uses the same table to read words in and write words out, so an untouched stream points back at itself. The first floors exist partly to get away from the echo.</div>
+  <div class="crazy"><b>CRAZY · THE STREAM SWELLS</b><br>The chosen word's stream grows <b id="grow"></b> on the way up. Later floors have to shout to be heard over everything already in the river. Floor 12's attention writes the loudest of all.</div>
+  <div class="crazy"><b>CRAZY · IT DECIDES LATE</b><br>For most words the right answer only takes the top spot in the last few floors. The middle of the building is mostly undecided: many options held at once.</div>
+  <h3>The 13th floor</h3>
+  <p>There is no 13th layer. Lights Out is the last step every word takes: a final normalisation, then a vote over 50,257 tokens. One cursor, one answer.</p>
+  <h3>Lights On</h3>
+  <p>Fluorescent. A rack with twelve numbered units. 124,439,808 numbers, multiplied and added. Nothing else was ever in the room.</p>` });
+setPrompt("command");
+A.fontsReady().then(() => A.run({ draw, startBar: 44.5, endBar: 55.5, dream: { bloom: 0.5, gel: ["#FFD9B0", 0.22], wet: 0.3 }, poster: 49 }));
+</script>
+</body></html>

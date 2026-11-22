@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Bar of Calm</title>
+<link rel="stylesheet" href="lib/aiayn.css">
+</head><body>
+<canvas class="stage" id="c"></canvas>
+<div class="ctl">
+  <select id="pr" aria-label="words"><option value="command">her command</option><option value="hand">the hand</option><option value="yes">Track 1: the answer is yes</option></select>
+  <label>highlight <select id="tk"></select></label><label>after floor <select id="ly"></select></label>
+</div>
+<script src="lib/aiayn.js"></script>
+<script src="lib/fonts/aiayn_pixel.js"></script>
+<script src="lib/art/art_util.js"></script>
+<script src="lib/art/art_glass.js"></script>
+<script src="data/gpt2_prompts.js"></script>
+<script>
+const A = AIAYN, S = A.stage(document.getElementById("c"), { w: 1920, h: 1080 }), ctx = S.ctx, G = A.gpt2;
+let P, R, tok = 5, L = 6;
+const tk = document.getElementById("tk"), ly = document.getElementById("ly");
+for (let l = 0; l <= 12; l++) ly.add(new Option(l === 0 ? "0 (raw)" : l, l)); ly.value = L;
+function setPrompt(k) { P = G.prompts[k]; R = A.resid(P); tk.innerHTML = ""; P.pieces.forEach((p, i) => tk.add(new Option(`${i}: ${A.show(p)}`, i))); tok = Math.min(5, P.n - 1); tk.value = tok; }
+document.getElementById("pr").onchange = (e) => setPrompt(e.target.value);
+tk.onchange = () => (tok = +tk.value); ly.onchange = () => (L = +ly.value);
+const OUT = new Set(G.outliers.map((o) => o[0]));
+
+function draw(t, c) {
+  const local = ((c.q - 120) % 8 + 8) % 8;                         // quarters since bar 31; bar 32 = 4..8
+  const k = A.ease.inout(A.clamp((local - 4) / 1.5)) * (1 - A.ease.inout(A.clamp((local - 7.3) / 0.7)));
+  ctx.fillStyle = A.C.black; ctx.fillRect(0, 0, S.w, S.h);
+  const n = P.n, x0 = S.w * 0.12, w = S.w * 0.82, top = S.h * 0.2, rowH = (S.h * 0.68) / n;
+  // one shared ruler before (so loud words look loud), each word's own spread after
+  let all = []; for (let i = 0; i < n; i++) { const v = R(L, i); for (let d = 0; d < 768; d += 7) all.push(Math.abs(v[d])); }
+  all.sort((a, b) => a - b); const p95 = all[Math.floor(all.length * 0.95)] || 1;
+  for (let i = 0; i < n; i++) {
+    const v = R(L, i); let mu = 0; for (const x of v) mu += x; mu /= 768; let sd = 0; for (const x of v) sd += (x - mu) ** 2; sd = Math.sqrt(sd / 768 + 1e-5);
+    const base = top + (i + 0.5) * rowH, on = i === tok;
+    ctx.save(); ctx.beginPath(); ctx.rect(0, base - rowH * 1.6, S.w, rowH * 3.2); ctx.clip();
+    for (let d = 0; d < 768; d++) {
+      const before = v[d] / p95 * rowH * 0.45, after = (v[d] - mu) / sd / 3 * rowH * 0.45, y = A.lerp(before, after, k), big = OUT.has(d);
+      ctx.fillStyle = big ? A.C.magenta : A.mix(A.C.amber, A.C.cyan, k); ctx.globalAlpha = big || on ? 1 : 0.7;
+      ctx.fillRect(x0 + d / 768 * w, base - Math.max(0, y), Math.max(1, w / 768), Math.abs(y) || 0.6);
+    }
+    ctx.restore(); ctx.globalAlpha = 1;
+    A.text(ctx, A.show(P.pieces[i]), x0 - 14, base + 4, { font: `${Math.round(Math.min(18, rowH * 0.7))}px AiVoice`, align: "right", color: on ? A.C.paper : A.C.ash });
+    A.text(ctx, `${(k ? 1 : sd).toFixed(k ? 0 : 1)}`, x0 + w + 10, base + 4, { font: "11px AiMono", color: A.C.ash, alpha: 0.7 });
+  }
+  A.text(ctx, "SPREAD", x0 + w + 10, top - 10, { font: "10px AiLabel", color: A.C.ash });
+  A.text(ctx, local < 4 ? "BAR 31 · THE STREAM AS IT IS · ONE RULER FOR ALL" : "BAR 32 · ONE BAR OF CALM · EVERY WORD AT ONE LEVEL", S.w / 2, S.h * 0.15, { font: "13px AiLabel", align: "center", color: local < 4 ? A.C.amber : A.C.cyan });
+  A.text(ctx, `after floor ${L} · each row is one word's 768 numbers · magenta: the outlier directions`, S.w / 2, S.h * 0.95, { font: "13px AiMono", align: "center", color: A.C.ash });
+}
+
+A.hud({ no: "07 · CALM BAR · BAR 32 · 0:58.1", title: "One Bar of Calm", sub: "Layer normalisation. Before every room, the word's 768 numbers are centred and brought to one level.",
+  bars: "loop bars 31–32",
+  notes: `<h2>Layer normalisation</h2>
+  <p>The stream gets loud (room 09). Before each attention room and each furnace, a copy of it is <b>normalised</b>: subtract its average, divide by its spread. Every word arrives at the room with the same overall level, so no word can shout the others down by being big.</p>
+  <div class="eq">LN(x) = γ · (x − mean(x)) / spread(x) + β</div>
+  <p>γ and β are 768 learned dials that then re-tilt the levelled numbers the way each room likes them. Only the copy is levelled: the stream itself keeps its full size.</p>
+  <p>The 2017 paper did it the other way round, <b>LayerNorm(x + Sublayer(x))</b>: it levelled the stream itself after every room, so the stream could never grow ninety-fold and #447 could never reach 2,400. GPT-2 moved the calm to before the room, and most large models since keep it there (often as RMSNorm, which skips the centring).</p>
+  <h3>What you see</h3>
+  <p>Each row is the real 768 numbers of one of her words. Bar 31: all on one ruler, so you see who is loud. Bar 32: each row centred and divided by its own spread. The magenta bars are GPT-2's outlier directions: ${G.outliers.slice(0, 4).map((o) => "#" + o[0]).join(", ")}.</p>
+  <div class="crazy"><b>CRAZY · THE CALM IS NOT EQUAL</b><br>Pick word 0 after floors 3 to 6. One number, #447, is between 2,400 and 2,900; the rest are mostly single digits. Normalising divides everything by the same spread, so after the calm bar #447 is still a cliff and every other number is almost flat. Layer norm cannot level a giant; the machine relies on that. The flattened word becomes a quiet, harmless place for attention to throw its light.</div>
+  <div class="crazy"><b>CRAZY · LOUDNESS IS ERASED, DIRECTION IS KEPT</b><br>After normalising, a word's numbers can only differ in their pattern, not their size. Everything the machine knows is carried in direction.</div>
+  <h3>For the film</h3>
+  <p>Bible: "Calm bar, 32. Every light at one level. Silence. It is one bar and it is level."</p>` });
+setPrompt("command");
+A.fontsReady().then(() => A.run({ draw, startBar: 31, endBar: 33, dream: { bloom: 0.2, fog: 0.35 }, poster: 32.4 }));
+</script>
+</body></html>

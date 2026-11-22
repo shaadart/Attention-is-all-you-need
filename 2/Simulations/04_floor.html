@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Floor Lights Up</title>
+<link rel="stylesheet" href="lib/aiayn.css">
+</head><body>
+<canvas class="stage" id="c"></canvas>
+<div class="ctl">
+  <select id="pr" aria-label="words"><option value="command">her command</option><option value="hand">the hand</option><option value="yes">Track 1: the answer is yes</option></select>
+  <label>floor <select id="ly"></select></label>
+  <label>head <select id="hd"><option value="auto">auto: the drum turns</option></select></label>
+  <button id="orb" class="on">orbit</button>
+</div>
+<script src="lib/aiayn.js"></script>
+<script src="lib/fonts/aiayn_pixel.js"></script>
+<script src="lib/art/art_util.js"></script>
+<script src="lib/art/art_glass.js"></script>
+<script src="data/gpt2_prompts.js"></script>
+<script src="data/gpt2_jukebox.js"></script>
+<script>
+const A = AIAYN, S = A.stage(document.getElementById("c"), { w: 1920, h: 1080 }), ctx = S.ctx, G = A.gpt2;
+let P = G.prompts.command, att = A.attn(P), L = 4, H = "auto", orbit = true;
+const ly = document.getElementById("ly"), hd = document.getElementById("hd");
+for (let l = 0; l < 12; l++) ly.add(new Option(`${l + 1}`, l));
+for (let h = 0; h < 12; h++) hd.add(new Option(`${h + 1}`, h));
+ly.value = L;
+document.getElementById("pr").onchange = (e) => { P = G.prompts[e.target.value]; att = A.attn(P); notes(); };
+ly.onchange = (e) => { L = +e.target.value; notes(); };
+hd.onchange = (e) => { H = e.target.value === "auto" ? "auto" : +e.target.value; notes(); };
+document.getElementById("orb").onclick = (e) => { orbit = !orbit; e.target.classList.toggle("on", orbit); };
+addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  if (e.key === "ArrowUp") { L = Math.min(11, L + 1); ly.value = L; notes(); }
+  if (e.key === "ArrowDown") { L = Math.max(0, L - 1); ly.value = L; notes(); }
+  if (e.key === "ArrowRight") { H = H === "auto" ? 0 : (H + 1) % 12; hd.value = H; notes(); }
+  if (e.key === "ArrowLeft") { H = H === "auto" ? 11 : (H + 11) % 12; hd.value = H; notes(); }
+  if (e.key === "a" || e.key === "A") { H = "auto"; hd.value = "auto"; notes(); }
+});
+
+const TILE = 0.6, tip = A.tip();
+let lastProj = [], curHead = 0;
+
+function headAt(local) { return H === "auto" ? Math.floor(local / 2) % 12 : H; } // one head per two beats; 12 heads in six bars
+
+function draw(t, c) {
+  const local = ((c.q - 80) % 32 + 32) % 32;               // quarters since bar 21
+  const n = P.n, size = n * TILE, h = headAt(local), beat = c.q % 1;
+  curHead = h;
+  // bars 27-28: softmax narrows; everything dims except the last word, and its light concentrates
+  const narrow = A.clamp((local - 24) / 8), Tsoft = A.lerp(1, 0.12, A.ease.inout(narrow));
+  const theta = orbit ? Math.PI * (0.15 + A.ease.inout(local / 32)) : Math.PI * 0.35;
+  const R = size * 1.25 + 2, eye = [Math.cos(theta) * R, size * 0.62 + 0.8, Math.sin(theta) * R];
+  const cam = A.camera(S, eye, [0, size * 0.1, 0], 40, 0.5, 0.6);
+  ctx.fillStyle = A.C.black; ctx.fillRect(0, 0, S.w, S.h);
+
+  // the room's dark beyond the floor
+  const g = ctx.createRadialGradient(S.w / 2, S.h * .55, 10, S.w / 2, S.h * .55, S.w * .6);
+  g.addColorStop(0, "rgba(255,90,46,0.07)"); g.addColorStop(1, "rgba(22,48,200,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, S.w, S.h);
+
+  // tiles: row i = the word looking (query), column j = the word looked at (key)
+  const tiles = [];
+  for (let i = 0; i < n; i++) {
+    let row = []; for (let j = 0; j <= i; j++) row.push(att(L, h, i, j));
+    if (narrow > 0) { const p = row.map((v) => Math.pow(v + 1e-9, 1 / Tsoft)), s = p.reduce((a, b) => a + b, 0); row = p.map((v) => v / s); }
+    for (let j = 0; j < n; j++) {
+      const x = (j - (n - 1) / 2) * TILE, z = (i - (n - 1) / 2) * TILE;
+      const v = j <= i ? row[j] : -1;
+      const dim = narrow > 0 && i !== n - 1 ? 1 - 0.85 * narrow : 1;
+      tiles.push({ i, j, x, z, v, dim, d: cam(x, 0, z)[2] });
+    }
+  }
+  tiles.sort((a, b) => b.d - a.d);
+  lastProj = [];
+  for (const T of tiles) {
+    const lift = T.v > 0 ? T.v * 0.5 * (0.85 + 0.15 * Math.cos(beat * 6.283)) : 0;
+    const e = TILE * 0.47, pts = [[-e, -e], [e, -e], [e, e], [-e, e]].map(([a, b]) => cam(T.x + a, lift, T.z + b));
+    if (pts.some((p) => p[2] <= 0.05)) continue;
+    A.quad(ctx, pts);
+    if (T.v < 0) { ctx.fillStyle = "rgba(12,26,134,0.45)"; ctx.fill(); ctx.strokeStyle = "rgba(220,226,255,0.08)"; ctx.stroke(); }
+    else {
+      const k = Math.pow(T.v, 0.7) * T.dim;
+      ctx.fillStyle = A.ramp(0.04 + 0.96 * k, 0.25 + 0.75 * T.dim); ctx.fill();
+      ctx.strokeStyle = A.rgba(A.C.cyan, 0.12 + 0.3 * k * T.dim); ctx.stroke();
+      if (T.v > 0.25 && T.dim > 0.5) { ctx.save(); ctx.shadowColor = A.C.magenta; ctx.shadowBlur = 30 * T.v; ctx.fillStyle = A.ramp(k, 0.35); ctx.fill(); ctx.restore(); }
+    }
+    const ctr = cam(T.x, lift, T.z); lastProj.push({ ...T, sx: ctr[0], sy: ctr[1] });
+  }
+
+  // her letters along two edges: who looks (rows), who is looked at (columns)
+  for (let k = 0; k < n; k++) {
+    const sz = (k - (n - 1) / 2) * TILE, edge = size / 2 + TILE * 0.5;
+    const a = cam(-edge, 0.05, sz), b = cam(sz, 0.05, -edge);
+    const hot = narrow > 0 && k === n - 1;
+    A.text(ctx, A.show(P.pieces[k]), a[0], a[1], { font: `${Math.max(9, a[3] * 0.22)}px AiVoice`, align: "right", base: "middle", color: hot ? A.C.magenta : A.C.paper, alpha: .85, glow: hot ? 16 : 0 });
+    A.text(ctx, A.show(P.pieces[k]), b[0], b[1], { font: `${Math.max(9, b[3] * 0.22)}px AiVoice`, align: "center", base: "bottom", color: A.C.ice, alpha: .7 });
+  }
+
+  // the mirror drum: twelve bands, one per head; the lit band throws the floor
+  const top = cam(0, size * 0.42 + 0.6, 0), rad = Math.max(30, top[3] * 0.4), bandH = rad * 0.16;
+  for (let b = 0; b < 12; b++) {
+    const y = top[1] - rad + b * bandH * 1.05, on = b === h;
+    ctx.fillStyle = on ? A.C.paper : A.rgba(A.C.ash, 0.18 + 0.1 * Math.sin(t * 2 + b));
+    ctx.fillRect(top[0] - rad * 0.55, y, rad * 1.1, bandH * 0.8);
+    if (on) { // rays to the brightest tiles
+      for (const T of lastProj) if (T.v > 0.12 && T.dim > 0.5) {
+        ctx.strokeStyle = A.rgba(A.C.paper, Math.min(0.35, T.v * 0.4)); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(top[0], y + bandH / 2); ctx.lineTo(T.sx, T.sy); ctx.stroke();
+      }
+    }
+  }
+  A.text(ctx, `FLOOR ${String(L + 1).padStart(2, "0")}  ·  BAND ${String(h + 1).padStart(2, "0")}`, top[0] + rad * 0.8, top[1] - rad + 6,
+    { font: "12px AiLabel", color: A.C.ash });
+  if (narrow > 0) A.text(ctx, `temperature ${Tsoft.toFixed(2)}`, top[0] + rad * 0.8, top[1] - rad + 24, { font: "12px AiMono", color: A.C.magenta, alpha: narrow });
+}
+
+addEventListener("mousemove", (e) => {
+  let best = null, bd = 26;
+  for (const T of lastProj) { const d = Math.hypot(T.sx - e.clientX, T.sy - e.clientY); if (d < bd) { bd = d; best = T; } }
+  if (!best) return tip.hide();
+  const a = P.pieces[best.i], b = P.pieces[best.j];
+  tip.show(e.clientX, e.clientY, best.v < 0 ? `"${A.show(a)}" cannot see "${A.show(b)}":\nit has not been said yet (causal mask)`
+    : `"${A.show(a)}" looks at "${A.show(b)}"\nweight ${att(L, curHead, best.i, best.j).toFixed(3)}   floor ${L + 1}  band ${curHead + 1}`);
+});
+
+function notes() {
+  const rows = P.heads[L].map((x, h) => `<tr><td>${L + 1}.${h + 1}</td><td>${x[1].toFixed(2)}</td><td>${x[2].toFixed(2)}</td><td>${x[3].toFixed(2)}</td><td>${x[0].toFixed(2)}</td></tr>`).join("");
+  let sink = 0; P.heads.forEach((r) => r.forEach((x) => (sink += x[1])));
+  document.getElementById("live").innerHTML = `<table><tr><th>head</th><th>to first</th><th>to prev</th><th>to self</th><th>entropy</th></tr>${rows}</table>`;
+  document.getElementById("sink").textContent = `${Math.round(sink / 144 * 100)}%`;
+}
+
+A.hud({ no: "04 · CHORUS 1 · BARS 21–28 · 0:37.5", title: "The Floor Lights Up", sub: "Attention. Every word looks back at every word before it. The brighter the tile, the harder it looks.",
+  bars: "loop bars 21–28", keys: [["↑↓", "floor"], ["←→", "head"], ["A", "auto"]],
+  notes: `<h2>Attention</h2>
+  <p>This is the real dance floor: GPT-2's attention, computed on her words. Row = the word that is looking. Column = the word it looks at. Each row's light adds up to exactly 1.</p>
+  <div class="eq">attention = softmax( Q·Kᵀ / √64 + mask ) · V</div>
+  <h3>Three questions every word asks</h3>
+  <p><b>Query</b>: what am I looking for? <b>Key</b>: what do I offer? <b>Value</b>: what do I hand over if chosen? Each word makes all three from itself (64 numbers each, per head). A word's query is compared with every earlier word's key; the closer they point the same way, the more light that pair gets.</p>
+  <h3>The dark half</h3>
+  <p>The upper triangle never lights. A word may only look at words already said: that is the <b>causal mask</b>, and it is why the floor is a triangle. It is also why the machine can write: it is trained to guess the next word without peeking at it.</p>
+  <h3>The mirror drum</h3>
+  <p>Each of the 12 bands is one <b>head</b>: twelve separate sets of Q, K, V, each with its own taste. The drum turns one head every two beats. There are 12 floors (layers), so 144 heads in all.</p>
+  <div id="live" class="live"></div>
+  <div class="crazy"><b>CRAZY · THE ATTENTION SINK</b><br>Across all 144 heads, <b id="sink"></b> of the light lands on the very first token, the <span class="m">&gt;</span>. It means nothing. The light has to go somewhere (softmax must sum to 1), so heads with nothing to do pour it on the first thing she said: a parking spot. Watch the left column glow.</div>
+  <div class="crazy"><b>CRAZY · HEAD 5.12</b><br>Floor 5, band 12 looks at the previous word and nothing else: 1.00, every row, a perfect diagonal. Nobody programmed this. It grew. It is half of the machinery that lets it continue a pattern it has just seen (room 08).</div>
+  <h3>Bars 27–28</h3>
+  <p>The film's softmax moment: we lower the temperature on the last row until one tile holds all the light. That part is dramatised; the real head runs at temperature 1. Room 05 lets you turn the knob.</p>` });
+notes();
+A.fontsReady().then(() => A.run({ draw, startBar: 21, endBar: 29, dream: { bloom: 0.9, halation: 0.55, gel: ["#D2357E", 0.3], velvet: 0.4 }, poster: 25 }));
+</script>
+</body></html>

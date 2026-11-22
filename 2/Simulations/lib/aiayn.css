@@ -1,0 +1,116 @@
+/* AIAYN · Track II · The Nerd Cut · shared look.
+   Taste from the album's board (pinterest.com/shaadpng/attention-is-all-you-need):
+   white line plates on Klein blue (Cajal's neurons, network figures, DOS and defrag screens),
+   Win9x dialogs as the machine's own voice, Boards-of-Canada ember and thermal colour for heat,
+   Minesweeper as the quiet bomb. Type: EB Garamond for grace, IBM Plex Mono for the figures.
+   Fonts are vendored in lib/fonts (SIL Open Font License) so every page works from file://. */
+@font-face { font-family: "AiText"; font-style: normal; font-weight: 400 800; src: url("fonts/EBGaramond-normal-400-800-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "AiText"; font-style: normal; font-weight: 400 800; src: url("fonts/EBGaramond-normal-400-800-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "AiText"; font-style: italic; font-weight: 400 800; src: url("fonts/EBGaramond-italic-400-800-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "AiText"; font-style: italic; font-weight: 400 800; src: url("fonts/EBGaramond-italic-400-800-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* AiVoice = her words and every title: the italic, on its own name so canvas code can ask for it in one word */
+@font-face { font-family: "AiVoice"; font-weight: 400 800; src: url("fonts/EBGaramond-italic-400-800-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "AiVoice"; font-weight: 400 800; src: url("fonts/EBGaramond-italic-400-800-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "AiMono"; font-style: normal; font-weight: 400; src: url("fonts/IBMPlexMono-normal-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "AiMono"; font-style: normal; font-weight: 400; src: url("fonts/IBMPlexMono-normal-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "AiMono"; font-style: italic; font-weight: 400; src: url("fonts/IBMPlexMono-italic-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "AiMono"; font-style: normal; font-weight: 500; src: url("fonts/IBMPlexMono-normal-500-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* AiLabel = plate numbers and figure labels: Plex Mono 500, always tracked and in capitals */
+@font-face { font-family: "AiLabel"; src: url("fonts/IBMPlexMono-normal-500-latin.woff2") format("woff2"); }
+
+:root {
+  /* the plate */
+  --field: #1630C8; --deep: #0C1A86; --night: #070C3F;
+  --line: #F2F0FF; --pale: #BFCBFF; --dim: rgba(220, 226, 255, .8); --hair: rgba(220, 226, 255, .22);
+  /* the letter */
+  --paper: #F5F1E6; --paper-2: #EBE5D4; --ink: #17161F; --ink-2: #5B5866; --rule: rgba(23, 22, 31, .14);
+  /* heat */
+  --ember: #FF5A2E; --gold: #FFC94A; --blood: #D7362A; --violet: #6A35D9; --leaf: #2FAE6B;
+  /* the machine's voice: Win9x */
+  --win: #C0C0C0; --win-hi: #FFFFFF; --win-lo: #808080; --win-dk: #0A0A0A; --navy: #000080; --title-2: #1084D0; --tipbg: #FFFFE1;
+  --serif: "AiText", "EB Garamond", Garamond, "Noto Serif", serif;
+  --voice: "AiVoice", "EB Garamond", Garamond, serif;
+  --mono: "AiMono", "IBM Plex Mono", ui-monospace, "DejaVu Sans Mono", monospace;
+  --ui: "MS Sans Serif 1", "MS Sans Serif", Tahoma, "Liberation Sans", Arial, sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--field); color: var(--line); overflow: hidden;
+  font: 17px/1.5 var(--serif); -webkit-font-smoothing: antialiased; font-kerning: normal; }
+/* a plate: the figure above, the caption band below, one hairline between them */
+:root { --band: 150px; }
+canvas.stage { position: fixed; left: 0; top: 0; width: 100vw; height: calc(100vh - var(--band)); display: block; }
+body::after { content: ""; position: fixed; left: 28px; right: 28px; bottom: calc(var(--band) - 1px); height: 1px; background: var(--hair); pointer-events: none; z-index: 4; }
+body.capture::after, body.full::after { display: none; }
+body.capture canvas.stage, body.full canvas.stage { height: 100vh; }
+a { color: inherit; }
+::selection { background: var(--navy); color: #fff; }
+
+/* ------------------------------------------------ plate chrome: a figure caption, not a HUD */
+.mark { position: fixed; left: 28px; top: 22px; z-index: 5; max-width: 60vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; font: 500 11px/1.7 var(--mono);
+  letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.mark b { color: var(--line); font-weight: 500; }
+.mark .clock { letter-spacing: .06em; text-transform: none; font-weight: 400; font-variant-numeric: tabular-nums; }
+.cap { position: fixed; left: 28px; bottom: 24px; z-index: 5; max-width: min(560px, calc(100vw - 56px)); pointer-events: none; }
+.cap .plate { font: 500 11px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
+.cap h1 { font: 400 clamp(30px, 3.6vw, 50px)/1 var(--voice); letter-spacing: -.005em; margin: 10px 0 6px; color: var(--line); }
+.cap p { margin: 0; font: 400 16.5px/1.35 var(--serif); color: var(--dim); max-width: 60ch; }
+.keys { position: fixed; right: 28px; bottom: 24px; z-index: 5; pointer-events: none; font: 11px/1.9 var(--mono);
+  color: var(--dim); letter-spacing: .04em; text-align: right; }
+.keys b { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 12px; font-weight: 500; color: var(--line);
+  border: 1px solid var(--hair); border-radius: 2px; text-align: center; }
+body.idle .cap, body.idle .keys, body.idle .mark, body.idle .ctl { opacity: 0; transition: opacity 1.2s var(--ease); }
+.cap, .keys, .mark, .ctl { transition: opacity .4s var(--ease); }
+
+/* ------------------------------------------------ the notes: a Notepad window with a letter inside */
+.notes { position: fixed; right: 18px; top: 18px; bottom: 18px; width: min(500px, calc(100vw - 36px)); z-index: 10;
+  display: flex; flex-direction: column; background: var(--win); color: var(--ink);
+  box-shadow: inset -1px -1px var(--win-dk), inset 1px 1px var(--win), inset -2px -2px var(--win-lo), inset 2px 2px var(--win-hi), 0 30px 80px rgba(4, 8, 40, .45);
+  padding: 3px; transform: translateX(calc(100% + 40px)); transition: transform .5s var(--ease); }
+body.nerd .notes { transform: none; }
+.notes .tb { flex: none; height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 3px 0 6px; color: #fff;
+  background: linear-gradient(90deg, var(--navy), var(--title-2)); font: 700 12px/1 var(--ui); letter-spacing: 0; user-select: none; }
+.notes .tb span { flex: 1; }
+.notes .tb button { width: 18px; height: 16px; padding: 0; font: 700 11px/1 var(--ui); color: #000; background: var(--win); border: 0; cursor: pointer;
+  box-shadow: inset -1px -1px var(--win-dk), inset 1px 1px var(--win-hi), inset -2px -2px var(--win-lo); }
+.notes .mb { flex: none; display: flex; gap: 14px; padding: 3px 6px 4px; font: 12px var(--ui); color: #000; }
+.notes .mb u { text-decoration: underline; }
+.notes .page { flex: 1; overflow-y: auto; background: var(--paper); padding: 30px 34px 48px;
+  box-shadow: inset 1px 1px var(--win-lo), inset -1px -1px var(--win-hi), inset 2px 2px var(--win-dk), inset -2px -2px var(--win); }
+.notes h2 { font: 400 36px/1.02 var(--voice); margin: 0 0 14px; color: var(--ink); }
+.notes h3 { font: 500 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--field); margin: 30px 0 10px; }
+.notes p, .notes li { font: 17px/1.55 var(--serif); color: var(--ink); margin: 0 0 12px; hyphens: auto; }
+.notes p:first-of-type::first-letter { font: 400 3.1em/.8 var(--voice); float: left; margin: 6px 8px 0 -2px; color: var(--field); }
+.notes b { font-weight: 600; }
+.notes i, .notes em { font-style: italic; }
+.notes code, .notes .m { font: 13.5px var(--mono); color: var(--field); }
+.notes .crazy { position: relative; margin: 20px 0; padding: 2px 0 2px 18px; border-left: 2px solid var(--ember); font: 16px/1.55 var(--serif); }
+.notes .crazy b { display: block; margin-bottom: 4px; font: 500 10.5px/1.4 var(--mono); letter-spacing: .18em; color: var(--ember); }
+.notes table { border-collapse: collapse; width: 100%; font: 12.5px/1.45 var(--mono); }
+.notes td, .notes th { border-bottom: 1px solid var(--rule); padding: 6px 10px 6px 0; text-align: left; vertical-align: top; }
+.notes td:first-child { color: var(--ink-2); white-space: nowrap; }
+.notes .live { font: 12.5px/1.55 var(--mono); color: var(--ink); background: #fff; padding: 10px 12px; white-space: pre-wrap; margin: 12px 0;
+  box-shadow: inset 1px 1px var(--win-lo), inset -1px -1px var(--win-hi), inset 2px 2px var(--win-dk), inset -2px -2px var(--win); }
+.notes .eq { font: italic 20px/1.5 var(--serif); text-align: center; margin: 14px 0; }
+.notes .sig { margin-top: 28px; font: italic 22px var(--voice); color: var(--ink-2); }
+
+/* ------------------------------------------------ controls: Win9x, because the machine is speaking */
+.ctl { position: fixed; right: 28px; top: 20px; z-index: 6; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end;
+  max-width: calc(100vw - 56px); font: 12px var(--ui); color: var(--line); }
+body.nerd .ctl { right: calc(min(500px, 100vw - 36px) + 36px); top: 70px; }
+.ctl button, .ctl select, .ctl input[type=text] { font: 12px/1 var(--ui); color: #000; background: var(--win); border: 0; border-radius: 0; height: 24px; padding: 0 10px; }
+.ctl button { box-shadow: inset -1px -1px var(--win-dk), inset 1px 1px var(--win-hi), inset -2px -2px var(--win-lo), inset 2px 2px #dfdfdf; cursor: pointer; }
+.ctl button:active, .ctl button.on { box-shadow: inset 1px 1px var(--win-dk), inset -1px -1px var(--win-hi), inset 2px 2px var(--win-lo), inset -2px -2px #dfdfdf; padding-top: 2px; }
+.ctl select, .ctl input[type=text] { background: #fff; box-shadow: inset 1px 1px var(--win-lo), inset -1px -1px var(--win-hi), inset 2px 2px var(--win-dk), inset -2px -2px #dfdfdf; padding: 0 6px; }
+.ctl input[type=text] { width: min(380px, 50vw); }
+.ctl input[type=range] { accent-color: var(--ember); width: 120px; }
+.ctl label { display: flex; gap: 6px; align-items: center; color: var(--line); }
+.ctl button:focus-visible, .ctl select:focus-visible, .ctl input:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+
+/* the tooltip: the pale yellow one, exactly */
+.tip { position: fixed; pointer-events: none; z-index: 20; font: 12px/1.35 var(--ui); color: #000; background: var(--tipbg);
+  border: 1px solid #000; padding: 3px 6px; display: none; white-space: pre; box-shadow: 2px 2px 0 rgba(0, 0, 0, .25); }
+
+body.capture .cap, body.capture .keys, body.capture .mark, body.capture .ctl, body.capture .notes, body.capture .tip, body.capture .scrub { display: none !important; }
+@media (max-width: 720px) { :root { --band: 170px; } .cap h1 { font-size: 34px; } .cap p { font-size: 15px; } .keys { display: none; } .ctl { top: auto; bottom: 150px; left: 16px; right: 16px; justify-content: flex-start; } }
+@media (prefers-reduced-motion: reduce) { .notes, .cap, .keys, .mark, .ctl { transition: none; } }

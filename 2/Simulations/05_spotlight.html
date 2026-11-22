@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Spotlight Narrows</title>
+<link rel="stylesheet" href="lib/aiayn.css">
+</head><body>
+<canvas class="stage" id="c"></canvas>
+<div class="ctl">
+  <select id="pr" aria-label="words"><option value="command">her command</option><option value="hand">the hand</option><option value="yes">Track 1: the answer is yes</option></select>
+  <label>floor <select id="ly"></select></label><label>head <select id="hd"></select></label>
+  <label>temperature <input type="range" id="tp" min="-3" max="2.3" step="0.01" value="0"><span id="tv">1.00</span></label>
+  <button id="auto" class="on">auto: bars 27–28</button><button id="add">+1000 to everyone</button><button id="reset">real scores</button>
+</div>
+<script src="lib/aiayn.js"></script>
+<script src="lib/fonts/aiayn_pixel.js"></script>
+<script src="lib/art/art_util.js"></script>
+<script src="lib/art/art_glass.js"></script>
+<script src="data/gpt2_prompts.js"></script>
+<script>
+const A = AIAYN, S = A.stage(document.getElementById("c"), { w: 1920, h: 1080 }), ctx = S.ctx, G = A.gpt2;
+let P, L, H, scores = [], T = 1, auto = true, shift = 0;
+const ly = document.getElementById("ly"), hd = document.getElementById("hd"), tp = document.getElementById("tp"), tv = document.getElementById("tv");
+for (let i = 0; i < 12; i++) { ly.add(new Option(i + 1, i)); hd.add(new Option(i + 1, i)); }
+
+function pickHead() { // the most undecided head that is not just parking light on the first word
+  let best = [4, 0], bv = -1; const n = P.n;
+  for (let l = 1; l < 10; l++) for (let h = 0; h < 12; h++) {
+    const row = P.scores[l][h][n - 1].slice(0, n); const m = Math.max(...row), e = row.map((v) => Math.exp(v - m)), s = e.reduce((a, b) => a + b, 0);
+    const p = e.map((v) => v / s), ent = -p.reduce((a, v) => a + (v > 0 ? v * Math.log(v) : 0), 0);
+    const am = p.indexOf(Math.max(...p)); if (am > 0 && am < n - 1 && p[0] < 0.25 && ent > bv) { bv = ent; best = [l, h]; } }
+  return best;
+}
+function load() { scores = P.scores[L][H][P.n - 1].slice(0, P.n).map((v) => v); shift = 0; ly.value = L; hd.value = H; }
+function setPrompt(k) { P = G.prompts[k]; [L, H] = pickHead(); load(); }
+document.getElementById("pr").onchange = (e) => setPrompt(e.target.value);
+ly.onchange = () => { L = +ly.value; load(); }; hd.onchange = () => { H = +hd.value; load(); };
+tp.oninput = () => { auto = false; document.getElementById("auto").classList.remove("on"); T = Math.exp(+tp.value); };
+document.getElementById("auto").onclick = (e) => { auto = !auto; e.target.classList.toggle("on", auto); };
+document.getElementById("add").onclick = () => { shift += 1000; };
+document.getElementById("reset").onclick = () => load();
+
+const softmax = (xs, T) => { const m = Math.max(...xs), e = xs.map((v) => Math.exp((v - m) / T)), s = e.reduce((a, b) => a + b, 0); return e.map((v) => v / s); };
+
+let geo = null, drag = -1;
+function draw(t, c) {
+  const n = scores.length;
+  if (auto) { const local = ((c.q - 96) % 16 + 16) % 16; // quarters since bar 25: hold, then narrow across 27-28
+    T = local < 8 ? 1 : Math.exp(A.lerp(0, Math.log(0.12), A.ease.inout(A.clamp((local - 8) / 7)))); tp.value = Math.log(T); }
+  tv.textContent = T.toFixed(2);
+  const p = softmax(scores.map((v) => v + shift), T);
+  ctx.fillStyle = A.C.black; ctx.fillRect(0, 0, S.w, S.h);
+  const x0 = S.w * 0.1, x1 = S.w * 0.9, step = (x1 - x0) / n, floorY = S.h * 0.62, lamp = [S.w / 2, -S.h * 0.08];
+  geo = { x0, step, floorY, barTop: S.h * 0.7, barBot: S.h * 0.9 };
+
+  // the cones: one lamp, a fixed amount of light, shared
+  ctx.globalCompositeOperation = "lighter";
+  p.forEach((v, i) => {
+    const cx = x0 + step * (i + 0.5), w = step * (0.15 + 0.5 * Math.sqrt(v));
+    const g = ctx.createLinearGradient(0, lamp[1], 0, floorY);
+    g.addColorStop(0, A.rgba(A.C.paper, 0)); g.addColorStop(1, A.rgba(i === n - 1 ? A.C.magenta : A.C.paper, Math.min(0.9, v * 1.2)));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(lamp[0] - 4, lamp[1]); ctx.lineTo(lamp[0] + 4, lamp[1]); ctx.lineTo(cx + w / 2, floorY); ctx.lineTo(cx - w / 2, floorY); ctx.fill();
+    // the pool on the floor
+    const r = ctx.createRadialGradient(cx, floorY, 0, cx, floorY, step * 0.9);
+    r.addColorStop(0, A.rgba(A.C.amber, Math.min(1, v * 1.5))); r.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = r; ctx.fillRect(cx - step, floorY - step * 0.3, step * 2, step * 0.6);
+  });
+  ctx.globalCompositeOperation = "source-over";
+
+  // her letters standing in the light; unlit ones are nearly gone
+  p.forEach((v, i) => {
+    const cx = x0 + step * (i + 0.5), lit = Math.pow(v, 0.45);
+    A.text(ctx, A.show(P.pieces[i]), cx, floorY - 8, { font: `${Math.min(step * 0.42, S.h * 0.06)}px AiVoice`, align: "center", color: A.mix(A.C.deep, A.C.paper, lit), glow: v > 0.2 ? 24 : 0 });
+    A.text(ctx, `${(v * 100).toFixed(v < 0.1 ? 2 : 1)}%`, cx, floorY + 26, { font: "12px AiMono", align: "center", color: v > 0.05 ? A.C.amber : A.C.ash, alpha: 0.9 });
+  });
+
+  // the raw scores: drag them. light ∝ e^(score / temperature)
+  const lo = Math.min(...scores) - 1, hi = Math.max(...scores) + 1, Ys = (v) => A.lerp(geo.barBot, geo.barTop, (v - lo) / (hi - lo));
+  geo.Ys = Ys; geo.lo = lo; geo.hi = hi;
+  ctx.strokeStyle = A.rgba(A.C.paper, 0.1); ctx.beginPath(); ctx.moveTo(x0, Ys(0)); ctx.lineTo(x1, Ys(0)); ctx.stroke();
+  scores.forEach((v, i) => {
+    const cx = x0 + step * (i + 0.5), y = Ys(v);
+    const bx = cx - step * 0.18, by = Math.min(y, Ys(0)), bh = Math.abs(Ys(0) - y) || 1;     // each score bar burns with the light it wins
+    ctx.fillStyle = i === drag ? A.C.magenta : A.ramp(0.15 + 0.85 * Math.sqrt(p[i]), 0.95); ctx.fillRect(bx, by, step * 0.36, bh);
+    ctx.strokeStyle = A.rgba(A.C.line, 0.55); ctx.lineWidth = 1; ctx.strokeRect(bx + 0.5, by + 0.5, step * 0.36 - 1, bh - 1);
+    A.text(ctx, (v + shift).toFixed(2), cx, geo.barBot + 18, { font: "11px AiMono", align: "center", color: A.C.ash });
+  });
+  const total = p.reduce((a, b) => a + b, 0);
+  A.text(ctx, `total light ${total.toFixed(3)}   ·   floor ${L + 1}, head ${H + 1}, the last word asking   ·   scores = q·k / √64`, S.w / 2, S.h * 0.965, { font: "12px AiMono", align: "center", color: A.C.ash });
+}
+
+const C = document.getElementById("c");
+const idx = (e) => geo && Math.floor((e.clientX - geo.x0) / geo.step);
+C.onmousedown = (e) => { const i = idx(e); if (i >= 0 && i < scores.length && e.clientY > geo.barTop - 40) { drag = i; move(e); } };
+const move = (e) => { if (drag < 0) return; const f = (geo.barBot - e.clientY) / (geo.barBot - geo.barTop); scores[drag] = A.lerp(geo.lo, geo.hi, A.clamp(f)); };
+addEventListener("mousemove", move); addEventListener("mouseup", () => (drag = -1));
+
+A.hud({ no: "05 · SOFTMAX · BARS 27–28 · 0:48.75", title: "The Spotlight Narrows", sub: "Softmax. One lamp, a fixed amount of light. What pours onto her is taken from everyone else.",
+  bars: "loop bars 25–28",
+  notes: `<h2>Softmax</h2>
+  <p>Every pair of words gets a raw <b>score</b> (blue bars, drag them). Scores can be any number. Softmax turns them into shares of one light that always sums to 1.</p>
+  <div class="eq">share_j = e^(score_j / T) / Σ e^(score_k / T)</div>
+  <h3>Temperature</h3>
+  <p><b>T</b> sets how cruel the lamp is. At 1 it is the real head. Lower it and the brightest word takes everything: at T near 0 softmax becomes "pick the maximum". Raise it and the light washes over everyone equally. The film's bars 27–28 slide T from 1.00 to 0.12 (dramatised: the real heads run at 1).</p>
+  <h3>Why the √64</h3>
+  <p>Each head's query and key have 64 numbers. Dot products of long vectors get big, and big scores make softmax snap shut on one word before it has learned anything. Dividing by √64 = 8 keeps the lamp soft enough to learn.</p>
+  <div class="crazy"><b>CRAZY · EXPONENTIAL GREED</b><br>One point more score is 2.7 times more light. Five points more is 148 times. A small lead becomes a monopoly. That is the whole story of the chorus.</div>
+  <div class="crazy"><b>CRAZY · +1000 CHANGES NOTHING</b><br>Press the button. Every score jumps by 1000; the light does not move. Softmax only hears differences. There is no absolute "how much I care", only "more than the others".</div>
+  <div class="crazy"><b>CRAZY · IT CANNOT LOOK AT NOTHING</b><br>The shares must add to 1, so a head with nothing to find still has to light something. That is why the first token becomes a sink (room 04): somewhere to throw the light away.</div>` });
+setPrompt("command");
+A.fontsReady().then(() => A.run({ draw, startBar: 25, endBar: 29, dream: { bloom: 0.85, halation: 0.4, gel: ["#FFFFFF", 0.12], velvet: 0.6 }, poster: 28.4 }));
+</script>
+</body></html>
