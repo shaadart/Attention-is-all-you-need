@@ -407,7 +407,13 @@
       for (let i = 0; i < n * n; i++) { const on = (d[i * 4] >= 128) === hi ? 1 : 0; o.data.set([on, on, on, 255], i * 4); } tg.putImageData(o, 0, 0); return t; };
     ditherA = mk(true); ditherB = mk(false); return true; };
   A.dreamReset = () => { const c = DB.trail; if (c) c.getContext("2d").clearRect(0, 0, c.width, c.height); A._trailT = null; };
+  // history snapshots by frame, place and size: a capture renders each history frame once, not once per later frame (same pixels; six kept, a 4K frame is 33 MB)
+  const FR = new Map(), frKey = (ctx, R, key) => { const m = ctx.getTransform(), q = A.capture ? 1 : 0.5;
+    return `${key}|${Math.round(R.x * m.a + m.e)},${Math.round(R.y * m.d + m.f)}|${Math.max(2, Math.round(Math.round(R.w * m.a) * q))}x${Math.max(2, Math.round(Math.round(R.h * m.d) * q))}`; };
+  A.dreamCached = (ctx, R, key) => FR.has(frKey(ctx, R, key));
+  A.dreamClear = () => FR.clear();
   A.dream = (ctx, R, o = {}, t = 0) => {
+    const fk = o.historyOnly && o.key != null ? frKey(ctx, R, o.key) : null;
     const m = ctx.getTransform(), dx = Math.round(R.x * m.a + m.e), dy = Math.round(R.y * m.d + m.f), dw = Math.round(R.w * m.a), dh = Math.round(R.h * m.d);
     if (dw < 4 || dh < 4) return;
     const q = A.capture ? 1 : 0.5, w = Math.max(2, Math.round(dw * q)), h = Math.max(2, Math.round(dh * q)), U = h / 1080;
@@ -415,7 +421,8 @@
     const back = (c, op, a, f) => { ctx.globalCompositeOperation = op; ctx.globalAlpha = a; ctx.filter = f || "none"; ctx.drawImage(c, 0, 0, w, h, dx, dy, dw, dh); ctx.filter = "none"; };
     const snap = (name) => { const c = buf(name, w, h), g = c.getContext("2d"); g.globalCompositeOperation = "copy"; g.filter = "none"; g.drawImage(ctx.canvas, dx, dy, dw, dh, 0, 0, w, h); g.globalCompositeOperation = "source-over"; return c; };
     // persistence first when this is a history frame: only the trail buffer learns from it
-    const trail = () => { const tb = buf("trail", w, h), g = tb.getContext("2d"), fr = snap("fr");
+    const trail = () => { const tb = buf("trail", w, h), g = tb.getContext("2d"); let fr = fk && FR.get(fk);
+      if (!fr) { fr = snap("fr"); if (fk) { const c = off(w, h); c.getContext("2d").drawImage(fr, 0, 0); FR.set(fk, c); if (FR.size > 6) FR.delete(FR.keys().next().value); fr = c; } }
       g.globalCompositeOperation = "source-over"; g.globalAlpha = 1 - o.trail; g.fillStyle = "#000"; g.fillRect(0, 0, w, h);
       g.globalAlpha = 1; g.globalCompositeOperation = "lighten"; g.drawImage(fr, 0, 0); g.globalCompositeOperation = "source-over"; return tb; };
     if (o.historyOnly) { if (o.trail) trail(); ctx.restore(); return; }

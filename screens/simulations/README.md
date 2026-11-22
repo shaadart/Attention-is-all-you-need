@@ -93,7 +93,7 @@ Then, from the repo root (needs only `numpy`; about 20 minutes on one CPU core):
 python3 screens/simulations/_build/extract.py
 ```
 
-The prompts are at the top of `extract.py`: `command` (the conversation: `HUMAN` lines are ours, each machine line is GPT-2's own greedy reply computed in the run, then `EXECUTION`; see `docs/direction/Track2_Direction.md`. At most 120 tokens; the Night paces every scene to the count), `hand` (the Models laptop prop), `yes` (Track I's lesson). Change them and re-run to light the floor with other words.
+The prompts are at the top of `extract.py`: `command` (the last line, `EXECUTION`, which the floors present, read on its own; the whole conversation, `HUMAN` lines plus GPT-2's own greedy replies, is stored as `chat` and measured in the run; see `docs/direction/Track2_Direction.md`), `hand` (the Models laptop prop), `yes` (Track I's lesson). Change them and re-run to light the floor with other words.
 
 Sanity check of the numpy model: "The capital of France is" → `" the"` 8.5%, `" Paris"` 3.2%, token IDs `[464, 3139, 286, 4881, 318]`, matching the reference GPT-2.
 

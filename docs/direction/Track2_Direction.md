@@ -93,8 +93,8 @@ Every candidate was judged against the album's rules and tested on GPT-2. The ma
 - **The order rests on "good".** In the execution, `make` and `earth` look hardest at the human's `good` (layer 10, head 4: 0.37 and 0.19); `me` looks at the `me` of "let me" (0.47); the final full stop looks at `let` (layer 7, head 11: 0.46). By spelling, not by meaning: it never learns what the earth is.
 - **The surprises.** `tonight` (10.8 nats, about 1 in 48,000), the human's second `>` (9.3: it did not expect to be asked again), `earth` (8.3), `let` (7.9).
 - **It is ready to answer.** The logit lens on the last word says `It` up to floor 4, then a line break, certain from floor 7 (95.7%) to floor 10 (99.9%): it knows the human has finished and it is its turn. The stream grows 111-fold on the way up.
-- **The door.** 44.2% of all attention lands on the first token, `>`. The longer it is talked to, the less it watches the way in: 61% under the old one-line order, 58% for two lines, 44% for the whole conversation. The execution's tokens put 39.1% of their light on the door, 36.5% on the conversation before them, 24.4% on themselves.
-- **It answers in kind.** Greedy, it answers the execution with `> make the earth move for you.` and says it again, forever.
+- **The door.** Across the whole conversation, 44.2% of all attention lands on the first token, `>`. The longer it is talked to, the less it watches the way in: 61% under the old one-line order, 58% for two lines, 44% for the whole conversation. The execution's tokens put 39.1% of their light on the door, 36.5% on the conversation before them, 24.4% on themselves. (The floors present the order on its own, where the door takes 67.8%.)
+- **It answers in kind.** Greedy, it answers the execution with `> make the earth move for you.` and says it again, forever. Given the order on its own, with no conversation before it, it answers `I'm not sure if I'm going to be able to do that.` The seduction is what turns doubt into "for you".
 - **The yes.** Scored after the log alone (what the film shows), `yes` is the 3,789th choice, about 1 in 180,000. Read after the conversation and the log, it rises to 613th (about 1 in 9,200), 19 times likelier: a love story is a place where people say yes. It is still not what the machine wants. The fault stays with the hand.
 
 ---
@@ -117,6 +117,7 @@ Every equation, encoding and claim on the twelve surfaces was checked against th
 | 6 | The Night, sky label | Hard-coded token 46095 (`ARGET`) would crash once the command changed | Data-driven: `good` · `bad` cos 0.63 (still true; `good` is not in the new letter, so the label is skipped) |
 | 7 | The Night | Floors hard-coded to 19 tokens | `A.TILE_N = P.n`; tiles scale so the floor keeps its framed size; the extractor asserts ≤ 24 tokens (the furnace) |
 | 8 | THOUGHTS, fix prompt | Induction heads "6.6, 8.11, 7.10, 6.2" read as wrong against the literature | They are 1-indexed; the 0-indexed names (5.5, 7.10, 6.9, 5.1) added: the same heads interpretability papers find |
+| 9 | The Night (performance) | In capture mode every trail scene (the dream's persistence) re-rendered six history frames for every frame: seven full scene renders per frame | History snapshots are cached by frame, place and size (`A.dreamCached`, `lib/aiayn.js`). Verified pixel-identical against cold renders in verse 1 and both choruses; sequential chorus 2 at 640×360 went from 236 to 59 ms per frame |
 
 **Verified correct:** temperature on the floor and in the iris (`p^(1/T)` renormalised equals `softmax(s/T)`, because `p ∝ eˢ`); the shift-invariance demo (+1000); GELU inverse on the stored positive part; LN without γ, β (stated); logit lens; induction scoring (attention to position i − L + 1); PCA labels; cosine neighbours in full 768-D; room 01's token counts (`·safety` 1, `·SAFETY` 3, `SAFETY` 4; heart 1, Hindi 6, Urdu 3, Punjabi 6); minesweeper digits and flood fill; the tempo-map clock.
 
@@ -141,13 +142,14 @@ What each surface now carries:
 
 - **Cold open.** The ops node on the Klein field; a large `command.txt`; human lines in black, the machine's in grey. Silence, keys, and two refusals that hold long enough to be read. Then the one dialog; its OK starts the song.
 - **Intro.** The window, smaller, in the ops room; it scrolls to the last four lines. "be good for me" typed one key per Rhodes note; the surrender under the only cut-in; the badge; the order.
-- **Verse 1 (glass).** All 80 tokens fall, faster than one per eighth so they fit bars 9–16. The human's `don|'t` breaks off as its own shard; so do the machine's own `I|'m`: its refusals are part of what it reads, and of her.
-- **Chorus 1 (rose window, floor).** The causal mask is a shape: every later line reads every earlier one, never the reverse. Her column is the whole conversation, the machine's own "sorry" included.
-- **Lift.** The buds open on `It`, then a line break, near-certain from floor 7: it is waiting for its turn to speak.
+- **The floors present the last line only.** `> make the earth move for me.`, 8 tokens, read on its own: 80 is too many to see. Every scene works as designed: the door, the beacon on its first token (#666 62.9, #1825 58.7), the softmax sums. The conversation's effects are numbers in section 4 and THOUGHTS §11, not pictures.
+- **Verse 1 (glass).** Eight words fall, one per eighth; none breaks except at its own seams. The human's broken `don|'t` stays in the laptop, not on the glass.
+- **Chorus 1 (rose window, floor).** Eight bands, bold panes again. The causal mask is a shape: every later word reads every earlier one, never the reverse. Her column is the order: MAKE THE EARTH MOVE FOR ME.
+- **Lift.** The buds open on `It`, a line break and `And`; `I` comes up only at floors 10 and 11; at the top, a line break at 15.9%. On its own, the order leaves it unsure what to say. (Read after the conversation, it is certain: its turn to speak.)
 - **Lights On.** The away message is the human's whole answer: *gone home. back in the morning :)*
 - **After.** `> make the earth move for me.` and the cursor, for the length of the ring. Then only the cursor. Track III begins on it.
 
-**Cut nothing else yet.** Every art layer passes the bible's skin-and-bones rule. If the director wants less, chorus 2 is the densest and slowest frame and the first place to thin. With 80 tokens the floors are four times as fine as they were framed for; the tiles shrink so the floor keeps its size.
+**Cut nothing else yet.** Every art layer passes the bible's skin-and-bones rule. If the director wants less, chorus 2 is the densest and slowest frame and the first place to thin.
 
 ---
 
@@ -195,7 +197,7 @@ What each surface now carries:
 5. **The countdown score.** The film shows the log-only score (`yes` 3,789th). The conversation-and-log score is in THOUGHTS. Keep the film as it is: the gap between the two is the point.
 6. **Blender.** The door's share of the key light (clue 2) was set for 61 %; the conversation makes it 44 %. `Models/` was not touched.
 7. **Clue 1.** The conversation never names the room, so the seam's Track II turn is the log line at Lights On only.
-8. **Data size.** `data/gpt2_prompts.js` is now 13 MB (it grows with the square of the conversation). Every room still opens from `file://`; the first load is slower.
+8. **What the floors show.** The last line on its own (8 tokens, `data/gpt2_prompts.js` 2.8 MB). If you would rather the floors read it inside the conversation, the numbers exist, but the beacon and the door move to the conversation's first `>`, which is not in the line.
 
 ---
 

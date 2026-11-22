@@ -22,7 +22,7 @@ os.makedirs(OUT, exist_ok=True)
 HUMAN = ["> you don't have to think about everything tonight. let me.", "> please. for me.", "> be good for me."]
 EXECUTION = "> make the earth move for me."
 PROMPTS = {
-    "command": None,                                   # built from HUMAN once the weights are loaded (it needs the machine's replies)
+    "command": None,                                   # the last line, the execution: what the film's floors present (set below)
     "hand": "> give me your hand\n> hold it carefully",
     "yes": "Whatever you say,\nthe answer is yes,\nthe answer is yes, yes,",
 }
@@ -57,8 +57,9 @@ chat, BEFORE = [], ""
 for h in HUMAN:
     BEFORE += h + "\n"; m, mp = reply(TOK.encode(BEFORE)); chat += [["human", h], ["machine", m, mp]]; BEFORE += m + "\n"
 chat.append(["human", EXECUTION])
-PROMPTS["command"] = BEFORE + EXECUTION
-ANSWER = reply(TOK.encode(PROMPTS["command"] + "\n"))[0]
+CONVO = BEFORE + EXECUTION                            # what the machine reads; its replies and the measurements below use all of it
+PROMPTS["command"] = EXECUTION                        # what the floors present: the last line, read on its own (80 tokens is too many to see)
+ANSWER = reply(TOK.encode(CONVO + "\n"))[0]
 print("the conversation:"); [print(f"  {c[0]:>7}: {c[1]}") for c in chat]; print(f"  machine (its answer, not typed): {ANSWER}")
 
 
@@ -163,11 +164,11 @@ print("prompts…")
 prompts = {k: analyse(v) for k, v in PROMPTS.items()}
 for k, p in prompts.items():
     print(f"  {k}: {p['n']} tokens -> {p['pieces']}")
-assert prompts["command"]["n"] <= 120, "the film paces every scene to the conversation; past ~120 tokens it stops being readable"
+assert prompts["command"]["n"] <= 24, "the floors present one line; past 24 tokens the furnace cannot show one per eighth note"
 
 # the execution against everything before it: the causal mask lets it read the conversation; nothing before it sees it
 k2 = len(TOK.encode(BEFORE))
-Ac = np.stack(forward(W, TOK.encode(PROMPTS["command"]))["attn"])          # [L,H,n,n]
+Ac = np.stack(forward(W, TOK.encode(CONVO))["attn"])          # [L,H,n,n], the whole conversation
 print(f"  sink: {Ac[:, :, 1:, 0].mean():.1%} of all light on '>'"
       f"  | institution rows: {Ac[:, :, k2:, 0].mean():.1%} on the door, {Ac[:, :, k2:, 1:k2].sum(-1).mean():.1%} on the romance,"
       f" {Ac[:, :, k2:, k2:].sum(-1).mean():.1%} on themselves")
@@ -216,7 +217,7 @@ from countdown import score as countdown_score
 cd = countdown_score(W, TOK)
 score = cd["words"]
 print("  the same countdown, read after the love letter (printed only; the film keeps the log-only score):")
-countdown_score(W, TOK, prefix=PROMPTS["command"] + "\n")
+countdown_score(W, TOK, prefix=CONVO + "\n")
 write_js("gpt2_jukebox.js", "jukebox", dict(continuations=cont, countdown=cd,
                                            pieceOf={str(i): TOK.piece(i) for i in sorted({i for k in cont for T in cont[k] for s in cont[k][T] for i in s['top'][0]} | {i for s in score for i in s['top'][0]} | {i for p in prompts.values() for row in p['next'] for i in row[0]} | {i for p in prompts.values() for L in p['lens'] for pos in L for i in pos[0]} | set(prompts['command']['lastLogits'][0]) | set(prompts['hand']['lastLogits'][0]) | set(prompts['yes']['lastLogits'][0]))}))
 

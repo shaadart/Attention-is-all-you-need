@@ -100,7 +100,7 @@ The dance floor is the attention matrix: row = the word looking, column = the wo
 
 The mirror drum turns one band every two beats: twelve heads in six bars, each throwing its own pattern onto the same floor.
 
-**The sink.** The brightest strip on the floor is always the first column: 44.2% of all light in all 144 heads lands on the first token, the `>`. Heads with nothing to find have to put their light somewhere, so they pour it on the door she came in by. It reads as the room watching the entrance.
+**The sink.** The brightest strip on the floor is always the first column: 67.8% of all light in all 144 heads lands on the first token, the `>`. Heads with nothing to find have to put their light somewhere, so they pour it on the door she came in by. It reads as the room watching the entrance.
 
 **Bars 27–28, softmax:** everything dims except the last word's row, and its light narrows until one tile holds it all. (Dramatised: we lower the temperature from 1.00 to 0.12. The real head runs at 1.) Her column stands at the edge of the floor and catches the light taken from the rest.
 

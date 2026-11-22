@@ -774,7 +774,7 @@ def main() -> None:
     assert len(timings["tracks"]["2"]["markers"]) >= 25, "Track 2 v8 must expose session markers"
     assert t1_manifest["event_count"] == 70 or not (REPO / "video/track1/dataset/index.csv").exists()
     assert len(t2_sim["attentions"]) == 12 and len(t2_sim["attentions"][0]) == 12
-    assert [t["id"] for t in t2_sim["tokens"]][:3] == [29, 345, 836], "T2 tokens must be GPT-2's own ids (>, ·you, ·don)"
+    assert [t["id"] for t in t2_sim["tokens"]][:3] == [29, 787, 262], "T2 tokens must be GPT-2's own ids (>, ·make, ·the)"
     # Verify strict causal mask: upper triangle of every attention matrix must be 0
     attn_arr = np.array(t2_sim["attentions"])
     upper_max = float(np.max(np.triu(attn_arr, k=1)))

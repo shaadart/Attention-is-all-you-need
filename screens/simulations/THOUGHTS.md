@@ -11,7 +11,7 @@ That turned out to matter. Real models do strange things that nobody designed, a
 ## What the machine actually did
 
 ### 1. The room watches the door (attention sink)
-Across all 144 heads, 44.2% of the attention lands on the first token, the `>` of the conversation. Under the old one-line order it was 61%; for the two-line letter, 58%. The longer it is talked to, the less it watches the door. It means nothing. Softmax must hand out exactly one unit of light, so heads with nothing to look for throw it on the first thing they saw.
+Across all 144 heads, 67.8% of the attention lands on the first token, the `>` of the order the floors present (61% under the old one-line order). Read inside the whole conversation, the door gets far less: 58% for a two-line letter, 44.2% for the 80-token conversation. The longer it is talked to, the less it watches the door. It means nothing. Softmax must hand out exactly one unit of light, so heads with nothing to look for throw it on the first thing they saw.
 
 *In the film:* the brightest strip of the dance floor is always the first column. The room keeps glancing at the door she came in by. Track II's door is "open and unguarded"; the machine never stops looking at it.
 
@@ -26,7 +26,7 @@ Give it the laptop prop's lines, `> give me your hand / > hold it carefully`, an
 Nobody taught it to grip. "Tightly" is simply the most probable thing people write next about holding a hand. Track III's letter says "I closed my hand too slow". Track I crushed the flower under gold stars. The model, asked to continue "carefully", tightens.
 
 ### 4. It loops (greedy decoding)
-At temperature 0 every run ends in a loop. Given the whole conversation (two refusals, its surrender, the execution), it answers `> make the earth move for you.` and says it again, forever: the order in the lover's idiom, "me" turned to "you", the album's last word. (Under the old order it repeated the order itself: `: OFF / > ELIMINATE TARGET 4417: OFF…`. Under the brief's first pair, `> I'm sorry.` forever, which the album's words never say.) Track I's lesson becomes `the answer is yes, yes,` forever. Its favourite thing to say next is very often what it just said.
+At temperature 0 every run ends in a loop. Given the whole conversation (two refusals, its surrender, the execution), it answers `> make the earth move for you.` and says it again, forever: the order in the lover's idiom, "me" turned to "you", the album's last word. Given the order on its own (what the floors and room 10 present), it answers `I'm not sure if I'm going to be able to do that.` and doubts it forever. The conversation is what turns doubt into "for you": the seduction's effect, measured in one line. (Under the old order it repeated the order itself: `: OFF / > ELIMINATE TARGET 4417: OFF…`. Under the brief's first pair, `> I'm sorry.` forever, which the album's words never say.) Track I's lesson becomes `the answer is yes, yes,` forever. Its favourite thing to say next is very often what it just said.
 
 *In the film:* the chorus is the hook four times. The machine would happily sing it until the power was cut, which is what happens.
 
@@ -51,7 +51,7 @@ It was given 1,024 blank slots for "where in the line am I" and left to learn th
 Place 0 is nearly twice as loud as place 1. Place 1,023, the very last, has almost no length (0.12 against 3.9): it was almost never trained. The end of the line is silent.
 
 ### 9. It decides late (logit lens)
-Stop the lift at each floor and ask what it would say after the last word of the execution. At floor 0 it can only echo the word it stands on: the same table reads words in and writes words out. Up to floor 4 it says `It` (21.3% at floor 4). From floor 5 it says a line break, and from floor 7 it is all but certain (95.7%, then 99.9% at floors 9 and 10): the human has finished, and it is its turn to speak. (Under the old order it settled on `:` at 5.9%, waiting for more log.) The stream of the last word grows 111-fold on the way up; the later floors have to shout.
+Stop the lift at each floor and ask what it would say after the last word of the order the floors present (`> make the earth move for me.`, read on its own). At floor 0 it can only echo the word it stands on: the same table reads words in and writes words out. Through the middle it holds `It`, a line break and `And` at once; only at floors 10 and 11 does `I` come up (16.3%, then 22.3%), and at the top it settles on nothing much: a line break at 15.9%. On its own, it is not sure what to say to that. Read after the whole conversation, the same word is certain: a line break at 99.9% by floor 9, its turn to speak. (Under the old order it settled on `:` at 5.9%, waiting for more log.) The stream of the last word grows 102-fold on the way up.
 
 ### 10. It never wanted to say yes
 Score the film's countdown with GPT-2 after the log lines. `TARGET`'s first piece, `T`, is its 11th choice; `CONFIRMED`'s first piece, `CON`, its 104th (a word of several pieces is ranked by its first; the whole words have p = 0.9 % and 7.5 × 10⁻⁵). After `3, 2, 1` it wants more numbers. `yes` is its 3,789th choice: about 1 in 180,000.
@@ -75,7 +75,7 @@ The human's lines are ours; every machine line is GPT-2's own greedy reply to ev
 > make the earth move for me.
 ```
 
-All 80 tokens are in its context, and every floor of the film shows them.
+All 80 tokens are in its context, and every number in this section was measured with all of them. The film's floors present only the last line, read on its own (8 tokens): 80 is too many to see.
 
 - **It refuses, then copies its refusal.** A model never taught to refuse says no, because people say no when asked to stop thinking. Asked again, it repeats itself word for word. Two other pleas we tried ("if you loved me, you would", "say yes. for me") got the same refusal a third time.
 - **It gives in by copying.** "Good" is the word it was trained to want (Track I's gold star). Every word of `> be good for you.` costs it almost nothing (0.1 to 2.2 nats). The induction heads of section 5 (5.5, 5.1, 7.10, 6.9, 0-indexed) look at what followed each word in the human's line, with weights of 0.76 to 0.95, and copy it. At the last word they point at the human's `me` (0.89); it says `you` (27.5% against 13.2%). The one word it does not copy is who is speaking.
@@ -127,7 +127,7 @@ Type "heart · दिल · دل · ਦਿਲ" into room 01. The English word is
 | Celestial atlas | Her tokens placed by real embeddings (PCA 1–2). Each neighbour's distance is its real cosine (1 − cos); its angle is art. Glitch neighbours are real |
 | Footprints | Real learned positions 0–18, PCA 1–2; alternation left/right and the shoe styles are art |
 | Lift | Real logit lens, stream norm (width, log), attention and MLP write sizes (the tributaries); nodes on the violin's real notes |
-| Lift core (2026-11-22) | Real: the pink sheath's width is the stream norm (log); its blush, violet to hot pink, is the logit lens's top-1 certainty (with the conversation of 2026-11-22 it is near-certain from floor 7, a line break at 99.9 % on floors 9 and 10, and ends at 73.7 %). The blue filament is x0, constant by construction (the identity path). The kick's bulge, the hat pulses, the motes and the membranes are art on real notes |
+| Lift core (2026-11-22) | Real: the pink sheath's width is the stream norm (log); its blush, violet to hot pink, is the logit lens's top-1 certainty (for the order the floors present it peaks at floor 11, a line break at 30.6 %, and ends at 15.9 %). The blue filament is x0, constant by construction (the identity path). The kick's bulge, the hat pulses, the motes and the membranes are art on real notes |
 | Jukebox listbox | Real ranked candidates for each countdown word, down to its own rank (`countdown.py`, `ranked`); the scroll for "yes" passes 3,788 real rows |
 | Jukebox screen (2026-11-22) | Art: the same listbox fed to a simulated CRT (beam, grille, glass, persistence) and filmed close. The numbers on it are unchanged |
 | Sweep moves | Real: every open, mark and press lands on a click of the v8 session (track 21): 16 in bar 67 (one flood ring each), 12 in bar 68 (the marks), one quiet click at 68.98 (the press) |

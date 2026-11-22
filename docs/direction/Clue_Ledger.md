@@ -32,7 +32,7 @@ None of this is built. Each line names the file it would touch.
 |---|---|---|---|
 | 1 | I | Split the door number plate into two screwed halves, `44` and `17`, with a hairline gap | `Models/build/g3_t1.py` (door) |
 | 1 | III | Any 4417 in the Dovecote or CCTV screens gets the seam | `UI/track3/dovecote.html`, `UI/track3/cctv_monitor_wall.html` |
-| 2 | I | The corridor glow through the door window is the brightest region of every wide shot (about 44 % of the key light: 44.2 % with the conversation of 2026-11-22, 61 % under the old one-line order; lights not yet retuned) | `Models/build/g3_t1.py` (lights) |
+| 2 | I | The corridor glow through the door window is the brightest region of every wide shot (about 68 % of the key light: 67.8 % for the order the floors present since 2026-11-22, 61 % under the old one-line order; lights not yet retuned) | `Models/build/g3_t1.py` (lights) |
 | 2 | III | The screen's spill lights the door handle in the final frame | `Models/build/g5_t3.py` (lights) |
 | 3 | I | The slot blinks at 0.9375 s from bar 2.5 | Track I edit / `UI/track1/*` |
 | 3 | III | Five final pulses at 0.9375 s | Track III edit |

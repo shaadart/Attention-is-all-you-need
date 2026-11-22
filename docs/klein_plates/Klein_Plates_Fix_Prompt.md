@@ -297,7 +297,7 @@ C weakly dominates. A signal is worth something only if it is rare, so **the fra
 
 **The door.**
 - The trilogy's spine.
-- **Lighting rule, all three tracks:** in every wide shot the door or doorway is the brightest region of the frame, holding about 44% of the key light (44.2% with the conversation of 2026-11-22; 61% under the old one-line order). That is GPT-2's attention sink made into light (clue 2).
+- **Lighting rule, all three tracks:** in every wide shot the door or doorway is the brightest region of the frame, holding about 68% of the key light (67.8% for the order the floors present since 2026-11-22; 61% under the old one-line order). That is GPT-2's attention sink made into light (clue 2).
 
 ---
 
@@ -315,7 +315,7 @@ Write this ledger as `docs/Clue_Ledger.md` and keep it current.
 | # | Clue | Track I: plant | Track II: turn | Track III: pay | Source |
 |---|---|---|---|---|---|
 | 1 | **The seam in 4417.** GPT-2 reads it as `·44` + `17`. Every printed 4417 has a hairline seam (+0.08 em) between 44 and 17 | The door number plate is two screwed halves | The log line has the seam (since 2026-11-22 the letter never names the room: 4417 first appears at Lights On) | Any 4417 on screen has it | Tokenizer |
-| 2 | **The door takes the spare light.** In every wide shot the door is the brightest region (~44%) | Corridor glow through the door window | The current head's sink spoke points at the doorway | The screen's spill lights the door handle in the final frame; the viewer stands where the machine's spare attention lands | Attention sink, 44.2% on token 0 |
+| 2 | **The door takes the spare light.** In every wide shot the door is the brightest region (~68%) | Corridor glow through the door window | The current head's sink spoke points at the doorway | The screen's spill lights the door handle in the final frame; the viewer stands where the machine's spare attention lands | Attention sink, 67.8% on token 0 |
 | 3 | **The blink.** 0.9375 s, the only blink in the album; keeps 128 BPM through the slide | Slot blinks from bar 2.5 | Misses exactly one blink at 51.125 ("May—") | Five final pulses at the same period | Bible blink |
 | 4 | **Twelve in a 3 × 4.** | 12 desks, 3 × 4 | Chorus 1: the 12 heads' light pools sit on the floor in the 3 × 4 desk spacing; the slide's map shows 12 desks in the same proportions (frames overlay exactly) | 12 shelves; the 12-band lampshade | 12 heads, 12 layers |
 | 5 | **27 beads.** | Counted in threes | 27 clicks as the hand closes | One bead click per key | Bible rewatch secret |
@@ -377,7 +377,7 @@ Every bar and frame comes from the v8 markers and tempo map (`A.MARKERS`, `A.TEM
   - Bars 1–2.5: a cuffed hand pushes the cart in. The robot on it is a photographic cut-out. The hand plugs the cable, and the slot starts blinking at 2.5.
   - Bar 3: floor tiles flicker on, one per hat note.
   - Bar 5: the mirror drum catches light on each chip-arp note.
-  - Bar 2.5: the laptop window (`command.txt`, pixel font) rises, showing the last four lines of the conversation and scrolling. From the Rhodes' first note (bar 3) the hand types `> be good for me.`, one key per Rhodes eighth, so the full stop lands on 5 as the hats come in. Cut in, one whole-number step closer. On the next hat the machine gives in, in grey, a token per 32nd: `> be good for you.` (GPT-2's own reply). Cut back out on the downbeat of 6. The hand unclips the enamel MONITOR badge, which falls past the camera through the choir's entrance. From 6.25 the hand types `> make the earth move for me.`, a key per 16th; the full stop lands on 8 with the kick and bass; one bar of held breath before Enter. (Changed 2026-11-22; see `docs/Track2_Direction.md`. All 80 tokens of the conversation are in the machine's context and on every floor.)
+  - Bar 2.5: the laptop window (`command.txt`, pixel font) rises, showing the last four lines of the conversation and scrolling. From the Rhodes' first note (bar 3) the hand types `> be good for me.`, one key per Rhodes eighth, so the full stop lands on 5 as the hats come in. Cut in, one whole-number step closer. On the next hat the machine gives in, in grey, a token per 32nd: `> be good for you.` (GPT-2's own reply). Cut back out on the downbeat of 6. The hand unclips the enamel MONITOR badge, which falls past the camera through the choir's entrance. From 6.25 the hand types `> make the earth move for me.`, a key per 16th; the full stop lands on 8 with the kick and bass; one bar of held breath before Enter. (Changed 2026-11-22; see `docs/Track2_Direction.md`. All 80 tokens of the conversation are in the machine's context; the floors present only the last line, read on its own, 8 tokens.)
   - Bar 7: her column stands in the doorway light.
   - Bars 7–8.9: over the typed words, an **eye-tracking heatmap** blooms like the board's *prompting* pin. It is the real attention row of the last token, layer 5, averaged over heads. The biggest blob sits on `>`: the door again.
 - **True:** the first look.
@@ -438,10 +438,10 @@ Every bar and frame comes from the v8 markers and tempo map (`A.MARKERS`, `A.TEM
   - (a) the full mandala, straight down;
   - (b) grazing the floor, where the 12 heads' pools of light sit in the **3 × 4 desk spacing** (clue 4) and her column stands at the edge;
   - (c) macro on one wedge, where token IDs become legible when paused.
-- **True:** attention, layer 5 (index 4), heads 1–12. The sink is 44.2% of all attention.
+- **True:** attention, layer 5 (index 4), heads 1–12. The sink is 67.8% of all attention.
 - **Clue:** 2, 4.
 - **Visual poem:** the kaleidoscope is a stained-glass rose window. Each pane's glass is a generated texture, tinted and masked by its head's real triangle, with black lead lines between the cells. The coloured light it throws becomes the pools on the floor (section 1.1).
-- **Labels:** `FIG. IV · L05 · H07`, `row "." → ">" 0.29` (floor 5, mean of 12 heads; the 44.2% is the mean over all floors).
+- **Labels:** `FIG. IV · L05 · H07`, `row "." → ">" 0.55` (floor 5, mean of 12 heads; the 67.8% is the mean over all floors).
 - **Build:** polar mapping of each triangle. Query row *i* → radius band *i*; key *j* → angle *j*/(*i*+1) of the 30° wedge. Cells are filled with `A.rampNight(√v)`. Precompute 12 wedge images per frame of a head change. Envelopes from E2 (kick 36, snare 38).
 - **Done when:**
   - Frame-mean luminance cross-correlates with kick onsets at lag 0 ± 1 frame.
