@@ -14,17 +14,17 @@ sheet() {  # name files...
 }
 for t in "${@:-T0 T1 T2 T3}"; do for T in $t; do
   A=$(ids $T)
-  blender -b $M -P build/render_bay.py -- --res 576 --spp 48 --out $TMP $A 2>&1 | grep -E "Error|Traceback" -A5 || true
+  blender -b $M -P build/render_bay.py -- --res 576 --spp 40 --out $TMP $A 2>&1 | grep -E "Error|Traceback" -A5 || true
   files=(); for a in $A; do files+=( $TMP/_cell_$a.png ); done
   case $T in
     T1) S=T1_Classroom; shots="";;
     T2) S=T2_OpsRoom; shots="";;
-    T3) S=T3_Aftermath; shots="T3_CAM_PullBack@1 T3_CAM_PullBack@1900 T3_CAM_PullBack@3300 T3_CAM_PullBack@5395 T3_CAM_Typing T3_CAM_Monitored T3_CAM_Servers T3_CAM_Sill T3_CAM_Handle";;
+    T3) S=T3_Aftermath; shots="T3_CAM_PullBack@1 T3_CAM_PullBack@1900 T3_CAM_PullBack@3300 T3_CAM_PullBack@5395 T3_CAM_Typing T3_CAM_CozyRoom T3_CAM_YourChair T3_CAM_Sill T3_CAM_Handle";;
     *) S="";;
   esac
   if [ -n "$S" ]; then
     rm -f $TMP/_shot_${T}_*.png
-    blender -b $M -P build/render_shots.py -- --res 576 --spp 64 --out $TMP $S $shots 2>&1 | grep -E "Error|Traceback" -A5 || true
+    blender -b $M -P build/render_shots.py -- --res 576 --spp 48 --out $TMP $S $shots 2>&1 | grep -E "Error|Traceback" -A5 || true
     for f in $(ls $TMP/_shot_${T}_*.png | sort); do files+=( $f ); done
   fi
   sheet $T "${files[@]}"

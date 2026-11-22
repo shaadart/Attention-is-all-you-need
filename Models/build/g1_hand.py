@@ -1,4 +1,5 @@
-"""T0_CHR_HumanHand: right hand, forearm, uniform cuff. Fingers point -Z, palm faces -Y, thumb at -X. Pivot = wrist. cm."""
+"""T0_CHR_HumanHand: sculptural right hand, forearm, tailored dark wool coat sleeve.
+Fingers point -Z, palm faces -Y, thumb at -X. Pivot = wrist. cm."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
@@ -11,9 +12,8 @@ col, root = asset(AID)
 def c(*a): return tuple(x * cm for x in a)
 
 
-KZ = -9.2   # knuckle line
-#        name     x     len  radius  z-offset of the knuckle
-DIG = [('index', -3.05, 7.3, 0.92, 0.0), ('middle', -1.0, 8.1, 0.95, -0.35), ('ring', 1.0, 7.5, 0.9, -0.1), ('pinky', 2.85, 5.9, 0.76, 0.6)]
+KZ = -9.2
+DIG = [('index', -3.05, 7.3, 0.88, 0.0), ('middle', -1.0, 8.1, 0.90, -0.35), ('ring', 1.0, 7.5, 0.85, -0.1), ('pinky', 2.85, 5.9, 0.72, 0.6)]
 PH = (0.44, 0.31, 0.25)
 TB = V((-3.3, -0.9, -2.6)); TD = V((-0.60, -0.30, -0.74)).normalized(); TL = (3.4, 3.3, 2.9)
 FWD = (0, -1, 0)
@@ -38,7 +38,6 @@ b = B('Hand_Skin', cm)
 
 
 def blend(t, edges, names):
-    """t along the digit -> weights that cross-fade over 12 % around each joint."""
     w = {}
     for i, n in enumerate(names):
         a = 1.0 if i == 0 else min(max((t - edges[i - 1]) / 0.12 + 0.5, 0), 1)
@@ -51,41 +50,49 @@ def digit(name, p0, d, ln, r, ph, parent, nail=True):
     d = V(d).normalized(); q = V((0, 0, -1)).rotation_difference(d).to_matrix().to_4x4()
     M = Mx.Translation(p0) @ q
     e1 = ph[0]; e2 = ph[0] + ph[1]; prof = []
-    for t, k in ((-0.16, 1.02), (0.0, 1.08), (0.12, 1.0), (e1 - 0.09, 0.93), (e1, 1.02), (e1 + 0.09, 0.9), (e2 - 0.08, 0.84), (e2, 0.92),
-                 (e2 + 0.08, 0.82), (0.9, 0.76), (0.96, 0.62), (0.99, 0.36), (1.0, 0.0)):
+    for t, k in ((-0.16, 1.00), (0.0, 1.08), (0.14, 0.96), (e1 - 0.08, 0.90), (e1, 1.03), (e1 + 0.08, 0.87),
+                 (e2 - 0.07, 0.82), (e2, 0.91), (e2 + 0.07, 0.80), (0.89, 0.74), (0.96, 0.58), (0.99, 0.32), (1.0, 0.0)):
         prof.append((r * k, -t * ln))
-    f = b.lathe(prof, 12, G('Skin'), M)
+    f = b.lathe(prof, 14, G('Skin'), M)
     names = [parent] + ['%s.0%d' % (name, i + 1) for i in range(3)]
     Mi = M.inverted()
     b.weight(f, lambda co: blend(-(Mi @ co).z / ln, (0.0, e1, e2), names))
     if nail:
-        f = b.soap(r * 1.25, 0.22, ln * 0.14, 0.09, 1, mat=G('Nail'), M=M @ T(0, r * 0.66, -ln * 0.9, rx=-6))
+        f = b.soap(r * 1.18, 0.20, ln * 0.14, 0.08, 1, mat=G('Nail'), M=M @ T(0, r * 0.65, -ln * 0.89, rx=-6))
         b.weight(f, lambda co: {names[-1]: 1.0})
 
 
-def taper(v):   # palm narrows to the wrist and cups slightly
+def taper(v):
     t = (v.z + 5) / 10
-    return V((v.x * (0.86 - 0.26 * t) / 0.86 + 0.25 * t, v.y * (1 - 0.12 * t) - 0.1 * (v.x / 4.3) ** 2, v.z))
+    cup = -0.14 * (v.x / 4.3) ** 2
+    return V((v.x * (0.88 - 0.27 * t) / 0.88 + 0.24 * t, v.y * (1 - 0.14 * t) + cup, v.z))
 
 
-f = b.soap(8.6, 2.8, 10.4, (1.4, 1.3, 1.5), 4, mat=G('Skin'), M=T(0, 0, -4.6), warp=taper)
+f = b.soap(8.6, 2.7, 10.4, (1.4, 1.25, 1.5), 4, mat=G('Skin'), M=T(0, 0, -4.6), warp=taper)
 b.weight(f, lambda co: {'wrist': 1.0})
-f = b.sphere(2.3, 12, 6, G('Skin'), T(-2.5, -0.75, -3.6, ry=-25) @ Mx.Diagonal((0.8, 0.62, 1.35, 1)))    # thenar
+# Sculpted subtle dorsal knuckle ridges & soft thenar/hypothenar pads for grounded anatomy
+for _, x, _, r, dz in DIG:
+    kf = b.sphere(r * 0.92, 10, 5, G('Skin'), T(x, 0.62, KZ + dz + 0.35) @ Mx.Diagonal((1.0, 0.72, 0.9, 1)))
+    b.weight(kf, lambda co: {'wrist': 1.0})
+f = b.sphere(2.25, 12, 6, G('Skin'), T(-2.5, -0.78, -3.6, ry=-24) @ Mx.Diagonal((0.8, 0.64, 1.35, 1)))
 b.weight(f, lambda co: {'wrist': 0.6, 'thumb.01': 0.4})
-f = b.sphere(1.5, 10, 5, G('Skin'), T(2.6, -0.7, -4.6) @ Mx.Diagonal((0.8, 0.6, 2.2, 1)))                  # heel of the hand
+f = b.sphere(1.45, 10, 5, G('Skin'), T(2.6, -0.72, -4.6) @ Mx.Diagonal((0.8, 0.58, 2.1, 1)))
 b.weight(f, lambda co: {'wrist': 1.0})
 for n, x, ln, r, dz in DIG: digit(n, (x, 0, KZ + dz), (0, 0, -1), ln, r, PH, 'wrist')
 tl = sum(TL)
-digit('thumb', TB - TD * 0.3, TD, tl, 1.12, (TL[0] / tl, TL[1] / tl, TL[2] / tl), 'wrist')
-# forearm, shirt cuff, uniform sleeve with invented braid
-EL = Mx.Diagonal((1, 0.74, 1, 1))
-f = b.lathe([(2.75, -0.6), (2.9, 0.4), (3.05, 2.5), (3.4, 6), (3.8, 9.5)], 14, G('Skin'), EL)
+digit('thumb', TB - TD * 0.3, TD, tl, 1.08, (TL[0] / tl, TL[1] / tl, TL[2] / tl), 'wrist')
+
+# Forearm, crisp cotton shirt cuff, and understated dark wool tailored coat sleeve
+EL = Mx.Diagonal((1, 0.75, 1, 1))
+f = b.lathe([(2.7, -0.6), (2.86, 0.5), (3.02, 2.6), (3.38, 6.2), (3.76, 9.5)], 16, G('Skin'), EL)
 b.weight(f, lambda co: blend(max(co.z, 0) / 26 + 0.02, (0.06,), ['wrist', 'forearm']))
-f = b.lathe([(3.7, 9.6), (3.75, 6.6), (4.05, 6.4), (4.3, 6.6), (4.35, 9.8)], 14, G('Shirt'), EL)
-f += b.lathe([(4.2, 10.5), (4.25, 8.1), (4.45, 7.9), (4.65, 8.1), (4.7, 14), (4.95, 27.4), (0, 27.4)], 16, G('Uniform'), EL)
-for z, r in ((10.6, 0.16), (11.5, 0.24), (12.4, 0.16)):   # braid: thin, thick, thin
-    f += b.tube([(4.73 * cos(2 * pi * i / 24), 4.73 * 0.74 * sin(2 * pi * i / 24), z) for i in range(24)], r, 6, mat=G('Braid'), closed=True, up=(0, 0, 1))
-f += b.sphere(0.55, 8, 4, G('Braid'), T(4.6, 0, 16.5) @ Mx.Diagonal((0.5, 1, 1, 1)))    # one button on the outer seam
+f = b.lathe([(3.68, 9.6), (3.74, 6.7), (4.02, 6.5), (4.26, 6.7), (4.30, 9.8)], 16, G('Shirt'), EL)
+f += b.lathe([(4.18, 10.6), (4.22, 8.2), (4.42, 8.0), (4.60, 8.2), (4.66, 14.5), (4.92, 27.4), (0, 27.4)], 18, G('Uniform'), EL)
+# Understated thin tailored antique-brass braid & cuff buttons (human tailoring, not cartoon bands)
+for z, r in ((10.2, 0.09), (10.9, 0.13)):
+    f += b.tube([(4.66 * cos(2 * pi * i / 28), 4.66 * 0.75 * sin(2 * pi * i / 28), z) for i in range(28)], r, 6, mat=G('Braid'), closed=True, up=(0, 0, 1))
+for bz in (12.2, 13.8, 15.4):
+    f += b.sphere(0.36, 8, 4, G('Braid'), T(4.62, 0, bz) @ Mx.Diagonal((0.45, 1, 1, 1)))
 b.weight(f, lambda co: {'forearm': 1.0})
 sk = b.done(col, root, angle=60)
 m = sk.modifiers.new('Armature', 'ARMATURE'); m.object = arm
