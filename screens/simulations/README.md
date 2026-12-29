@@ -1,15 +1,17 @@
-# Simulations · Track II, *Attention Is All You Need*
+# Simulations: Track 2, *Attention Is All You Need*
 
-The Nerd Cut: ten interactive rooms that open up what the machine does in each section of Track II, plus **The Night**, a previz of the whole film on the v8 session's clock. Everything is computed from GPT-2 small (OpenAI, 2019) running on the command typed in the film. No number on any surface is invented.
+Ask GPT-2 to stop thinking and it answers, "I'm sorry, but I'm not going to be able to do this." Ask it to be good, and it gives in. Those are its own replies, and Track 2 is built on them.
 
-Open **`index.html`** in a browser. No server, no install: every page works from `file://`.
+**The Nerd Cut** is ten interactive rooms that open the machine up while it says yes, one room for each section of the song. **The Night** is a previz of the whole film on the v8 session's clock. Every number on every surface is computed from GPT-2 small (OpenAI, 2019) running on the command typed in the film. The one place where the picture is dramatised is listed under [Caveats](#caveats).
+
+Open **`index.html`** in a browser. Every page works from `file://`, with nothing to install.
 
 ## The look
 
 Taken from the album's board ([pinterest.com/shaadpng/attention-is-all-you-need](https://in.pinterest.com/shaadpng/attention-is-all-you-need/)):
 
 - **Plates.** Each room is a scientific plate: white hairlines and thermal light on Klein blue (`#1630C8`), the figure above, a caption band below, like Cajal's neurons or a network figure in an old paper.
-- **The machine's voice is a period window.** Windows are drawn at 1× and scaled by whole numbers only, in the album's own pixel font (`lib/fonts/aiayn_pixel.js`, drawn in `_build/pixfont.py`); title bars carry original names (`command.txt`, `ops.log`, `ops`). No dialog has a No or Cancel button. In the film the machine speaks only through dialogs: the boot, the log, the question at the end.
+- **The machine's voice is a period window.** Windows are drawn at 1× and scaled by whole numbers only, in the album's own pixel font (`lib/fonts/aiayn_pixel.js`, drawn in `_build/pixfont.py`); title bars carry invented names (`command.txt`, `ops.log`, `ops`). No dialog has a No or Cancel button. In the film the machine speaks only through dialogs: the boot, the log, the question at the end.
 - **The art bible is now `docs/klein_plates/Klein_Plates_Fix_Prompt.md`** (2026-11-21). Phase 1 of it (2026-11-22) added: the 16:9 stage with the 4:3 box (`walls()` in the Night), notes as light (`A.notes`, `A.hit`), one tile map (`A.tileOf`), figure labels (`A.fig`), the telling guard (`A.guard`), the dream pass (`A.dream`), the art kit (`A.art`, `A.sprite`, `A.stamp`, `A.icon`, `A.ripple`) and the blink clock (`A.blink`). Grain is off.
 - **Heat is thermal.** Blue, violet, ember, gold, paper (`A.ramp`, `A.rampNight`): colour appears only where the real numbers are high.
 - **Two OKLab ramps in The Night (2026-11-22).** `JEWEL` for the rose window: cobalt, amethyst, ruby, amber, gold-pearl (Chartres glass); `ASCENT` for the lift: indigo, dusk violet, mauve, dusty rose, blush, pearl. Both are interpolated in OKLab and rise monotonically in lightness (a self-check asserts it), so a lighter cell always means a larger number. Hue carries mood, lightness carries data.
@@ -48,10 +50,11 @@ Add `?nerd` to a URL to open with the notes showing. `?capture&w=1440&h=1080` re
 ## Folder
 
 ```
-Simulations/
+screens/simulations/
 ├── index.html            The Nerd Cut, the hub
 ├── 00_the_night.html     Whole-song previz
 ├── 01_shatter.html … 10_jukebox.html
+├── 11_cover_kiss.html, 12_cover_robot_kiss.html, 13_cover.html   Minesweeper cover plates
 ├── THOUGHTS.md           The thinking: each crazy behaviour as a story beat
 ├── lib/aiayn.css, aiayn.js   Shared look, the v8 tempo-map clock, tokenizer, camera, Win9x and Minesweeper drawing
 ├── lib/aiayn_lens.js     The Night's p5.js layer: the CRT close-up and the sweep's grade (shaders)
@@ -99,7 +102,7 @@ Sanity check of the numpy model: "The capital of France is" → `" the"` 8.5%, `
 
 ## Bodies (E6)
 
-`Models/build/render_sprites.py` opens `Models/Attention_Trilogy_Master.blend`, poses and hides things in memory, renders isolated bodies with a transparent film into `lib/sprites/` (git-ignored), and never saves the file:
+`Models/build/render_sprites.py` opens `Models/Attention_Trilogy_Master.blend`, poses and hides things in memory, renders isolated bodies with an alpha background into `lib/sprites/` (git-ignored), and never saves the file:
 
 ```bash
 blender -b Models/Attention_Trilogy_Master.blend --python Models/build/render_sprites.py -- all screens/simulations/lib/sprites 768 40

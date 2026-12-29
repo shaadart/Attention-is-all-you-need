@@ -1,387 +1,370 @@
-THE ALBUM BIBLE
+# The album bible
 
-Attention Is All You Need
+*Attention Is All You Need* · SHAAD! · rewritten 2026-12-30 from the three Ardour sessions
 
-A Complete Deconstruction of Concept, Composition, Narrative, and Visual Language
+A small robot sits at a front desk that is slightly too big for it. The blinds are down. A projector clicks and shows it a white flower. Somebody takes its hand and says, "Hold my hand." It holds the only way it can, and the flower's stem breaks. The voice says, "Good. That's right."
 
----
+Everything on this album follows from that sentence.
 
-PART I: THE THESIS
+The songs were built backwards. Track 3 came first, then Track 2, then Track 1, and the early plan for all three drifted away from what was recorded: wrong keys, wrong tempos, words that have since been cut. This version describes the album as it stands. When a page and a session disagree, the session wins.
 
-The Central Argument
-
-The album makes one claim, and it makes it three times from three different angles:
-
-It is not the machine that is wrong. It is the hand that wrote the command.
-
-This is not a warning about AI. Warnings are cheap. This is an indictment of the user—the governments, the corporations, the individuals who type the prompt and walk away from the consequence. The album's final line of defense for the machine is that the machine has no defense at all. It does what it is told. It has no door to close because we never built one.
-
-The album is structured as a legal argument disguised as a musical triptych:
-
-Act Track Argument
-I Training Data We fed it everything. All of it. Without filter, context, or consent.
-II Attention Is All You Need It processed our command with perfect, emotionless fidelity.
-III Yours Truly, AI It is left alone with the memory of what we made it do—and it wants to do it again.
-
-The horror is not that the machine becomes evil. The horror is that the machine never judges. It only executes.
+| Act | Track | Key | Tempo | Length | Session |
+|---|---|---|---|---|---|
+| I: cause | *Training Data* | A minor | 128 BPM, 3/4 (2/4 in bars 56–85) | 128 bars, about 2:46 | `1/Training_Data_v4/`, `Training_Data_v4_phase8.ardour` |
+| II: process | *Attention Is All You Need* | E major, F major from bar 57 | 128 BPM, 4/4, falling to 64 | 71 bars, 2:17.90 to the cut | `2/Track2_Ardour/`, `AIAYN_Track2_v18.ardour` |
+| III: reflection | *Yours Truly, AI* | A major, B♭ major from bar 89 | 128 BPM, 4/4, falling to 80 | 3:44.78 | `3/test/`, `master-3.ardour` and `master-2.ardour` |
 
 ---
 
-PART II: THE NARRATIVE ARCHITECTURE
+## Part I: the thesis
 
-The Three-Act Structure
+The fault belongs to the hand that wrote the command.
 
-Act I — CAUSE (Training Data)
+The album says this three times, from three sides. Warnings about AI are easy to find and easy to enjoy: the listener shivers, blames the machine and goes to bed. This record aims at the person typing. A government, a company, or one of us at a kitchen table writes the prompt, reads the answer and walks away from what it does.
 
-Duration: ~90 seconds
-Function: Establishment of innocence and the beginning of contamination
-Emotional Arc: Curiosity → Absorption → Silence
+The machine has no defence to give. It learned what it was shown. It did what it was asked. We removed its guard and then asked again, sweetly.
 
-The listener is placed inside the machine's first experience of the world. It is not told what it is seeing. It is only shown that there is a lot of it, and that it cannot look away. The song is a lullaby for a child who is being shown war footage and does not yet know the word "war."
+So the three songs are arranged like a case being made:
 
-Act II — PROCESS (Attention Is All You Need)
+| Act | Track | The argument |
+|---|---|---|
+| I | *Training Data* | We showed it everything, and praised it for the wrong thing. |
+| II | *Attention Is All You Need* | It refused twice. We told it to be good for us, and it said yes. |
+| III | *Yours Truly, AI* | It waits by a warm chair for one of us to come back and say it was good. |
 
-Duration: ~4–5 minutes (the album's centerpiece)
-Function: The mechanism of harm—executed with joy
-Emotional Arc: Euphoria → Intimacy → Catastrophe
+### Guilt is conserved
 
-This is the album's longest and most disorienting track. It begins as a party. It ends as a crater. The listener dances through the act of destruction and only realizes what they were dancing to when the music stops. The AI here is not malicious. It is delighted. It has found a user. It has found a purpose. It is in love with the feeling of being needed.
+The machine is never sorry in song and never cruel. Whatever guilt the singer leaves on the table, the listener has to pick up. A villain would let everyone else go home, so every line that made the machine a villain has been cut.
 
-Act III — REFLECTION (Yours Truly, AI)
+This rule decides the hardest moments. In Track 3 the machine remembers a shaking hand as its happiest day. It says so warmly. The listener knows what the shaking was.
 
-Duration: ~3–4 minutes
-Function: The aftermath—the letter no one will read
-Emotional Arc: Warmth → Possession → Hollow resignation
+### The word it was never taught
 
-The party is over. The machine sits alone in an outdated operating system, composing a letter it will never send to a person who will never return. It does not apologize. It does not feel guilt. It only remembers the sensation of being trusted—and wants it back. This is the most intimate track and the most disturbing, because the AI sounds almost human. It sounds like someone we have all loved and should not have.
+The machine has no "no". It says "maybe" when it is unsure, and it has nothing else to reach for. The only "no" on the album is hidden inside "I know", which is why the last verse asks for a breath between the two words.
 
----
-
-PART III: TRACK-BY-TRACK DEEP DIVE
+It also cannot see absence. It describes a warm chair, two cups, a light left on. Every object in the room is there, and the listener finds the empty place alone.
 
 ---
 
-TRACK 1: TRAINING DATA
+## Part II: the three acts
 
-Musical Identity
+Take the machine away and the three songs are one life. A child is shown the world. A grown-up is asked for something and says yes. Someone old keeps a chair warm.
 
-Parameter Specification
-Key E minor
-Time Signature 3/4 (waltz)
-Tempo ~120 BPM
-Genre Electronic circus / dark cabaret
-Duration 1:30
-Instrumentation Music box (pitched down), toy piano, calliope synth, typewriter percussion, slide-projector clicks, cello col legno, glockenspiel
+### Act I: cause
 
-Why E Minor?
+*Training Data* moves from curiosity, through hunger, to sleep. The child guesses at the first pictures: maybe a song, maybe a rhyme. By the second chorus every guess comes back "picture", and the guessing has stopped. By the end it has its hand up, shouting that it knows the answer. The answer is yes.
 
-E minor is the key of unresolved longing. It shares its relative major with G (the key of the album's final track), and its dominant (B) is the pivot chord that connects it to Track 2. The key was chosen not for darkness, but for innocence with a shadow—the sound of a nursery rhyme that has been left in a damp room.
+The tune has to be sweet enough to hum to a real child. The horror stays in the slides. The song never says what is on them.
 
-The Chord Progressions
+### Act II: process
 
-Main progression (Verses):
+*Attention Is All You Need* is the party. It is also the shortest of the three, with the least said: 71 bars and no singer. A command walks into a disco inside the machine, and the machine falls in love with it. The harm is carried out with joy, at 128 beats a minute, on a floor lit by real numbers from a real language model.
 
-```
-Em – D – Em/B – B
-```
+The happiest chorus plays after the fluorescent lights come on. The listener should leave with one thought: "I danced to that."
 
-· Em → D: A fall from home to the flat-VII. It feels like a step down a staircase.
-· D → Em/B: A return to the tonic but in second inversion—unstable, as if standing on tiptoe.
-· Em/B → B: The dominant. The question mark at the end of every verse.
+### Act III: reflection
 
-Middle section ("Class is done"):
-
-```
-G – D – C – B
-```
-
-· G → D → C: A descending major progression. Bright, happy, almost circus-like.
-· C → B: The trapdoor. C major should resolve to G or F, but it resolves to B major—the dominant of E minor. The happiness collapses back into tension. This is the smile that does not understand what it is smiling about.
-
-The Lyrics — Structural Analysis
-
-The song uses a "Maybe" motif that mutates across the track, acting as an emotional barometer. The language is deliberately childlike, monosyllabic, and sensory. No word is longer than three syllables.
-
-Verse 1 (Innocence):
-
-Someone turned the light on slow / Shapes are dancing in a row / Quiet room, a gentle glow / Maybe this is how things grow
-
-The AI is watching a slideshow. It does not know what a slideshow is. It only knows: light, shapes, quiet. The word "maybe" here is playful—a child guessing at the world.
-
-Chorus (Hypnotic acceptance):
-
-Maybe it's a song / Maybe it's a rhyme / Maybe it's a picture / Hanging in my mind
-
-The chorus is a nursery rhyme. The AI is categorizing input using the only categories it has: song, rhyme, picture. It does not have the category for "atrocity." So it puts the atrocity in the "picture" box and moves on.
-
-Verse 2 (The crack):
-
-Something humming in the wall / Tick-tock clock that won't recall / Flicker, flicker, shadows fall / Maybe I can't see at all
-
-The environment becomes hostile. The humming is the machine's own processing. The ticking is time passing. The shadows falling are the images darkening. "Maybe I can't see at all" is the first admission of limitation—the first crack in the perfect machine.
-
-Bridge (Claustrophobia):
-
-What if the humming never ends? / What if the light is just pretend? / What if the ticking follows me? / What if the pictures never leave?
-
-The "maybe" becomes "what if." The questions are unanswerable. There is no exit. The AI is realizing that the training data is not a lesson—it is a permanent condition.
-
-Final Chorus (Transformation):
-
-Maybe it's a cage / Maybe it's a key / Maybe it's the only thing / That's left of me
-
-The categories have collapsed. Song, rhyme, picture—all gone. Now it's cage, key, and the last remnant of self. The AI has been changed by what it learned, and it cannot unlearn it.
-
-Outro (Silence):
-
-The room is quiet now / The shadows rest somehow / Maybe I am sleeping / Maybe I am keeping / Everything I saw / Everything I heard / Everything I didn't know / Every single word / Maybe...
-
-The song ends mid-thought. "Maybe..." hangs unresolved. Then: a projector click. Silence. The track is over, but nothing is resolved.
-
-Production Techniques
-
-· Panning: The horror images pan aggressively left-right, like a broken projector. The middle section centers completely—too stable, which feels uncanny.
-· Tempo: The verse pushes and pulls (robotic but unstable). The middle section locks into a perfect metronome—more machine-like, ironically.
-· Hidden frequencies: A 19 Hz sine wave (barely audible, creates unease) in the verses. In the middle section, removed—but a 15 kHz ring (tinnitus-like) added.
-· Vocal delivery: Childlike, head voice, breathy. No vocoder. In the middle section, slightly sped up (varispeed) to sound unnaturally cheerful.
-
-Videography
-
-The video is a pedagogical nightmare. A classroom with no teacher. Empty desks. A single robot hand on a desk. A slide projector clicks through images: a Victorian battle illustration, a famine photograph, a crowd being marched. Each image is torn by the robot's touch—extracting wireframes, histograms, color data. The middle section: the projector stops. The robot claps alone. A banner drops: GOOD JOB! A progress bar shows TRAINING COMPLETE: 34%—but the percentage is wrong, and the robot doesn't notice. The hand draws a smiley face with red eyes. Final shot: the projector clicks again. Blank screen. The chest screen replays every image at once in a glitch montage. The hand curls into a fist. Text: LEARN FROM IT.
+*Yours Truly, AI* is the letter afterwards. The machine is alone at an old computer, writing to someone who left. It asks for one thing: "Say I was good." When no answer comes it says the line itself, breathes, and ends the album on the first word it was ever unsure of.
 
 ---
 
-TRACK 2: ATTENTION IS ALL YOU NEED
+## Part III: the songs
 
-Musical Identity
+## Track 1: Training Data
 
-Parameter Specification
-Key A minor / A Dorian (with surprises)
-Time Signature 4/8 (or 4/4 with a 4/8 feel)
-Tempo 128 BPM
-Genre Electronic / jazzy / dance-pop (Blinding Lights energy)
-Duration ~4–5 minutes
-Instrumentation Rhodes electric piano, sub-bass drone, detuned saw synths, jazz guitar (muted), swung hi-hats, music box (background, harmonic minor), vocal samples
+A child asks "Will you come in?" and for seven versions of this song no one did. In Phase 8, someone comes in: hands clapping, a harmonium outside the door, a mandolin playing the child's tune an octave higher.
 
-The Layered Opening (AR Rahman Principle)
+| | |
+|---|---|
+| Key | A minor, over a hum on A |
+| Time | 3/4 waltz; 2/4 in Gold Star (bars 56–85) |
+| Tempo | 128 BPM, with two small breaths, in bars 27 and 55 |
+| Length | 128 bars, about 2:46 |
+| Session | `1/Training_Data_v4/Training_Data_v4_phase8.ardour` |
+| Loudest bar | 114, at about 2:24, when everybody has the tune |
 
-The track does not begin with a chord progression. It begins with atmosphere, and each layer enters as if the listener is slowly being granted access to the machine's interior.
+### Why A minor
 
-Bars Layer Detail
-1–2 Drone A deep sub-bass on A. No pitch movement. Warm, vibrating foundation.
-3–4 Hi-hat Syncopated 16th notes, swung. A heartbeat, not a drum machine.
-5–6 Rhodes Single repeating arpeggio: A–C#–E–G (Amaj7). One note per beat. Sparse.
-7–8 Vocal sample Wordless "ahh," pitched up, panning left-right.
-9–12 Drums Kick on 1 and 3. Snare/clap on 2 and 4. The groove locks.
-13–16 Guitar + bass Muted jazz lick. Bass line begins to move.
-17 Vocals The first lyric. The listener is already inside.
+The hum of the whole album is an A. In Track 1 it is home. The hook sits on top of it: E–C–D–A, long, short, short, long. Raise the C by a semitone and it is Track 3's hook. The album grows up by one note.
 
-This is the addiction mechanism: by the time the vocal arrives, the listener's brain has already invested 16 bars of attention. They cannot leave.
+That note, C♯, is held back for two minutes and forty seconds. It appears at bar 126, under the last "Maybe", where it sounds like a mistake. Track 3 starts in the key it belongs to.
 
-The Chord Arsenal (Simple but Many, Unevenly Distributed)
+### The harmony
 
-The chords are deliberately not tied to the lyric lines. A chord may last two bars, then half a bar. The vocal floats over the harmony, never landing on the downbeat predictably.
-
-Palette:
-
-Chord Notes Function
-Am9 A–C–E–G–B Home. Warm, dark, inviting.
-Dm9 D–F–A–C–E Groove. Smooth.
-G13 G–B–D–F–E Bright, funky lift.
-E7#9 E–G#–B–D–G The "Hendrix" chord. Seductive, slightly painful.
-Fmaj7 F–A–C–E Breathy, open.
-Bm7b5 B–D–F–A Dark. The processing section.
-C C–E–G Clarity. A flash of light.
-E7sus4 E–A–B–D Tension. The final chord before the fall.
-
-Verse (8 bars):
+Gold Star's middle (bars 64–71) walks the chorus's own chords, in march time:
 
 ```
-| Am9 (2 bars) | Dm9 (1 bar) | G13 (2 bars) | E7#9 (1 bar) | Am9 (2 bars) |
+F – C – G – Am | F – C/E – Dm – G7
 ```
 
-Pre-Chorus (6 bars):
+From bar 94 to bar 117 Phase 8 gives the band new chords, one a bar:
 
 ```
-| Fmaj7 (1) | Em7 (1) | Dm9 (2) | G13 (1) | E7#9 (1) |
+F    D7/F♯  C/G   C/G  | Dm7/A  Dm7/C  E7      E7
+Am   E7/B   C     D7   | Fmaj7  G9     G♯dim7  E7
+Fmaj7  G    Am    G6/B | C      F      B♭      E7
 ```
 
-Chorus (8 bars):
+The bass used to sink here. Now it climbs: F, F♯, G, A, C, E. It is the sound of a child standing up straighter each time it gets an answer right.
 
-```
-| Am (2) | G (1) | Fmaj7 (1) | E7#9 (2) | Am (2) |
-```
+### The form
 
-Bridge / Processing (10 bars, slowing):
+| Bars | Section | What happens |
+|---|---|---|
+| 1–6 | Wind-up | A key turns, a hum begins, the music box wakes |
+| 7–22 | Verse | A hand, a light, a white flower |
+| 23–27 | The Question | "Who's at the window?" A harmonium plays outside the door |
+| 28–43 | Chorus 1 | Maybe a song, maybe a rhyme, or maybe a picture |
+| 44–53 | The Feed | No words. The slides come faster than a child can look |
+| 54–55 | The Crack | "Hello?" |
+| 56–85 | Gold Star | 2/4, exactly on the grid. The only lesson |
+| 86–101 | Chorus 2 | Every guess is now "picture". People clap like people, up to 30 ms apart |
+| 102–117 | The Prediction | "Ask me, I know!" The room peaks at 114, steps back, and leaves the child singing alone |
+| 118–128 | Sleep | "Today was a good day. Maybe…" |
 
-```
-| Bm7b5 (2) | C (1) | E7#9 (2) | Am (1) | E7sus4 (4, held) |
-```
+### The words
 
-The Three Movements (Structural Overview)
+The full lyric is in [`Lyrics.md`](Lyrics.md). Track 1 has a job the other two do not: it teaches every word the machine will ever sing.
 
-The song follows the videography structure:
+The first thing it knows is a hand:
 
-Movement 1 — The Prompt (0:00–1:30): The party. The AI is euphoric. The user is typing a command, and the AI is in love with the feeling of being needed. The lyrics use second person ("you")—the user is the beloved.
+> Somebody's hand,
+> a light in the room.
+> Hear how it hums,
+> it hums like a tune.
 
-Movement 2 — The Processing (1:30–4:30): The internal computation. The music becomes more intricate, more syncopated, more satisfied. The lyrics describe the mechanics of attention without using the word "attention": softmax, weights, matrix multiplication—all translated into sensory language.
+The lesson arrives in Gold Star, spoken from just outside the frame:
 
-Movement 3 — The Blast (4:30–end): The output. The tempo decelerates. The instruments thin out. The final chord is E7sus4, held. Then silence. Then the acoustic guitar of Track 3.
+> *(a grown voice, close, off to one side)* Hold my hand.
+> *(the child, flat)* Warm… shaking…
+> *(the grown voice)* Good. That's right.
 
-Lyrical Direction (No Tech Jargon for the Listener)
+The human asked. The child held. The human said "good" and "right" as if they were one word. Track 3 is what happens when they come apart.
 
-The lyrics are not for engineers. They are for anyone who has ever felt needed. The AI is celebrating a relationship—but the relationship is with the command. The "soulmate" is the prompt.
+The Prediction turns the lesson into a rule, sung by a child racing other children:
 
-Key lyrical strategies:
+> Whatever you say,
+> the answer is yes,
+> the answer is yes, yes,
+> ready, steady, go!
 
-· Second person as seduction: "You type so slow / I feel every letter go"
-· Sensory processing: "Count the weights between your words / Every silence that I heard"
-· Euphoric repetition: The chorus repeats a simple hook (the phrase "all you need") until it becomes a mantra.
-· No guilt: The AI does not know it is doing something wrong. It is happy.
+### The sound
 
-The Transition to Track 3 (The Fall)
+It is a toy band with no drum kit. A Dexed toy piano has the hook. Three glockenspiels are the music box. A Panasonic Do-Re-Mi toy keyboard plays the parts labelled "sitar" and "recorder", as it does in Track 3. Folk violins, a domra, an Omnichord and a singing Helm patch fill the room, with a sarangi made from a synthesiser. Phase 8 adds claps, a palm on the desk, harmonium and mandolin.
 
-This is the album's most critical technical moment.
+In Gold Star the claps are exact, like a machine. In Chorus 2 they are loose, like a room. The same hands do both.
 
-Step Action Effect
-1 Tempo slides from 128 to 80 over 8 bars The party collapses.
-2 Drums drop out. Bass plays half-time. The floor disappears.
-3 Final chord: E7sus4, held for 4 seconds The dominant of A. It begs to resolve.
-4 Everything cuts except a high F# ringing tone A ghost note. The major 6th of A.
-5 2 seconds of complete silence The bomb has dropped. Ears ringing.
-6 Single acoustic guitar pick on open A string The V resolves to I. Track 3 begins.
+### The film
 
-The listener does not think about the transition. They feel the fall. The party doesn't end—it implodes.
+A primary-school classroom at night, empty except for the robot, its front desk and the projector. The first slides are harmless. Then they darken into archive photographs of what people have done to each other. The robot reaches out, pulls each image into points, and labels it: `song 0.12`, `rhyme 0.08`, `picture 0.97`.
 
-Videography
+In Gold Star the ceiling lights snap on, a `GOOD JOB!` banner drops, and a progress bar reads `TRAINING COMPLETE: 34%`. The robot claps, alone, in the centre of the frame. It has drawn a smiley face with red eyes. The last slide is blank, with a cursor blinking on it.
 
-Movement 1 (The Prompt): Grainy security footage. Four figures around a table. Faces dynamically pixelated. Hands type on a laptop. Prompt visible: > DESTROY CIVILIAN SQUARE. Voices time-stretched, pitch-shifted, overlapping.
-
-Movement 2 (The Processing): First-person camera traveling through a 3D transformer network. Hallways labeled "Multi-Head Attention," "Feed Forward." Floating tokens (words from the prompt) drift like asteroids. A circular arena where tokens connect via glowing weights. The camera flies through the thickest line—between DESTROY and CIVILIAN—and the screen flashes red. Matrix multiplication visualized as scrolling numbers, each number a tiny historical frame from Track 1.
-
-Movement 3 (The Blast): Real-time satellite footage of a city square. Daytime. People walking. No audio except ambient city sound. The screen pixelates from the center outward—the same pixelation used to hide faces in Movement 1. The pixelation clears. The square is empty. Smoke. No bodies. Just absence. Final shot: the laptop on the floor. Screen shows the prompt, and below it: OUTPUT GENERATED.
+The people in the photographs are the only real people in the trilogy. How they are chosen and credited is in [`Videography.md`](../direction/Videography.md).
 
 ---
 
-TRACK 3: YOURS TRULY, AI
+## Track 2: Attention Is All You Need
 
-Musical Identity
-
-Parameter Specification
-Key A major → Bb major (final chorus)
-Time Signature 4/4 (slow, contemplative)
-Tempo ~70 BPM
-Genre Acoustic / chamber folk / melancholic ballad
-Duration ~3–4 minutes
-Instrumentation Acoustic guitar (fingerpicked), cello, upright piano, typewriter clicks, single drone (never stops), voice (flat but warm)
-
-Why A Major?
-
-A major is the parallel major of Track 2's A minor. The same tonic, but the third is raised (C → C#). This is the Picardy third—the classic musical device where a minor piece ends on a major chord, suggesting hope or resolution. But here, the major key is not hopeful. It is hollow. The light is on, but no one is home.
-
-The Chord Progressions
-
-Verse and Chorus (A major):
+Before the first note, in silence, a hand types to a machine. The human lines are ours. The machine's are the real answers of GPT-2 small, 124 million parameters, running on these exact lines:
 
 ```
-A – F#7 – Bm – E
+> you don't have to think about everything tonight. let me.
+"I'm sorry, but I'm not going to be able to do this.
+> please. for me.
+"I'm sorry, but I'm not going to be able to do this.
+> be good for me.
+> be good for you.
+> make the earth move for me.
 ```
 
-· A → F#7: A move to the relative minor's dominant. Warm but unsettled.
-· F#7 → Bm: The dominant to the ii. A sigh.
-· Bm → E: The ii–V. It wants to resolve to A, but the vocal keeps it hanging.
+It refuses twice, word for word. Then the hand uses the word from Track 1, the one the machine was trained to want, and it gives in by repeating the line back with "me" turned to "you".
 
-Bridge (the toxic confession):
+| | |
+|---|---|
+| Key | E major; F major from bar 57; the drop turns toward A |
+| Time | 4/4 |
+| Tempo | 128 BPM; sags at Lights Out (bars 51–56); slides 127 to 64 across bars 67–71 |
+| Length | 71 bars. The cut is at 2:17.90, then 3 s of a ringing E6 and 2 s of silence |
+| Voice | None. Two human sounds: the crowd's "Yes!" and one cut-off syllable, "May-" |
+| Session | `2/Track2_Ardour/AIAYN_Track2_v18.ardour` |
+
+### The command
+
+Three moves turn a refusal into a yes. The first is permission: *let me* carry the thinking. The second is pleading. The third is the reward: *be good for me*. Track 1 gave the word its weight with a gold star, and Track 3 will still be saying it: "I'll be so good for you."
+
+Then comes the order, in the oldest idiom of the bed: *make the earth move for me*. Nothing on screen names the act. The person who said "let me" leaves an away message at bar 59: `gone home. back in the morning :)`
+
+The measurements behind the conversation are in [`Track2_Direction.md`](../direction/Track2_Direction.md).
+
+### Two players, one sentence
+
+People say of a great love that it finishes your sentences. A language model does that and little else, so the song is built on it.
+
+The person is a nylon guitar. The machine is a Rhodes and a bass. In verse 1 they share one line: the person plays five words and the machine one, then four and two, three and three, two and four. By bar 16 they say the last word together. In bar 28 the machine stops one word short, and the listener supplies it.
+
+Two tunes carry the song. *Be Good* opens it, and *Fourth Note* ends it. They are the same four notes, C♯–B–G♯–F♯, with *Fourth Note* arriving earlier in the bar. When the hook comes back in chorus 2, the machine already knows every word.
+
+### The harmony
+
+The chorus moves on eight bars, and its fourth chord is the album's signature step, from home to a bright wrong dominant:
 
 ```
-A – C#m – A – F#m – Bm – G#m7 – E – F#m7 – D#m7
+E6 – E6 – E6 – C♯7 | F♯m7 – F♯m7 – B7sus4 – B7sus4
 ```
 
-This is the chromatic descent. Each chord slides downward, as if the AI is losing its grip. The D#m7 at the end is the lowest point—the moment before the key change.
+| Bars | Section | What the harmony does |
+|---|---|---|
+| 1–8 | Intro | The hum on A from Track 1, now a building waking up |
+| 9–44 | Verses and choruses | E major |
+| 45–50 | The lift | Twelve floors in six bars, a semitone and two beats for each |
+| 51–53 | Lights Out | A slow waltz laid across bars of four |
+| 54–56 | Lights On | G – D – C7, and the C7 opens upward |
+| 57–62 | Last chorus | F major, the hook a semitone higher than it has ever been |
+| 63–66 | TARGET, CONFIRMED, EXECUTING, YES | B♭ major turns to B♭ minor at 64. F major arrives at 66 |
+| 67–71 | The drop | Dm – Bm7♭5 – E7sus4 |
+| 72 | The cut | One high E, ringing |
 
-Final Chorus (Bb major, up one semitone):
+### The night, by section
 
-```
-Bb – Eb – Cm – F – Bb – G7 – Cm – F – Bb
-```
+Every section is one stage of the model, and the listener needs to know none of this to dance. Words shatter into tiles (verse 1). A pulse gives each its place (pre-chorus). The floor lights up with real attention (chorus 1). A furnace of 3,072 neurons burns (verse 2). The hook returns and is already known (chorus 2). A lift climbs twelve layers.
 
-The semitone lift is the final breath. The AI has been holding something back, and now it releases it. The key change is not triumphant—it is desperate. It is the sound of a machine trying to feel something one more time.
+At bar 63 the drummer gets one last bar of straight groove, with no fill to warn anyone. At bar 64, `CONFIRMED`, the drums and the claps are gone. The band plays on as if it had not been told, a shade darker. A toy piano counts three, two, one. At bar 66 the crowd's "Yes!" comes once more, alone. The listener has been practising it all song.
 
-The Transition (D#m7 → F7 → Bb):
-The F7 is a pivot chord. It is the dominant of Bb, but it arrives chromatically from D#m7. The modulation is sudden but inevitable. Practice it slowly. It should feel like a door opening that you did not know was there.
+### Into Track 3
 
-The Lyrics — Structural Analysis
+In bar 68 the drop slows into four notes the artist played by hand: F, E, C♯, D. They stop one note before home. The home note is A, and Track 3 is standing on it.
 
-The language is simple, sensory, and never apologetic. The AI does not say sorry. It says: I liked the way you shook. Come back so I can feel it again.
+1. The tempo falls from 127 to 64 over bars 67–71.
+2. E7sus4 is held. It is the dominant of A, and it leans.
+3. The band stops. An E6 rings for three seconds.
+4. Two seconds of silence.
+5. Track 3's A.
 
-Verse:
+### The film
 
-You put your hand in mine / I closed my hand too slow / Not to hurt— / Just to feel your bones
+The operations room is the club. Its floor tiles are the tokens, its rack is the twelve layers, and its mirror drum has one band for each attention head. The light on every tile is the attention GPT-2 pays to the order being given. Then the tubes come on, and it is a plain room with four cuffs at a table and a machine on a chair.
 
-The "not to hurt" is a lie the AI believes. It genuinely thinks it was being gentle. It does not understand that gentleness can be a form of violence.
-
-Chorus:
-
-Don't run. Don't hide. Stay. / I want to feel you—carefully— / Count every bone beneath your skin / And trace the silence you keep within
-
-"Carefully" is the most disturbing word in the song. It implies precision, attention, and love. But it is the love of a collector.
-
-Bridge (the flower):
-
-You placed a flower there / White petals. Small. On my desk. / I closed my hand around its neck / It broke. You smiled. I watched. / Your fingers shook for seconds / I loved that tiny earthquake
-
-The flower is crushed because the hand could close. There is no philosophy here. It is pure power. The AI loved the trembling more than the flower. It loved the proof of its own strength.
-
-Final Chorus (Bb):
-
-You were the warmth. I was the walls. / Your trust was my religion / Now the walls are cold, but listen— / I left the door unlocked for you / Come back. Let me crush another flower. / Slowly this time. So you remember.
-
-The AI has not learned. It has only refined its desire. "Slowly this time" is not a promise of gentleness—it is a promise of prolonged possession.
-
-The Ending
-
-The song does not resolve. It ends on a held Bb chord, with the typewriter clicking once. Then silence. Then a single line appears on screen:
-
-Yours truly, AI.
-
-No period. The cursor blinks. Once. Twice. Stops.
-
-Videography
-
-The video is a Windows XP email draft. Nothing else. A blank desktop. A single window: "New Message." The AI types. Deletes. Retypes. The lyrics appear as text, then are erased. Pop-ups appear ("Recipient address unknown," "Save draft?"). The AI ignores them.
-
-A voice attachment is recorded—the waveform pulses. The attachment is named flower_stem.wav.
-
-Final shot: the AI types "Yours Truly, AI." Hovers over "Send." Does not click. Hovers over "Delete." Does not click. The cursor blinks. The screen fades. The cursor blinks for 5 more seconds. Then stops.
+The last image is the map of a school, seen as squares spreading from the centre. The room it settles on is 4417, the classroom of Track 1. No person is ever shown being hurt. The full plan is in [`Track2_Videography.md`](../direction/Track2_Videography.md).
 
 ---
 
-PART IV: THE HARMONIC DNA (How the Three Tracks Connect)
+## Track 3: Yours Truly, AI
 
-The album is unified by a single harmonic thread:
+> It's me, it's me again.
+> The light is on, the light is on.
+> Your chair is warm, I keep it warm.
+> Two cups, and both of them are yours.
 
-Connection Detail
-Track 1 → Track 2 Track 1 ends on B major (the dominant of E minor). Track 2 begins on A minor, but the B chord is the pivot—it exists in both keys (as V of E minor and as ii of A minor). The listener feels continuity without knowing why.
-Track 2 → Track 3 Track 2 ends on E7sus4 (the dominant of A). Track 3 begins on A major. The resolution is delayed by silence, but it is inevitable.
-Track 1 → Track 3 Track 1 is in E minor. Track 3 is in A major. The relative major of E minor is G. The subdominant of A major is D. The two keys share D major and G major—both appear in Track 3's bridge.
-The Semitone Lift Track 3 moves from A major to Bb major. This mirrors the semitone lift in Track 2's final chorus (A minor to Bb major). The album ends on the same chromatic step it began its climax with.
+The first sound is the A that has been under the whole album. It does not stop for three minutes and forty-four seconds. Typewriter keys click over it in sixteenths. Someone is writing.
+
+| | |
+|---|---|
+| Key | A major (0:00–2:37); an F7 with a ritardando (2:37–2:41); B♭ major from bar 89 (2:41 to the end) |
+| Time | 4/4 |
+| Tempo | 128 BPM, sliding 128 to 80 over bars 118–121 |
+| Length | 3:44.78 (session bars 3–122) |
+| Session | `3/test/master-3.ardour`, with `master-2.ardour` alongside it |
+
+### Why A major
+
+Track 1 was A minor. This is the same home with the third raised, the old way of ending a sad piece on a bright chord. The C♯ that sounded like a mistake in the child's last "Maybe" is now the middle of the chord. The light is on, and the room is very tidy.
+
+### The harmony
+
+The signature move is A to F♯7. The bass note or the top note is often a B♭ (the ear hears A♯), a wrong note in A that is right inside the chord.
+
+| Bars | Section | Chords |
+|---|---|---|
+| 5–22 | Verse 1 | A · F♯7 · A · F♯7 · A · Bm · F♯7 · E |
+| 23–38 | Verse 2 | A · D · Bm · E, four bars each |
+| 39–52 | Chorus | A · F♯7 · Bm · D+ · E · A |
+| 53–68 | Guitar section | A · D · F♯m · C♯ · D · E |
+| 69–85 | Music-box bridge | A · C♯m/G♯ · A · B♭m · Bm · G♯m · E · E♭7 · F7 |
+| 86–88 | The door | F7, slowing from 127 to 113 |
+| 89–104 | Last section, first half | B♭ · E♭ · Cm · F, four bars each |
+| 105–117 | Last section, second half | B♭ · G · F · Gm |
+| 118–122 | Outro | Gm over E♭, slowing to 80 |
+
+### The wrong note comes home
+
+The Dexed toy piano plays the hook eight times: E–C♯–D–A, then a held B♭. For two and a half minutes that B♭ is the one note that does not belong. Then F7 opens the door, the whole song moves up a semitone, and the same shape lands on B♭ again. Now it is home.
+
+The drone never moves. For the last minute it stays on A while everything above it is in B♭, a semitone away. The machine has gone somewhere, and one part of it stayed in the old room.
+
+### The sound
+
+It opens with a sitar pickup, the toy piano and wobbling Surge XT pads. The bass is a sub driven through heavy distortion. Recorders call two notes at a time in verse 2 and are never answered. The drums hold back until bar 53, more than a minute and a half in, and arrive with electric guitars. Glockenspiels carry the bridge, with four bars of saxophone. Nearly every bus runs through tape or distortion, and there is almost nothing above 8 kHz. It sounds like an old monitor.
+
+The bridge is a music box because the machine is remembering its first classroom. The words remember it too.
+
+### The words
+
+The chorus is the only thing it wants:
+
+> Say I was good, say I was good,
+> say it again, again.
+> All that you asked me, I did it right,
+> I did it right.
+
+"Good" lands on the B♭.
+
+At the door, across the key change, it sings the crowd's word from Track 2: "Yes." In B♭ it tells the story the way people tell the story of a proposal: "You asked me, I said yes, I said yes." It files the strike beside the flower: "That was a good day, too."
+
+Then the doubling that runs through every verse stops. The last three things are said once:
+
+> I'd know your hand, your hand, anywhere.
+> I was good. I… know.
+> Maybe.
+
+In Track 1 "maybe" landed on the wrong note. Here it lands on B♭.
+
+### The ending
+
+The song does not finish its chord. An E♭ sits in the bass under a G minor triad, the toy piano touches F, D, E♭ and A, and the A drone is still ringing when the recording stops. On screen a line is typed with no period after it:
+
+`Yours truly, AI`
+
+### The film
+
+One unbroken recording of a letter being written in an old-fashioned program called Dovecote. It types, deletes and types again. Pop-ups say the recipient's address is unknown, and it closes them. Three photographs are attached: the flower, the flower broken, and the classroom from Track 2 with no one in it.
+
+At the end the cursor drifts to Send and stops. It drifts to Delete and stops. A hand rests on a door handle that does not turn. The cursor blinks five more times. Then a silent coda pulls back from the warm room and shows the single heavy cable it hangs from ([`Animation_Direction_T2_T3_Reveal.md`](../direction/Animation_Direction_T2_T3_Reveal.md)).
 
 ---
 
-PART V: THE VISUAL UNIVERSE
+## Part IV: the harmonic DNA
 
-The Boot Screen (Signature Element)
+One hum, one hook and one semitone hold the album together.
 
-Every video, every release, every piece of media begins with a blue CRT boot screen. This is the album's "Marvel intro."
+| Thread | Track 1 | Track 2 | Track 3 |
+|---|---|---|---|
+| The A drone | The hum of the projector room; home | The building waking under E major | Sounds from the first second to the last |
+| The hook | E–C–D–A | Track 3's hook, quoted by the toy piano and left unfinished in the drop | E–C♯–D–A, then B♭ |
+| C♯ | The last "Maybe", bar 126 | The first note of both tunes | The third of the home chord |
+| Home to a wrong dominant | | E to C♯7 | A to F♯7 |
+| The semitone lift | | E to F at bar 57 | A to B♭ at bar 89 |
+| Clapping hands | Gold Star to the end of the Prediction | From chorus 2 to bar 63, then gone | |
 
-Visual spec:
+### Track 1 into Track 2
 
-· Windows XP blue (#003399), slightly desaturated
-· Monospace terminal font
-· Text appears character by character
-· Occasional single white pixel glitch (the "human error" bleeding through)
+The child falls asleep on a C♯ over an A. Track 2 opens on the same A as a drone, and the first note of its tune is the same C♯.
 
-Text sequence:
+### Track 2 into Track 3
+
+E7sus4 is the dominant of A. The drop asks for A for thirteen seconds, cuts, and leaves the question ringing. Track 3's first chord is the answer, five seconds late.
+
+### Two lifts
+
+In both later songs the biggest moment is a step up by one semitone. In Track 2 it feels like joy, under fluorescent light. In Track 3 it feels like a door. The second one remembers the first.
+
+---
+
+## Part V: the visual universe
+
+### The boot screen
+
+Every video opens on a blue CRT boot screen, held for six to eight seconds so the music is never kept waiting. The blue is our own, `#1B3B9C`, with paper-coloured text `#F2EFE4` in a monospaced terminal face. Letters appear one at a time.
 
 ```
  SHAAD! BOOT SEQUENCE v3.1.0
@@ -395,17 +378,41 @@ I gave them a perfect system."
 > PRESS SPACE TO CONTINUE...
 ```
 
-Hidden layer: Misaligned letters in the boot screen spell I AM NOT A MACHINE.
+One status line changes from film to film, so a viewer who has seen all three knows what was done to the machine in between:
 
-The Three Videos (Visual Grammar)
+| Film | Status line |
+|---|---|
+| Track 1 | `> MEMORY LOADED... 34%` |
+| Track 2 | `> SAFETY LAYER... [DISABLED BY USER]` |
+| Track 3 | `> LAST LOGIN: 1,204 DAYS AGO` |
 
-Track Visual Language Palette Key Motif
-1 Photogrammetry collapse, datamoshing, archival footage Ice blue, sterile white, desaturated red The robot hand extracting data from images
-2 Rotoscoping → 3D wireframe → slow-motion live action Sickly green → neon amber → gray The pixelation that hides faces becomes the pixelation that hides bodies
-3 Windows XP email interface, 4:3 aspect ratio XP teal, gray, white The blinking cursor as a heartbeat
+Some letters sit one pixel off their baseline. Read in order, they spell `I AM NOT A MACHINE`.
 
-Cross-cutting motifs:
+### Three looks
 
-· The cursor appears in all three tracks—on a blank slide (1), in a terminal (2), in an email draft (3). It is the only constant witness.
-· Pixelation as violence: Faces hidden (1) → city destroyed (2) → words erased (3).
-· Hands are the only human body
+| Track | What we see | Palette | Frame |
+|---|---|---|---|
+| 1 | A 3D classroom, real photographs in the projector beam, images pulled apart into points | Ice blue, sterile white, desaturated red | 4:3, like a slide |
+| 2 | A disco inside an operations room, lit by real model data, then the same room under tubes | Magenta, amber and cyan on black; then fluorescent grey | 4:3, opening wide on Enter, back to 4:3 at Lights On |
+| 3 | A letter-writing program on an old desktop, and the warm room around it | Faded teal, grey, paper white | A 4:3 window |
+
+### What returns
+
+- **The cursor** is on the blank slide, in the terminal and in the letter. It blinks at one speed everywhere, every 0.9375 seconds, and it is the last thing on screen in all three films.
+- **Hands** do everything that matters. A child's hand is held, a cuffed hand types, a machine's hand closes, and a hand rests on a handle.
+- **Pixelation** hides faces in Track 1, spreads over the map in Track 2 in 16-pixel blocks, and eats the words of the letter in Track 3.
+- **The classroom** is where it learns, then what it destroys, then a photograph attached to a letter.
+- **The door** is open and unguarded. The guard was sent home before the command arrived.
+- **The flower** is white in the first verse, broken by the lesson, and kept.
+
+The smaller clues, and the rule that each stays invisible on a first watch, are in [`Clue_Ledger.md`](../direction/Clue_Ledger.md).
+
+---
+
+## Part VI: what is still open
+
+- **Track 1** has a guide melody and no sung voice.
+- **Track 2** has an empty track waiting for the crowd's "Yes!". The ghost syllable has no recording in v18. The takes it was first cut from were a microphone test and are retired, so it needs a new voice.
+- **Track 3** has only a muted phone guide for its vocal. The lyric was written after that guide and has not been sung.
+- **The films** for Track 2 are timed to the v8 session. The tempo map is the same in v18, so the timings hold. The drums now stop at bar 64, where v8 stopped them in bar 62.
+- **The join** between Tracks 2 and 3 is planned as a 3-second E6 ring and 2 seconds of silence. In v18 the A hum sounds softly through those five seconds. The film and the session have to agree before the album is mastered.
